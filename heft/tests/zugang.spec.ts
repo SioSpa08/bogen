@@ -12,6 +12,8 @@ const BEDIENBAR = 'a[href], button, input:not([type=hidden]), select, textarea, 
 const steht = (page: Page): Promise<unknown> => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Number.POSITIVE_INFINITY).map((a) => a.finished.catch(() => undefined))));
 const pruefe = async (page: Page): Promise<string[]> => {
   await steht(page);
+  // Ein Versuch schreibt seine Zahlen mit dem ersten Bild
+  await page.waitForFunction(() => [...document.querySelectorAll('.wert')].every((w) => w.textContent));
   return miss(page);
 };
 const miss = (page: Page): Promise<string[]> =>
@@ -269,4 +271,30 @@ test('auf Englisch bleibt in keiner Ansicht und in keiner Tafel etwas auf Deutsc
     return !(/^\d|JavaScript/.test(text) || (text.length > 5 && englisch.includes(text)));
   });
   expect(echt).toEqual([]);
+});
+
+test('auf einem schmalen Handy ragt nirgends etwas über den Rand, auch nicht mit längeren englischen Wörtern', async ({ page }, info) => {
+  test.skip(info.project.name !== 'ipad-hoch', 'Die Breite ist hier fest');
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => {
+    localStorage.setItem('bogen-einfuehrung', '["alle"]');
+    localStorage.setItem('bogen-sprache', 'en');
+  });
+  await page.goto('/');
+  await expect(page.locator('.umschlag')).toHaveCount(4);
+  const breit: string[] = [];
+  for (const id of ['ef-fall', 'ef-track', 'ef-throw', 'ef-incline', 'found-uniform-motion', 'm-sekante']) {
+    await page.evaluate((q) => (location.hash = `#/thema/${q}`), id);
+    await expect(page.locator('.fenster-knoepfe')).toBeVisible();
+    await page.waitForTimeout(350);
+    const zuViel = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (zuViel > 0) breit.push(`${id} um ${zuViel}`);
+  }
+  for (const wo of [...ANSICHTEN, '#/klausur/scooter', '#/lernen/bewegung.l.wurf']) {
+    await page.evaluate((q) => (location.hash = q), wo);
+    await page.waitForTimeout(500);
+    const zuViel = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (zuViel > 0) breit.push(`${wo} um ${zuViel}`);
+  }
+  expect(breit).toEqual([]);
 });

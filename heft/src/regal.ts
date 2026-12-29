@@ -177,9 +177,13 @@ function umschlag(h: Heft): HTMLElement {
   a.append(d);
   if (h.durch) {
     d.classList.add('durch');
+    let auf = false;
     a.onclick = (e) => {
       if (e.metaKey || e.ctrlKey) return;
       e.preventDefault();
+      if (auf) return;
+      auf = true;
+      window.setTimeout(() => (auf = false), 800);
       void schlageHeftAuf(h, (id) => (d.dataset.wachs = `#/seite/${id}`));
     };
   }

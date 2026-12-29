@@ -161,13 +161,14 @@ export async function loesche(was: Sache[], ziel = location.hash || '#/'): Promi
   const regal = was.flatMap((w) => ('regal' in w ? [w.regal] : []));
   const ids = new Set(was.flatMap((w) => ('seiten' in w ? w.seiten : [])));
   const weg = new Set(regal.map((r) => r.id));
-  // Frisch gelesen: Vielleicht hat das andere Gerät inzwischen weitergeschrieben
-  const seiten = (await alleSeiten()).filter((s) => !s.geloescht && (ids.has(s.id) || weg.has(s.heft ?? '')));
+  const seiten = new Set((await alleSeiten()).filter((s) => !s.geloescht && (ids.has(s.id) || weg.has(s.heft ?? ''))).map((s) => s.id));
   const frei = hefte().filter((h) => h.ordner && weg.has(h.ordner) && !weg.has(h.id));
   const setze = async (geloescht: number | undefined): Promise<void> => {
-    for (const r of regal) legeInsRegal({ ...r, geloescht, geaendert: Date.now() });
-    for (const h of frei) legeInsRegal({ ...h, ordner: geloescht ? undefined : h.ordner, geaendert: Date.now() });
-    await sichereAlle(seiten.map((s) => ({ ...s, geloescht }))).catch(speicherFehler);
+    const geaendert = Date.now();
+    for (const r of regal) legeInsRegal({ ...((r.art === 'heft' ? lage.hefte : lage.ordner).get(r.id) ?? r), geloescht, geaendert } as Heft | Ordner);
+    for (const h of frei) legeInsRegal({ ...(lage.hefte.get(h.id) ?? h), ordner: geloescht ? undefined : h.ordner, geaendert });
+    // Jedes Mal frisch gelesen: Vielleicht wurde inzwischen weitergeschrieben, hier oder auf dem anderen Gerät
+    await sichereAlle((await alleSeiten()).filter((s) => seiten.has(s.id)).map((s) => ({ ...s, geloescht }))).catch(speicherFehler);
   };
   await setze(zeit);
   gehe(ziel);

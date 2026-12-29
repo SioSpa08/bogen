@@ -388,7 +388,7 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       blatt.waehle([]);
       const jetzt = Date.now();
       const neu = { ...structuredClone(s), id: neueId(), titel: s.titel && `${s.titel} (Kopie)`.slice(0, 60), erstellt: jetzt, geaendert: jetzt, stufe: 0, faellig: tagIn(1), geuebt: undefined, gewusst: undefined, stapel: undefined };
-      void sichere(neu).then(() => gehe(`#/seite/${neu.id}`), speicherFehler);
+      void einmal(() => sichere(neu).then(() => gehe(`#/seite/${neu.id}`), speicherFehler));
     });
     if (!ausKopf)
       eintrag('In anderes Heft', 'notebook', () =>
@@ -421,7 +421,14 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   rechts.append(labKnopf, tipp, decken, mehrBox);
   leiste.append(links, kiste.el, rechts);
 
-  const naechste = (): Promise<void> => lege(fachVon(heft!), 'mitschrift', '', { heft: s.heft, papier: s.papier });
+  /** Zweimal schnell getippt ist trotzdem nur eine neue Seite. */
+  let legtAn = false;
+  const einmal = async (tu: () => Promise<unknown>): Promise<void> => {
+    if (legtAn) return;
+    legtAn = true;
+    await tu().finally(() => window.setTimeout(() => (legtAn = false), 800));
+  };
+  const naechste = (): Promise<void> => einmal(() => lege(fachVon(heft!), 'mitschrift', '', { heft: s.heft, papier: s.papier }));
   const blaettere = (r: -1 | 1): void => {
     const ziel = folge[nr + r];
     if (ziel) {
@@ -449,9 +456,9 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       if (durch) return void naechste();
       const m = /^(.*?)(?: \((\d+)\))?$/.exec(s.titel)!;
       const titel = m[1] ? `${m[1]} (${Number(m[2] ?? 1) + 1})` : '';
-      if (ausKopf || s.geloescht) return void lege(s.fach, s.art, titel, { heft: s.heft });
+      if (ausKopf || s.geloescht) return void einmal(() => lege(s.fach, s.art, titel, { heft: s.heft }));
       s.stapel ??= neueId();
-      void blatt.sichere().then(() => lege(s.fach, s.art, titel, { stapel: s.stapel, eigen: s.pruefen, heft: s.heft, papier: s.papier, klausur: s.klausur }));
+      void einmal(() => blatt.sichere().then(() => lege(s.fach, s.art, titel, { stapel: s.stapel, eigen: s.pruefen, heft: s.heft, papier: s.papier, klausur: s.klausur })));
     });
     weiter.setAttribute('aria-label', 'Weiter auf neuer Seite');
     unten.append(weiter);

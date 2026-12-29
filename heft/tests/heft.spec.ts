@@ -34,6 +34,22 @@ const gespeichert = (page: Page, id: string): Promise<{ dinge: Array<{ t: string
 /** Namen stehen in Handschrift, vorgelesen werden sie als Text. */
 const karte = (page: Page, name: string) => page.locator('.karte', { has: page.getByLabel(name, { exact: true }) });
 const mini = (page: Page, name: string) => page.locator('.mini', { has: page.getByText(name, { exact: true }) });
+/** Wischt mit dem Finger oder zieht mit dem Stift quer über das Papier. */
+const wische = (page: Page, dx: number, art: 'direct' | 'stylus'): Promise<void> =>
+  page.evaluate(
+    ([weit, typ]) => {
+      const c = [...document.querySelectorAll('.frisch')].pop()!;
+      const los = (name: string, x: number): void => {
+        const t = new Touch({ identifier: 1, target: c, clientX: x, clientY: 400 });
+        Object.defineProperty(t, 'touchType', { value: typ });
+        c.dispatchEvent(new TouchEvent(name, { bubbles: true, cancelable: true, touches: name === 'touchend' ? [] : [t], changedTouches: [t] }));
+      };
+      los('touchstart', 500);
+      los('touchmove', 500 + weit / 2);
+      los('touchend', 500 + weit);
+    },
+    [dx, art] as const
+  );
 const idVon = (page: Page): string => page.url().split('/seite/')[1].split('/')[0];
 /** Farbige Bildpunkte in einem Ausschnitt des Papiers: Steht dort Tinte? */
 const tinte = (page: Page, x: number, y: number, w: number, h: number): Promise<number> =>
@@ -1309,29 +1325,13 @@ test('Mitschrift über mehrere Seiten: weiterschreiben, blättern, zusammen ausg
   await expect(page.locator('.titel')).toHaveValue('Feder (2)');
   await stift(page, welle(300, 500));
 
-  /** Wischt mit dem Finger oder zieht mit dem Stift quer über das Papier. */
-  const wische = (dx: number, art: 'direct' | 'stylus'): Promise<void> =>
-    page.evaluate(
-      ([weit, typ]) => {
-        const c = [...document.querySelectorAll('.frisch')].pop()!;
-        const los = (name: string, x: number): void => {
-          const t = new Touch({ identifier: 1, target: c, clientX: x, clientY: 400 });
-          Object.defineProperty(t, 'touchType', { value: typ });
-          c.dispatchEvent(new TouchEvent(name, { bubbles: true, cancelable: true, touches: name === 'touchend' ? [] : [t], changedTouches: [t] }));
-        };
-        los('touchstart', 500);
-        los('touchmove', 500 + weit / 2);
-        los('touchend', 500 + weit);
-      },
-      [dx, art] as const
-    );
   // Gleich nach dem Schreiben liegt noch die Hand auf dem Papier
-  await wische(200, 'direct');
+  await wische(page, 200, 'direct');
   await page.waitForTimeout(1000);
-  await wische(200, 'stylus');
+  await wische(page, 200, 'stylus');
   await page.waitForTimeout(200);
   expect(idVon(page)).toBe(zweite);
-  await wische(200, 'direct');
+  await wische(page, 200, 'direct');
   await expect.poll(() => idVon(page)).toBe(erste);
   await expect(page.locator('.folge')).toContainText('1 von 2');
   await page.getByRole('button', { name: 'Nächste Seite' }).click();
@@ -1617,7 +1617,11 @@ test('Ein ganzes Heft: anlegen, losschreiben, blättern und dort weitermachen, w
   await page.locator('.titel').fill('Kräfte');
   await stift(page, welle(300, 500));
   await expect.poll(async () => (await gespeichert(page, erste))?.dinge.length).toBe(1);
-  await page.getByRole('button', { name: 'Weiter auf neuer Seite' }).click();
+  // Zweimal schnell getippt ist trotzdem nur eine neue Seite
+  await page.getByRole('button', { name: 'Weiter auf neuer Seite' }).evaluate((b: HTMLElement) => {
+    b.click();
+    b.click();
+  });
   await expect(page.locator('.folge')).toContainText('2 von 2');
   await expect(page.locator('.titel')).toHaveValue('');
   const zweite = idVon(page);
@@ -1626,13 +1630,32 @@ test('Ein ganzes Heft: anlegen, losschreiben, blättern und dort weitermachen, w
   await page.getByRole('button', { name: 'Vorige Seite' }).click();
   await expect(page).toHaveURL(new RegExp(zweite));
 
+  await expect(page.locator('.folge')).toContainText('2 von 3');
+  await page.waitForTimeout(500);
+
+  // Hinter der letzten beschriebenen Seite liegt noch eine: hinwischen genügt. Hinter einer leeren kommt nichts mehr
+  await wische(page, -200, 'direct');
+  await expect(page.locator('.folge')).toContainText('3 von 3');
+  await page.waitForTimeout(900);
+  await stift(page, welle(300, 500));
+  await expect.poll(async () => (await gespeichert(page, idVon(page)))?.dinge.length).toBe(1);
+  await page.waitForTimeout(1000);
+  await wische(page, -200, 'direct');
+  await expect(page.locator('.folge')).toContainText('4 von 4');
+  await page.waitForTimeout(900);
+  await wische(page, -200, 'direct');
+  await page.waitForTimeout(500);
+  await expect(page.locator('.folge')).toContainText('4 von 4');
+  await page.goto(`/#/seite/${zweite}`);
+  await expect(page.locator('.folge')).toContainText('2 von 4');
+
   // Die Übersicht zeigt jede Seite einzeln und der Reihe nach
   await page.getByRole('button', { name: 'Zurück zu Physik Klausur' }).click();
-  await expect(page.locator('.karte')).toHaveCount(3);
+  await expect(page.locator('.karte')).toHaveCount(4);
   await expect(page.locator('.karte').first()).toHaveAttribute('href', `#/seite/${erste}`);
   // Auf der Startseite liegt es nur einmal, und es geht dort auf, wo man zuletzt war
   await page.getByRole('button', { name: 'Zurück zu Start' }).click();
-  await expect(page.locator('.zuletzt .seitenzahl')).toHaveText('3 Seiten');
+  await expect(page.locator('.zuletzt .seitenzahl')).toHaveText('4 Seiten');
   await page.locator('.umschlag', { has: page.locator('.durch') }).click();
   await expect(page).toHaveURL(new RegExp(zweite));
   // Lose Notizen von der Startseite landen nicht mitten im Heft
@@ -1684,6 +1707,18 @@ test('Halten wählt aus: mehrere löschen, zurückholen und endgültig löschen'
   await page.getByRole('button', { name: 'Zurückholen' }).click();
   await expect(page.locator('.karte')).toHaveCount(2);
   expect(await weg()).toBe(0);
+
+  // „Zurückholen“ in der Meldung spielt keinen alten Stand ein
+  await halte(karte(page, 'Schiefe Ebene'));
+  await leiste.getByRole('button', { name: 'Löschen' }).click();
+  await expect(page.locator('.karte')).toHaveCount(1);
+  await page.evaluate(async () => {
+    const sp = await import('/src/speicher.ts' as string);
+    const s = (await sp.alleSeiten()).find((q: { titel: string }) => q.titel === 'Schiefe Ebene');
+    await sp.sichere({ ...s, titel: 'Schiefe Ebene, weiter' });
+  });
+  await page.getByRole('button', { name: 'Zurückholen' }).click();
+  await expect(karte(page, 'Schiefe Ebene, weiter')).toBeVisible();
 
   // Auch Hefte im Regal: Ihre Seiten gehen mit
   await page.goto('/#/');
