@@ -1,4 +1,4 @@
-var J=Object.defineProperty;var O=(a,e,t)=>e in a?J(a,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):a[e]=t;var d=(a,e,t)=>O(a,typeof e!="symbol"?e+"":e,t);import{P as X,Q as j,x as Z,j as N,S as b,h as w,i as Y,U as $,W as x,m as g,X as C,J as I,y as k,Y as Q,Z as V,$ as R,a0 as ee,o as S,r as q,w as T,a1 as D,R as te,a2 as se,a3 as ie,a4 as ae,a as ne}from"./index-BhO8uOOy.js";import{S as re,l as he,a as A,s as E,z as H,b as le,c as oe}from"./versuchsbild-DcK9exSB.js";const ue=`
+var J=Object.defineProperty;var O=(a,e,t)=>e in a?J(a,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):a[e]=t;var d=(a,e,t)=>O(a,typeof e!="symbol"?e+"":e,t);import{P as X,Q as j,x as Z,j as N,S as b,h as w,i as Y,U as $,W as x,m as g,X as C,J as I,y as k,Y as Q,Z as V,$ as R,a0 as ee,o as S,r as q,w as T,a1 as D,R as te,a2 as se,a3 as ie,a4 as ae,a as ne}from"./index-DIkK_mLU.js";import{S as re,l as he,a as A,s as E,z as H,b as le,c as oe}from"./versuchsbild-DbrFQRVN.js";const ue=`
 found-uniform-motion | s1 | s_A | m | 1 | zeit=t
 ef-track | s | s | m | 1 | zeit=t
 ef-track | a | a | m/s² | 1 | hangMass=m_A mass=m_W mu=\\mu_G
