@@ -69,16 +69,29 @@ async function verbunden(): Promise<Abgleich> {
 type Meldung = 'verbunden' | 'getrennt' | 'post' | 'zahl' | 'gekoppelt' | 'koppeln-aus';
 let kopplung: ((was: Meldung, wert: string) => void) | null = null;
 
+/** Das andere Gerät war schneller und schreibt schon, bevor hier „verbunden“ angekommen ist. */
+let zuFrueh: string[] = [];
+
 function hoere(was: Meldung, wert: string): void {
-  if (was === 'post') void ab?.then((a) => a.empfange(wert)).catch(() => undefined);
-  else if (was === 'verbunden') {
+  if (was === 'post') {
+    if (ab) void ab.then((a) => a.empfange(wert)).catch(() => undefined);
+    else if (zuFrueh.length < 20) zuFrueh.push(wert);
+  } else if (was === 'verbunden') {
     verbund.da = verbund.laeuft = true;
     ab = verbunden();
-    void ab.then((a) => a.los()).catch(() => undefined);
+    const post = zuFrueh;
+    zuFrueh = [];
+    void ab
+      .then(async (a) => {
+        await a.los();
+        for (const q of post) await a.empfange(q);
+      })
+      .catch(() => undefined);
     sag();
   } else if (was === 'getrennt') {
     window.clearTimeout(uhr);
     ab = null;
+    zuFrueh = [];
     verbund.da = verbund.laeuft = false;
     if (gemeinsam) void sichereGemeinsam(gemeinsam);
     sag();
@@ -97,6 +110,7 @@ export async function starteVerbund(beiNeuem: () => Promise<unknown>): Promise<v
 export async function trenne(): Promise<void> {
   if (!huelle) return;
   ab = null;
+  zuFrueh = [];
   gemeinsam = null;
   Object.assign(verbund, { partner: undefined, da: false, laeuft: false, zuletzt: undefined });
   await rufe('trenne').catch(() => undefined);

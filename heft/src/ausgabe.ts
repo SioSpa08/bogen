@@ -46,8 +46,8 @@ export function fehlerText(): string | null {
 
 /** Eine eigene Seite: Titel, Aufgabe, gesetzte Formeln und, auf dem iPad, die gelesene Handschrift. Leer, wenn nichts Lesbares darauf steht. */
 export async function seitenText(s: Seite): Promise<string> {
-  const formeln = s.dinge.flatMap((d) => (d.t === 'f' ? [{ y: d.y, tex: d.tex }] : [])).sort((a, b) => a.y - b.y);
-  const teile = [rein(s.aufgabe?.text ?? ''), rein(await liesAlles(s)), ...formeln.map((f) => `$$${f.tex}$$`)].filter(Boolean);
+  const formeln = s.dinge.flatMap((d) => (d.t === 'f' ? [{ y: d.y, zeile: d.text ? rein(d.text.inhalt) : `$$${d.tex}$$` }] : [])).sort((a, b) => a.y - b.y);
+  const teile = [rein(s.aufgabe?.text ?? ''), rein(await liesAlles(s)), ...formeln.map((f) => f.zeile)].filter(Boolean);
   return teile.length ? `# ${rein(titelVon(s))}\n\n${teile.join('\n\n')}\n` : '';
 }
 

@@ -3,13 +3,13 @@ import type { Hinweis } from './einfuehrung';
 import { kopfHoehe } from './malen';
 import { erstesHeft, type Klausur, neueSeite, sichere, sichereRegal } from './speicher';
 import { DUNKEL, type Farben, HELL } from './tinte';
-import { type Aufgabe, type Ding, gebietVon, type Halb, type Heft, type Ordner, type Seite, type SeitenFach, type Stand, type Werkzeug } from './typen';
+import { type Aufgabe, type Ding, gebietVon, type Halb, type Heft, type Ordner, type Papier, type Seite, type SeitenFach, type Stand, type Strich, type Werkzeug } from './typen';
 
 /** Was alle Ansichten gemeinsam brauchen. */
 export const app = document.getElementById('app')!;
 export const nacht = matchMedia('(prefers-color-scheme: dark)');
 export const farben = (): Farben => (nacht.matches ? DUNKEL : HELL);
-export const lage: { werkzeug: Werkzeug; staende: Map<string, Stand>; halbe: Map<string, Halb>; hefte: Map<string, Heft>; ordner: Map<string, Ordner>; klausur?: Klausur; /** Eben geübt: Sein Kästchen malt sich aus, sobald man es wieder sieht. */ frisch: Set<string>; /** Die aufgeschlagene Seite. `ruht`: Gerade schreibt niemand darauf. `ersetzt`: Vom anderen Gerät kam eine neuere Fassung. */ offen?: { id: string; ruht: () => boolean; ersetzt?: boolean } } = { werkzeug: 'stift', staende: new Map(), halbe: new Map(), hefte: new Map(), ordner: new Map(), frisch: new Set() };
+export const lage: { werkzeug: Werkzeug; staende: Map<string, Stand>; halbe: Map<string, Halb>; hefte: Map<string, Heft>; ordner: Map<string, Ordner>; klausur?: Klausur; /** Eben geübt: Sein Kästchen malt sich aus, sobald man es wieder sieht. */ frisch: Set<string>; /** Die aufgeschlagene Seite. `ruht`: Gerade schreibt niemand darauf. `ersetzt`: Vom anderen Gerät kam eine neuere Fassung. */ offen?: { id: string; ruht: () => boolean; ersetzt?: boolean }; /** Beim nächsten Aufschlagen gleich zu dieser Stelle. */ hin?: { id: string; frage: Strich }; /** Wer von den Formeln oder Versuchen kommt, geht dorthin zurück. */ her?: { ziel: string; name: string } } = { werkzeug: 'stift', staende: new Map(), halbe: new Map(), hefte: new Map(), ordner: new Map(), frisch: new Set() };
 
 export const gehe = (ziel: string): void => {
   if (location.hash === ziel || (ziel === '#/' && !location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -78,9 +78,12 @@ export function heftFuer(fach: string): Heft {
 }
 
 /** Legt eine neue Seite an und schlägt sie auf. */
-export async function lege(fach: SeitenFach, art: Seite['art'], titel = '', mehr: { aufgabe?: Aufgabe; dinge?: Ding[]; kopf?: number; rand?: Seite['rand']; eigen?: boolean; stapel?: string; heft?: string; klausur?: Seite['klausur'] } = {}, vorher?: (id: string) => void): Promise<void> {
+export async function lege(fach: SeitenFach, art: Seite['art'], titel = '', mehr: { aufgabe?: Aufgabe; dinge?: Ding[]; kopf?: number; rand?: Seite['rand']; eigen?: boolean; stapel?: string; heft?: string; papier?: Papier; klausur?: Seite['klausur'] } = {}, vorher?: (id: string) => void): Promise<void> {
   const s = neueSeite(fach, art, titel);
   s.heft = mehr.heft ?? heftFuer(fach).id;
+  // Neue Blätter sind so wie die, die man in diesem Heft zuletzt gewählt hat
+  const papier = mehr.papier ?? lage.hefte.get(s.heft)?.papier;
+  if (papier) s.papier = papier;
   if (mehr.aufgabe) {
     s.aufgabe = mehr.aufgabe;
     s.kopf = mehr.kopf ?? (await kopfHoehe(s));

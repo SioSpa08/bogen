@@ -9,7 +9,7 @@ export const kannLesen = Boolean(huelle);
 
 /** Liest Handschrift. Zurück kommen die Zeilen von oben nach unten. */
 export async function lies(striche: readonly Strich[], worte: string[] = []): Promise<string> {
-  const da = striche.filter((s) => s.mit !== 'marker');
+  const da = striche.filter((s) => s.mit !== 'marker' && !s.frage);
   if (!kannLesen || !da.length) return '';
   const k = da.map(spanne);
   const [x1, y1, x2, y2] = [Math.min(...k.map((q) => q[0])), Math.min(...k.map((q) => q[1])), Math.max(...k.map((q) => q[2])), Math.max(...k.map((q) => q[3]))];
@@ -23,7 +23,7 @@ export async function lies(striche: readonly Strich[], worte: string[] = []): Pr
   q.fillRect(0, 0, c.width, c.height);
   q.scale(mass, mass);
   q.translate(rand - x1, rand - y1);
-  for (const s of da) zeichneStrich(q, s, { ...HELL, stift: '#000', bleistift: '#000' });
+  for (const s of da) zeichneStrich(q, { ...s, farbe: undefined, linie: undefined }, { ...HELL, stift: '#000', bleistift: '#000' });
   return liesBild(c.toDataURL('image/png'), worte);
 }
 const liesBild = (bild: string, worte: string[]): Promise<string> => rufe<string[]>('lies', { bild: bild.split(',')[1], worte, sprache: sprache() }).then((z) => z.join('\n'), () => '');

@@ -21,6 +21,13 @@ main { overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; border-radius: 10px; }
+.sprung { position: absolute; z-index: 20; left: 16px; top: -80px; padding: 14px 20px; border-radius: 10px; background: var(--text); color: #fff; }
+.sprung:focus { top: 16px; }
+main:focus { outline: none; }
+/* Kariertes Papier, wo ein Bild fehlt oder noch lädt */
+.platzhalter, .ipad, .blaetter img { background: var(--papier) linear-gradient(var(--linie) 1px, transparent 1px) 0 -1px / 100% 26px; }
+.platzhalter { display: grid; place-items: center; width: 100%; padding: 24px; background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px); background-size: 26px 26px; color: var(--neben); font-size: 17px; text-align: center; }
+.platzhalter span { max-width: 28ch; padding: 6px 12px; background: var(--papier); }
 .worte { display: grid; gap: 24px; justify-items: start; }
 
 .knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 1.5px solid currentColor; border-radius: 12px; background: none; color: var(--text); font: 500 18px/1 Plex, system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 160ms var(--kurve), background-color 160ms; }
@@ -66,6 +73,37 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinte); outline
 .randnotizen { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 24px 28px 24px var(--luft); font-size: 17px; }
 .schreiben .ipad { margin-left: var(--luft); margin-right: calc(var(--luft) * -1.5); box-shadow: 0 30px 60px -24px rgb(20 24 32 / 0.4); }
 
+/* Der Graph steht ohne Rahmen da: Das Papier im Bild geht in das der Seite über */
+.graph { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; border-top: 1px solid var(--linie); }
+.graph figure { overflow: hidden; }
+.graph img { display: block; width: 100%; height: auto; }
+.graph .worte { display: grid; gap: 24px; padding: var(--abstand) var(--luft); }
+
+/* Offene Fragen: links am Rand die Kästchen, wie im Heft */
+.fragen { display: grid; grid-template-columns: var(--rand) minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: clamp(40px, 5vw, 72px) 0; padding: var(--abstand) 0; border-top: 1px solid var(--linie); background: linear-gradient(var(--randlinie), var(--randlinie)) calc(var(--rand) - 1px) 0 / 2px 100% no-repeat; }
+.fragen .worte { grid-column: 2 / -1; padding: 0 var(--luft); }
+.mitschrift { grid-column: 1 / 3; }
+.mitschrift ol { display: grid; }
+.mitschrift li { display: grid; grid-template-columns: var(--rand) minmax(0, 1fr); align-items: center; min-height: 76px; }
+.mitschrift li span, .sammlung li span { --em: clamp(18px, 1.7vw, 27px); color: var(--tinte); }
+.mitschrift li span { padding-left: var(--luft); }
+.kasten { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.mitschrift .kasten { margin-right: 6px; }
+.kasten i { position: relative; width: 26px; height: 26px; border: 2px solid var(--randlinie); border-radius: 3px; transition: background-color 160ms, border-color 160ms, scale 260ms var(--kurve); }
+.kasten:hover i { border-color: var(--text); }
+.kasten:active i { scale: 0.86; }
+.kasten[aria-pressed='true'] i, .sammlung .kasten i { border-color: var(--text); background: var(--bernstein); }
+.klar .kasten i { background: none; border-color: var(--neben); }
+.klar .kasten i::after { content: ''; position: absolute; left: 7px; top: -7px; width: 10px; height: 22px; border: solid var(--tinte); border-width: 0 3px 3px 0; border-radius: 2px; rotate: 40deg; }
+.mitschrift p { max-width: none; padding: 16px var(--luft) 0 calc(var(--rand) + var(--luft)); color: var(--neben); font-size: 17px; }
+.sammlung { display: grid; align-content: start; gap: 16px; margin-right: var(--luft); padding: 28px; border-radius: 20px; background: var(--tisch); }
+.sammlung h3 { font-size: 22px; font-weight: 600; }
+.sammlung ul { display: grid; align-content: start; gap: 12px; min-height: 244px; }
+.sammlung ul.leer::before { content: attr(data-wort); align-self: center; justify-self: center; color: var(--neben); }
+.sammlung li { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; min-height: 72px; padding-right: 16px; border-radius: 8px; background: var(--papier); box-shadow: 0 1px 2px rgb(20 24 32 / 0.1); }
+.sammlung li span { --em: clamp(14px, 1.2vw, 19px); padding: 16px 0 16px 14px; border-left: 2px solid var(--linie); }
+.sammlung .kasten { margin: 0 auto; }
+
 .versuch { display: grid; justify-items: center; gap: clamp(40px, 5vw, 72px); padding: var(--abstand) var(--luft); background: var(--tisch); overflow: hidden; }
 .versuch .worte { width: min(1180px, 100%); grid-template-columns: 1fr 1fr; align-items: end; gap: 24px 48px; }
 .buehne { position: relative; width: min(1180px, 100%); aspect-ratio: 1180 / 820; overflow: hidden; border-radius: 20px; background: var(--tisch); box-shadow: 0 0 0 1px var(--randlinie), 0 24px 60px -30px rgb(20 24 32 / 0.4); }
@@ -75,11 +113,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinte); outline
 
 .themen { display: grid; gap: clamp(48px, 6vw, 88px); padding: var(--abstand) var(--luft); }
 .themen .worte { max-width: 1000px; }
-.listen { display: grid; gap: 56px; }
-.listen > div { display: grid; grid-template-columns: calc(var(--rand) - var(--luft)) 1fr; }
-.listen h3 { padding-top: 0.5em; font-size: 19px; font-weight: 500; }
-.listen ol { display: flex; flex-wrap: wrap; gap: 0 1.1em; font-size: clamp(24px, 3.1vw, 48px); font-weight: 500; line-height: 1.32; letter-spacing: -0.015em; color: var(--tinte); }
-.listen > div:last-child ol { color: var(--text); }
+.listen { display: grid; gap: 72px; }
+.listen > div { display: grid; gap: 24px; }
+.listen h3 { font-size: 24px; font-weight: 600; }
+.listen ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--linie); }
+.listen li { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-height: 148px; padding: 18px 20px 22px 0; border-bottom: 1px solid var(--linie); }
+.listen li span { font-size: 17px; line-height: 1.3; }
+.listen li .hand { --em: 28px; align-self: center; color: var(--tinte); }
 
 .klausur { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); padding: var(--abstand) var(--luft) 0; background: var(--nacht); color: #f3f4f6; overflow: hidden; }
 .klausur .worte { align-content: start; padding-bottom: var(--abstand); }
@@ -88,6 +128,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinte); outline
 .blaetter { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(16px, 2vw, 32px); aspect-ratio: 1.3; overflow: hidden; }
 .blaetter img { width: 100%; border-radius: 4px 4px 0 0; }
 .blaetter img:last-child { margin-top: clamp(48px, 8vw, 130px); }
+
+.alles { display: grid; gap: clamp(40px, 5vw, 72px); padding: var(--abstand) var(--luft) 0; }
+.alles dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(28px, 4vw, 64px); margin: 0; }
+.alles dt { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.alles dd { margin: 8px 0 0; color: var(--neben); font-size: 18px; }
 
 .abgleich { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 110px); padding: var(--abstand) var(--luft); }
 .paar { position: relative; aspect-ratio: 10 / 8; }
@@ -120,6 +165,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinte); outline
 .ausblick h2 { font-size: clamp(28px, 2.6vw, 40px); }
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 32px var(--luft); background: var(--tisch); font-size: 17px; }
 footer .marke { margin-right: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+footer nav a { padding: 11px 0; text-underline-offset: 4px; }
+
+/* Rechtliches und Fehlerseite: die Frage im Rand, die Antwort daneben */
+.recht main { min-height: 78svh; padding: 168px 0 var(--abstand); background: linear-gradient(var(--randlinie), var(--randlinie)) calc(var(--rand) - 1px) 0 / 2px 100% no-repeat; }
+.recht h1 { padding: 0 var(--luft) 56px calc(var(--rand) + var(--luft)); font-size: clamp(40px, 5.4vw, 84px); }
+.recht section { display: grid; grid-template-columns: var(--rand) minmax(0, 1fr); padding: 26px 0; }
+.recht h2 { padding: 2px 24px 0 var(--luft); font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
+.recht section > div { display: grid; gap: 16px; min-width: 0; padding: 0 var(--luft); }
+.recht p { max-width: 66ch; }
+.recht p a { text-underline-offset: 4px; }
+.rollt { overflow-x: auto; max-width: 1000px; }
+.rollt:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 17px; text-align: left; }
+th, td { padding: 12px 20px 12px 0; border-bottom: 1px solid var(--linie); font-weight: 400; vertical-align: top; }
+thead th { color: var(--neben); }
+code { font: 15px ui-monospace, Menlo, monospace; }
 
 /* Die Frage schreibt sich einmal von selbst hin */
 @media (prefers-reduced-motion: no-preference) {
@@ -147,6 +209,8 @@ footer .marke { margin-right: auto; }
   .zudecken .ipad, .schreiben .ipad { width: 150vw; max-width: none; border-width: 7px; border-radius: 20px; }
   .zudecken { overflow: clip; }
   .schreiben { grid-template-columns: minmax(0, 1fr); overflow: hidden; background: none; }
+  .graph { grid-template-columns: minmax(0, 1fr); }
+  .graph .worte { order: -1; padding: 96px var(--luft) 32px; }
   .schreiben h2 { grid-column: 1; }
   .schreiben .ipad { order: 2; margin: 0 0 0 var(--luft); }
   .randnotizen { order: 3; padding: 0 var(--luft); gap: 16px; }
@@ -154,7 +218,21 @@ footer .marke { margin-right: auto; }
   .buehne { aspect-ratio: 4 / 3.6; }
   .buehne img { object-position: left top; }
   .buehne.laeuft { height: 78svh; aspect-ratio: auto; }
-  .listen > div { grid-template-columns: 1fr; gap: 12px; }
+  .listen ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .listen li { min-height: 124px; padding-right: 0; }
+  .listen li .hand { --em: 19px; }
+  .alles dl { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 32px; }
+  .fragen { grid-template-columns: minmax(0, 1fr); background: none; }
+  .fragen .worte, .mitschrift { grid-column: 1; }
+  .mitschrift li { grid-template-columns: 60px minmax(0, 1fr); background: linear-gradient(var(--randlinie), var(--randlinie)) 59px 0 / 2px 100% no-repeat; }
+  .mitschrift li span { --em: clamp(15px, 4.4vw, 26px); padding: 0 var(--luft) 0 16px; }
+  .mitschrift p { padding-left: 76px; }
+  .sammlung { margin: 0 var(--luft); padding: 20px; }
+  .sammlung li span { --em: clamp(13px, 3.7vw, 22px); }
+  .recht main { padding-top: 128px; background: none; }
+  .recht h1 { padding: 0 var(--luft) 32px; }
+  .recht section { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 0; }
+  .recht h2 { padding: 0 var(--luft); font-weight: 600; }
   .klausur, .abgleich, .laden, .ausblick { grid-template-columns: minmax(0, 1fr); }
   .klausur .worte { padding-bottom: 0; }
   .laden li { grid-template-columns: 1fr auto; }

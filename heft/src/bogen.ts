@@ -4,7 +4,8 @@ import { fuehre } from './einfuehrung';
 import { spuere } from './huelle';
 import { KURVE, ruhig, ZEIT } from './regung';
 import { machSchreibbar, passeAn } from './schreiben';
-import { HELL, trifft, zeichneStrich } from './tinte';
+import { dieStifte } from './stifte';
+import { HELL, schneide, trifft, zeichneStrich } from './tinte';
 import { BREITE, type Halb, HOEHE, KARO, RAND, type Strich, type Werkzeug } from './typen';
 import { fragen, inhaltsEnde } from './wiederholen';
 
@@ -70,7 +71,8 @@ export class Bogen {
         this.merke();
       },
       radiere: (x, y) => {
-        this.striche = this.striche.filter((q) => !trifft(q, x, y, 7));
+        const { genau, r } = dieStifte().radierer;
+        this.striche = this.striche.flatMap((q) => (genau ? (schneide(q, x, y, r) ?? [q]) : trifft(q, x, y, r) ? [] : [q]));
         this.male();
         this.merke();
       },

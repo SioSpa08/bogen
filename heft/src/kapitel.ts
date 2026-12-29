@@ -49,7 +49,7 @@ export async function kapitel(id: string): Promise<Ansicht> {
       // Auf dem Kapitelbild der Startseite ist der erste Versuch zu sehen, er wächst hier hinein
       if (!i && !j) bild.dataset.haupt = `#/kapitel/${id}`;
       bild.dataset.id = v;
-      void zeigeMini(bild);
+      zeigeMini(bild);
       a.append(bild, mach('span', '', EINTRAG.get(v)!.name));
       links.append(a);
     }

@@ -8,12 +8,16 @@ The website, the browser version and the downloads go online with the first rele
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="seite/bilder/seite-en.webp" alt="Notes on standing waves"><br><b>Write</b><br>Your handwriting, just easier to read. Tap a formula and it turns neat, tap measurements and they become a graph.</td>
+<td width="50%" valign="top"><img src="seite/bilder/seite-en.webp" alt="Notes on standing waves"><br><b>Write</b><br>Your handwriting, just easier to read. Choose your own colours, widths and paper, or just start typing if you have a keyboard.</td>
 <td width="50%" valign="top"><img src="seite/bilder/zettel-en.webp" alt="Study sheet with the answer covered"><br><b>Cover</b><br>One question, one answer, an honest tick. What did not stick comes back over the next few days.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="seite/bilder/versuch-en.webp" alt="Inclined plane with sliders"><br><b>Try</b><br>95 hand-drawn experiments, calculated live. Put one on your page and it stays there.</td>
 <td width="50%" valign="top"><img src="seite/bilder/lernecke-en.webp" alt="Chapters in the learning area"><br><b>Learn</b><br>32 chapters of physics and maths, each building on the one before: study sheets, worksheets and exam questions with new numbers every time.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="seite/bilder/graph-en.webp" alt="A handwritten function and its graph"><br><b>Let it calculate</b><br>Tap a function you wrote and its graph appears below. Every number is a slider.</td>
+<td width="50%" valign="top"><img src="seite/bilder/aufgabe-en.webp" alt="Exam question with measurements"><br><b>Exam</b><br>Questions with a set of measurements, several parts and points. Afterwards the marking scheme appears next to your work.</td>
 </tr>
 </table>
 
@@ -43,7 +47,7 @@ npm run heft
 
 That starts the notebook at `localhost:5176`. `npm run ipad` opens the iPad and Mac app in Xcode (needs [XcodeGen](https://github.com/yonaskolb/XcodeGen)), `npm run android` builds the `.apk` with the Android SDK, `npm run seite` the website.
 
-Written in TypeScript without a framework. The experiments share their physics with [Physik Lab](https://github.com/SioSpa08/physik-lab).
+Written in TypeScript without a framework. A small network of our own reads the handwriting on the device, trained on the drawn shapes in `heft/training`. The experiments share their physics with [Physik Lab](https://github.com/SioSpa08/physik-lab).
 
 ## License
 

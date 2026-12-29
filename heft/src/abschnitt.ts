@@ -4,7 +4,7 @@ import { spanne } from './wiederholen';
 type Kiste = readonly [number, number, number, number];
 /** Der Abschnitt unter dem Finger: alles, was nah genug beieinander steht. */
 export function abschnitt(dinge: readonly Ding[], x: number, y: number): Strich[] {
-  const s = dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker').map((d) => ({ d, k: spanne(d) }));
+  const s = dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker' && !d.frage).map((d) => ({ d, k: spanne(d) }));
   const nah = (k: Kiste, [a, b, c, e]: Kiste, dx: number, dy: number): boolean => k[0] - dx < c && k[2] + dx > a && k[1] - dy < e && k[3] + dy > b;
   const lang = (k: Kiste): boolean => (k[2] - k[0] > 150 && k[3] - k[1] < 0.12 * (k[2] - k[0])) || (k[3] - k[1] > 110 && k[2] - k[0] < 0.12 * (k[3] - k[1]));
   const drin = s.filter((q) => nah(q.k, [x, y, x, y], 16, 16));

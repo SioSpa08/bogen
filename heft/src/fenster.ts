@@ -31,7 +31,7 @@ export interface FensterWunsch {
   /** Auf der Themenseite steht der Versuch fest und die Regler liegen daneben. */
   fest?: boolean;
 }
-const zahl = (v: number): string => String(v).replace('.', ',');
+const zahl = (v: number): string => String(v).replace('.', ',').replace('-', '−');
 /** „Eisen (µ = 8)“ wird im kleinen Fenster zu „Eisen“, Formelzeichen werden zu normaler Schrift. */
 const kurz = (t: string): string => t.replace(/\$[^$]*\$/g, (m) => m.replace(/[$\\{}_]|text/g, '')).replace(/\s*\(.*\)$/, '');
 

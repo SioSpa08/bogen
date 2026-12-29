@@ -7,7 +7,9 @@ const KANTE = 1800;
 /** Kamera, Fotos oder Dateien. Auf dem iPad fragt das System selbst, woher das Bild kommen soll. */
 export const holeFoto = async (): Promise<Foto | null> => {
   const [d] = await waehleDateien('image/*', false);
-  if (!d) return null;
+  return d ? fotoAus(d) : null;
+};
+export const fotoAus = async (d: Blob): Promise<Foto> => {
   const c = await verkleinere(d);
   const s = c.height / c.width;
   const w = Math.min(BREITE - RAND - 2 * KARO, (HOEHE * 0.55) / s);

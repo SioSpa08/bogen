@@ -2,7 +2,7 @@ import { type Basis, type Lager, pruefzahl } from './abgleich';
 import { ohneDoppelte } from './messpunkte';
 import { beruhige } from './stifte';
 import { type Gebiet, GEBIETE, gebietVon, type Halb, type Heft, KARO, type Ordner, type Seite, type SeitenFach, type Stand } from './typen';
-import type { Proben } from './schrift';
+import { gelernteProben, type Proben } from './schrift';
 import { huelle, rufe } from './huelle';
 import { tagIn } from './wiederholen';
 
@@ -201,6 +201,8 @@ export const entferne = (id: string): Promise<unknown> => tresor.weg('seiten', i
 export interface SchriftSache {
   id: 'schrift';
   proben: Proben;
+  /** Aus Verbesserungen beim Lesen gemerkt. */
+  gelernt?: Proben;
 }
 /** Der Tag der nächsten Klausur und ihre Kapitel. */
 export interface Klausur {
@@ -216,14 +218,15 @@ const istKlausur = (s: Sache): s is Klausur => s.id === 'klausur';
 const istHeft = (s: Sache): s is Heft => 'art' in s && s.art === 'heft';
 const istOrdner = (s: Sache): s is Ordner => 'art' in s && s.art === 'ordner';
 
-export async function alleSachen(): Promise<{ proben: Proben; staende: Stand[]; halbe: Halb[]; klausur?: Klausur; hefte: Heft[]; ordner: Ordner[] }> {
+export async function alleSachen(): Promise<{ proben: Proben; gelernt: Proben; staende: Stand[]; halbe: Halb[]; klausur?: Klausur; hefte: Heft[]; ordner: Ordner[] }> {
   const alle = (await tresor.alle<Sache>('sachen')).filter((s) => s.id !== ABGLEICH);
   const klausur = alle.find(istKlausur);
-  return { proben: alle.find(istSchrift)?.proben ?? {}, staende: alle.filter((s): s is Stand => !istSchrift(s) && !istKlausur(s) && !istHalb(s) && !istHeft(s) && !istOrdner(s)), hefte: alle.filter(istHeft), ordner: alle.filter(istOrdner), halbe: alle.filter(istHalb).map((h) => ({ ...h, id: h.id.slice(HALB.length) })), ...(klausur ? { klausur } : {}) };
+  const schrift = alle.find(istSchrift);
+  return { proben: schrift?.proben ?? {}, gelernt: schrift?.gelernt ?? {}, staende: alle.filter((s): s is Stand => !istSchrift(s) && !istKlausur(s) && !istHalb(s) && !istHeft(s) && !istOrdner(s)), hefte: alle.filter(istHeft), ordner: alle.filter(istOrdner), halbe: alle.filter(istHalb).map((h) => ({ ...h, id: h.id.slice(HALB.length) })), ...(klausur ? { klausur } : {}) };
 }
 export const sichereStand = (s: Stand): Promise<unknown> => tresor.leg('sachen', [s]);
 export const entferneStand = (id: string): Promise<unknown> => tresor.weg('sachen', id);
-export const sichereSchrift = (proben: Proben): Promise<unknown> => tresor.leg('sachen', [{ id: 'schrift', proben }]);
+export const sichereSchrift = (proben: Proben, gelernt = gelernteProben()): Promise<unknown> => tresor.leg('sachen', [{ id: 'schrift', proben, ...(Object.keys(gelernt).length ? { gelernt } : {}) }]);
 
 export const sichereHalb = (h: Halb): Promise<unknown> => tresor.leg('sachen', [{ ...h, id: HALB + h.id }]);
 export const entferneHalb = (id: string): Promise<unknown> => tresor.weg('sachen', HALB + id);
@@ -296,6 +299,7 @@ export interface Sicherung {
   seiten: Seite[];
   staende: Stand[];
   proben: Proben;
+  gelernt?: Proben;
   klausur?: Klausur;
   hefte: Heft[];
   ordner: Ordner[];
@@ -307,7 +311,7 @@ export async function packe(): Promise<string> {
 const zahlen = (q: unknown): boolean => Array.isArray(q) && q.every(Number.isFinite);
 /** Prüft eine Sicherungsdatei, bevor irgendetwas überschrieben wird. */
 export function liesSicherung(text: string): Sicherung {
-  const daten = JSON.parse(text) as { app?: string; seiten?: unknown; staende?: unknown; proben?: unknown; klausur?: unknown; hefte?: unknown; ordner?: unknown };
+  const daten = JSON.parse(text) as { app?: string; seiten?: unknown; staende?: unknown; proben?: unknown; gelernt?: unknown; klausur?: unknown; hefte?: unknown; ordner?: unknown };
   if (daten.app !== 'bogen' || !Array.isArray(daten.seiten)) throw new Error('Keine Bogen-Sicherung');
   for (const s of daten.seiten as Seite[]) {
     // Aus der Kennung wird in der iPad-App ein Dateiname
@@ -316,8 +320,8 @@ export function liesSicherung(text: string): Sicherung {
   }
   const staende = (Array.isArray(daten.staende) ? daten.staende : []) as Stand[];
   if (!staende.every((s) => typeof s?.id === 'string' && Number.isInteger(s.stufe) && typeof s.faellig === 'string')) throw new Error('Beschädigter Übungsstand');
-  const proben = (daten.proben && typeof daten.proben === 'object' ? daten.proben : {}) as Proben;
-  if (!Object.values(proben).every((g) => Array.isArray(g) && g.every((q) => Number.isFinite(q?.w) && Array.isArray(q.zuege) && q.zuege.every(zahlen)))) throw new Error('Beschädigte Schrift');
+  const [proben, gelernt] = [daten.proben, daten.gelernt].map((q) => (q && typeof q === 'object' ? q : {}) as Proben);
+  for (const alle of [proben, gelernt]) if (!Object.values(alle).every((g) => Array.isArray(g) && g.every((q) => Number.isFinite(q?.w) && Array.isArray(q.zuege) && q.zuege.every(zahlen)))) throw new Error('Beschädigte Schrift');
   const k = daten.klausur as Klausur | undefined;
   const klausur = k && /^\d{4}-\d\d-\d\d$/.test(k.tag) && Array.isArray(k.kapitel) && k.kapitel.every((q) => typeof q === 'string') ? { id: 'klausur' as const, tag: k.tag, kapitel: k.kapitel } : undefined;
   const regal = <T extends Heft | Ordner>(q: unknown): T[] => {
@@ -325,7 +329,7 @@ export function liesSicherung(text: string): Sicherung {
     if (!l.every((h) => typeof h?.id === 'string' && /^[\w-]{1,40}$/.test(h.id) && typeof h.name === 'string' && (GEBIETE as readonly string[]).includes(h.fach) && Number.isFinite(h.geaendert))) throw new Error('Beschädigtes Heft');
     return l;
   };
-  return { seiten: daten.seiten as Seite[], staende, proben, hefte: regal<Heft>(daten.hefte), ordner: regal<Ordner>(daten.ordner), ...(klausur ? { klausur } : {}) };
+  return { seiten: daten.seiten as Seite[], staende, proben, hefte: regal<Heft>(daten.hefte), ordner: regal<Ordner>(daten.ordner), ...(Object.keys(gelernt).length ? { gelernt } : {}), ...(klausur ? { klausur } : {}) };
 }
 
 /** Holt zurück, was fehlt oder älter ist. Was hier neuer ist, bleibt stehen. */
@@ -340,7 +344,8 @@ export async function spieleEin(s: Sicherung): Promise<number> {
   const regal = new Map([...da.hefte, ...da.ordner].map((h) => [h.id, h.geaendert]));
   await sichereRegal([...s.hefte, ...s.ordner].filter((h) => (regal.get(h.id) ?? -1) < h.geaendert));
   await raeumeEin();
-  if (!Object.keys(da.proben).length && Object.keys(s.proben).length) await sichereSchrift(s.proben);
+  const [ohne, mit] = [!Object.keys(da.proben).length && Object.keys(s.proben).length, !Object.keys(da.gelernt).length && Object.keys(s.gelernt ?? {}).length];
+  if (ohne || mit) await sichereSchrift(ohne ? s.proben : da.proben, mit ? s.gelernt : da.gelernt);
   if (!da.klausur && s.klausur) await sichereKlausur(s.klausur);
   return neu.length + staende.length;
 }

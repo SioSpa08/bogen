@@ -425,6 +425,7 @@ test('Lasso: auswählen, verschieben, kopieren, löschen, vor und zurück', asyn
   await expect.poll(async () => (await xs())[0]).toBeGreaterThan(300);
   expect((await xs())[1]).toBe(500);
   await page.getByRole('button', { name: 'Kopieren' }).click();
+  await page.getByRole('button', { name: 'Hier einfügen' }).click();
   await expect.poll(async () => (await xs()).length).toBe(3);
   await page.getByRole('button', { name: 'Entfernen' }).click();
   await expect.poll(async () => (await xs()).length).toBe(2);
@@ -432,6 +433,80 @@ test('Lasso: auswählen, verschieben, kopieren, löschen, vor und zurück', asyn
   await expect.poll(async () => (await xs()).length).toBe(3);
   await page.getByRole('button', { name: 'Wiederholen' }).click();
   await expect.poll(async () => (await xs()).length).toBe(2);
+});
+
+test('Getippter Text steht in Handschrift auf den Linien und lässt sich ändern', async ({ page }) => {
+  const id = await neueSeite(page, 'Mitschrift');
+  const texte = async (): Promise<string[]> => (await gespeichert(page, id))!.dinge.flatMap((d) => (d.t === 'f' && d.text ? [d.text.inhalt] : []));
+  // Mit einer Tastatur einfach lostippen, gleich nach dem Titel
+  await page.locator('.titel').press('Enter');
+  await page.keyboard.type('Es gilt $v = g t$');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('<b>und</b> mehr');
+  // Daneben getippt heißt fertig, der Stift hinterlässt dabei keinen Punkt
+  await stift(page, [[600, 700]]);
+  await expect.poll(texte).toEqual(['Es gilt $v = g t$\n<b>und</b> mehr']);
+  const s = await gespeichert(page, id);
+  expect(s!.dinge.length).toBe(1);
+  expect(s!.dinge[0]).toMatchObject({ x: 286, tex: '' });
+  await stift(page, [[300, 120]], 'touch');
+  await page.getByRole('button', { name: 'Ändern' }).click();
+  await page.getByRole('textbox', { name: 'Text' }).fill('Kurz');
+  // Auch wer sofort zurückgeht, verliert nichts
+  await page.locator('[data-zurueck]').first().click();
+  await expect.poll(texte).toEqual(['Kurz']);
+});
+
+test('Kopieren und auf einer anderen Seite einfügen, größer ziehen, mit der Tastatur löschen', async ({ page }) => {
+  await beschrieben(page, 'Mechanik', [['F = m \\cdot a', 300, 335]]);
+  await stift(page, [[305, 330]], 'touch');
+  await page.keyboard.press('ControlOrMeta+c');
+  await page.locator('[data-zurueck]').first().click();
+  const id = await neueSeite(page, 'Mitschrift');
+  await page.locator('.titel').press('Enter');
+  await page.getByRole('button', { name: 'Mehr' }).click();
+  await page.getByRole('button', { name: 'Einfügen', exact: true }).click();
+  const breite = async (): Promise<number> => {
+    const xs = (await gespeichert(page, id))!.dinge.flatMap((d) => (d.t === 's' ? d.p.filter((_, i) => i % 3 === 0) : []));
+    return xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
+  };
+  await expect.poll(breite).toBeGreaterThan(50);
+  const vorher = await breite();
+  const ecke = (await page.locator('.rahmen .ecke').boundingBox())!;
+  await page.mouse.move(ecke.x + 22, ecke.y + 22);
+  await page.mouse.down();
+  await page.mouse.move(ecke.x + 102, ecke.y + 60, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(breite).toBeGreaterThan(vorher * 1.3);
+  await page.keyboard.press('Backspace');
+  await expect.poll(breite).toBe(0);
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect.poll(breite).toBeGreaterThan(vorher * 1.3);
+  // Mit dem Lasso ins Leere: Dort landet es genau an der Stelle
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Lasso' }).click();
+  await stift(page, [[600, 800]]);
+  await page.getByRole('group', { name: 'Hier einfügen' }).getByRole('button', { name: 'Einfügen' }).click();
+  await expect.poll(async () => (await gespeichert(page, id))!.dinge.some((d) => d.t === 's' && Math.abs(d.p[1] - 800) < 40)).toBe(true);
+});
+
+test('Radieren: ganze Striche oder nur die Stelle', async ({ page }) => {
+  const id = await neueSeite(page, 'Mitschrift');
+  const linie = (y: number): Array<[number, number]> => Array.from({ length: 30 }, (_, i) => [300 + i * 12, y + 6 * Math.sin(i / 4)]);
+  await stift(page, linie(300));
+  await page.getByRole('button', { name: 'Radierer' }).click();
+  await page.getByRole('button', { name: 'Radierer' }).click();
+  await page.getByRole('radio', { name: 'Nur die Stelle' }).click();
+  await stift(page, [[470, 270], [472, 300], [474, 330]]);
+  const striche = async (): Promise<number> => (await gespeichert(page, id))!.dinge.length;
+  await expect.poll(striche).toBe(2);
+  await page.getByRole('button', { name: 'Rückgängig' }).click();
+  await expect.poll(striche).toBe(1);
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: 'Radierer' }).click();
+  await page.getByRole('radio', { name: 'Ganze Striche' }).click();
+  await stift(page, [[470, 270], [472, 300], [474, 330]]);
+  await expect.poll(striche).toBe(0);
 });
 
 test('Vergrößern, dann schreibt der Stift noch an der richtigen Stelle', async ({ page }) => {
@@ -701,8 +776,8 @@ async function beschrieben(page: Page, fach: string, zeilen: Array<[string, numb
 test('Formel antippen, sauber einsetzen und als Diagramm zeichnen', async ({ page }) => {
   const id = await beschrieben(page, 'Mechanik', [['v_0 = 20', 300, 170], ['v_0 = 35', 300, 240], ['s = v_0 \\cdot t + \\frac{1}{2} \\cdot a \\cdot t^2', 300, 330]]);
   await stift(page, [[305, 325]], 'touch');
-  await page.locator('.vorschlag').first().click();
-  await page.getByRole('button', { name: 'Diagramm' }).click();
+  await page.getByRole('button', { name: 'Übernehmen' }).click();
+  await page.getByRole('button', { name: 'Graph' }).click();
   // Zwei Werte stehen auf der Seite, der nähere ist vorgewählt
   await expect(page.locator('.frage [aria-pressed=true]')).toHaveText('35 m/s');
   await page.getByRole('button', { name: '20 m/s' }).click();
@@ -712,6 +787,42 @@ test('Formel antippen, sauber einsetzen und als Diagramm zeichnen', async ({ pag
   const d = s!.dinge.find((q) => q.t === 'v')!;
   expect(d.params).toMatchObject({ x: 't', 'w_v_{0}': 20 });
   expect(s!.dinge.some((q) => q.t === 'f')).toBe(true);
+});
+
+test('Ein falsch gelesenes Zeichen antippen, tauschen, und das Heft merkt es sich', async ({ page }) => {
+  const id = await beschrieben(page, 'Mathe', [['f(x) = 2x^2', 300, 170]]);
+  await stift(page, [[305, 165]], 'touch');
+  const karte = page.getByRole('group', { name: 'Erkannt' });
+  await expect(karte.locator('.zeichenfeld')).toHaveCount(8);
+  // Getroffen wird das nächste Zeichen, hier die Hochzahl ganz rechts
+  const bild = (await karte.locator('.tafel svg').boundingBox())!;
+  await page.mouse.click(bild.x + bild.width - 8, bild.y + 10);
+  await expect(karte.locator('.zeichenfeld').last()).toHaveAttribute('aria-expanded', 'true');
+  await karte.getByRole('button', { name: '3', exact: true }).click();
+  await expect(karte.locator('.tasten')).toBeHidden();
+  // Dasselbe nur mit der Tastatur
+  await karte.getByRole('button', { name: '6. Zeichen ändern' }).focus();
+  await page.keyboard.press('Enter');
+  await karte.getByRole('textbox', { name: 'Anderes Zeichen' }).fill('5');
+  await karte.getByRole('button', { name: 'Übernehmen' }).click();
+  await expect.poll(async () => (await gespeichert(page, id))!.dinge.map((d) => (d as unknown as { tex?: string }).tex?.replace(/\s/g, '')).join()).toBe('f(x)=5x^{3}');
+  // Nur zum Lesen gemerkt, die eigene Schrift im Heft bleibt unberührt
+  await expect.poll(async () => Object.keys((await sache<{ gelernt?: object }>(page, 'schrift'))?.gelernt ?? {}).sort().join('')).toBe('35');
+  expect(Object.keys((await sache<{ proben: object }>(page, 'schrift'))!.proben)).toEqual([]);
+});
+
+test('Aus einer Funktion wird sofort ein Graph, jede Zahl ist ein Regler', async ({ page }) => {
+  const id = await beschrieben(page, 'Mechanik', [['f(x) = 2x^2 - 3', 300, 170]]);
+  await stift(page, [[305, 165]], 'touch');
+  await page.getByRole('button', { name: 'Graph' }).click();
+  await expect(page.getByRole('slider', { name: 'a', exact: true })).toHaveValue('2');
+  await expect(page.getByRole('slider', { name: 'b', exact: true })).toHaveValue('-3');
+  await page.getByRole('slider', { name: 'a', exact: true }).fill('-1.5');
+  await page.getByRole('button', { name: 'Fertig' }).click();
+  const s = await gespeichert(page, id);
+  // Die Handschrift bleibt stehen, darunter liegt der Graph
+  expect(s!.dinge.filter((q) => q.t === 's').length).toBeGreaterThan(8);
+  expect(s!.dinge.find((q) => q.t === 'v')!.params).toMatchObject({ w_a: -1.5, w_b: -3, x: 'x' });
 });
 
 test('Jedes Heft hat sein Fach: Mathe Lab nur in Mathe, ohne Fach kein Lab', async ({ page }) => {
@@ -776,14 +887,50 @@ test('Stift einstellen und Geschriebenes verfeinern', async ({ page }) => {
   const id = await beschrieben(page, 'Mechanik', [['F = m \\cdot a', 300, 335]]);
   const knopf = page.getByRole('button', { name: 'Stift', exact: true });
   await knopf.click();
-  await page.getByRole('radio', { name: 'Kräftig' }).click();
+  await page.getByRole('slider', { name: 'Dicke' }).fill('0.4');
+  await page.getByRole('radio', { name: 'Rot' }).click();
+  await page.getByRole('radio', { name: 'Gestrichelt' }).click();
   await stift(page, welle(300, 600));
   await expect(page.locator('.stiftwahl')).toHaveCount(0);
-  await expect.poll(async () => ((await gespeichert(page, id))!.dinge.at(-1) as unknown as { dicke?: number }).dicke).toBe(1.5);
+  await expect.poll(async () => (await gespeichert(page, id))!.dinge.at(-1)).toMatchObject({ dicke: 1.55, farbe: 'rot', linie: 'strich' });
+  // Der Bleistift hat seine eigenen Einstellungen, und nach dem Neuladen ist alles noch da
+  await page.reload();
+  await page.getByRole('button', { name: 'Bleistift' }).click();
+  await stift(page, welle(300, 700));
+  await expect.poll(async () => (await gespeichert(page, id))!.dinge.at(-1)).not.toHaveProperty('farbe');
+  await page.getByRole('button', { name: 'Stift', exact: true }).click();
+  await stift(page, welle(300, 800));
+  await expect.poll(async () => (await gespeichert(page, id))!.dinge.at(-1)).toMatchObject({ farbe: 'rot', linie: 'strich' });
   await stift(page, [[305, 330]], 'touch');
   await page.getByRole('button', { name: 'Verfeinern' }).click();
   await page.getByRole('button', { name: 'Rückgängig' }).click();
   await expect.poll(async () => (await gespeichert(page, id))!.dinge.length).toBeGreaterThan(4);
+});
+
+test('Geschriebenes umfärben, und die Formel daraus behält die Farbe', async ({ page }) => {
+  const id = await beschrieben(page, 'Mechanik', [['F = m \\cdot a', 300, 335]]);
+  await stift(page, [[305, 330]], 'touch');
+  await page.getByRole('button', { name: 'Farbe' }).click();
+  await page.getByRole('radio', { name: 'Grün' }).click();
+  await expect.poll(async () => new Set((await gespeichert(page, id))!.dinge.map((d) => (d as { farbe?: string }).farbe)).size).toBe(1);
+  await page.getByRole('button', { name: 'Übernehmen' }).click();
+  await expect.poll(async () => (await gespeichert(page, id))!.dinge).toMatchObject([{ t: 'f', farbe: 'gruen' }]);
+});
+
+test('Papier wählen, und das nächste Blatt im Heft sieht genauso aus', async ({ page }) => {
+  const id = await beschrieben(page, 'Mathe', [['x', 300, 335]]);
+  const mehr = page.getByRole('button', { name: 'Mehr' });
+  await mehr.click();
+  await expect(page.getByRole('radio', { name: 'Gepunktet' })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('radio', { name: 'Liniert' }).click();
+  await expect.poll(async () => (await gespeichert(page, id))!.papier).toBe('linien');
+  await page.goto('/#/heft/heft-mathe');
+  await page.getByRole('button', { name: 'Neue Seite' }).click();
+  await page.getByRole('button', { name: 'Mitschrift' }).click();
+  await expect(page.locator('.papier')).toBeVisible();
+  await expect(page).toHaveURL(/#\/seite\//);
+  await mehr.click();
+  await expect(page.getByRole('radio', { name: 'Liniert' })).toHaveAttribute('aria-checked', 'true');
 });
 
 test('Eine angefangene Formel wird ergänzt', async ({ page }) => {
@@ -1333,4 +1480,125 @@ test('Diagramm aus einem Ablauf: ändert sich mit jedem Regler, läuft mit und l
   expect(punkte[1][1]).toBeGreaterThan(55);
   expect(punkte[punkte.length - 1][0]).toBeCloseTo(10, 1);
   expect(punkte[punkte.length - 1][1]).toBeLessThan(1);
+});
+
+/** Ein Kästchen, wie man es an die Randlinie malt. */
+const kasten = (x: number, y: number, g = 21): Array<[number, number]> => {
+  const e: Array<[number, number]> = [[0, 0], [g, 1], [g - 1, g], [1, g - 1], [0, 1]];
+  return [...e.slice(1).flatMap(([a, b], i) => Array.from({ length: 8 }, (_, j): [number, number] => [x + e[i][0] + ((a - e[i][0]) * j) / 8, y + e[i][1] + ((b - e[i][1]) * j) / 8])), [x, y + 1]];
+};
+const fragenVon = async (page: Page, id: string): Promise<string[]> => ((await gespeichert(page, id))!.dinge as unknown as Array<{ frage?: string }>).flatMap((d) => d.frage ?? []);
+
+test('Offene Fragen: Kästchen malen, in der Lernecke wiederfinden und abhaken', async ({ page }) => {
+  await karte(page, 'Stehende Wellen').click();
+  await expect(page.locator('.papier')).toBeVisible();
+  await page.waitForTimeout(500);
+  const id = idVon(page);
+  const davor = (await gespeichert(page, id))!.dinge.length;
+  await stift(page, kasten(236, 445));
+  await expect.poll(() => fragenVon(page, id)).toEqual(['offen']);
+  // Einen Schritt zurück steht das Gemalte wieder da, zwei zurück ist es weg
+  await page.getByRole('button', { name: 'Rückgängig' }).click();
+  await expect.poll(async () => [(await fragenVon(page, id)).length, (await gespeichert(page, id))!.dinge.length]).toEqual([0, davor + 1]);
+  await page.getByRole('button', { name: 'Wiederholen' }).click();
+  await expect.poll(() => fragenVon(page, id)).toEqual(['offen']);
+  await stift(page, kasten(234, 700));
+  // Ein Kreis und ein Kästchen mitten in der Schrift bleiben, was sie sind
+  await stift(page, Array.from({ length: 30 }, (_, i): [number, number] => [246 + 11 * Math.cos(i / 4.6), 900 + 11 * Math.sin(i / 4.6)]));
+  await stift(page, kasten(600, 900));
+  await expect.poll(() => fragenVon(page, id)).toEqual(['offen', 'offen']);
+  // Ein Tipp mit dem Finger hakt ab, noch einer macht es wieder auf
+  await stift(page, [[247, 455]], 'touch');
+  await expect.poll(() => fragenVon(page, id)).toEqual(['klar', 'offen']);
+  await stift(page, [[247, 455]], 'touch');
+  await expect.poll(() => fragenVon(page, id)).toEqual(['offen', 'offen']);
+
+  await page.goto('/#/lernen');
+  const zeilen = page.locator('.offen-frage');
+  await expect(zeilen).toHaveCount(2);
+  const haken = page.getByRole('checkbox', { name: 'Geklärt: Stehende Wellen' });
+  await haken.first().click();
+  await expect(zeilen).toHaveCount(1);
+  await expect.poll(async () => (await fragenVon(page, id)).sort()).toEqual(['klar', 'offen']);
+  await page.locator('.meldung').getByRole('button', { name: 'Rückgängig' }).click();
+  await expect(zeilen).toHaveCount(2);
+  await expect.poll(() => fragenVon(page, id)).toEqual(['offen', 'offen']);
+  // Auch ganz ohne Maus, und das zweite führt genau an seine Stelle
+  await haken.first().focus();
+  await page.keyboard.press('Space');
+  await expect(zeilen).toHaveCount(1);
+  await expect(haken).toBeFocused();
+  await page.locator('.offen-stelle').click();
+  await expect(page.locator('.papier')).toBeVisible();
+  await expect.poll(() => page.locator('.flaeche').evaluate((f) => f.scrollTop)).toBeGreaterThan(60);
+  await page.goto('/#/lernen');
+  await haken.click();
+  await expect(page.locator('.offen')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('.themenkarte')).toBeVisible();
+  await expect(page.locator('.offen')).toHaveCount(0);
+});
+
+test('Startseite: gleich losschreiben, letzte Seiten und Nachschlagen', async ({ page }) => {
+  await page.goto('/#/');
+  await expect(page.locator('.zuletzt .karte')).toHaveCount(2);
+  // Der erste Strich auf dem Blatt ist der erste Strich der neuen Seite im Heft Notizen
+  await page.evaluate(() => {
+    const c = document.querySelector('.tisch .frisch')!;
+    const r = c.getBoundingClientRect();
+    const los = (n: string, i: number): boolean => c.dispatchEvent(new PointerEvent(n, { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'pen', isPrimary: true, clientX: r.left + 320 + i * 5, clientY: r.top + 120 + Math.sin(i / 2) * 8, pressure: 0.5, buttons: 1 }));
+    los('pointerdown', 0);
+    for (let i = 1; i < 30; i++) los('pointermove', i);
+    los('pointerup', 29);
+  });
+  await expect(page.locator('.papier')).toBeVisible();
+  const neu = (await gespeichert(page, idVon(page))) as unknown as { dinge: unknown[]; heft: string; fach: string };
+  expect([neu.dinge.length, neu.fach]).toEqual([1, 'Frei']);
+  await page.goto('/#/');
+  await expect(page.locator('.zuletzt .karte')).toHaveCount(3);
+
+  await page.getByRole('button', { name: 'Formeln' }).click();
+  await expect(page.getByRole('heading', { name: 'Formeln', level: 1 })).toBeVisible();
+  await expect(page.locator('.formel')).not.toHaveCount(0);
+  await page.getByRole('searchbox', { name: 'Suchen' }).fill('halbwertszeit');
+  await expect(page.locator('.formel-thema:visible')).toHaveCount(1);
+  await page.getByRole('searchbox', { name: 'Suchen' }).fill('gibtesnicht');
+  await expect(page.getByText('Nichts gefunden.')).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Suchen' }).fill('reibung');
+  await page.getByRole('link', { name: 'Reibung am Hang' }).click();
+  await expect(page.locator('.papier')).toBeVisible();
+  // Zurück geht es dorthin, wo man herkam
+  await page.getByRole('button', { name: 'Zurück zu Formeln' }).click();
+  await expect(page.locator('.formel').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Zurück zu Start' }).click();
+
+  await page.getByRole('button', { name: 'Versuche' }).click();
+  await expect(page.getByRole('heading', { name: 'Versuche', level: 1 })).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Suchen' }).fill('photo');
+  await page.getByRole('link', { name: 'Photoeffekt' }).click();
+  await page.getByRole('button', { name: 'Zurück zu Versuche' }).click();
+  await expect(page.locator('.thema-karte').first()).toBeVisible();
+});
+
+test('Geht eine Ansicht nicht auf, steht da, wie es weitergeht', async ({ page }) => {
+  await page.goto('/#/');
+  await expect(page.locator('.umschlag').first()).toBeVisible();
+  await page.waitForTimeout(600);
+  await page.evaluate(() => {
+    // Ein Lesefehler im Speicher, wie er bei vollem Gerät vorkommt
+    const echt = IDBObjectStore.prototype.getAll;
+    (window as unknown as { heile: () => void }).heile = () => void (IDBObjectStore.prototype.getAll = echt);
+    IDBObjectStore.prototype.getAll = () => {
+      throw new DOMException('kaputt', 'UnknownError');
+    };
+  });
+  await page.getByRole('button', { name: 'Lernen' }).click();
+  await expect(page.getByRole('heading', { name: 'Das hat nicht geklappt.' })).toBeVisible();
+  // Danach geht es ganz normal weiter
+  await page.evaluate(() => (window as unknown as { heile: () => void }).heile());
+  await page.getByRole('button', { name: 'Zur Startseite' }).click();
+  await expect(page.locator('.umschlag').first()).toBeVisible();
+  await page.waitForTimeout(400);
+  const fehler = (page as unknown as { fehler: string[] }).fehler;
+  expect(fehler.splice(0).every((f) => f.includes('kaputt'))).toBe(true);
 });

@@ -13,7 +13,7 @@ import { komma } from './satz';
 import { inVorlage } from './schrift';
 import { alleSeiten, neueSeite, sichere, sichereStand } from './speicher';
 import { BREITE, HOEHE, KARO, RAND, type Seite, type Stand, type Strich, type Urteil } from './typen';
-import { inhaltsEnde, istBeschrieben, tagIn } from './wiederholen';
+import { getippt, inhaltsEnde, istBeschrieben, tagIn } from './wiederholen';
 
 /**
  * Aus dem Kopf: Ein leeres Blatt mit dem Titel des Lernzettels und einer Zeichnung ohne Beschriftung. Man erklärt und
@@ -56,8 +56,8 @@ const formelnVon = (s: Schritt): string[] => s.teile.flatMap((q) => (q.art === '
 const links = (tex: string): string => kern(tex.split(/(?<![\\<>])=/)[0]);
 /** Welche der bekannten Formeln stehen auf der Seite? Dazu alles, was sonst noch nach einer Gleichung aussieht. */
 export async function liesFormeln(s: Seite, bekannt: Iterable<string>): Promise<{ da: Set<string>; andere: string[] }> {
-  const striche = s.dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker' && !d.korrektur);
-  const gesetzt = s.dinge.flatMap((d) => (d.t === 'f' ? [d.tex] : []));
+  const striche = s.dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker' && !d.korrektur && !d.frage);
+  const gesetzt = s.dinge.flatMap((d) => (d.t === 'f' && !d.text ? [d.tex] : []));
   const da = new Set<string>(gesetzt.flatMap(fassungen).map(kern));
   const andere = [...gesetzt];
   const alle = merkliste(bekannt);
@@ -83,7 +83,8 @@ export interface Fund {
 /** Welche Fragen des Lernzettels sind auf der Seite schon beantwortet? Gelesen werden Formeln und, auf dem iPad, auch Worte. */
 export async function gefunden(t: Teil, s: Seite): Promise<Fund[]> {
   const fragen = kernfragen(t);
-  const [text, { da, andere }] = await Promise.all([liesAlles(s, [...new Set(fragen.flatMap((q) => q.stichworte))]), liesFormeln(s, fragen.flatMap(formelnVon))]);
+  const [gelesen, { da, andere }] = await Promise.all([liesAlles(s, [...new Set(fragen.flatMap((q) => q.stichworte))]), liesFormeln(s, fragen.flatMap(formelnVon))]);
+  const text = [gelesen, getippt(s)].filter(Boolean).join('\n');
   return fragen.map((q) => {
     const formeln = formelnVon(q);
     if (formeln.some((f) => da.has(kern(f)))) return { da: true };

@@ -226,5 +226,16 @@ export function geh(e: Element): void {
     e.remove();
     return;
   }
+  // Was gerade verschwindet, fängt keine Berührung mehr ab
+  (e as HTMLElement).style.pointerEvents = 'none';
   e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).onfinish = () => e.remove();
+}
+
+/** Ändert sich der Inhalt einer Karte, wächst sie weich mit, statt auf die neue Größe zu springen. */
+export function wachse(e: HTMLElement, tu: () => void): void {
+  const [b, h] = [e.offsetWidth, e.offsetHeight];
+  tu();
+  const [neuB, neuH] = [e.offsetWidth, e.offsetHeight];
+  if (ruhig() || !h || (b === neuB && h === neuH)) return;
+  e.animate([{ width: `${b}px`, height: `${h}px`, overflow: 'clip' }, { width: `${neuB}px`, height: `${neuH}px`, overflow: 'clip' }], { duration: ZEIT.kurz, easing: KURVE });
 }

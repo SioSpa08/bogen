@@ -54,6 +54,7 @@ export function schonUebersetzt(texte: Iterable<string>): void {
 }
 /** Was noch keine Übersetzung hat. Damit prüft der Test, dass nichts fehlt. */
 export const fehlt = new Set<string>();
+if (import.meta.env.DEV && typeof window !== 'undefined') (window as unknown as { bogenFehlt: Set<string> }).bogenFehlt = fehlt;
 
 function lies(roh: string): Buch {
   const b: Buch = { genau: new Map(), muster: [], schon: new Map(), fertig: new Set() };

@@ -6,7 +6,7 @@
  * gemeinsamen Stand. Daran sieht man, wer etwas geändert hat. Nur das geht über die Leitung.
  * Ein leerer Text heißt: Das gibt es hier nicht (mehr).
  */
-import type { Seite } from './typen';
+import type { Ding, Seite } from './typen';
 
 export const FASSUNG = 1;
 
@@ -39,15 +39,24 @@ export function pruefzahl(text: string): string {
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
 }
 
-type Irgendwas = { geaendert?: number; geloescht?: number; geuebt?: number; zeit?: number; proben?: Record<string, unknown> };
+type Irgendwas = { geaendert?: number; geloescht?: number; geuebt?: number; zeit?: number; proben?: Record<string, unknown>; gelernt?: Record<string, unknown> };
 const wann = (q: Irgendwas): number => Math.max(q.geaendert ?? 0, q.geloescht ?? 0, q.zeit ?? 0) || (q.geuebt ?? 0);
 
 /** Steht auf der alten Fassung etwas, das auf der neuen fehlt? */
 function fehltEtwas(alt: Seite, neu: Seite): boolean {
   // Dieselbe Fassung, nur auf einem Gerät schon von doppelten Messpunkten befreit
   if (alt.geaendert === neu.geaendert && Boolean(alt.heil) !== Boolean(neu.heil)) return false;
-  const da = new Set(neu.dinge.map((d) => JSON.stringify(d)));
-  return alt.dinge.some((d) => !da.has(JSON.stringify(d))) || (Boolean(alt.titel) && alt.titel !== neu.titel);
+  // Ob ein Kästchen abgehakt ist, steht in `hakeAb`. Verloren geht dabei nichts
+  const wort = (d: Ding): string => JSON.stringify(d.t === 's' && d.frage ? { ...d, frage: 'offen' } : d);
+  const da = new Set(neu.dinge.map(wort));
+  return alt.dinge.some((d) => !da.has(wort(d))) || (Boolean(alt.titel) && alt.titel !== neu.titel);
+}
+
+/** Auf einem der beiden Geräte geklärt heißt geklärt. */
+function hakeAb(alt: Seite, neu: Seite): Seite {
+  const klar = new Set(alt.dinge.flatMap((d) => (d.t === 's' && d.frage === 'klar' ? [String(d.p)] : [])));
+  if (!neu.dinge.some((d) => d.t === 's' && d.frage === 'offen' && klar.has(String(d.p)))) return neu;
+  return { ...neu, dinge: neu.dinge.map((d) => (d.t === 's' && d.frage === 'offen' && klar.has(String(d.p)) ? { ...d, frage: 'klar' } : d)) };
 }
 
 /**
@@ -61,12 +70,13 @@ export function mische(schluessel: string, a: string, b: string): { text: string
   const [neu, alt] = erste ? [x, y] : [y, x];
   const text = erste ? a : b;
   // Von der eigenen Schrift bleiben alle Buchstaben, egal wo sie geschrieben wurden
-  if (schluessel === 'sachen/schrift') return { text: JSON.stringify({ ...neu, proben: { ...alt.proben, ...neu.proben } }) };
+  if (schluessel === 'sachen/schrift') return { text: JSON.stringify({ ...neu, proben: { ...alt.proben, ...neu.proben }, ...(alt.gelernt || neu.gelernt ? { gelernt: { ...alt.gelernt, ...neu.gelernt } } : {}) }) };
   if (!schluessel.startsWith('seiten/')) return { text };
   const [n, l] = [neu, alt] as [Seite, Seite];
   // Geübt und geschrieben sind zweierlei. Beides zählt
   const geuebt = (l.geuebt ?? 0) > (n.geuebt ?? 0) ? l : n;
-  const seite = geuebt === n ? text : JSON.stringify({ ...n, stufe: l.stufe, faellig: l.faellig, gewusst: l.gewusst, geuebt: l.geuebt });
+  const g = hakeAb(l, n);
+  const seite = geuebt === n && g === n ? text : JSON.stringify(geuebt === n ? g : { ...g, stufe: l.stufe, faellig: l.faellig, gewusst: l.gewusst, geuebt: l.geuebt });
   if (!fehltEtwas(l, n)) return { text: seite };
   const id = `${l.id.slice(0, 26)}-${pruefzahl(erste ? b : a)}`;
   return { text: seite, kopie: [`seiten/${id}`, JSON.stringify({ ...l, id, titel: `${l.titel} (2)`.trim() })] };

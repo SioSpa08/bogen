@@ -31,9 +31,10 @@ Bogen ist ein Heft zum Schreiben und Lernen, zuerst fürs iPad mit Apple Pencil,
 
 | Funktion | Was sie tut |
 |---|---|
-| Schreiben | Stift, Bleistift, Marker, Radierer, Lasso. Keine Farbauswahl. Zwei Finger tippen heißt zurück. Stillhalten macht aus Gezeichnetem eine saubere Form, Durchkritzeln löscht. |
+| Schreiben | Stift, Bleistift, Marker, Radierer, Lasso. Noch ein Tipp auf den gewählten Stift öffnet seine Tafel: Farbe, Dicke, Linie. Zwei Finger tippen heißt zurück. Stillhalten macht aus Gezeichnetem eine saubere Form, Durchkritzeln löscht. |
 | Schrift verfeinern | Beruhigt den Strich beim Schreiben und richtet auf Wunsch schon Geschriebenes aus: gleiche Größe, gerade Zeilen. Es bleibt die eigene Schrift. |
-| Formeln erkennen | Eine angefangene Formel wird ergänzt, eingesetzt und ausgerechnet. Aus Formeln und Messreihen werden Diagramme. |
+| Formeln erkennen | Ein Tipp auf die Formel zeigt, was Bogen gelesen hat. Ein falsches Zeichen antippen, tauschen, und es wird für das nächste Mal gemerkt. Aus Funktionen, Formeln und Messreihen werden sofort Graphen, jede Zahl darin ist ein Regler. |
+| Tippen und Einfügen | Mit einer Tastatur einfach lostippen: Der Text steht danach in Handschrift auf den Linien. Mit dem Lasso ins Leere getippt, kommt dorthin Text oder Kopiertes, auch von einer anderen Seite. |
 | Seitenarten | *Mitschrift* ist frei. *Aufgabe* hat im Rand Skizze, Gegeben, Gesucht, Rechnung, Ergebnis. *Foto* klebt ein Arbeitsblatt ein. |
 | Rand und Zudecken | Links die Frage, rechts die Notiz. Der Bogen verdeckt die Notizen, jede Frage wird einzeln abgefragt. |
 | Verstehen | Lernzettel: oben der Versuch zum Ausprobieren, darunter Fragen im Rand und Antworten unter dem Bogen, am Ende ein Rechenbeispiel. Sie setzen keinen Unterricht voraus. |
@@ -47,7 +48,7 @@ Bogen ist ein Heft zum Schreiben und Lernen, zuerst fürs iPad mit Apple Pencil,
 | Meine Schrift | Man schreibt jedes Zeichen einmal vor. Danach stehen Titel, Formeln und Beschriftungen in der eigenen Handschrift da. |
 
 **Später, nur wenn es beim Benutzen fehlt:** Abgleich über iCloud.
-**Nie:** Ordner in Ordnern, Farbpaletten, Sticker, Punkte und Serien, Chat.
+**Nie:** Ordner in Ordnern, Sticker, Punkte und Serien, Chat.
 
 ### Das Kästchen
 
@@ -101,7 +102,21 @@ Beim ersten Mal stehen beim Herleiten alle Merkworte im Rand, beim zweiten nur d
 - Das Physik Lab liegt im Querformat rechts (372 px), im Hochformat unten. Das Papier wird dabei schmaler, aber nie verdeckt.
 - Das Papier ist A4 in Originalgröße: 1092 px breit. Kästchen sind 26 px groß, das sind 5 mm auf einem iPad mit 132 pt pro Zoll. Auf kleineren Bildschirmen wird das ganze Papier verkleinert. Zwei Finger vergrößern bis auf das Dreifache.
 - Rand links 10 Kästchen, Notizen rechts 32 Kästchen.
+- Vier Papiere: kariert, gepunktet, liniert, blanko. Sie stehen als kleine Bilder oben im Menü der Seite. Neue Seiten im selben Heft nehmen das zuletzt gewählte.
 - Oben ein Kopf von mindestens 4 Kästchen für Titel und Aufgabentext. Er bleibt beim Zudecken sichtbar.
+
+### Die Tafel eines Stifts
+- Ganz oben schreibt der Stift eine Welle, genau so, wie er gleich auf dem Papier schreibt. Darunter Farbe, Dicke, Linie, Schreibhilfe. Mehr nicht.
+- Fünf Tinten und eine eigene. Jede hat eine Fassung für dunkles Papier, eine eigene Farbe wird dort so weit aufgehellt, dass man sie lesen kann (`tests/heftStift.test.ts` rechnet den Kontrast nach). Tinten sind Inhalt: In Knöpfen und Flächen bleibt Bernstein die einzige Farbe.
+- Die Dicke ist ein Keil, kein Lineal: links fein, rechts dick.
+- Stift, Bleistift und Marker merken sich ihre Einstellungen getrennt. Die Spitze in der Leiste zeigt die gewählte Farbe.
+- Der Radierer nimmt ganze Striche oder nur die Stelle, die er berührt.
+
+### Die Karte einer Formel
+- Groß oben, was gelesen wurde. Jedes Zeichen ist antippbar, es zählt das nächste, nicht das genau getroffene.
+- Unter einem angetippten Zeichen stehen die wahrscheinlichsten anderen, bei Zahlen immer alle Ziffern der Reihe nach, dazu hoch, tief, ein freies Feld und Löschen.
+- Der eine dunkle Knopf ist *Graph*, wenn es einen gibt, sonst *Übernehmen*. Andere Lesarten stehen darunter, aber nie zwei, die gleich aussehen.
+- Der Graph zeigt von selbst den Ausschnitt mit Nullstellen, Hoch- und Tiefpunkten. Der ziehbare Punkt rastet dort ein und sagt, was er gefunden hat.
 
 ### Ein Versuch auf der Seite
 1. Tippen auf ein Bild in der Leiste setzt den Versuch an die nächste freie Stelle, 24 × 15 Kästchen groß. Die Leiste geht zu, damit man ihn ganz sieht.
@@ -222,6 +237,8 @@ Offline ist kein Fehler, das Heft funktioniert dann ganz normal und sagt nichts.
 - Stift schreibt, Finger scrollt. Der Handballen darf nichts auslösen.
 - Nach jedem Strich wird gespeichert. Es gibt keinen Speichern-Knopf.
 - Zurück öffnet genau die Stelle, an der man war. Die offene Seite steht in der Adresse.
+- Alles geht mit der Tastatur: Tab, Enter, Escape schließt Tafeln und Menüs, der Fokus ist immer zu sehen. `tests/zugang.spec.ts` geht jede Ansicht hell und dunkel durch und prüft Namen, Tippflächen und Kontrast nach WCAG 2.2 AA.
+- Die Schrifterkennung ist ein eigenes kleines Netz, das auf dem Gerät rechnet. Trainiert wird es in `training/` mit selbst gezeichneten Formen, nie mit den Seiten von jemandem.
 - Üben geht auch per Tastatur: Pfeil nach unten zieht das Blatt um ein Kästchen.
 
 ## 9. Die iPad-App

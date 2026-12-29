@@ -22,8 +22,12 @@ interface Behaelter {
   geaendert: number;
   geloescht?: number;
 }
+export const PAPIERE = ['karo', 'punkte', 'linien', 'blanko'] as const;
+export type Papier = (typeof PAPIERE)[number];
 export interface Heft extends Behaelter {
   art: 'heft';
+  /** Das zuletzt gewählte Papier. Neue Seiten in diesem Heft sehen genauso aus. */
+  papier?: Papier;
   /** Welcher der vier Umschläge. */
   farbe: number;
   ordner?: string;
@@ -32,6 +36,8 @@ export interface Ordner extends Behaelter {
   art: 'ordner';
 }
 export type Werkzeug = 'stift' | 'bleistift' | 'marker' | 'radierer' | 'lasso';
+
+export type Linie = 'strich' | 'punkt';
 
 export interface Strich {
   t: 's';
@@ -42,10 +48,16 @@ export interface Strich {
   ohneDruck?: boolean;
   /** Dicker oder feiner als normal. */
   dicke?: number;
+  /** Eine andere Tinte: Name aus `TINTEN` oder `LEUCHTER`, sonst eine eigene als #rrggbb. */
+  farbe?: string;
+  /** Gestrichelt oder gepunktet statt durchgezogen. */
+  linie?: Linie;
   /** Schon beruhigt, wird genau so gezeichnet, wie die Punkte liegen. */
   glatt?: boolean;
   /** Beim Prüfen nachgetragen, steht in der Korrekturfarbe da. */
   korrektur?: boolean;
+  /** Ein Kästchen an der Randlinie: Das ist noch unklar oder inzwischen geklärt. Es zählt nicht als Schrift. */
+  frage?: 'offen' | 'klar';
 }
 export interface Formel {
   t: 'f';
@@ -54,6 +66,10 @@ export interface Formel {
   w: number;
   h: number;
   tex: string;
+  /** In der Farbe, in der sie geschrieben war. */
+  farbe?: string;
+  /** Getippter Text statt einer Formel, `tex` ist dann leer. Er steht in Handschrift auf den Linien. */
+  text?: { inhalt: string; breite: number; zeile: number };
 }
 export interface Versuch {
   t: 'v';
@@ -118,6 +134,8 @@ export interface Seite {
   fach: SeitenFach;
   /** Kennung des Hefts, in dem die Seite liegt. */
   heft?: string;
+  /** Selbst gewähltes Papier. Ohne eigene Wahl entscheidet das Fach. */
+  papier?: Papier;
   art: 'mitschrift' | 'aufgabe';
   titel: string;
   erstellt: number;
@@ -181,3 +199,6 @@ export interface Stand extends Pick<Seite, 'stufe' | 'faellig' | 'gewusst' | 'ge
   /** Nur auf dem Fehlerzettel: was noch nicht sitzt. */
   fehler?: Fehler[];
 }
+
+/** Mathe steht von allein auf Punkten, alles andere auf Karo. So sieht man jeder Seite an, wohin sie gehört. */
+export const papierVon = (s: { fach: string; papier?: Papier }): Papier => (s.papier && PAPIERE.includes(s.papier) ? s.papier : s.fach === 'Mathe' ? 'punkte' : 'karo');

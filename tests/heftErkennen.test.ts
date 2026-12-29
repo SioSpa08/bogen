@@ -111,7 +111,7 @@ describe('Diagramme', () => {
     const p = ausFormel('s = v_0 \\cdot t + \\frac{1}{2} \\cdot a \\cdot t^2', r, 't', 10, { 'v_{0}': 5, a: 2 }, { t: 's', s: 'm' });
     expect(rechnungZu(p)!.links).toBe('s');
     expect(p.xName).toBe('$t$ in s');
-    expect(diagrammRegler(p).map((d) => d.key)).toEqual(['w_v_{0}', 'w_a', 'bis']);
+    expect(diagrammRegler(p).map((d) => d.key)).toEqual(['x', 'w_v_{0}', 'w_a', 'bis']);
   });
   it('liest eine geschriebene Messreihe', () => {
     const [x, y] = [['1', '2', '3', '4'], ['3', '6', '9', '12']];

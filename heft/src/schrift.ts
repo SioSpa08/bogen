@@ -105,6 +105,14 @@ export function nutzeProben(p: Proben): void {
   for (const f of hoerer) f();
 }
 
+let gelernt: Proben = {};
+/** Zeichen, die beim Lesen verbessert wurden. Sie helfen nur beim Lesen, geschrieben wird damit nichts. */
+export const gelernteProben = (): Proben => gelernt;
+export function nutzeGelernt(p: Proben): void {
+  gelernt = p;
+  for (const f of hoerer) f();
+}
+
 const zufall = (keim: number): number => {
   const v = Math.sin(keim * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);

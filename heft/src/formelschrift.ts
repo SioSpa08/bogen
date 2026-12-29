@@ -60,7 +60,15 @@ const LUFT: Record<string, number> = { ',': 0.16, ':': 0.22, ';': 0.26, ' ': 0.3
 const MATHE_ACHSE = 0.29;
 
 const leer = (w: number): Kasten => ({ w, auf: 0, ab: 0, zuege: [], art: 'leer' });
-const schiebe = (z: readonly number[][], dx: number, dy: number, k = 1): number[][] => z.map((q) => q.map((v, i) => v * k + (i % 2 ? dy : dx)));
+/** Aus welchem Teil der Formel ein Zug stammt. So weiß man, welches Zeichen angetippt wurde. */
+const herkunft = new WeakMap<readonly number[], number>();
+const schiebe = (z: readonly number[][], dx: number, dy: number, k = 1): number[][] =>
+  z.map((q) => {
+    const neu = q.map((v, i) => v * k + (i % 2 ? dy : dx));
+    const nr = herkunft.get(q);
+    if (nr !== undefined) herkunft.set(neu, nr);
+    return neu;
+  });
 
 class Setzer {
   private i = 0;
@@ -99,8 +107,8 @@ class Setzer {
     teile.forEach((k, i) => {
       const vorn = teile.slice(0, i).reverse().find((q) => q.art !== 'leer');
       // Ein Minus am Anfang gehört zur Zahl und braucht keinen Abstand
-      const l = k.art === 'mal' ? 0.07 : k.art === 'op' && vorn && vorn.art !== 'op' ? 0.24 : 0;
-      const r = k.art === 'mal' ? 0.17 : k.art === 'op' ? (vorn && vorn.art !== 'op' ? 0.24 : 0.12) : k.art === 'fkt' ? 0.16 : k.art === 'leer' ? 0 : ABSTAND * EINHEIT * 0.75;
+      const l = k.art === 'mal' ? 0.07 : k.art === 'op' && vorn && vorn.art !== 'op' ? 0.2 : 0;
+      const r = k.art === 'mal' ? 0.17 : k.art === 'op' ? (vorn && vorn.art !== 'op' ? 0.3 : 0.12) : k.art === 'fkt' ? 0.16 : k.art === 'leer' ? 0 : ABSTAND * EINHEIT * 0.75;
       x += l;
       out.zuege.push(...schiebe(k.zuege, x, 0));
       x += k.w + (i < teile.length - 1 ? r : 0);
@@ -149,6 +157,7 @@ class Setzer {
     const g = glyphe(c, this.naechster());
     if (!g) throw new Error(`Kein Zeichen ${c}`);
     const zuege = g.zuege.map((q) => q.map((v, i) => (i % 2 ? v - 9 : v) * EINHEIT));
+    for (const q of zuege) herkunft.set(q, this.i - 1);
     const ys = zuege.flatMap((q) => q.filter((_, i) => i % 2));
     return { w: g.w * EINHEIT, auf: Math.max(0.3, -Math.min(...ys)), ab: Math.max(0, Math.max(...ys)), zuege, art };
   }
@@ -185,7 +194,10 @@ class Setzer {
       return this.zeichen(auf);
     }
     this.i++;
-    return this.umklammert(k, auf, zu);
+    const aus = this.umklammert(k, auf, zu);
+    herkunft.set(aus.zuege[0], merk - 1);
+    herkunft.set(aus.zuege[aus.zuege.length - 1], this.i - 1);
+    return aus;
   }
   private umklammert(k: Kasten, auf: string, zu: string): Kasten {
     const h = Math.max(0.92, k.auf + k.ab + 0.14);
@@ -392,6 +404,32 @@ export function setzeFormel(tex: string, keim = keimVon(tex)): Kasten | null {
   } catch {
     return null;
   }
+}
+
+export interface Feld {
+  /** Nummer in `teile`. */
+  nr: number;
+  l: number;
+  r: number;
+  o: number;
+  u: number;
+}
+/** Eine Formel, bei der man jedes Zeichen einzeln antippen kann. `teile` ergeben aneinandergehängt wieder die Formel. */
+export function formelTafel(tex: string): { satz: Kasten; teile: string[]; felder: Feld[] } | null {
+  const [roh, gezeigt] = [tex, zahlen(tex)].map((q) => zerlege(q.replace(/\{,\}/g, ',')));
+  // Auf Englisch heißen manche Indizes anders, dann gilt, was dasteht
+  const teile = roh.length === gezeigt.length ? roh : gezeigt;
+  const satz = setzeFormel(tex);
+  if (!satz) return null;
+  const felder = new Map<number, Feld>();
+  for (const q of satz.zuege) {
+    const nr = herkunft.get(q);
+    if (nr === undefined) continue;
+    const f = felder.get(nr) ?? { nr, l: Infinity, r: -Infinity, o: Infinity, u: -Infinity };
+    for (let i = 0; i < q.length; i += 2) Object.assign(f, { l: Math.min(f.l, q[i]), r: Math.max(f.r, q[i]), o: Math.min(f.o, q[i + 1]), u: Math.max(f.u, q[i + 1]) });
+    felder.set(nr, f);
+  }
+  return { satz, teile, felder: [...felder.values()].sort((a, b) => a.nr - b.nr) };
 }
 
 /** Formel in Handschrift, bereit zum Zeichnen. */

@@ -109,6 +109,7 @@ button, select, input { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 12px;
   width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer;
 }
+.menue button[hidden] { display: none; }
 .menue .icon { color: var(--neben); }
 .menue.arten { display: flex; gap: 4px; padding: 12px; }
 .menue.arten[hidden] { display: none; }
@@ -271,6 +272,60 @@ a.knopf { color: inherit; text-decoration: none; }
 .treffer { background: var(--papier); border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; }
 .treffer .blattzeile:last-child { border-bottom: 0; }
 
+/* Schreibtisch: ein Blatt zum Losschreiben, daneben drei Griffe */
+.tisch { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 20px; }
+.tisch .schreibblatt { height: 234px; }
+.griffe { display: grid; gap: 12px; }
+.griffe .knopf { justify-content: flex-start; gap: 14px; height: 100%; min-height: 56px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--papier); box-shadow: var(--schatten); }
+.griffe .icon { width: 22px; height: 22px; color: var(--tinte); }
+.zuletzt { display: grid; gap: 16px; }
+.reihen-kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mehr { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--neben); font-weight: 500; text-decoration: none; }
+.mehr .icon { width: 16px; height: 16px; }
+.zuletzt .karte canvas { aspect-ratio: 1 / 0.62; }
+.wackelt { display: grid; gap: 16px; }
+.wackelt .blattzeile { padding-inline: 18px; }
+.wackelt .blattzeile:last-child { border-bottom: 0; }
+
+/* Nachschlagen: Formeln und Versuche */
+.formeln, .versuchsliste { gap: 48px !important; }
+.spruenge { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: -16px; }
+.spruenge button { min-height: 44px; padding: 0 16px; border: 1px solid var(--linie); border-radius: 22px; background: var(--papier); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; transition: transform var(--feder); }
+.spruenge button:active { transform: scale(0.96); transition-duration: 60ms; }
+.formel-thema, .versuchsliste .fachteil { scroll-margin-top: 24px; }
+.formel-thema { display: grid; gap: 12px; }
+.formel-thema h2 { margin-bottom: 4px; outline: none; }
+.formel-teil { display: grid; grid-template-columns: 220px minmax(0, 1fr); padding: 6px 24px; border-radius: 10px; background: var(--papier); box-shadow: var(--schatten); }
+.formel-teil h3 { grid-row: 1 / span 40; align-self: start; font-size: 16px; line-height: 22px; font-weight: 500; }
+.formel-teil h3 a { display: block; padding: 21px 16px 21px 0; color: inherit; text-decoration: none; }
+.formel { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: 64px; padding: 10px 0; }
+.formel:not([hidden]) ~ .formel { border-top: 1px solid var(--linie); }
+.formel-bild { color: var(--tinte); }
+.formel-bild svg { display: block; max-width: 100%; height: auto; }
+.formel p { font-size: 15px; line-height: 21px; }
+.versuchsliste .thema-karte + .thema-karte .bildrahmen::before { display: none; }
+
+/* Offene Fragen: Streifen aus dem eigenen Heft, links im Rand das Kästchen */
+.offen { display: grid; gap: 16px; }
+.offen .knopf { justify-self: start; }
+.offen-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px 20px; }
+.offen-frage { display: grid; grid-template-columns: 56px minmax(0, 1fr); overflow: hidden; border-radius: 6px; background: var(--papier); box-shadow: var(--schatten); }
+.offen-haken { display: grid; place-items: center; border: 0; border-right: 1.5px solid var(--skala); background: none; cursor: pointer; }
+.offen-haken > * { grid-area: 1 / 1; }
+.offen-haken i { width: 24px; height: 24px; border: 1.7px solid var(--auf-bernstein); border-radius: 2px; background: var(--bernstein); transition: background-color var(--kurz), scale var(--feder); }
+.offen-haken .icon { width: 30px; height: 30px; translate: 3px -4px; color: var(--tinte); opacity: 0; scale: 0.5; transition: scale var(--feder), opacity var(--schnell); }
+.offen-haken:active i { scale: 0.88; transition-duration: 60ms; }
+.offen-haken[aria-checked='true'] i { background: transparent; border-color: var(--neben); }
+.offen-haken[aria-checked='true'] .icon { opacity: 1; scale: 1; }
+.offen-stelle { position: relative; display: block; color: inherit; text-decoration: none; }
+.offen-stelle canvas { display: block; width: 100%; height: 88px; }
+.offen-stelle .neben { position: absolute; right: 8px; bottom: 6px; max-width: 60%; padding: 1px 6px; overflow: hidden; border-radius: 4px; background: var(--papier); text-overflow: ellipsis; white-space: nowrap; }
+.offen-stelle:active { background: var(--flaeche); }
+.offen-stelle:active canvas { opacity: 0.7; }
+/* Auf dem Papier springt das Kästchen kurz auf */
+.frage-blitz { position: absolute; z-index: 3; border-radius: 3px; background: var(--bernstein); pointer-events: none; }
+.frage-blitz.klar { background: var(--tinte); }
+
 /* Lernecke: eine Karte aller Themen */
 .lernecke { gap: 48px !important; }
 .themenkarte { display: grid; gap: 56px; }
@@ -409,6 +464,11 @@ a.knopf { color: inherit; text-decoration: none; }
 .titel:not(:focus)::placeholder { color: transparent; }
 .titel:focus-visible { box-shadow: 0 2px 0 var(--text); }
 .titel::placeholder { color: var(--neben); opacity: 0.7; }
+.textfeld {
+  position: absolute; left: calc((var(--x) - 6) * 1px * var(--k)); top: calc(var(--y) * 1px * var(--k)); z-index: 3; box-sizing: border-box; width: calc((var(--b) + 12) * 1px * var(--k)); min-height: calc(var(--z) * 1px * var(--k));
+  padding: 0 calc(6px * var(--k)); border: 0; border-radius: 6px; background: color-mix(in srgb, var(--papier) 88%, transparent); color: var(--text); outline: none; box-shadow: 0 0 0 1.5px var(--text); resize: none; overflow: hidden;
+  font: 400 calc(19px * var(--k)) / calc(var(--z) * 1px * var(--k)) 'IBM Plex Sans', system-ui, sans-serif; user-select: text; -webkit-user-select: text;
+}
 .folge { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; color: var(--neben); }
 .folge .knopf { color: inherit; }
 .folge span { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -482,7 +542,8 @@ a.knopf { color: inherit; text-decoration: none; }
 /* Das helle Feld ist ein eigenes Teil, so kann es von einem Knopf zum nächsten gleiten */
 .reiter button[aria-selected='true']::before, .wahl [aria-checked='true']::before, .wahl [aria-pressed='true']::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 8px; background: var(--gewaehlt); box-shadow: 0 1px 2px rgb(20 24 32 / 12%); }
 .suche { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; color: var(--neben); }
-.suche:focus-within { border-color: var(--text); }
+.suche:focus-within { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .suche input { flex: 1; min-width: 0; height: 42px; border: 0; background: none; outline: none; box-shadow: none; color: var(--text); -webkit-appearance: none; appearance: none; }
 .labor-liste { padding-top: 8px; }
 .zeile .tex { color: var(--tinte); }
@@ -688,7 +749,9 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
 /* Papier in echter Größe rollt sich aus, ohne die Schrift zu strecken */
 .echt::view-transition-old(blatt), .echt::view-transition-new(blatt) { width: auto; height: auto; object-fit: none; object-position: 0 0; }
 @keyframes auf { from { opacity: 0; transform: translate(-50%, 8px); } }
-.startfehler { max-width: 60ch; padding: 48px 32px; }
+.panne { display: grid; align-content: center; justify-items: start; gap: 16px; min-height: 80vh; max-width: 620px; margin: 0 auto; padding: 48px 32px; }
+.panne p { font-size: 17px; line-height: 26px; }
+.panne-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
 .satz { position: absolute; left: -9999px; top: 0; width: max-content; line-height: 26px; font-family: 'IBM Plex Sans', system-ui, sans-serif; visibility: hidden; }
 
 /* Hochformat und kleinere Bildschirme */
@@ -700,6 +763,9 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
   .thema-versuch { position: static; }
   .gitter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .themenweg { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .formel-teil { grid-template-columns: 160px minmax(0, 1fr); }
+  .formel { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .zuletzt .karte:nth-child(4) { display: none; }
   .thema-karte:nth-child(5n + 1) .bildrahmen::before { display: none; }
   /* Hochkant liegt das Physik Lab unten, damit das Papier seine Größe behält */
   .mitte { flex-direction: column; }
@@ -713,6 +779,12 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
   .themenweg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bildrahmen::before { display: none; }
   .regal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  .tisch, .formel-teil { grid-template-columns: minmax(0, 1fr); }
+  .griffe { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .griffe .knopf { flex-direction: column; justify-content: center; gap: 6px; min-height: 72px; padding: 8px; }
+  .formel { grid-column: 1; }
+  .formel-teil h3 { grid-row: auto; }
+  .formel-teil h3 a { padding: 14px 0 4px; }
   .weiter-karte { grid-template-columns: minmax(0, 1fr); height: auto; }
   .weiter-karte .heute-bild { height: 160px; border-right: 0; }
   .start-kopf, .start-inhalt, .thema > .inhalt { padding-inline: 16px; }
@@ -744,6 +816,20 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
 .vorschlag:active { transform: scale(0.98); }
 .tipp-karte input.breit { width: min(420px, 60vw); }
 .gesetzt { padding: 4px 14px; color: var(--tinte); }
+/* Die gelesene Formel: jedes Zeichen lässt sich antippen und austauschen */
+.tafel { position: relative; align-self: flex-start; margin: 6px 10px; color: var(--tinte); cursor: pointer; }
+.tafel .hand { display: block; max-width: none; }
+.zeichenfeld { position: absolute; padding: 0; border: 0; border-radius: 7px; background: none; pointer-events: none; transition: background 140ms ease; }
+.zeichenfeld[aria-expanded="true"] { background: color-mix(in srgb, var(--bernstein) 34%, transparent); }
+.tasten { display: flex; flex-wrap: wrap; gap: 6px; max-width: 560px; animation: tipp-auf 200ms var(--kurve); }
+.tasten[hidden] { display: none; }
+.taste { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 9px; background: var(--flaeche); color: var(--tinte); font: inherit; }
+.taste .hand { max-width: none; }
+.taste:active { transform: scale(0.94); }
+.tipp-karte input.taste { width: 48px; min-height: 44px; padding: 0; border: 0; background: var(--flaeche); text-align: center; }
+.lesarten { display: grid; justify-items: start; border-top: 1px solid var(--linie); padding-top: 6px; }
+.lesarten:empty { display: none; }
+.lesarten .vorschlag, .lesarten .vorschlag:first-child { min-height: 44px; background: none; opacity: 0.72; }
 .tipp-zeilen { display: grid; gap: 8px; }
 .tipp-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .tipp-zeile .groesse { display: flex; align-items: center; gap: 8px; min-width: 64px; }
@@ -759,12 +845,39 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
 .messreihe input { width: 100%; padding: 0 8px; text-align: center; }
 .messreihe .kopf { position: sticky; left: 0; text-align: left; font-weight: 600; }
 
-/* Noch einmal auf den Stift tippen: Dicke und Schreibhilfe */
+/* Noch einmal auf den Stift tippen: Farbe, Dicke, Linie und Schreibhilfe */
 .werkzeuge { position: relative; }
 .stiftwahl { position: absolute; left: 0; top: calc(100% + 10px); z-index: 20; display: grid; gap: 10px; padding: 10px; border: 1px solid var(--linie); border-radius: 14px; background: var(--papier); box-shadow: 0 8px 24px rgb(20 24 32 / 12%); transform-origin: 24px 0; animation: tipp-auf 220ms var(--kurve); }
 .stiftwahl .wahl button { flex: 1; }
-.stiftwahl-zeile { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-.dicke { display: block; width: 30px; height: var(--d); margin: 0 auto; border-radius: 9px; background: currentColor; }
+.stiftwahl-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.stiftwahl-zeile .wahl button { flex: 1 0 auto; }
+.stiftprobe { width: 266px; height: 52px; justify-self: center; }
+.tinten { display: flex; justify-content: space-between; }
+.klecks { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.klecks::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: var(--f); box-shadow: inset 0 0 0 1px rgb(20 24 32 / 0.16); transition: transform 180ms var(--kurve); }
+.klecks[aria-checked='true']::before, .klecks:has([aria-checked='true'])::before { transform: scale(0.8); box-shadow: 0 0 0 4px var(--papier), 0 0 0 6.5px var(--bernstein); }
+.klecks.leer::before { background: none; box-shadow: none; border: 1.5px dashed var(--neben); }
+.klecks.leer::after { content: ''; position: absolute; width: 11px; height: 11px; background: linear-gradient(var(--neben), var(--neben)) center / 11px 1.5px no-repeat, linear-gradient(var(--neben), var(--neben)) center / 1.5px 11px no-repeat; }
+.klecks input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.klecks:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: -2px; }
+.linie { display: block; width: 100%; height: 0; border-top: 3px solid currentColor; border-radius: 2px; }
+.linie.strich { border-top-style: dashed; }
+.linie.punkt { border-top: 4px dotted currentColor; }
+.keil { position: relative; height: 44px; }
+.keil::before { content: ''; position: absolute; inset: 14px 6px; border-radius: 0 8px 8px 0; background: var(--linie); clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%); }
+.dickenregler { position: relative; width: 100%; height: 44px; margin: 0; -webkit-appearance: none; appearance: none; background: none; cursor: grab; touch-action: none; }
+.dickenregler::-webkit-slider-runnable-track { height: 44px; background: none; }
+.dickenregler::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: 8px; border: 2.5px solid var(--text); border-radius: 50%; background: var(--papier); box-shadow: 0 1px 3px rgb(20 24 32 / 0.18); transition: transform 180ms var(--kurve); }
+.dickenregler:active::-webkit-slider-thumb { transform: scale(1.12); background: var(--bernstein); }
+.dickenregler:focus-visible { outline: none; }
+.dickenregler:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--text); outline-offset: 3px; }
+.papiere { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 6px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--linie); }
+.menue .papiere button { justify-content: center; padding: 0; min-height: 52px; }
+.papiere canvas { width: 44px; height: 44px; border-radius: 6px; box-shadow: 0 0 0 1px var(--linie); }
+.papiere [aria-checked='true'] canvas { box-shadow: 0 0 0 1px var(--linie), 0 0 0 3px var(--papier), 0 0 0 5.5px var(--bernstein); }
+.rahmen-leiste .tinten { position: absolute; right: 0; bottom: calc(100% + 8px); gap: 0; padding: 0 4px; border: 1px solid var(--linie); border-radius: 12px; background: var(--papier); }
+.rahmen-leiste.unten .tinten { bottom: auto; top: calc(100% + 8px); }
+.rahmen-leiste .tinten.links { right: auto; left: 0; }
 
 /* Startseite: Themen unter jedem Kapitel und alle Arbeitsblätter */
 .tipp-karte.leise { gap: 2px; padding: 6px; }

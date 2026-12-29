@@ -1,27 +1,26 @@
 import { nameVon, THEMEN_ALLE, UEBUNG } from './blaetter';
 import { hand, icon, knopf, mach, melde, ueberschrift } from './dom';
 import { gitter, leer, neueSeiteMenue, unterseite, verweis } from './heft';
-import { type Ansicht, app, bereichVon, fachVon, farben, gehe, hefte, lage, lege, legeInsRegal, letztesHeft, merkeHeft, ordner, speicherFehler, zeigeBereich } from './lage';
+import { type Ansicht, app, bereichVon, gehe, hefte, lage, legeInsRegal, letztesHeft, merkeHeft, ordner, speicherFehler, zeigeBereich } from './lage';
+import { bereiteLerneckeVor } from './lernecke';
 import { adresse, KAPITEL, TEIL } from './lernen';
-import { aufLinie, handWort, malePapier } from './malen';
 import { appHinweis } from './netz';
 import { haltKnopf, schuettle, waehle } from './regung';
-import { machSchreibbar, passeAn } from './schreiben';
+import { schreibblatt, schreibtisch, zuletzt } from './schreibtisch';
 import { alleSeiten, neueId, sichereAlle } from './speicher';
 import { t } from './sprache';
 import { buendle } from './stapel';
-import { zeichneStrich } from './tinte';
-import { BREITE, type Gebiet, type Heft, KARO, type Ordner, RAND, type Seite, type Strich } from './typen';
-import { tagName, titelVon } from './wiederholen';
+import { type Gebiet, type Heft, type Ordner, papierVon, type Seite } from './typen';
+import { getippt, titelVon } from './wiederholen';
 
-/** Die Startseite ist ein Regal: Ordner und Hefte, sonst nichts. */
+/** Die Startseite ist ein Schreibtisch: das Regal mit den Heften, ein Blatt zum Losschreiben und was zuletzt offen war. */
 export async function start(): Promise<Ansicht> {
   const alle = (await alleSeiten()).filter((s) => !s.geloescht);
   zeigeBereich('Physik');
   const bilder: Array<() => void> = [];
   const seite = mach('div', 'start');
   const kopf = mach('header', 'start-kopf');
-  const marke = mach('div', 'marke');
+  const marke = mach('h1', 'marke');
   marke.append(mach('i'), hand('Bogen', 27));
   const suche = mach('label', 'suche');
   const ein = mach('input');
@@ -39,6 +38,8 @@ export async function start(): Promise<Ansicht> {
   seite.append(kopf, inhalt, treffer);
   const da = new Set(ordner().map((o) => o.id));
   inhalt.append(regal([...ordner(), ...hefte().filter((h) => !h.ordner || !da.has(h.ordner))]));
+  const tisch = schreibtisch();
+  inhalt.append(tisch.el, zuletzt(alle, bilder));
   const hinweis = appHinweis();
   if (hinweis) inhalt.append(hinweis);
   if ((await alleSeiten()).some((s) => s.geloescht)) {
@@ -55,9 +56,21 @@ export async function start(): Promise<Ansicht> {
     treffer.replaceChildren(...(w ? findeAlles(w, alle, bilder) : []));
     for (const b of bilder) b();
   };
+  const breiter = (): void => {
+    tisch.stelle();
+    for (const b of bilder) b();
+  };
+  window.addEventListener('resize', breiter);
   app.replaceChildren(seite);
   document.title = 'Bogen';
+  breiter();
+  const uhr = window.setTimeout(() => bereiteLerneckeVor(seite), 1200);
   return {
+    raeumeAuf: () => {
+      window.clearTimeout(uhr);
+      tisch.aus();
+      window.removeEventListener('resize', breiter);
+    },
     hinweise: ['start', [
       { an: '.umschlag', text: 'Schlag ein Heft auf und schreib los. Bogen merkt sich, wo du warst.' },
       { an: '.lern-knopf', text: 'Hier lernst du: Lernzettel, Versuche und Aufgaben zu jedem Thema.' },
@@ -93,7 +106,7 @@ export async function heftAnsicht(id: string): Promise<Ansicht> {
   const { box, zu } = neueSeiteMenue(h);
   const { seite, haupt } = unterseite(h.name, o && !o.geloescht ? `#/ordner/${o.id}` : '#/', o && !o.geloescht ? o.name : 'Start', [aendern(h), box]);
   const bilder: Array<() => void> = [];
-  const papier = schreibblatt(h);
+  const papier = schreibblatt(() => h, papierVon(h));
   papier.el.dataset.haupt = `#/heft/${id}`;
   haupt.append(papier.el);
   if (drin.length) haupt.append(gitter(buendle(drin), bilder, drin));
@@ -384,76 +397,8 @@ function findeAlles(w: string, da: Seite[], bilder: Array<() => void>): Node[] {
   for (const q of [...TEIL.values()].filter((z) => passt(`${z.titel} ${z.schritte.map((s) => s.frage).join(' ')}`)).slice(0, 8)) liste.append(verweis(adresse(q.id), q.titel, [q.id]));
   for (const q of THEMEN_ALLE.filter((z) => z.versuch && passt(z.name)).slice(0, 8)) liste.append(verweis(`#/thema/${q.id}`, q.name, q.blaetter.map((b) => b.id)));
   for (const u of [...UEBUNG.values()].filter((q) => passt(nameVon(q))).slice(0, 12)) liste.append(verweis(adresse(u.id), nameVon(u), [u.id]));
-  const seiten = da.filter((s) => passt(`${titelVon(s)} ${s.aufgabe?.text ?? ''} ${s.text ?? ''}`));
+  const seiten = da.filter((s) => passt(`${titelVon(s)} ${s.aufgabe?.text ?? ''} ${s.text ?? ''} ${getippt(s)}`));
   if (seiten.length) aus.push(gitter(seiten, bilder));
   if (liste.childElementCount) aus.push(liste);
   return aus.length ? aus : [leer('Nichts gefunden.')];
-}
-
-/* ---------- Mitschreiben ---------- */
-
-/** So lange darf der Stift ruhen, bevor das Blatt aufgeht. */
-const RUHE = 420;
-
-/** Ein echtes Stück Papier in echter Größe. Der erste Strich darauf ist schon der erste Strich der neuen Seite. */
-function schreibblatt(h: Heft): { el: HTMLElement; stelle: () => void; aus: () => void } {
-  const el = mach('div', 'schreibblatt');
-  el.tabIndex = 0;
-  el.setAttribute('role', 'button');
-  el.setAttribute('aria-label', 'Mitschreiben');
-  const grund = mach('canvas', 'grund');
-  const frisch = mach('canvas', 'frisch');
-  el.append(grund, frisch);
-  const striche: Strich[] = [];
-  let k = 1;
-  let uhr = 0;
-  let schonAuf = false;
-
-  const male = (): void => {
-    const f = farben();
-    const c = grund.getContext('2d')!;
-    malePapier(c, f, true, el.clientWidth / k, el.clientHeight / k, 0, h.fach === 'Mathe');
-    aufLinie(c, handWort(tagName(Date.now()), 23), KARO, 2 * KARO, f.bleistift);
-    if (!striche.length) aufLinie(c, handWort('Hier mitschreiben', 38, 3.4), RAND + KARO, 2 * KARO, f.rand);
-    for (const s of striche) zeichneStrich(c, s, f);
-  };
-  const stelle = (): void => {
-    if (!el.clientWidth) return;
-    k = Math.min(1, (window.innerWidth - 24) / BREITE);
-    for (const c of [grund, frisch]) passeAn(c, el.clientWidth / k, el.clientHeight / k, k);
-    male();
-  };
-  const auf = (): void => {
-    if (schonAuf) return;
-    schonAuf = true;
-    window.clearTimeout(uhr);
-    // Das Blatt wächst in echter Größe, die Schrift bleibt dabei, wo sie ist
-    void lege(fachVon(h), 'mitschrift', '', { dinge: striche, heft: h.id }, (id) => {
-      el.dataset.wachs = `#/seite/${id}`;
-      el.dataset.echt = '';
-    }).finally(() => (schonAuf = false));
-  };
-  machSchreibbar(frisch, {
-    skala: () => k,
-    werkzeug: () => (lage.werkzeug === 'radierer' || lage.werkzeug === 'lasso' ? 'stift' : lage.werkzeug),
-    farben,
-    fertig: (s) => {
-      striche.push(s);
-      male();
-      window.clearTimeout(uhr);
-      uhr = window.setTimeout(auf, RUHE);
-    },
-    radiere: () => undefined,
-    tipp: () => {
-      if (striche.length) return false;
-      auf();
-      return true;
-    },
-  });
-  // Wer noch schreibt, wird nicht unterbrochen
-  el.addEventListener('pointerdown', () => window.clearTimeout(uhr));
-  el.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') auf();
-  });
-  return { el, stelle, aus: () => window.clearTimeout(uhr) };
 }

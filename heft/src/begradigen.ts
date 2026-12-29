@@ -185,7 +185,7 @@ export function begradige(striche: readonly Strich[]): Strich[] {
 
 /** Verfeinert alles Geschriebene einer Seite, Rand und Notizen für sich. Zeichnungen und ihre Beschriftung bleiben, wie sie sind. */
 export function verfeinereSeite(dinge: readonly Ding[]): Ding[] {
-  const alle = dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker').map((d) => ({ d, k: spanne(d) as Kiste }));
+  const alle = dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker' && !d.frage).map((d) => ({ d, k: spanne(d) as Kiste }));
   const h = mitte(alle.map((q) => hoch(q.k)).filter((v) => v > 6)) || 20;
   const gross = alle.filter((q) => hoch(q.k) > 3.4 * h || (breit(q.k) > 9 * h && hoch(q.k) > 0.8 * h)).map((q) => q.k);
   const text = alle.filter(({ k }) => !gross.some((g) => xm(k) > g[0] - h && xm(k) < g[2] + h && (k[1] + k[3]) / 2 > g[1] - h && (k[1] + k[3]) / 2 < g[3] + h));

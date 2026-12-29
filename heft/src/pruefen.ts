@@ -10,7 +10,7 @@ import { vorschau } from './malen';
 import { staffle } from './regung';
 import { alleSeiten } from './speicher';
 import { BREITE, HOEHE, type Seite } from './typen';
-import { istBeschrieben, titelVon } from './wiederholen';
+import { getippt, istBeschrieben, titelVon } from './wiederholen';
 
 /* ---------- Welcher Lernzettel gehört dazu? ---------- */
 
@@ -50,7 +50,7 @@ export interface Vorschlag {
 /** Alle Lernzettel dieses Fachs, der passendste zuerst. `genau` liest vorher die ganze Seite. */
 export async function vorschlaege(s: Seite, genau: boolean): Promise<Vorschlag[]> {
   const hier = [...TEIL.values()].filter((t) => bereichVon(t.fach) === bereichVon(s.fach));
-  const text = genau ? (await liesAlles(s)) || s.text : s.text;
+  const text = [genau ? (await liesAlles(s)) || s.text : s.text, getippt(s)].filter(Boolean).join('\n');
   const formeln = genau ? (await liesFormeln(s, hier.flatMap(formelnVon))).da : undefined;
   return hier.map((t) => ({ t, p: punkteFuer(t, s.titel, text, formeln) })).sort((a, b) => b.p - a.p);
 }

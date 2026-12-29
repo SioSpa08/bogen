@@ -2,7 +2,8 @@ import { geordnet, ohneNummer } from './stapel';
 import { hand, icon, kaestchen, knopf, mach, melde, name as schrift, ueberschrift } from './dom';
 import { holeLernzettel } from './foto';
 import { fachVon, farben, gehe, lage, lege, speicherFehler } from './lage';
-import { bereite, vorschau } from './malen';
+import { ausVorrat, bereite, vorschau, vorschauSanft } from './malen';
+import { spaeter } from './schlange';
 import { neueId, neueSeite, sichereAlle } from './speicher';
 import { BREITE, type Heft, HOEHE, type Seite } from './typen';
 import { istBeschrieben, tagIn, titelVon } from './wiederholen';
@@ -31,7 +32,9 @@ function bildVon(s: Seite, bilder: Array<() => void>, anteil: number): HTMLCanva
   c.setAttribute('aria-hidden', 'true');
   let nah = false;
   const male = (): void => {
-    if (nah && c.clientWidth) void bereite(s).then(() => c.clientWidth && vorschau(c, s, c.clientWidth, c.clientWidth * anteil, farben()));
+    const b = c.clientWidth;
+    if (!b || ausVorrat(c, s, b, b * anteil, farben()) || !nah) return;
+    void bereite(s).then(() => spaeter(c, () => vorschauSanft(c, s, b, b * anteil, farben())));
   };
   new IntersectionObserver((e, o) => {
     if (!e.some((q) => q.isIntersecting)) return;
@@ -44,9 +47,9 @@ function bildVon(s: Seite, bilder: Array<() => void>, anteil: number): HTMLCanva
 }
 
 /** Mit `alle` steht jede Mitschrift nur einmal da, egal wie viele Seiten sie hat. */
-export function gitter(seiten: Seite[], bilder: Array<() => void>, alle?: Seite[]): HTMLElement {
+export function gitter(seiten: Seite[], bilder: Array<() => void>, alle?: Seite[], anteil = HOEHE / BREITE): HTMLElement {
   const g = mach('div', 'gitter');
-  for (const s of seiten) g.append(karte(s, bilder, alle ? geordnet(s, alle) : [s]));
+  for (const s of seiten) g.append(karte(s, bilder, alle ? geordnet(s, alle) : [s], anteil));
   return g;
 }
 export function leer(text: string): HTMLElement {
@@ -93,7 +96,7 @@ export function neueSeiteMenue(h: Heft): { box: HTMLElement; zu: (e: Event) => v
       if (art === 'import') blatt.append(icon('download-simple'));
       else {
         const c = mach('canvas');
-        const s = neueSeite(fach, art === 'aufgabe' ? art : 'mitschrift');
+        const s = { ...neueSeite(fach, art === 'aufgabe' ? art : 'mitschrift'), papier: h.papier };
         // Ein paar Zeilen, damit man sieht, wofür die Seite gedacht ist
         vorschau(c, s, 96, 96 * (HOEHE / BREITE), farben());
         blatt.append(c);
@@ -122,7 +125,7 @@ export function neueSeiteMenue(h: Heft): { box: HTMLElement; zu: (e: Event) => v
 }
 
 /** Lernzettel von Papier oder als PDF. Jedes Blatt wird eine Seite, die auf das Prüfen wartet. */
-async function importiere(h: Heft): Promise<void> {
+export async function importiere(h: Heft): Promise<void> {
   // Erst nach der Auswahl läuft der Kringel, vorher ist das Fenster des Systems offen
   let wahl: Awaited<ReturnType<typeof holeLernzettel>> = null;
   try {
@@ -143,14 +146,14 @@ async function importiere(h: Heft): Promise<void> {
   }
 }
 
-function karte(s: Seite, bilder: Array<() => void>, folge: Seite[]): HTMLElement {
+function karte(s: Seite, bilder: Array<() => void>, folge: Seite[], anteil: number): HTMLElement {
   const voll = folge.filter(istBeschrieben);
   const faellig = voll.some((q) => q.faellig <= tagIn(0));
   const a = mach('a', 'karte');
   a.href = `#/seite/${s.id}`;
   const bild = mach('div', 'karte-bild');
   bild.dataset.wachs = a.href.slice(a.href.indexOf('#'));
-  bild.append(bildVon(s, bilder, HOEHE / BREITE));
+  bild.append(bildVon(s, bilder, anteil));
   const zeile = mach('span', 'karte-name');
   zeile.append(hand(folge.length > 1 ? ohneNummer(titelVon(s)) : titelVon(s), 20, 200, true));
   if (istBeschrieben(s)) zeile.append(kaestchen(s.stufe, faellig && !s.geloescht));

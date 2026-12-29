@@ -1,9 +1,9 @@
 import { gibText, seitenText } from './ausgabe';
-import { Blatt } from './blatt';
+import { Blatt, frischeKopie, hatKopie } from './blatt';
 import { Bogen } from './bogen';
 import { icon, knopf, mach, melde } from './dom';
 import { kannLesen, lies } from './erkennen';
-import { holeFoto } from './foto';
+import { fotoAus, holeFoto } from './foto';
 import { Aufgabenblatt, blattZu, standId } from './klausur';
 import { gibTipp, kopfTeilVon, schliesseAb, Vergleich } from './kopf';
 import { fehlerVon } from './fehler';
@@ -11,14 +11,16 @@ import type { Labor } from './labor';
 import { type Ansicht, app, bereichVon, farben, gehe, fachVon, lage, lege, legeInsRegal, merkeHeft, nacht, speicherFehler, zeigeBereich } from './lage';
 import { Luecken, luecken } from './luecken';
 import { spuere } from './huelle';
+import { malePapier } from './malen';
 import { dateiName, gibAus, seitenAlsPdf } from './pdf';
 import { baueSelbst, baueStempel, baueWahl, eindeutig, vorschlaege } from './pruefen';
 import { arbeite, beschrifte, blaettereZurueck, gleite, gleiteAus, gleiteEin, haltKnopf, KURVE, ploppe, ruhig } from './regung';
 import { adresse, fehlerId, kapitelVon, kopfId, TEIL, type Teil } from './lernen';
 import { alleSeiten, entferne, holeSeite, neueId, sichere } from './speicher';
 import { geordnet, ohneNummer } from './stapel';
-import { stiftWahl } from './stifte';
-import { BREITE, gebietVon, type Seite, type Werkzeug } from './typen';
+import { dieStifte, radiererWahl, stiftWahl } from './stifte';
+import { tinteVon } from './tinte';
+import { BREITE, gebietVon, PAPIERE, papierVon, type Seite, type Werkzeug } from './typen';
 import { verschiebe } from './regal';
 import { danach, zeigeErgebnis } from './ueben';
 import { dran, hatFragen, istBeschrieben, nachUeben, tagIn, titelVon } from './wiederholen';
@@ -42,12 +44,19 @@ export function stiftKiste(welche: readonly Werkzeug[], dazu: HTMLElement[] = []
     b.title = name;
     b.append(icon(bild), icon(`${bild}-fill`));
     b.onclick = () => {
-      // Noch einmal auf denselben Stift: Dicke und Schreibhilfe einstellen
-      if (w !== lage.werkzeug || w === 'radierer' || w === 'lasso') nimm(w);
-      else if (performance.now() - zuletztZu > 400) el.append(stiftWahl(w, () => (zuletztZu = performance.now())));
+      // Noch einmal auf denselben Stift: Farbe, Dicke, Linie und Schreibhilfe einstellen
+      const zu = (): void => void (zuletztZu = performance.now());
+      if (w !== lage.werkzeug || w === 'lasso') nimm(w);
+      else if (performance.now() - zuletztZu > 400) el.append(w === 'radierer' ? radiererWahl(zu) : stiftWahl(w, farben(), faerbe, zu));
     };
     return [w, b] as const;
   });
+  /** Die Spitze zeigt, womit man gleich schreibt. */
+  const faerbe = (): void => {
+    const { farbe } = dieStifte();
+    for (const [w, b] of knoepfe) if (w !== 'radierer' && w !== 'lasso') (b.lastElementChild as HTMLElement).style.color = farbe[w] ? tinteVon({ mit: w === 'marker' ? 'stift' : w, farbe: farbe[w] }, farben()) : '';
+  };
+  faerbe();
   const nimm = (w: Werkzeug): void => {
     if (w !== lage.werkzeug) vorher = lage.werkzeug;
     lage.werkzeug = w;
@@ -288,9 +297,11 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   menue.hidden = true;
   const mehr = knopf('nur-icon still', '', 'dots-three', () => {
     menue.hidden = !menue.hidden;
+    if (einfuegen) einfuegen.hidden = !hatKopie();
   });
   mehr.setAttribute('aria-label', 'Mehr');
-  const eintrag = (text: string, bild: string, tu: () => void): void => {
+  let einfuegen: HTMLElement | null = null;
+  const eintrag = (text: string, bild: string, tu: () => void): HTMLElement => {
     const b = mach('button');
     b.append(icon(bild), mach('span', '', text));
     b.onclick = () => {
@@ -298,7 +309,37 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       tu();
     };
     menue.append(b);
+    return b;
   };
+  if (!s.geloescht) {
+    // Das Papier steht ganz oben und zeigt sich selbst. Neue Seiten in diesem Heft nehmen dasselbe
+    const reihe = mach('div', 'papiere');
+    reihe.setAttribute('role', 'radiogroup');
+    reihe.setAttribute('aria-label', 'Papier');
+    // So klein wären die Linien sonst kaum zu sehen
+    const f = { ...farben(), karo: farben().rand, punkt: farben().neben };
+    for (const [i, p] of PAPIERE.entries()) {
+      const b = mach('button');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-label', ['Kariert', 'Gepunktet', 'Liniert', 'Blanko'][i]);
+      b.setAttribute('aria-checked', String(p === papierVon(s)));
+      const c = mach('canvas');
+      c.width = c.height = 132;
+      const x = c.getContext('2d')!;
+      x.scale(132 / 130, 132 / 130);
+      malePapier(x, { ...f, rand: f.neben }, false, 130, 130, 0, p);
+      b.append(c);
+      b.onclick = () => {
+        for (const q of reihe.children) q.setAttribute('aria-checked', String(q === b));
+        s.papier = p;
+        blatt.male();
+        blatt.merke();
+        if (heft) legeInsRegal({ ...heft, papier: p, geaendert: Date.now() });
+      };
+      reihe.append(b);
+    }
+    menue.append(reihe);
+  }
   eintrag('Als PDF sichern', 'file-pdf', () => {
     blatt.waehle([]);
     void arbeite('PDF', () => seitenAlsPdf(folge), 'PDF ist fertig', 'Das PDF hat nicht geklappt').then((p) => p && gibAus(p, `${dateiName(ganzerName)}.pdf`));
@@ -320,6 +361,8 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       blatt.verfeinere();
       melde('Deine Schrift ist verfeinert.', { text: 'Rückgängig', tu: () => blatt.zurueck() });
     });
+    eintrag('Text tippen', 'pencil-line', () => blatt.tippeText());
+    einfuegen = eintrag('Einfügen', 'copy', () => void blatt.fuegeEin());
     eintrag('Foto einfügen', 'image', () => void holeFoto().then((f) => f && blatt.dazu(f), () => melde('Dieses Bild lässt sich nicht öffnen.')));
     if (!ausKopf && !s.klausur) {
       const pruefen = mach('button');
@@ -402,7 +445,7 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       const titel = m[1] ? `${m[1]} (${Number(m[2] ?? 1) + 1})` : '';
       if (ausKopf || s.geloescht) return void lege(s.fach, s.art, titel, { heft: s.heft });
       s.stapel ??= neueId();
-      void blatt.sichere().then(() => lege(s.fach, s.art, titel, { stapel: s.stapel, eigen: s.pruefen, heft: s.heft, klausur: s.klausur }));
+      void blatt.sichere().then(() => lege(s.fach, s.art, titel, { stapel: s.stapel, eigen: s.pruefen, heft: s.heft, papier: s.papier, klausur: s.klausur }));
     });
     weiter.setAttribute('aria-label', 'Weiter auf neuer Seite');
     unten.append(weiter);
@@ -614,20 +657,57 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
     if (!mehrBox.contains(e.target as Node)) menue.hidden = true;
   };
   const taste = (e: KeyboardEvent): void => {
-    if (e.target instanceof HTMLInputElement) return;
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+    if (e.target instanceof Element && e.target.closest('input, textarea, select')) return;
+    const mitBefehl = e.metaKey || e.ctrlKey;
+    if (mitBefehl && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       if (e.shiftKey) blatt.vor();
       else blatt.zurueck();
+    } else if (mitBefehl && !e.shiftKey && !e.altKey && !s.geloescht && 'acxv'.includes(e.key.toLowerCase()) && !bogen && !deckel && !document.querySelector('dialog[open]')) {
+      const k = e.key.toLowerCase();
+      // Kopiertes aus anderen Apps kommt mit dem Ereignis „paste“ an
+      if (k === 'v' && !frischeKopie()) return;
+      e.preventDefault();
+      if (k === 'a') blatt.waehleAlles();
+      else if (k === 'v') void blatt.fuegeEin();
+      else if (blatt.kopiere() && k === 'x') blatt.entferne();
+    } else if ((e.key === 'Backspace' || e.key === 'Delete') && !s.geloescht) blatt.entferne();
+    else if (e.key.length === 1 && e.key !== ' ' && !mitBefehl && !e.altKey && !s.geloescht && !bogen && !deckel && !blatt.beschaeftigt && !document.querySelector('dialog[open]')) {
+      // Wer eine Tastatur hat, tippt einfach los
+      e.preventDefault();
+      blatt.tippeText(undefined, undefined, e.key);
     } else if (e.key === 'Escape') {
       if (bogen || deckel) beende();
       else blatt.waehle([]);
     }
   };
+  /** Bild oder Text aus einer anderen App, eingefügt oder auf das Blatt gezogen. */
+  const nimmFremdes = (d: DataTransfer | null): boolean => {
+    if (!d || s.geloescht || bogen || deckel) return false;
+    const bild = [...d.files].find((q) => q.type.startsWith('image/'));
+    const text = d.getData('text/plain').trim();
+    if (bild) void fotoAus(bild).then((f) => blatt.dazu(f), () => melde('Dieses Bild lässt sich nicht öffnen.'));
+    else if (text) blatt.tippeText(undefined, undefined, text.slice(0, 4000));
+    else if (hatKopie()) void blatt.fuegeEin();
+    else return false;
+    return true;
+  };
+  const fuegeEin = (e: ClipboardEvent): void => {
+    if (e.target instanceof Element && e.target.closest('input, textarea')) return;
+    if (nimmFremdes(e.clipboardData)) e.preventDefault();
+  };
+  const zieheDrueber = (e: DragEvent): void => e.preventDefault();
+  const lassFallen = (e: DragEvent): void => {
+    e.preventDefault();
+    nimmFremdes(e.dataTransfer);
+  };
+  document.addEventListener('paste', fuegeEin);
+  document.addEventListener('dragover', zieheDrueber);
+  document.addEventListener('drop', lassFallen);
   const groesse = (): void => void passe();
   // Beim Wechsel in eine andere App hält der Versuch an und wird gesichert
   const verdeckt = (): void => {
-    if (document.hidden) blatt.waehle([]);
+    if (document.hidden) void blatt.schliesse();
   };
   document.addEventListener('visibilitychange', verdeckt);
   for (const w of BERUEHRT) document.addEventListener(w, beruehre, { capture: true, passive: true });
@@ -651,10 +731,13 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   app.replaceChildren(rahmen);
   await passe();
   stemple();
-  flaeche.scrollTop = stelleVon(s.id) * blatt.skala;
+  const hin = lage.hin?.id === s.id ? lage.hin.frage : undefined;
+  lage.hin = undefined;
+  flaeche.scrollTop = (hin ? hin.p[1] : stelleVon(s.id)) * blatt.skala - (hin ? flaeche.clientHeight * 0.35 : 0);
   return {
     danach: () => {
       if (weg) return;
+      if (hin) blatt.zeigeFrage(hin, true);
       if (s.pruefen && !s.geuebt && Date.now() - s.erstellt < 5000) stemple(true);
       if (gleichUeben && istBeschrieben(s) && !ausKopf && !s.pruefen) {
         // Neu laden soll die Seite zeigen und nicht ungefragt wieder zudecken
@@ -675,6 +758,7 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       { an: "[aria-label='Marker']", text: 'Was du gelb anstreichst, fragt dich das Heft später ab.' },
       { an: '.leiste-rechts > .bernstein', text: 'Damit übst du deine eigene Seite. Morgen erinnert dich das Heft daran.' },
       { an: '.papier', text: 'Tipp mit dem Finger auf eine geschriebene Formel, Messreihe oder Skizze. Daraus wird eine saubere Formel oder ein Diagramm.' },
+      { an: '.papier', text: 'Etwas nicht verstanden? Mal ein Kästchen links an die Randlinie. In der Lernecke findest du alle wieder.' },
     ]],
     raeumeAuf: () => {
       weg = true;
@@ -683,6 +767,9 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       kiste.aus();
       document.removeEventListener('pointerdown', zu);
       document.removeEventListener('keydown', taste);
+      document.removeEventListener('paste', fuegeEin);
+      document.removeEventListener('dragover', zieheDrueber);
+      document.removeEventListener('drop', lassFallen);
       document.removeEventListener('visibilitychange', verdeckt);
       for (const w of BERUEHRT) document.removeEventListener(w, beruehre, { capture: true });
       if (lage.offen === offen) lage.offen = undefined;

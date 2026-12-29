@@ -1,13 +1,15 @@
 import { UEBUNG } from './blaetter';
 import { icon, kaestchen, knopf, mach, ueberschrift } from './dom';
-import { fehlerzettel } from './fehler';
-import { felder, leer, unterseite } from './heft';
+import { fehlerVon, fehlerzettel } from './fehler';
+import { felder, leer, unterseite, verweis } from './heft';
 import { type Ansicht, app, type Bereich, bereich, bereichVon, farben, gehe, lage, nacht, zeigeBereich } from './lage';
 import { klausurZu } from './klausuren';
-import { adresse, fehlerTeil, KAPITEL, type Kapitel, kapitelVon, kopfTeil, nameZu, rechenKapitel, TEIL, themaVon } from './lernen';
+import { adresse, fehlerId, fehlerTeil, KAPITEL, type Kapitel, kapitelVon, kopfTeil, nameZu, rechenKapitel, TEIL, themaVon } from './lernen';
 import { bereite, vorschau } from './malen';
+import { offeneFragen } from './offeneFragen';
 import { klausurKapitel, klausurWort, naechstes, tageBis } from './planen';
 import { KURVE, ploppe, ruhig, schuettle } from './regung';
+import { spaeter } from './schlange';
 import { alleSeiten, sichereKlausur } from './speicher';
 import type { Seite } from './typen';
 import { dran, dranVon, tagIn, tagName, titelVon } from './wiederholen';
@@ -21,7 +23,12 @@ export async function lernecke(): Promise<Ansicht> {
   const { seite, haupt } = unterseite('Lernen', '#/', 'Start', [rest]);
   const karte = themenkarte(rest);
   haupt.classList.add('lernecke');
-  haupt.append(weiterKarte(da, bilder), karte.el);
+  haupt.append(weiterKarte(da, bilder));
+  const fragen = offeneFragen(da, bilder);
+  if (fragen) haupt.append(fragen);
+  const schwach = wackelt();
+  if (schwach) haupt.append(schwach);
+  haupt.append(karte.el);
   const breiter = (): void => {
     for (const b of bilder) b();
   };
@@ -34,6 +41,7 @@ export async function lernecke(): Promise<Ansicht> {
       { an: '.weiter-karte', text: 'Hier liegt immer das Nächste. Was dran ist, merkt sich Bogen.' },
       { an: '.themenkarte', text: 'Jede Reihe baut aufeinander auf. Fang an, wo du gerade bist.' },
       { an: '.klausur-knopf', text: 'Steht eine Klausur an? Wähl den Tag und die Kapitel, dann übst du genau das.' },
+      { an: '.offen-haken', text: 'Geklärt? Dann hak es ab. Ein Tipp auf die Zeile bringt dich zur Stelle im Heft.' },
     ]],
     raeumeAuf: () => {
       karte.aus();
@@ -142,6 +150,19 @@ function kleinerBogen(los: () => void): HTMLElement {
   return decke;
 }
 
+/* ---------- Was noch wackelt ---------- */
+
+/** Wo beim Prüfen und Üben am meisten offen blieb. Gezählt, nicht geschätzt. */
+function wackelt(): HTMLElement | null {
+  const teile = [...TEIL.values()].map((t) => ({ t, n: fehlerVon(t).length })).filter((q) => q.n);
+  if (!teile.length) return null;
+  const el = mach('section', 'wackelt');
+  const liste = mach('div', 'gruppe');
+  for (const { t, n } of teile.sort((a, b) => b.n - a.n).slice(0, 3)) liste.append(verweis(adresse(fehlerId(t)), t.titel, [fehlerId(t)], 640, `${n} offen`));
+  el.append(ueberschrift('h2', 'Wackelt noch', 26), liste);
+  return el;
+}
+
 /* ---------- Themenkarte ---------- */
 
 /** Alle Kapitel nach Themen. Für eine Klausur tippt man hier an, was drankommt. */
@@ -151,7 +172,7 @@ function themenkarte(rest: HTMLElement): { el: HTMLElement; aus: () => void } {
     for (const q of da) {
       if (!q.isIntersecting) continue;
       blick.unobserve(q.target);
-      void zeigeMini(q.target as HTMLElement);
+      zeigeMini(q.target as HTMLElement);
     }
   }, { rootMargin: '300px' });
   let gewaehlt: Set<string> | null = null;
@@ -245,13 +266,31 @@ function tagWahl(start: number): { el: HTMLElement; tage: () => number } {
   return { el, tage: () => n };
 }
 
+/** Womit man anfangen kann: die Reihe, in der es weitergeht. */
+export function themenreihe(): HTMLElement {
+  const el = mach('div', 'themenweg');
+  const blick = new IntersectionObserver((da) => {
+    for (const q of da) if (q.isIntersecting) {
+      blick.unobserve(q.target);
+      zeigeMini(q.target as HTMLElement);
+    }
+  });
+  const n = naechstes();
+  const hier = (n && 'id' in n ? kapitelVon(n.id) : undefined) ?? KAPITEL[0];
+  const ab = KAPITEL.filter((k) => bereichVon(k.fach) === bereichVon(hier.fach));
+  const i = Math.max(0, Math.min(ab.indexOf(hier), ab.length - 6));
+  el.append(...ab.slice(i, i + 6).map((k) => kapitelKarte(k, blick, k === hier)));
+  return el;
+}
+
 function kapitelKarte(k: Kapitel, blick: IntersectionObserver, hier: boolean): HTMLAnchorElement {
   const a = mach('a', 'thema-karte');
   a.href = `#/kapitel/${k.id}`;
   const bild = mach('div', `thema-klein${hier ? ' hier' : ''}`);
   bild.dataset.wachs = `#/kapitel/${k.id}`;
   bild.dataset.id = k.teile[0].versuche[0];
-  blick.observe(bild);
+  if (minis.has(`${bild.dataset.id}|${nacht.matches}`)) zeigeMini(bild);
+  else blick.observe(bild);
   const haken = mach('i', 'haken');
   haken.append(icon('check'));
   const rahmen = mach('div', 'bildrahmen');
@@ -259,14 +298,32 @@ function kapitelKarte(k: Kapitel, blick: IntersectionObserver, hier: boolean): H
   a.append(rahmen, haken, mach('span', 'thema-name', k.name), felder(k.teile.map((t) => t.id)));
   return a;
 }
-/** Kleine Zeichnung eines Versuchs, erst wenn sie zu sehen ist. */
-export async function zeigeMini(ort: HTMLElement): Promise<void> {
-  const { mini } = await import('./versuchsbild');
-  const c = await mini(ort.dataset.id!, nacht.matches, 260, 162).catch(() => null);
+/** Fertige kleine Zeichnungen, hell und dunkel getrennt. */
+const minis = new Map<string, HTMLCanvasElement>();
+async function holeMini(id: string): Promise<HTMLCanvasElement | undefined> {
+  const key = `${id}|${nacht.matches}`;
+  if (!minis.has(key)) {
+    const { mini } = await import('./versuchsbild');
+    const c = await mini(id, nacht.matches, 260, 162).catch(() => null);
+    if (c) minis.set(key, c);
+  }
+  return minis.get(key);
+}
+function kopiere(ort: HTMLElement, c: HTMLCanvasElement | undefined): void {
   if (!c) return;
   const kopie = mach('canvas');
-  kopie.width = c.width;
-  kopie.height = c.height;
+  [kopie.width, kopie.height] = [c.width, c.height];
   kopie.getContext('2d')?.drawImage(c, 0, 0);
   ort.replaceChildren(kopie);
+}
+/** Kleine Zeichnung eines Versuchs. Gibt es sie schon, steht sie sofort da. */
+export function zeigeMini(ort: HTMLElement): void {
+  const id = ort.dataset.id!;
+  const da = minis.get(`${id}|${nacht.matches}`);
+  if (da) kopiere(ort, da);
+  else spaeter(ort, () => holeMini(id).then((c) => kopiere(ort, c)));
+}
+/** In den Pausen auf der Startseite entsteht, was die Lernecke gleich zeigt. */
+export function bereiteLerneckeVor(solange: Element): void {
+  for (const k of KAPITEL) spaeter(solange, () => holeMini(k.teile[0].versuche[0]), false);
 }

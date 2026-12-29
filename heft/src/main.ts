@@ -3,7 +3,8 @@ import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import 'katex/dist/katex.min.css';
 import './stil.css';
-import { mach } from './dom';
+import { knopf, mach, ueberschrift } from './dom';
+import { android, huelle } from './huelle';
 import { einstellungen, ladeSachen } from './einstellungen';
 import { fuehre, ohneHinweis } from './einfuehrung';
 import { kapitel } from './kapitel';
@@ -39,6 +40,22 @@ document.addEventListener(
 
 uebersetzeDokument();
 starteNetz();
+// Im Browser darf man die ganze Ansicht vergrößern
+if (!huelle && !android) document.querySelector('meta[name=viewport]')?.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+// Escape klappt ein offenes Menü zu, und mit der Tastatur geht es an seinem Knopf weiter
+document.addEventListener(
+  'keydown',
+  (e) => {
+    const auf = e.key === 'Escape' && document.querySelector<HTMLElement>('.menue:not([hidden])');
+    if (!auf) return;
+    e.stopPropagation();
+    auf.hidden = true;
+    const k = auf.previousElementSibling as HTMLElement | null;
+    if (k?.hasAttribute('aria-expanded')) k.setAttribute('aria-expanded', 'false');
+    k?.focus();
+  },
+  true
+);
 
 let ansicht: Ansicht = {};
 let hier = '';
@@ -82,6 +99,10 @@ async function baue(): Promise<Ansicht> {
       return (await import('./klausur')).klausur(was);
     case 'kopf':
       return (await import('./kopf')).ausDemKopf(was);
+    case 'formeln':
+      return (await import('./nachschlagen')).formeln();
+    case 'versuche':
+      return (await import('./nachschlagen')).versuche();
     case 'schrift':
       return (await import('./schriftprobe')).schriftprobe();
     case 'einstellungen':
@@ -91,15 +112,38 @@ async function baue(): Promise<Ansicht> {
   }
 }
 
+/** Geht beim Aufschlagen etwas schief, steht hier, wie es weitergeht. Geschriebenes ist davon nie betroffen. */
+function panne(titel: string, text: string, knoepfe: HTMLElement[]): void {
+  const el = mach('main', 'panne');
+  el.setAttribute('role', 'alert');
+  const reihe = mach('div', 'panne-knoepfe');
+  reihe.append(...knoepfe);
+  el.append(ueberschrift('h1', titel, 32), mach('p', '', text), reihe);
+  app.replaceChildren(el);
+  document.title = 'Bogen';
+}
+
 /** Immer eine Ansicht nach der anderen, auch wenn man schnell hintereinander tippt. */
 function zeige(): Promise<void> {
-  gang = gang.then(async () => {
+  gang = gang.then(schlageAuf).catch((e: unknown) => {
+    console.error(e);
+    ansicht = {};
+    panne('Das hat nicht geklappt.', 'Diese Ansicht ließ sich nicht öffnen. Was du geschrieben hast, ist gesichert.', [
+      knopf('dunkel', 'Noch einmal', 'arrow-counter-clockwise', () => location.reload()),
+      ...(ort() === '#/' ? [] : [knopf('', 'Zur Startseite', null, () => gehe('#/'))]),
+    ]);
+  });
+  return gang;
+}
+async function schlageAuf(): Promise<void> {
     const [von, nach] = [hier, ort()];
     ohneHinweis();
     // Erst sichern, dann die nächste Ansicht lesen: Sonst fehlt der letzte Strich in der Vorschau
     await ansicht.raeumeAuf?.();
     ansicht = {};
     hier = nach;
+    if (tiefe(nach) < 3) lage.her = undefined;
+    else if (von === '#/formeln' || von === '#/versuche') lage.her = { ziel: von, name: von === '#/formeln' ? 'Formeln' : 'Versuche' };
     gerollt.set(von, window.scrollY);
     // Nur bis die neue Ansicht steht, die Bewegung selbst hält niemanden auf
     await new Promise<void>((ok, nein) => {
@@ -113,8 +157,6 @@ function zeige(): Promise<void> {
     ansicht.danach?.();
     merkeOffen(nach);
     if (ansicht.hinweise) fuehre(...ansicht.hinweise);
-  });
-  return gang;
 }
 
 /** Vom anderen Gerät kam etwas Neues. Wer gerade übt oder etwas eintippt, wird nicht gestört: Dann steht es beim nächsten Öffnen da. */
@@ -190,7 +232,11 @@ async function los(): Promise<void> {
     void starteVerbund(neues);
     Object.assign(window, { bogenMenue: menue, bogenZurueck: zurueck });
   } catch {
-    app.replaceChildren(mach('p', 'startfehler', 'Dein Heft lässt sich hier nicht öffnen. Im privaten Modus darf der Browser nichts speichern. Öffne Bogen in einem normalen Tab.'));
+    panne(
+      'Dein Heft geht gerade nicht auf.',
+      huelle || android ? 'Starte Bogen noch einmal. Deine Seiten sind weiter da.' : 'Im privaten Modus darf der Browser nichts speichern. Öffne Bogen in einem normalen Tab.',
+      [knopf('dunkel', 'Noch einmal', 'arrow-counter-clockwise', () => location.reload())]
+    );
   }
 }
 void los();

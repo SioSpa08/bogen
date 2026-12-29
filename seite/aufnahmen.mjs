@@ -104,6 +104,54 @@ async function heft(s) {
   await p.locator('.karte').first().click();
   await p.waitForTimeout(1800);
   await nimmAuf(p, `seite-${s}`);
+  if (!process.env.BOGEN_MEHR || s !== 'en') return;
+  // Zusätzliche Bilder für Werbung, sie gehören nicht zur Website
+  const mehr = (name) => p.screenshot({ path: join(process.env.BOGEN_MEHR, `${name}.png`) });
+  await p.locator('.werkzeug').first().click();
+  await p.waitForTimeout(500);
+  await mehr('pen-settings');
+  await p.keyboard.press('Escape');
+  for (const y of [346, 476]) {
+    await p.evaluate((oben) => {
+      const c = document.querySelector('.frisch');
+      const r = c.getBoundingClientRect();
+      const k = Number(getComputedStyle(document.querySelector('.papier')).getPropertyValue('--k'));
+      const ecken = [[0, 0], [20, 1], [19, 21], [1, 20], [0, 0]];
+      const punkte = ecken.slice(1).flatMap(([x2, y2], i) => Array.from({ length: 8 }, (_, j) => [ecken[i][0] + ((x2 - ecken[i][0]) * (j + 1)) / 8, ecken[i][1] + ((y2 - ecken[i][1]) * (j + 1)) / 8]));
+      const los = (n, [x, y]) => c.dispatchEvent(new PointerEvent(n, { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'pen', pressure: 0.5, button: n === 'pointermove' ? -1 : 0, buttons: 1, clientX: r.left + (234 + x) * k, clientY: r.top + (oben + y) * k }));
+      los('pointerdown', [0, 0]);
+      for (const q of punkte) los('pointermove', q);
+      los('pointerup', [0, 0]);
+    }, y);
+    await p.waitForTimeout(900);
+  }
+  await geh(p, '/lernen', 1600);
+  await mehr('open-questions');
+}
+
+/** Eine Funktion von Hand, angetippt, und darunter ihr Graph mit Regler. */
+async function graph(s) {
+  const p = await oeffne(s, 1100);
+  await p.evaluate(async () => {
+    const [sp, fs, { RAND, KARO }] = await Promise.all([import('/src/speicher.ts'), import('/src/formelschrift.ts'), import('/src/typen.ts')]);
+    const dinge = fs.setzeFormel('f(x) = x^3 - 3x').zuege.map((q) => ({ t: 's', mit: 'stift', p: Array.from({ length: q.length / 2 }, (_, i) => [RAND + 2 * KARO + q[2 * i] * 40, 9 * KARO + q[2 * i + 1] * 40, 0.5]).flat() }));
+    const seite = { ...sp.neueSeite('Mathe', 'mitschrift'), dinge, heft: 'heft-mathe' };
+    await sp.sichere(seite);
+    location.hash = `#/seite/${seite.id}`;
+  });
+  await p.waitForTimeout(1200);
+  await p.evaluate(() => {
+    const c = document.querySelector('.frisch');
+    const r = c.getBoundingClientRect();
+    const k = r.width / 1092;
+    for (const n of ['pointerdown', 'pointerup']) c.dispatchEvent(new PointerEvent(n, { bubbles: true, pointerId: 9, pointerType: 'touch', clientX: r.left + 330 * k, clientY: r.top + 228 * k }));
+  });
+  await p.locator('.tipp-karte .knopf.dunkel').click();
+  await p.waitForTimeout(2600);
+  const [papier, karte] = [await p.locator('.papier').boundingBox(), await p.locator('.fenster-karte').boundingBox()];
+  const k = papier.width / 1092;
+  const breite = 780 * k;
+  await nimmAuf(p, `graph-${s}`, 1440, { x: papier.x + 273 * k, y: papier.y + 169 * k, width: breite, height: Math.min((breite * 860) / 960, karte.y + karte.height + 20 - papier.y - 169 * k) });
 }
 
 async function einzeln(s, name, weg) {
@@ -138,9 +186,9 @@ ${satz(worte.slice(0, erste), 180)}${satz(worte.slice(erste), 292)}
 async function inhalt() {
   const p = await oeffne('en');
   const daten = await p.evaluate(async () => {
-    const [{ KAPITEL, TEIL }, { VERSUCHE }, { KLAUSUREN }, { t }] = await Promise.all([import('/src/lernen.ts'), import('/src/abitur.ts'), import('/src/klausuren.ts'), import('/src/sprache.ts')]);
+    const [{ KAPITEL, TEIL }, { VERSUCHE }, { KLAUSUREN }, { t }, { formelListe }] = await Promise.all([import('/src/lernen.ts'), import('/src/abitur.ts'), import('/src/klausuren.ts'), import('/src/sprache.ts'), import('/src/formelliste.ts')]);
     return {
-      zahlen: { kapitel: KAPITEL.length, zettel: TEIL.size, versuche: Object.values(VERSUCHE).flat().length, klausuren: KLAUSUREN.size ?? KLAUSUREN.length },
+      zahlen: { kapitel: KAPITEL.length, zettel: TEIL.size, versuche: Object.values(VERSUCHE).flat().length, klausuren: KLAUSUREN.size ?? KLAUSUREN.length, formeln: formelListe().length },
       kapitel: KAPITEL.map((k) => [k.fach, k.name]),
       englisch: Object.fromEntries(KAPITEL.map((k) => [k.name, t(k.name)])),
     };
@@ -149,6 +197,6 @@ async function inhalt() {
   return daten.zahlen;
 }
 
-await Promise.all(['de', 'en'].flatMap((s) => [einzeln(s, 'zettel', '/lernen/bewegung.l.wurf'), einzeln(s, 'versuch', '/thema/ef-incline'), heft(s), klausur(s), teilen(s)]));
+await Promise.all(['de', 'en'].flatMap((s) => [einzeln(s, 'zettel', '/lernen/bewegung.l.wurf'), einzeln(s, 'versuch', '/thema/ef-incline'), heft(s), graph(s), klausur(s), teilen(s)]));
 console.log(await inhalt());
 await browser.close();

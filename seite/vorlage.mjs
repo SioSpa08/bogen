@@ -1,10 +1,15 @@
 import { readFileSync } from 'node:fs';
+import { ZEILEN } from './geschrieben.mjs';
 
 /** Unter dieser Adresse steht die Seite. Vorschaubilder brauchen sie vollständig. */
-const ADRESSE = 'https://siospa08.github.io/bogen/';
+export const ADRESSE = 'https://siospa08.github.io/bogen/';
 const { schrift, marke } = JSON.parse(readFileSync(new URL('./handschrift.json', import.meta.url), 'utf8'));
-const heil = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+/** Diese Zeilen der Mitschrift sind am Anfang schon unklar. */
+const OFFEN = [1, 2];
+export const heil = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+/** Der Name in Handschrift, für jede Seite gleich. */
+export const schriftzug = () => hand(marke, 1);
 /** Handschrift als Linien. Jeder Zug hat die Länge 1, so kann er sich selbst schreiben. */
 function hand(q, em, klasse = '', ab = 0, dicke = 9) {
   const [x1, y1, x2, y2] = q.kasten;
@@ -12,43 +17,66 @@ function hand(q, em, klasse = '', ab = 0, dicke = 9) {
   return `<svg class="hand ${klasse}" viewBox="${x} ${y} ${w} ${h}" style="--w:${(w / 100) * em}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="${dicke}" stroke-linecap="round" stroke-linejoin="round">${q.d.map((d, i) => `<path pathLength="1" style="--i:${i + ab}" d="${d}"/>`).join('')}</g></svg>`;
 }
 
+/**
+ * Nur Eigenes darf laden: kein fremdes Skript, kein Bild von außen, keine Anfrage ins Netz, kein Formular.
+ * Die Maße der Handschrift stehen als Stil am Element, mehr Ausnahmen gibt es nicht.
+ */
+const REGELN = "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'";
+
+/** Kopf jeder Seite. `weg` ist die Adresse unterhalb von ADRESSE. */
+export const kopfzeilen = (t, { titel, beschreibung, weg, andere, mehr = '' }) => `<!doctype html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${REGELN}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${heil(titel)}</title>
+<meta name="description" content="${heil(beschreibung)}">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="${ADRESSE}${weg}">
+${andere ? `<link rel="alternate" hreflang="${t.lang === 'de' ? 'en' : 'de'}" href="${andere}">\n` : ''}<link rel="icon" href="${t.wurzel}bilder/symbol.png">
+<link rel="apple-touch-icon" href="${t.wurzel}bilder/symbol.png">
+<link rel="stylesheet" href="${t.wurzel}stil.css">
+${mehr}</head>`;
+
+export const symbolVon = (t) => `<img class="symbol" src="${t.wurzel}bilder/symbol.png" alt="" width="36" height="36">`;
+/** `heim`: wo die Startseite in dieser Sprache liegt. */
+export const fusszeile = (t, heim, andere) => `<footer>
+  <a class="marke" href="${heim}" aria-label="Bogen">${symbolVon(t)}${hand(marke, 1)}</a>
+  <nav aria-label="${heil(t.unten)}">
+    <a href="${heim}datenschutz/">${t.fuss[2]}</a><a href="${heim}cookies/">${t.fuss[3]}</a><a href="${heim}impressum/">${t.fuss[4]}</a><a href="https://github.com/SioSpa08/bogen/blob/main/LICENSE.md">${t.fuss[0]}</a><a href="https://github.com/SioSpa08/bogen/issues">${t.fuss[1]}</a>${andere ? `<a href="${andere}" hreflang="${t.lang === 'de' ? 'en' : 'de'}" lang="${t.lang === 'de' ? 'en' : 'de'}">${t.andereSprache}</a>` : ''}
+  </nav>
+</footer>`;
+
 export function seite(t, zahlen, kapitel, uebersetzt) {
   const z = (s) => heil(s.replace(/\{(\w+)\}/g, (_, k) => zahlen[k]));
   const s = schrift[t.lang];
   const bild = (name, alt, w, h, mehr = '') => `<img src="${t.wurzel}bilder/${name}-${t.lang}.webp" alt="${heil(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" ${mehr}>`;
-  const symbol = `<img class="symbol" src="${t.wurzel}bilder/symbol.png" alt="" width="36" height="36">`;
-  const gruppe = (mathe) => kapitel.filter(([f]) => (f === 'Mathe') === mathe).map(([, n]) => `<li>${heil(uebersetzt(n, t.lang))}</li>`).join('');
+  const symbol = symbolVon(t);
+  const gruppe = (mathe) => kapitel.filter(([f]) => (f === 'Mathe') === mathe).map(([, n]) => `<li><span>${heil(uebersetzt(n, t.lang))}</span>${hand(s.formeln[n], 1)}</li>`).join('');
   const frage = s.frage.map((q, i) => hand(q, 1, '', i * s.frage[0].d.length)).join('');
-  return `<!doctype html>
-<html lang="${t.lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${heil(t.titel)}</title>
-<meta name="description" content="${heil(t.beschreibung)}">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="${heil(t.titel)}">
+  const zeilen = ZEILEN[t.lang];
+  const mehr = `<meta property="og:title" content="${heil(t.titel)}">
 <meta property="og:description" content="${heil(t.beschreibung)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${ADRESSE}${t.lang === 'de' ? '' : 'en/'}">
 <meta property="og:image" content="${ADRESSE}bilder/teilen-${t.lang}.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="${t.lang === 'de' ? 'en' : 'de'}" href="${t.andere}">
-<link rel="icon" href="${t.wurzel}bilder/symbol.png">
-<link rel="apple-touch-icon" href="${t.wurzel}bilder/symbol.png">
 <link rel="preload" href="${t.wurzel}schrift/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${t.wurzel}stil.css">
 <script src="${t.wurzel}skript.js" defer></script>
-</head>
+`;
+  return `${kopfzeilen(t, { titel: t.titel, beschreibung: t.beschreibung, weg: t.lang === 'de' ? '' : 'en/', andere: t.andere, mehr })}
 <body>
+<a class="sprung" href="#inhalt">${heil(t.sprung)}</a>
 <header class="kopf">
   <a class="marke" href="./" aria-label="Bogen">${symbol}${hand(marke, 1)}</a>
-  <nav aria-label="Bogen">
+  <nav aria-label="${heil(t.menue)}">
     <a href="#schreiben">${t.nav[0]}</a><a href="#lernen">${t.nav[1]}</a><a href="#laden">${t.nav[2]}</a>
     <a class="sprache" href="${t.andere}" hreflang="${t.lang === 'de' ? 'en' : 'de'}" lang="${t.lang === 'de' ? 'en' : 'de'}">${t.andereSprache}</a>
   </nav>
 </header>
-<main>
+<main id="inhalt" tabindex="-1">
 <div class="papier">
 <section class="anfang">
   <div class="angebot">
@@ -58,9 +86,9 @@ export function seite(t, zahlen, kapitel, uebersetzt) {
   </div>
   <div class="karo">
     <div class="frage" role="img" aria-label="${heil(t.lang === 'de' ? 'Warum fällt ohne Luft alles gleich schnell?' : 'Without air, why does it all fall equally fast?')}">${frage}</div>
-    <div class="antwort" role="img" aria-label="${heil(t.antwort)}">${hand(s.a1, 1)}${hand(s.a2, 1)}${hand(s.a3, 1, 'formel')}</div>
+    <div class="antwort" id="antwort" role="img" aria-label="${heil(t.antwort)}">${hand(s.a1, 1)}${hand(s.a2, 1)}${hand(s.a3, 1, 'formel')}</div>
   </div>
-  <div class="bogen"><button type="button" class="griff" aria-expanded="false"><i></i>${heil(t.zieh)}</button></div>
+  <div class="bogen"><button type="button" class="griff" aria-expanded="false" aria-controls="antwort"><i></i>${heil(t.zieh)}</button></div>
 </section>
 
 <section class="zudecken" id="lernen">
@@ -79,11 +107,28 @@ export function seite(t, zahlen, kapitel, uebersetzt) {
   <figure class="ipad">${bild('seite', t.schreiben.bild, 1180, 820)}</figure>
 </section>
 
+<section class="graph">
+  <figure>${bild('graph', t.graph.bild, 960, 860)}</figure>
+  <div class="worte"><h2>${heil(t.graph.h)}</h2>${t.graph.p.map((p) => `<p>${heil(p)}</p>`).join('')}</div>
+</section>
+
+<section class="fragen" id="fragen">
+  <div class="worte"><h2>${heil(t.fragen.h)}</h2><p>${heil(t.fragen.p)}</p></div>
+  <div class="mitschrift">
+    <ol>${zeilen.map((q, i) => `<li><button type="button" class="kasten" aria-pressed="${OFFEN.includes(i)}" aria-label="${heil(t.fragen.marke.replace('{}', q))}"><i></i></button><span role="img" aria-label="${heil(q)}">${hand(s.zeilen[i], 1)}</span></li>`).join('')}</ol>
+    <p class="neben">${heil(t.fragen.probier)}</p>
+  </div>
+  <div class="sammlung" data-leer="${heil(t.fragen.leer)}" data-haken="${heil(t.fragen.haken)}">
+    <h3 id="sammlung">${heil(t.fragen.liste)}</h3>
+    <ul aria-labelledby="sammlung" aria-live="polite">${OFFEN.map((i) => `<li data-nr="${i}"><button type="button" class="kasten" aria-label="${heil(t.fragen.haken.replace('{}', zeilen[i]))}"><i></i></button><span role="img" aria-label="${heil(zeilen[i])}">${hand(s.zeilen[i], 1)}</span></li>`).join('')}</ul>
+  </div>
+</section>
+
 <section class="versuch">
   <div class="worte"><h2>${heil(t.versuch.h)}</h2><p>${heil(t.versuch.p)}</p></div>
   <div class="buehne" data-app="${t.wurzel}app/?vorschau&amp;sprache=${t.lang}#/thema/ef-incline" data-titel="${heil(t.versuch.bild)}">
     ${bild('versuch', t.versuch.bild, 1180, 820)}
-    <button type="button" class="knopf bernstein">${heil(t.versuch.los)}</button>
+    <a class="knopf bernstein" href="${t.wurzel}app/?sprache=${t.lang}#/thema/ef-incline">${heil(t.versuch.los)}</a>
   </div>
   <p class="klein">${heil(t.versuch.klein)}</p>
 </section>
@@ -99,6 +144,11 @@ export function seite(t, zahlen, kapitel, uebersetzt) {
 <section class="klausur">
   <div class="worte"><h2>${heil(t.klausur.h)}</h2><p>${heil(t.klausur.p)}</p></div>
   <div class="blaetter">${bild('aufgabe', t.klausur.bild, 1080, 1890)}${bild('erwartung', t.klausur.bild2, 1080, 1890)}</div>
+</section>
+
+<section class="alles">
+  <h2>${heil(t.alles.h)}</h2>
+  <dl>${t.alles.liste.map(([n, p]) => `<div><dt>${heil(n)}</dt><dd>${z(p)}</dd></div>`).join('')}</dl>
 </section>
 
 <section class="abgleich">
@@ -124,10 +174,7 @@ export function seite(t, zahlen, kapitel, uebersetzt) {
   <div><h2>${heil(t.offen.h)}</h2><p>${heil(t.offen.p)}</p><a class="knopf" href="https://github.com/SioSpa08/bogen">${heil(t.offen.los)}</a></div>
 </section>
 </main>
-<footer>
-  <span class="marke">${symbol}${hand(marke, 1)}</span>
-  <a href="https://github.com/SioSpa08/bogen/blob/main/LICENSE.md">${t.fuss[0]}</a><a href="https://github.com/SioSpa08/bogen/issues">${t.fuss[1]}</a><a href="${t.andere}" lang="${t.lang === 'de' ? 'en' : 'de'}">${t.andereSprache}</a>
-</footer>
+${fusszeile(t, './', t.andere)}
 </body>
 </html>
 `;

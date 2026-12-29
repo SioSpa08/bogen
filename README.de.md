@@ -8,12 +8,16 @@ Website, Browserfassung und Downloads kommen mit der ersten Veröffentlichung. B
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="seite/bilder/seite-de.webp" alt="Mitschrift über stehende Wellen"><br><b>Schreiben</b><br>Deine Schrift, nur leserlicher. Tipp auf eine Formel, und sie steht sauber da, tipp auf Messwerte, und es wird ein Diagramm daraus.</td>
+<td width="50%" valign="top"><img src="seite/bilder/seite-de.webp" alt="Mitschrift über stehende Wellen"><br><b>Schreiben</b><br>Deine Schrift, nur leserlicher. Farbe, Dicke und Papier stellst du dir selbst ein, und mit einer Tastatur tippst du einfach los.</td>
 <td width="50%" valign="top"><img src="seite/bilder/zettel-de.webp" alt="Lernzettel mit zugedeckter Antwort"><br><b>Zudecken</b><br>Eine Frage, eine Antwort, ehrlich ankreuzen. Was nicht saß, kommt in den nächsten Tagen wieder.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="seite/bilder/versuch-de.webp" alt="Schiefe Ebene mit Reglern"><br><b>Ausprobieren</b><br>95 gezeichnete Versuche, die wirklich rechnen. Leg einen auf deine Seite, und er bleibt dort.</td>
 <td width="50%" valign="top"><img src="seite/bilder/lernecke-de.webp" alt="Kapitel in der Lernecke"><br><b>Lernen</b><br>32 Kapitel Physik und Mathe, die aufeinander aufbauen: Lernzettel, Arbeitsblätter und Klausuraufgaben mit jedes Mal neuen Zahlen.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="seite/bilder/graph-de.webp" alt="Eine geschriebene Funktion und ihr Graph"><br><b>Rechnen lassen</b><br>Tipp auf eine Funktion, die du geschrieben hast, und ihr Graph steht darunter. Jede Zahl ist ein Regler.</td>
+<td width="50%" valign="top"><img src="seite/bilder/aufgabe-de.webp" alt="Klausuraufgabe mit Messwerten"><br><b>Klausur</b><br>Aufgaben mit Messreihe, Teilaufgaben und Punkten. Danach liegt der Erwartungsbogen daneben.</td>
 </tr>
 </table>
 
@@ -43,7 +47,7 @@ npm run heft
 
 Damit läuft das Heft unter `localhost:5176`. `npm run ipad` öffnet die App für iPad und Mac in Xcode (braucht [XcodeGen](https://github.com/yonaskolb/XcodeGen)), `npm run android` baut die `.apk` mit dem Android-SDK, `npm run seite` die Website.
 
-Geschrieben in TypeScript ohne Framework. Die Versuche rechnen mit derselben Physik wie das [Physik Lab](https://github.com/SioSpa08/physik-lab).
+Geschrieben in TypeScript ohne Framework. Die Handschrift liest ein kleines eigenes Netz auf dem Gerät, trainiert mit den gezeichneten Formen in `heft/training`. Die Versuche rechnen mit derselben Physik wie das [Physik Lab](https://github.com/SioSpa08/physik-lab).
 
 ## Lizenz
 

@@ -1,8 +1,11 @@
+import { wahrscheinlich } from './zeichenrat';
 import { type Glyphe, SCHRIFT } from './schrift';
+import { KLASSE } from './zeichennetz';
 
 /**
- * Liest handgeschriebene Formeln, ganz auf dem Gerät. Verglichen wird jeder Buchstabe mit der eigenen Schrift aus
- * „Meine Schrift“ und mit der Vorlage. Danach wird aus der Lage der Zeichen eine Formel: Brüche, Wurzeln, hoch, tief.
+ * Liest handgeschriebene Formeln, ganz auf dem Gerät. Ein kleines Netz sagt für jedes Stück, welches Zeichen es sein
+ * könnte, dazu kommt der Vergleich mit der eigenen Schrift. Welche Striche zusammengehören, was hoch oder tief steht und
+ * welches Zeichen gemeint ist, entscheidet sich gemeinsam: Gesucht ist die Zeile, die als Ganzes am besten passt.
  */
 export type Zug = readonly number[];
 interface Kiste {
@@ -15,37 +18,62 @@ interface Muster {
   /** x, y und die Richtung des Strichs, je Punkt vier Zahlen. */
   p: Float64Array;
   form: number;
-  striche: number;
   /** Maße im Raster der Vorlage: Grundlinie bei 9, Großbuchstaben 21 hoch. */
   hoch: number;
   unten: number;
-  /** Mitte des Zeichens über der Grundlinie. */
-  mitte: number;
-  aufschlag: number;
-  /** So viele Striche berühren keinen anderen, zum Beispiel der Punkt auf dem i. */
-  lose: number;
-}
-/** Ein gelesenes Stück mit seinem Platz auf dem Papier. */
-interface Stueck extends Kiste {
-  tex: string;
-  zeichen: string;
-  /** Hier läge die Grundlinie, wenn es auf der Hauptzeile stünde. */
-  grund: number;
-  mass: number;
-  flach: boolean;
-  kosten: number;
-  /** Mitte über der Grundlinie im Raster, damit man sieht, ob es hoch- oder tiefgestellt ist. */
-  mitte?: number;
-  zuege?: readonly Zug[];
-  /** Bruch oder Wurzel: Der Inhalt wird erst am Ende gesetzt. */
-  bau?: () => string;
-  vektor?: boolean;
-  /** Ein Klammerpaar mit Inhalt. Es steht immer auf der Zeile, nie tiefgestellt. */
-  klammer?: boolean;
-  /** Was es sonst noch sein könnte. */
-  sonst?: Array<{ c: string; d: number; m: Muster }>;
+  eigen: boolean;
+  /** Beim Verbessern gemerkt: Sieht wieder etwas genau so aus, ist es dasselbe Zeichen. */
+  gelernt: boolean;
 }
 type Ebene = 'zeile' | 'hoch' | 'tief';
+/** Ein Zeichen, das ein Stück sein könnte. */
+interface Wahl {
+  c: string;
+  d: number;
+}
+/** Ein Strich oder ein fertiger Bruch oder eine Wurzel. */
+interface Teil {
+  k: Kiste;
+  q: Zug | null;
+  bau?: () => string;
+  /** Hier läge die Grundlinie. */
+  grund?: number;
+  kosten?: number;
+  zahl?: number;
+}
+/** Ein gelesenes Zeichen auf seinem Platz. */
+interface Marke {
+  vor: Marke | null;
+  c: string;
+  d: number;
+  ebene: Ebene;
+  k: Kiste;
+  teile: readonly Teil[];
+  mass: number;
+  grund: number;
+}
+/** Ein Weg durch die Zeile: was bisher gelesen ist und was es gekostet hat. */
+interface Weg {
+  kosten: number;
+  marke: Marke | null;
+  /** Das letzte Zeichen auf der Hauptzeile, an ihm hängen Hochzahlen und Indizes. */
+  basis: Marke | null;
+  skript: boolean;
+  grund: number;
+  mass: number;
+  grund2: number;
+  mass2: number;
+  offen: number;
+  wort: string;
+}
+interface Zeile {
+  marken: Marke[];
+  /** Andere Lesarten, die fast so gut passen. */
+  andere: Marke[][];
+  pfeile: Kiste[];
+  kosten: number;
+  zahl: number;
+}
 export interface Gelesen {
   tex: string;
   /** Mittlere Abweichung je Zeichen, klein ist gut. */
@@ -53,7 +81,9 @@ export interface Gelesen {
   zeichen: number;
   /** Dasselbe mit einem Platzhalter je Zeichen, damit sich jedes einzeln prüfen lässt. */
   roh: string;
-  stuecke: Array<{ zeichen: string; zuege: readonly Zug[]; mass: number; kosten: number }>;
+  stuecke: Array<{ zeichen: string; zuege: readonly Zug[]; mass: number; grund: number; kosten: number; sonst: string[] }>;
+  /** Was es sonst heißen könnte, das Wahrscheinlichste zuerst. */
+  andere: string[];
 }
 
 const N = 32;
@@ -64,7 +94,9 @@ const TEX: Record<string, string> = {
   Δ: '\\Delta', Φ: '\\Phi', Ψ: '\\Psi', Ω: '\\Omega', Σ: '\\sum', '∞': '\\infty', ħ: '\\hbar', '∂': '\\partial', '−': '-', '·': '\\cdot', '≈': '\\approx', '→': '\\to', '°': '^{\\circ}', '∫': '\\int', '<': '<', '>': '>',
 };
 /** Was in Formeln selten ist, muss deutlicher zu sehen sein. */
-const SELTEN: Record<string, number> = { ρ: 0.02, θ: 0.025, β: 0.015, Δ: 0.005, U: 0.01, G: 0.004, o: 0.05, O: 0.05, ħ: 0.03, '∂': 0.04, X: 0.03, Y: 0.02, Z: 0.02, K: 0.015, S: 0.015, ν: 0.02, ψ: 0.02, Ψ: 0.03, '∞': 0.03, η: 0.02, '≈': 0.02, '°': 0.03, '<': 0.02, '>': 0.02, '/': 0.02, ':': 0.02, J: 0.02, j: 0.02, l: 0.02, I: 0.012, '(': 0.012, ')': 0.012, C: 0.01, V: 0.01, W: 0.015, P: 0.01, σ: 0.015, δ: 0.02, ε: 0.015, w: 0.015, k: 0.005, y: 0.01, z: 0.015, u: 0.01, D: 0.01, q: 0.01, '∫': 0.03, i: 0.01, ',': 0 };
+const SELTEN: Record<string, number> = { ρ: 0.05, θ: 0.01, β: 0.025, U: 0.004, o: 0.05, O: 0.05, '°': 0.03, ħ: 0.03, '∂': 0.03, X: 0.03, Y: 0.015, Z: 0.02, K: 0.015, S: 0.01, ν: 0.045, V: 0.006, W: 0.006, ψ: 0.01, Ψ: 0.02, '∞': 0.01, η: 0.015, '≈': 0.01, '<': 0.02, '>': 0.02, '/': 0.02, J: 0.02, j: 0.02, l: 0.022, I: 0.016, C: 0.008, P: 0.006, σ: 0.01, δ: 0.025, λ: 0.008, ε: 0.02, α: 0.01, γ: 0.012, τ: 0.02, φ: 0.006, μ: 0.006, k: 0.004, y: 0.002, z: 0.008, u: 0.008, D: 0.008, q: 0.008, '∫': 0.03, i: 0.012, Σ: 0.02, Q: 0.006, B: 0.004, d: 0.004, r: 0.006, t: 0.004, A: 0.006, w: 0.012, Ω: 0.008 };
+/** Manche schreiben das mit Schlaufe nach unten, andere bleiben auf der Zeile: andere Höhe, andere Unterkante. */
+const AUCH: Record<string, ReadonlyArray<[hoch: number, unten: number]>> = { f: [[21, 9], [26, 15]], z: [[14, 9], [20, 15]], Z: [[21, 9]], β: [[21, 9], [28, 16]], φ: [[21, 13], [28, 16]], y: [[21, 16], [18, 13]], g: [[21, 16], [18, 13]], j: [[26, 16]], t: [[21, 9], [17, 9]], ħ: [[21, 9]], '7': [[21, 9]], '9': [[21, 9], [25, 14]] };
 
 const kiste = (zuege: readonly Zug[]): Kiste => {
   const k = { l: Infinity, r: -Infinity, o: Infinity, u: -Infinity };
@@ -194,59 +226,67 @@ function lose(zuege: readonly Zug[], grenze: number, weit: (a: Zug, b: Zug) => n
 export class Formelleser {
   private readonly muster = new Map<string, Muster[]>();
   private stuecke: Gelesen['stuecke'] = [];
+  private gemerkt = new Map<string, Wahl[]>();
+  private nummer = new Map<Zug, number>();
+  private readonly gerechnet = new WeakMap<readonly Zug[], Float32Array>();
   /** Zeichen, die auch die Texterkennung des iPads gesehen hat. Sie zählen mehr, alles andere weniger. Kleine Hochzahlen übersieht es, deshalb bleiben 2 und 3 fast frei. */
   private gesehen: ReadonlySet<string> | null = null;
 
-  constructor(eigene: Readonly<Record<string, readonly Glyphe[]>> = {}) {
+  constructor(eigene: Readonly<Record<string, readonly Glyphe[]>> = {}, gelernt: Readonly<Record<string, readonly Glyphe[]>> = {}) {
     for (const c of LESBAR) {
       const liste: Muster[] = [];
-      const dazu = (g: Glyphe, aufschlag: number): void => {
+      const dazu = (g: Glyphe, eigen: boolean, neu = false): void => {
         const k = kiste(g.zuege);
-        liste.push({ ...merkmal(g.zuege), striche: g.zuege.length, hoch: Math.max(1, hoch(k)), unten: k.u, mitte: my(k) - 9, aufschlag, lose: lose(g.zuege, 1.6) });
+        liste.push({ ...merkmal(g.zuege), hoch: Math.max(1, hoch(k)), unten: k.u, eigen, gelernt: neu });
       };
-      for (const g of eigene[c] ?? []) dazu(g, 0);
+      for (const g of eigene[c] ?? []) dazu(g, true);
+      for (const g of gelernt[c] ?? []) dazu(g, liste.length > 0, true);
       const vorlage = SCHRIFT.get(c);
-      if (vorlage) dazu(vorlage, eigene[c]?.length ? 0.012 : 0);
+      if (vorlage) dazu(vorlage, false);
       if (liste.length) this.muster.set(c, liste);
     }
   }
 
-  /** Die ähnlichsten Zeichen. `mass` sagt, wie groß ein Rasterpunkt auf dieser Zeile ist, 0 heißt unbekannt. */
+  /** Die ähnlichsten Zeichen, das beste zuerst. Mit `nur` kommen allein diese in Frage. */
   /** @internal */
-  vergleiche(zuege: readonly Zug[], mass: number, nur: string | undefined, frei: number, hoechstens = 0.3): Array<{ c: string; d: number; m: Muster }> {
-    const { p, form } = merkmal(zuege);
-    const h = hoch(kiste(zuege));
-    // Zum i und j gehört ein Punkt, sonst sind es zwei Zeichen übereinander
-    const punkt = zuege.some((q) => Math.max(breit(kiste([q])), hoch(kiste([q]))) < 0.3 * h);
-    const aus: Array<{ c: string; d: number; m: Muster }> = [];
-    let beste = hoechstens;
+  vergleiche(zuege: readonly Zug[], nur?: string, hoechstens = 0.3): Wahl[] {
+    let w = this.gerechnet.get(zuege);
+    if (!w) this.gerechnet.set(zuege, (w = wahrscheinlich(zuege)));
+    const aus: Wahl[] = [];
+    let m: ReturnType<typeof merkmal> | null = null;
+    const gemeint = { c: '', nah: 0.07 };
     for (const [c, liste] of this.muster) {
       if (nur && !nur.includes(c)) continue;
-      let gut: { c: string; d: number; m: Muster } | null = null;
-      for (const m of liste) {
-        const df = Math.abs(form - m.form);
-        // Pfeile sind breit, sonst liest man sie in jedes Gekritzel hinein
-        if (df > 1.1 || (c === '→' && (form < 0.6 || frei || zuege.length > 3)) || (c === '≈' && form < 0.2)) continue;
-        let extra = m.aufschlag + 0.05 * df + 0.018 * Math.abs(m.striche - zuege.length) + 0.11 * Math.max(0, frei - ('ij'.includes(c) && !punkt ? 0 : m.lose)) + (SELTEN[c] ?? 0) + (this.gesehen ? (this.gesehen.has(c) ? -0.03 : '23'.includes(c) ? 0.02 : 0.055) : 0);
-        // Groß und klein, c und C: Das entscheidet die Größe. Hoch- und Tiefgestelltes darf kleiner sein
-        if (mass && m.hoch > 6) {
-          const f = Math.log(h / (m.hoch * mass));
-          extra += 0.11 * Math.min(Math.abs(f), Math.abs(f - Math.log(0.68)) + 0.12);
-        }
-        if (extra > beste + 0.12) continue;
-        const d = abstand(p, m.p, beste + 0.12 - extra) + extra;
-        if (!gut || d < gut.d) gut = { c, d, m };
+      const netz = -0.03 * Math.log(Math.max(w[KLASSE.get(c) ?? 0], 5e-5));
+      let d = netz;
+      // Wer seine Buchstaben gezeigt hat, wird auch an ihnen gemessen
+      if (netz < 0.27 && liste[0].eigen) {
+        m ??= merkmal(zuege);
+        let nah = 0.2;
+        for (const q of liste) if (q.eigen && Math.abs(q.form - m.form) < 1.1) nah = Math.min(nah, abstand(m.p, q.p, nah) + 0.03 * Math.abs(q.form - m.form));
+        d = 0.5 * Math.min(netz, 0.2) + 0.9 * Math.max(0, nah - 0.035);
       }
-      if (!gut) continue;
-      beste = Math.min(beste, gut.d);
-      aus.push(gut);
+      for (const q of liste) {
+        if (!q.gelernt) continue;
+        m ??= merkmal(zuege);
+        const nah = Math.abs(q.form - m.form) < 0.5 ? abstand(m.p, q.p, gemeint.nah) + 0.03 * Math.abs(q.form - m.form) : 1;
+        if (nah < gemeint.nah) Object.assign(gemeint, { c, nah });
+        if (nah < 0.07) d = Math.min(d, 0.9 * Math.max(0, nah - 0.035));
+      }
+      d += SELTEN[c] ?? 0;
+      if (this.gesehen) d += this.gesehen.has(c) ? -0.012 : '23'.includes(c) ? 0.01 : 0.03;
+      if (d < hoechstens) aus.push({ c, d: Math.max(0, d) });
     }
-    return aus.sort((a, b) => a.d - b.d).slice(0, 4);
+    // So sah schon einmal ein verbessertes Zeichen aus: Alles andere rückt nach hinten
+    if (gemeint.c) for (const w of aus) if (w.c !== gemeint.c) w.d += 0.1 * (1 - gemeint.nah / 0.07);
+    return aus.sort((a, b) => a.d - b.d).slice(0, nur ? 4 : 7);
   }
 
   /** Eine Formel aus Strichen, `null`, wenn nichts zu lesen ist. `text` ist, was das iPad selbst gelesen hat: Es kennt die Zeichen gut, aber nicht hoch und tief. */
   lies(zuege: readonly Zug[], nur?: string, text = ''): Gelesen | null {
     this.gesehen = zeichenAus(text);
+    this.gemerkt = new Map();
+    this.nummer = new Map(zuege.map((q, i) => [q, i]));
     try {
       return this.liesAlles(zuege, nur);
     } finally {
@@ -257,27 +297,61 @@ export class Formelleser {
     const alle = zuege.filter((q) => q.length >= 2);
     if (!alle.length) return null;
     const hoehen = alle.map((q) => kiste([q])).filter((k) => hoch(k) > 0.4 * breit(k) && hoch(k) > 5).map(hoch);
-    const mass = (hoehen.length ? mitte(hoehen) : 30) / 16;
-    const teile = this.zeile(alle, mass, nur);
+    let mass = (hoehen.length ? mitte(hoehen) : 30) / 16;
+    let z = this.zeile(alle, mass, nur);
     // Zweiter Durchgang: Jetzt ist bekannt, wie groß diese Zeile geschrieben ist
-    const masse = teile.filter((t) => !t.flach && t.mass).map((t) => t.mass);
-    const fertig = masse.length > 1 ? this.zeile(alle, mitte(masse), nur) : teile;
-    if (!fertig.length) return null;
+    const masse = z.marken.filter((t) => t.ebene === 'zeile' && t.mass).map((t) => t.mass);
+    if (masse.length > 1 && Math.abs(Math.log(mitte(masse) / mass)) > 0.08) {
+      mass = mitte(masse);
+      z = this.zeile(alle, mass, nur);
+    }
+    if (!z.marken.length) return null;
+    const fuelle = (roh: string): string => roh.replace(PLATZ, (m) => {
+      const { zeichen } = this.stuecke[m.charCodeAt(0) - 0xe000];
+      return TEX[zeichen] ?? zeichen;
+    });
+    const andere = z.andere.map((marken) => {
+      this.stuecke = [];
+      return fuelle(this.setze({ ...z, marken }));
+    });
     this.stuecke = [];
-    const roh = this.setze(fertig);
-    const n = fertig.reduce((a, t) => a + (t.zeichen ? 1 : 2), 0);
-    return { tex: roh.replace(PLATZ, (m) => { const { zeichen } = this.stuecke[m.charCodeAt(0) - 0xe000]; return TEX[zeichen] ?? zeichen; }), roh, stuecke: this.stuecke, kosten: fertig.reduce((a, t) => a + t.kosten, 0) / n, zeichen: alle.length };
+    const roh = this.setze(z);
+    const tex = fuelle(roh);
+    return { tex, andere: [...new Set(andere)].filter((q) => q !== tex), roh, stuecke: this.stuecke, kosten: z.kosten / Math.max(1, z.zahl), zeichen: alle.length };
   }
 
-  private setze(teile: readonly Stueck[]): string {
-    return setzeZusammen(teile, (t) => {
-      let tex = t.bau?.() ?? t.tex;
-      if (t.zuege) {
-        this.stuecke.push({ zeichen: t.zeichen, zuege: t.zuege, mass: t.mass, kosten: t.kosten });
+  /** Aus den gelesenen Zeichen wird LaTeX. */
+  private setze({ marken, pfeile }: Zeile): string {
+    const aus: Array<{ tex: string; zeichen: string; hoch: Skript; tief: Skript }> = [];
+    const vektor = new Set<Marke>();
+    for (const p of pfeile) {
+      const t = marken.filter((q) => !FLACH.includes(q.c) && mx(q.k) > p.l - 0.3 * breit(p) && mx(q.k) < p.r + 0.3 * breit(p)).sort((a, b) => Math.abs(mx(a.k) - mx(p)) - Math.abs(mx(b.k) - mx(p)))[0];
+      if (t) vektor.add(t);
+    }
+    for (const t of marken) {
+      let tex = t.teile[0].bau?.() ?? TEX[t.c] ?? t.c;
+      if (!t.teile[0].bau && !FLACH.includes(t.c)) {
+        this.stuecke.push({ zeichen: t.c, zuege: t.teile.map((q) => q.q!), mass: t.mass, grund: t.grund, kosten: t.d, sonst: this.auch(t.teile, t.c) });
         tex = String.fromCharCode(0xe000 + this.stuecke.length - 1);
       }
-      return t.vektor ? `\\vec{${tex}}` : tex;
-    });
+      if (vektor.has(t)) tex = `\\vec{${tex}}`;
+      if (t.ebene === 'zeile') aus.push({ tex, zeichen: t.c, hoch: [], tief: [] });
+      else aus[aus.length - 1][t.ebene].push([tex, t.c]);
+    }
+    const skript = (q: Skript): string => {
+      const wort = q.map(([, c]) => c).join('');
+      return NAME.includes(wort) ? `\\text{${wort}}` : q.map(([t]) => t).join(' ');
+    };
+    let tex = '';
+    for (let i = 0; i < aus.length; i++) {
+      const w = WORT.find((q) => aus.slice(i, i + q.length).map((a) => a.zeichen).join('') === q);
+      const letztes = w ? aus[i + w.length - 1] : aus[i];
+      // „1,5“ ist eine Zahl, die Ziffern bleiben zusammen
+      const zahl = /[\d,]/.test(aus[i].zeichen) && i > 0 && /[\d,]/.test(aus[i - 1].zeichen) && !aus[i - 1].hoch.length;
+      tex += `${zahl || !tex || letztes.zeichen === "'" ? '' : ' '}${w ? `\\${w}` : letztes.tex}${letztes.tief.length ? `_{${skript(letztes.tief)}}` : ''}${letztes.hoch.length ? `^{${skript(letztes.hoch)}}` : ''}`;
+      if (w) i += w.length - 1;
+    }
+    return tex;
   }
 
   /**
@@ -297,7 +371,7 @@ export class Formelleser {
       const key = a + c;
       let d = gemerkt.get(key);
       if (d === undefined) {
-        const [q] = this.vergleiche(s.zuege, 0, c, 0, 0.6);
+        const [q] = this.vergleiche(s.zuege, c, 0.6);
         // Eine Fassung, die fast so gut passt wie die beste, kostet fast nichts
         d = q ? Math.min(1, 0.04 + Math.max(0, q.d - s.kosten) / 0.11) : 1;
         gemerkt.set(key, d);
@@ -325,183 +399,322 @@ export class Formelleser {
       .slice(0, anfang ? 12 : 3);
   }
 
-  private zeile(zuege: Zug[], mass: number, nur?: string): Stueck[] {
-    if (!zuege.length) return [];
-    const k = zuege.map((q) => kiste([q]));
+  /** Sucht zuerst Brüche und Wurzeln. Sie werden für sich gelesen und stehen danach als ein Stück in der Zeile. */
+  private zeile(zuege: readonly Zug[], mass: number, nur?: string, vorher: readonly Teil[] = [], zahl = false): Zeile {
     const cap = HOCH * mass;
+    let rest: Array<{ q: Zug; k: Kiste }> = zuege.map((q) => ({ q, k: kiste([q]) }));
+    const fertig: Teil[] = [...vorher];
     const flach = (b: Kiste): boolean => breit(b) > 3.2 * hoch(b) && breit(b) > 0.35 * cap;
-
-    // Bruchstrich: ein flacher Strich, über und unter dem etwas steht und den nichts kreuzt. Der längste zuerst
+    const fuege = (drin: ReadonlyArray<{ q: Zug; k: Kiste }>, innen: Zeile[], bau: () => string, grund: number): void => {
+      rest = rest.filter((t) => !drin.includes(t));
+      fertig.push({ k: kiste(drin.map((t) => t.q)), q: null, bau, grund, kosten: innen.reduce((a, z) => a + z.kosten, 0), zahl: innen.reduce((a, z) => a + z.zahl, 0) });
+    };
     if (!nur) {
-      const striche = k.map((_, i) => i).filter((i) => flach(k[i])).sort((a, b) => breit(k[b]) - breit(k[a]));
-      for (const i of striche) {
-        const b = k[i];
+      // Bruchstrich: ein flacher Strich, über und unter dem etwas steht und den nichts kreuzt. Der längste zuerst
+      for (const s of rest.filter((t) => flach(t.k)).sort((a, b) => breit(b.k) - breit(a.k))) {
+        if (!rest.includes(s)) continue;
+        const b = s.k;
         const [y, rand] = [my(b), 0.08 * breit(b) + 0.1 * cap];
         // Ein kleiner Punkt am Rand ist der Malpunkt daneben
-        const drin = k.map((_, j) => j).filter((j) => j !== i && mx(k[j]) > b.l - (hoch(k[j]) < 0.25 * cap ? 0 : rand) && mx(k[j]) < b.r + (hoch(k[j]) < 0.25 * cap ? 0 : rand));
-        if (drin.some((j) => k[j].o < y - 0.16 * cap && k[j].u > y + 0.16 * cap)) continue;
-        const oben = drin.filter((j) => my(k[j]) < y);
-        const unten = drin.filter((j) => my(k[j]) >= y);
-        const echt = (l: number[]): boolean => l.some((j) => !flach(k[j]) && hoch(k[j]) > 0.25 * cap);
+        const drin = rest.filter((t) => t !== s && mx(t.k) > b.l - (hoch(t.k) < 0.25 * cap ? 0 : rand) && mx(t.k) < b.r + (hoch(t.k) < 0.25 * cap ? 0 : rand));
+        if (drin.some((t) => t.k.o < y - 0.16 * cap && t.k.u > y + 0.16 * cap)) continue;
+        const [oben, unten] = [drin.filter((t) => my(t.k) < y), drin.filter((t) => my(t.k) >= y)];
+        const echt = (l: typeof drin): boolean => l.some((t) => !flach(t.k) && hoch(t.k) > 0.25 * cap);
         // Beim Bruch liegt oben und unten Schrift, beim Gleichheitszeichen nur noch ein Strich
         if (!echt(oben) || !echt(unten)) continue;
         // Weit weg stehende Zeilen gehören nicht dazu
-        if (y - Math.max(...oben.map((j) => k[j].u)) > 1.1 * cap || Math.min(...unten.map((j) => k[j].o)) - y > 1.1 * cap) continue;
-        const rest = zuege.filter((_, j) => j !== i && !oben.includes(j) && !unten.includes(j));
-        const [z, n] = [this.zeile(oben.map((j) => zuege[j]), mass), this.zeile(unten.map((j) => zuege[j]), mass)];
-        const ganz = kiste([zuege[i], ...oben.map((j) => zuege[j]), ...unten.map((j) => zuege[j])]);
-        const bruch: Stueck = { ...ganz, l: Math.min(b.l, ganz.l), r: Math.max(b.r, ganz.r), tex: '', bau: () => `\\frac{${this.setze(z)}}{${this.setze(n)}}`, zeichen: '', grund: y + 0.38 * cap, mass, flach: false, kosten: [...z, ...n].reduce((a, t) => a + t.kosten, 0) / Math.max(1, (z.length + n.length) / 2) };
-        return this.mitRest(rest, [bruch], mass);
+        if (y - Math.max(...oben.map((t) => t.k.u)) > 1.1 * cap || Math.min(...unten.map((t) => t.k.o)) - y > 1.1 * cap) continue;
+        const n = this.zeile(unten.map((t) => t.q), mass);
+        // Über einer Zahl steht meistens auch eine Zahl, zum Beispiel ½
+        const z = this.zeile(oben.map((t) => t.q), mass, undefined, [], n.marken.every((m) => ZIFFER.test(m.c)));
+        fuege([s, ...drin], [z, n], () => `\\frac{${this.setze(z)}}{${this.setze(n)}}`, y + 0.38 * cap);
       }
       // Wurzel: Der Haken deckt mit seinem Dach andere Striche zu
-      for (let i = 0; i < zuege.length; i++) {
-        const b = k[i];
-        if (breit(b) < 0.8 * cap || hoch(b) < 0.55 * cap || !istWurzel(zuege[i], b)) continue;
-        const start = tiefsterPunkt(zuege[i]);
-        const drin = k.map((_, j) => j).filter((j) => j !== i && mx(k[j]) > start && mx(k[j]) < b.r + 0.12 * cap && my(k[j]) > b.o && k[j].o > b.o - 0.12 * cap);
-        if (!drin.length) continue;
-        const innen = this.zeile(drin.map((j) => zuege[j]), mass);
-        const rest = zuege.filter((_, j) => j !== i && !drin.includes(j));
-        const ganz = kiste([zuege[i], ...drin.map((j) => zuege[j])]);
-        const grund = innen.find((t) => !t.flach)?.grund ?? ganz.u;
-        return this.mitRest(rest, [{ ...ganz, tex: '', bau: () => `\\sqrt{${this.setze(innen)}}`, zeichen: '', grund, mass, flach: false, kosten: innen.reduce((a, t) => a + t.kosten, 0) / innen.length * 2 }], mass);
+      for (const s of [...rest]) {
+        const b = s.k;
+        if (!rest.includes(s) || breit(b) < 0.8 * cap || hoch(b) < 0.55 * cap || !istWurzel(s.q, b)) continue;
+        const start = tiefsterPunkt(s.q);
+        const unterm = (k: Kiste): boolean => mx(k) > start && mx(k) < b.r + 0.12 * cap && my(k) > b.o && k.o > b.o - 0.12 * cap;
+        const drin = rest.filter((t) => t !== s && unterm(t.k));
+        const bruch = fertig.filter((t) => unterm(t.k));
+        if (!drin.length && !bruch.length) continue;
+        const innen = this.zeile(drin.map((t) => t.q), mass, undefined, bruch);
+        for (const t of bruch) fertig.splice(fertig.indexOf(t), 1);
+        fuege([s, ...drin], [innen], () => `\\sqrt{${this.setze(innen)}}`, bruch[0]?.grund ?? b.u);
+        const k = fertig[fertig.length - 1].k;
+        for (const t of bruch) Object.assign(k, { l: Math.min(k.l, t.k.l), r: Math.max(k.r, t.k.r), o: Math.min(k.o, t.k.o), u: Math.max(k.u, t.k.u) });
       }
     }
-    return (nur ? null : this.klammern(zuege, k, mass)) ?? this.reihe(zuege, mass, nur);
+    return this.reihe([...rest, ...fertig], mass, nur, zahl);
   }
 
-  /** Klammern erkennt man an ihrer Form und daran, dass sie zu zweit sind. Der Inhalt wird für sich gelesen, sonst wird aus „(x“ leicht ein K. */
-  private klammern(zuege: Zug[], k: Kiste[], mass: number): Stueck[] | null {
-    const cap = HOCH * mass;
-    // Wird der Bogen gekreuzt, ist es eher ein t oder ein f
-    const art = zuege.map((q, i) => (zuege.some((p, j) => j !== i && kreuzt(p, q)) ? null : bogen(q, k[i], cap)));
-    const nr = zuege.map((_, i) => i).sort((a, b) => mx(k[a]) - mx(k[b]));
-    for (const [a, i] of nr.entries()) {
-      if (art[i] !== '(') continue;
-      let tief = 0;
-      for (const j of nr.slice(a + 1)) {
-        if (art[j] === '(') tief++;
-        if (art[j] !== ')' || tief-- > 0) continue;
-        const drin = nr.filter((q) => q !== i && q !== j && mx(k[q]) > mx(k[i]) && mx(k[q]) < mx(k[j]));
-        const hoehe = Math.min(k[i].u, k[j].u) - Math.max(k[i].o, k[j].o);
-        // Der Bauch vom D hängt mit beiden Enden an seinem Strich
-        const bauch = drin.some((q) => enden(zuege[j]).every((e) => luecke(e, zuege[q]) < 0.1 * cap));
-        if (!drin.length || bauch || hoehe < 0.5 * Math.max(hoch(k[i]), hoch(k[j]))) break;
-        const innen = this.zeile(drin.map((q) => zuege[q]), mass);
-        if (!innen.length) break;
-        // Allein zwischen Klammern steht nie ein Rechenzeichen, das Plus ist dann ein t
-        if (innen.length === 1 && innen[0].zeichen === '+') Object.assign(innen[0], { zeichen: 't', tex: 't', flach: false });
-        const ganz = kiste([i, j, ...drin].map((q) => zuege[q]));
-        const rest = zuege.filter((_, q) => q !== i && q !== j && !drin.includes(q));
-        const grund = innen.find((t) => !t.flach)?.grund ?? ganz.u;
-        return this.mitRest(rest, [{ ...ganz, tex: '', bau: () => `( ${this.setze(innen)} )`, zeichen: '', grund, mass, flach: false, klammer: true, kosten: (innen.reduce((n, t) => n + t.kosten, 0) / innen.length) * 2 }], mass);
-      }
+  /** Was könnte dieses Stück sein? Flache Striche und Punkte erkennt man an ihrer Größe, alles andere am Netz. */
+  private wahl(teile: readonly Teil[], b: Kiste, cap: number, nur?: string): Wahl[] {
+    const zuege = teile.map((t) => t.q!);
+    const key = zuege.map((q) => this.nummer.get(q)).join();
+    let netz = this.gemerkt.get(key);
+    if (!netz) this.gemerkt.set(key, (netz = this.vergleiche(zuege, nur)));
+    const gross = Math.max(breit(b), hoch(b));
+    const aus: Wahl[] = [];
+    const liegt = (k: Kiste): boolean => breit(k) > 2.4 * hoch(k) && breit(k) > 0.22 * cap;
+    if (teile.length === 1) {
+      if (gross < 0.34 * cap) aus.push({ c: '·', d: 0.02 + 0.2 * Math.max(0, gross / cap - 0.18) });
+      if (gross < 0.5 * cap && breit(b) < 0.3 * cap) aus.push({ c: ',', d: 0.02 + 0.1 * Math.max(0, gross / cap - 0.3) });
+      if (!nur && gross > 0.1 * cap && gross < 0.55 * cap && hoch(b) > 1.2 * breit(b)) aus.push({ c: "'", d: 0.03 + 0.05 * (breit(b) / hoch(b)) });
+      if (liegt(b) && breit(b) < 1.7 * cap) aus.push({ c: '−', d: 0.012 + (this.gesehen && !this.gesehen.has('−') ? 0.03 : 0) + 0.12 * Math.max(0, hoch(b) / breit(b) - 0.18) });
+      if (gross < 0.2 * cap) return aus;
     }
-    return null;
+    if (teile.length === 2 && !nur) {
+      const [p, q] = teile.map((t) => t.k);
+      if (liegt(p) && liegt(q) && Math.min(breit(p), breit(q)) > 0.45 * Math.max(breit(p), breit(q)) && Math.abs(my(p) - my(q)) < 0.7 * cap && Math.abs(my(p) - my(q)) > 0.05 * cap && Math.abs(mx(p) - mx(q)) < 0.5 * Math.max(breit(p), breit(q))) return [{ c: '=', d: 0.008 }];
+      if ([p, q].every((k) => Math.max(breit(k), hoch(k)) < 0.3 * cap) && Math.abs(mx(p) - mx(q)) < 0.2 * cap && Math.abs(my(p) - my(q)) > 0.2 * cap && luecke(zuege[0], zuege[1]) > 0.08 * cap) return [{ c: ':', d: 0.03 }];
+    }
+    return [...aus, ...netz].sort((a, c) => a.d - c.d);
   }
 
-  /** Setzt fertige Brüche und Wurzeln an ihren Platz zwischen die übrigen Zeichen. */
-  private mitRest(rest: Zug[], fertig: Stueck[], mass: number): Stueck[] {
-    const [f] = fertig;
-    const [links, rechts] = [rest.filter((q) => mx(kiste([q])) < mx(f)), rest.filter((q) => mx(kiste([q])) >= mx(f))];
-    return [...this.zeile(links, mass), f, ...this.zeile(rechts, mass)];
-  }
-
-  /** Zeichen nebeneinander: Welche Striche gehören zusammen? Gesucht ist die Aufteilung, die insgesamt am besten passt. */
-  private reihe(zuege: Zug[], mass: number, nur?: string): Stueck[] {
+  /** Zeichen nebeneinander. Viele Wege werden zugleich verfolgt, am Ende gewinnt der, der als Ganzes am besten passt. */
+  private reihe(alle: readonly Teil[], mass: number, nur?: string, zahl = false): Zeile {
     const cap = HOCH * mass;
-    const pfeile: Array<{ q: Zug; k: Kiste }> = [];
-    const da = zuege
-      .map((q) => ({ q, k: kiste([q]) }))
-      .sort((a, b) => mx(a.k) - mx(b.k) || a.k.l - b.k.l);
+    const pfeile: Kiste[] = [];
     // Ein flacher Strich oder Pfeil frei über einem Buchstaben macht daraus einen Vektor
-    const bleibt = da.filter((a) => {
-      if (nur || breit(a.k) < 0.25 * cap || breit(a.k) > 2 * cap || hoch(a.k) > 0.35 * breit(a.k) + 0.12 * cap) return true;
-      const drunter = da.filter((b) => b !== a && mx(b.k) > a.k.l - 0.15 * cap && mx(b.k) < a.k.r + 0.15 * cap);
-      if (!drunter.length || !drunter.every((b) => b.k.o > a.k.u - 0.02 * cap) || !drunter.some((b) => hoch(b.k) > 0.3 * cap)) return true;
-      const luecke = Math.min(...drunter.map((b) => b.k.o)) - a.k.u;
-      if (luecke < 0.05 * cap || luecke > 0.6 * cap) return true;
-      pfeile.push(a);
-      return false;
-    });
-    const n = bleibt.length;
-    const punktig = (k: Kiste): boolean => Math.max(breit(k), hoch(k)) < 0.3 * cap;
+    const da = alle
+      .filter((a) => {
+        if (nur || !a.q || breit(a.k) < 0.25 * cap || breit(a.k) > 2 * cap || hoch(a.k) > 0.35 * breit(a.k) + 0.12 * cap) return true;
+        const drunter = alle.filter((b) => b !== a && mx(b.k) > a.k.l - 0.15 * cap && mx(b.k) < a.k.r + 0.15 * cap);
+        if (!drunter.length || !drunter.every((b) => b.k.o > a.k.u - 0.02 * cap) || !drunter.some((b) => hoch(b.k) > 0.3 * cap)) return true;
+        // Der obere Strich vom Gleichheitszeichen ist kein Pfeil
+        if (drunter.some((b) => hoch(b.k) < 0.35 * breit(b.k) && breit(b.k) > 0.5 * breit(a.k) && breit(b.k) < 2 * breit(a.k))) return true;
+        const frei = Math.min(...drunter.map((b) => b.k.o)) - a.k.u;
+        if (frei < 0.05 * cap || frei > 0.6 * cap) return true;
+        pfeile.push(a.k);
+        return false;
+      })
+      .sort((a, b) => mx(a.k) - mx(b.k) || a.k.l - b.k.l);
+    const n = da.length;
     // Was sich berührt, gehört meistens zusammen
-    const nah = new Map<string, number>();
+    const nah = new Map<number, number>();
     const weit = (i: number, j: number): number => {
-      const key = i < j ? `${i}|${j}` : `${j}|${i}`;
+      const [a, b] = [da[i], da[j]];
+      if (!a.q || !b.q) return 9e9;
+      const key = Math.min(i, j) * n + Math.max(i, j);
       let d = nah.get(key);
-      if (d === undefined) {
-        const [a, b] = [bleibt[i].k, bleibt[j].k];
-        d = Math.max(a.l - b.r, b.l - a.r, a.o - b.u, b.o - a.u) > 0.3 * cap ? 9e9 : luecke(bleibt[i].q, bleibt[j].q);
-        nah.set(key, d);
-      }
+      if (d === undefined) nah.set(key, (d = Math.max(a.k.l - b.k.r, b.k.l - a.k.r, a.k.o - b.k.u, b.k.o - a.k.u) > 0.3 * cap ? 9e9 : luecke(a.q, b.q)));
       return d;
     };
-    const beste: Array<{ kosten: number; vor: number; s: Stueck | null }> = [{ kosten: 0, vor: -1, s: null }];
-    for (let bis = 1; bis <= n; bis++) {
-      let gut = { kosten: Infinity, vor: -1, s: null as Stueck | null };
-      for (let g = 1; g <= Math.min(5, bis); g++) {
-        const teil = bleibt.slice(bis - g, bis);
-        const b = kiste(teil.map((t) => t.q));
-        if (g > 1 && (breit(b) > 1.7 * cap || hoch(b) > 2 * cap || !haengtZusammen(teil.map((t) => t.k), 0.3 * cap))) continue;
-        const nr = teil.map((_, i) => bis - g + i);
-        const frei = g > 1 ? lose(nr.map((i) => bleibt[i].q), 0.12 * cap, (p, q) => weit(nr.find((i) => bleibt[i].q === p)!, nr.find((i) => bleibt[i].q === q)!)) : 0;
-        const s = this.stueck(teil, b, mass, punktig, nur, frei);
-        if (!s) continue;
-        let riss = 0;
-        for (const i of nr) for (let j = Math.max(0, bis - g - 4); j < bis - g; j++) if (weit(i, j) < 0.045 * cap) riss += 0.09;
-        const kosten = beste[bis - g].kosten + s.kosten * (1 + 0.2 * (g - 1)) + 0.02 + riss;
-        if (kosten < gut.kosten) gut = { kosten, vor: bis - g, s };
+    const wege: Weg[][] = Array.from({ length: n + 1 }, () => []);
+    wege[0].push({ kosten: 0, marke: null, basis: null, skript: false, grund: 0, mass, grund2: 0, mass2: 0, offen: 0, wort: '' });
+    for (let von = 0; von < n; von++) {
+      const hier = kuerze(wege[von]);
+      wege[von] = hier;
+      if (!hier.length) continue;
+      for (let g = 1; g <= Math.min(5, n - von); g++) {
+        const teile = da.slice(von, von + g);
+        if (g > 1 && teile.some((t) => !t.q)) break;
+        const k = g > 1 ? kiste(teile.map((t) => t.q!)) : teile[0].k;
+        if (g > 1 && (breit(k) > 1.7 * cap || hoch(k) > 2 * cap || !haengtZusammen(teile.map((t) => t.k), 0.3 * cap))) continue;
+        let extra = 0.016 + 0.004 * (g - 1);
+        let frei = 0;
+        // Hier endet ein Zeichen, obwohl der nächste Strich es berührt
+        for (let i = von; i < von + g; i++) for (let j = von + g; j < Math.min(n, von + g + 4); j++) if (weit(i, j) < 0.045 * cap) extra += 0.05;
+        if (g > 1) {
+          const lose1 = lose(teile.map((t) => t.q!), 0.12 * cap, (p, q) => weit(von + teile.findIndex((t) => t.q === p), von + teile.findIndex((t) => t.q === q)));
+          frei = lose1;
+        }
+        const liste = teile[0].bau ? [{ c: '□', d: 0 }] : this.wahl(teile, k, cap, nur);
+        for (const w of liste) for (const weg of hier) this.weiter(weg, w, k, teile, extra + (zahl && istBuchstabe(w.c) ? 0.03 : 0) + frei * (LOSE.includes(w.c) ? 0.003 : 0.026) + 0.06 * Math.max(0, g - (STRICHE[w.c] ?? 2)), nur, wege[von + g]);
       }
-      if (!gut.s) gut = { kosten: beste[bis - 1].kosten + 0.5, vor: bis - 1, s: null };
-      beste.push(gut);
+      // Ein Strich, der zu nichts passt, bleibt notfalls liegen
+      for (const weg of hier) wege[von + 1].push({ ...weg, kosten: weg.kosten + 0.45 });
     }
-    let aus: Stueck[] = [];
-    for (let i = n; i > 0; i = beste[i].vor) if (beste[i].s) aus.unshift(beste[i].s!);
-    if (!nur) aus = this.nachLage(aus, cap);
-    for (const p of pfeile) {
-      const t = aus.filter((q) => !q.flach && mx(q) > p.k.l - 0.2 * cap && mx(q) < p.k.r + 0.2 * cap).sort((a, b) => Math.abs(mx(a) - mx(p.k)) - Math.abs(mx(b) - mx(p.k)))[0];
-      if (t) t.vektor = true;
-    }
-    return aus;
-  }
-
-  /** P oder p, 9 oder g: Das sieht man erst daran, wo das Zeichen auf der Zeile steht. */
-  private nachLage(teile: Stueck[], cap: number): Stueck[] {
-    if (teile.length < 2) return teile;
-    const linie = mitte(teile.map((t) => t.grund));
-    return teile.map((t) => {
-      if (!t.sonst?.length) return t;
-      const schief = (g: number): number => Math.min(...[0, -0.6, 0.37].map((w, i) => Math.abs((g - linie) / cap - w) + (i ? 0.05 : 0)));
-      const eigen = t.kosten + 0.16 * schief(t.grund);
-      let gut = { t, wert: eigen };
-      for (const q of t.sonst) {
-        if (q.d > t.kosten + 0.07 || '+≈→<>'.includes(q.c)) continue;
-        const s = hoch(t) / q.m.hoch;
-        const grund = t.u - (q.m.unten - 9) * s;
-        const wert = q.d + 0.16 * schief(grund);
-        if (wert < gut.wert) gut = { wert, t: { ...t, zeichen: q.c, tex: TEX[q.c] ?? q.c, grund, mass: q.m.hoch > 8 ? s : 0, mitte: q.m.mitte, sonst: [...t.sonst.filter((v) => v !== q), { c: t.zeichen, d: t.kosten, m: q.m }], kosten: q.d } };
-      }
-      return gut.t;
+    const ende = wege[n].map((w) => {
+      const c = w.marke?.c ?? '';
+      return { w, wert: w.kosten + 0.12 * w.offen + ('+−·:'.includes(c) && c ? 0.03 : c === ',' ? 0.1 : c === "'" ? 0.2 : 0) };
     });
+    const [marken = [], ...andere] = ende
+      .sort((a, b) => a.wert - b.wert)
+      .filter((q) => q.wert < ende[0].wert + 0.09)
+      .slice(0, 6)
+      .map(({ w }) => {
+        const aus: Marke[] = [];
+        for (let m = w.marke; m; m = m.vor) aus.unshift(m);
+        return aus;
+      });
+    return { marken, andere, pfeile, kosten: marken.reduce((a, m) => a + m.d + (m.teile[0].kosten ?? 0), 0), zahl: marken.reduce((a, m) => a + (m.teile[0].zahl ?? 1), 0) };
   }
 
-  private stueck(teil: Array<{ q: Zug; k: Kiste }>, b: Kiste, mass: number, punktig: (k: Kiste) => boolean, nur: string | undefined, frei: number): Stueck | null {
-    const cap = HOCH * mass;
-    const fest = (zeichen: string, kosten: number): Stueck => ({ ...b, zeichen, tex: TEX[zeichen] ?? zeichen, grund: my(b) + 0.38 * cap, mass: 0, flach: true, kosten });
-    if (teil.length === 1 && punktig(b)) return fest('·', 0.03);
-    if (teil.length === 2 && teil.every((t) => punktig(t.k)) && Math.abs(mx(teil[0].k) - mx(teil[1].k)) < 0.2 * cap) return nur && !nur.includes(':') ? null : fest(':', 0.03);
-    const liegt = (k: Kiste): boolean => breit(k) > 2.6 * hoch(k) && breit(k) > 0.25 * cap;
-    if (teil.length === 1 && liegt(b) && breit(b) < 1.6 * cap) return fest('−', 0.02 + (this.gesehen && !this.gesehen.has('−') ? 0.06 : 0) + 0.1 * Math.max(0, hoch(b) / breit(b) - 0.2));
-    if (teil.length === 2 && teil.every((t) => liegt(t.k)) && Math.min(breit(teil[0].k), breit(teil[1].k)) > 0.5 * Math.max(breit(teil[0].k), breit(teil[1].k)) && Math.abs(my(teil[0].k) - my(teil[1].k)) < 0.65 * cap) return nur ? null : fest('=', 0.02);
-    const [erstes, ...sonst] = this.vergleiche(teil.map((t) => t.q), mass, nur, frei);
-    if (!erstes) return null;
-    const { c, d, m } = erstes;
-    if ('+−=<>≈→'.includes(c)) return fest(c, d);
-    const s = hoch(b) / m.hoch;
-    return { ...b, zeichen: c, tex: TEX[c] ?? c, grund: b.u - (m.unten - 9) * s, mass: m.hoch > 8 ? s : 0, flach: false, kosten: d, mitte: m.mitte, sonst, zuege: teil.map((t) => t.q) };
+  /** Hängt ein Zeichen an, auf der Zeile, hoch oder tief, und rechnet aus, wie gut das passt. */
+  private weiter(weg: Weg, w: Wahl, k: Kiste, teile: readonly Teil[], extra: number, nur: string | undefined, ziel: Weg[]): void {
+    const { c } = w;
+    const flach = FLACH.includes(c);
+    const klammer = c === '(' || c === ')';
+    const letzte = weg.marke;
+    const abstandX = letzte ? k.l - letzte.k.r : 0;
+    for (const ebene of nur ? (['zeile'] as const) : EBENEN) {
+      if (ebene !== 'zeile' && !weg.basis) continue;
+      const dran = letzte?.ebene === ebene;
+      const regel = nur ? (c === ',' && (!letzte || !ZIFFER.test(letzte.c)) ? 0.2 : 0) : grammatik(weg, c, ebene);
+      if (regel > 0.28) continue;
+      const imSkript = ebene !== 'zeile' && dran;
+      const [G, M] = imSkript ? [weg.grund2, weg.mass2] : [weg.grund, weg.mass];
+      const cap = HOCH * M;
+      let lage = 0;
+      let [grund, mass] = [G, M];
+      if (teile[0].bau) {
+        grund = teile[0].grund!;
+        const r = weg.basis ? (G - grund) / cap : 0;
+        lage = ebene === 'zeile' ? 0.15 * Math.max(0, Math.abs(r) - 0.2) : 0.05 + 0.3 * Math.max(0, ebene === 'hoch' ? 0.35 - r : r + 0.15);
+      } else if (flach || klammer) {
+        if (weg.basis) {
+          const soll = c === ',' ? -0.02 : c === "'" ? 0.95 : klammer ? 0.43 : 0.38;
+          const hoehe = (G - my(k)) / cap;
+          const frei = klammer ? 0.2 : c === "'" ? 0.25 : 0.13;
+          const wo = ebene === 'zeile' || imSkript ? soll : ebene === 'hoch' ? 0.95 : -0.1;
+          lage = 0.35 * Math.max(0, Math.abs(hoehe - wo) - (ebene === 'zeile' ? frei : 0.25));
+        } else if (flach) grund = my(k) + 0.38 * cap;
+        if (klammer) {
+          lage += 0.05 * Math.max(0, Math.abs(Math.log(hoch(k) / (26 * M))) - 0.35);
+          if (!weg.basis) grund = k.u - (4 / 26) * hoch(k);
+        }
+      } else {
+        // Welche Fassung dieses Zeichens passt am besten auf die Zeile?
+        lage = Infinity;
+        for (const [h, unten] of this.masse(c)) {
+          const s = hoch(k) / h;
+          const gr = k.u - (unten - 9) * s;
+          const [r, q] = [(G - gr) / cap, Math.log(s / M)];
+          let v: number;
+          if (!weg.basis) v = 0.03 * Math.max(0, Math.abs(q) - 0.2);
+          else if (ebene === 'zeile') v = 0.34 * Math.max(0, Math.abs(r) - 0.07) + 0.13 * Math.max(0, Math.abs(q) - 0.14);
+          else if (imSkript) v = 0.24 * Math.max(0, Math.abs(r) - 0.12) + 0.09 * Math.max(0, Math.abs(q) - 0.2);
+          else if (ebene === 'hoch') v = 0.004 + 0.34 * Math.max(0, 0.3 - r, r - 1.05) + 0.13 * Math.max(0, q + 0.12, -1.15 - q);
+          else v = 0.008 + 0.34 * Math.max(0, r + 0.1, -0.6 - r) + 0.13 * Math.max(0, q + 0.12, -1.15 - q);
+          if (v < lage) [lage, grund, mass] = [v, gr, h > 6 ? s : M];
+        }
+      }
+      // Hochzahl und Index stehen dicht an ihrem Zeichen
+      if (ebene !== 'zeile') lage += 0.1 * Math.max(0, abstandX / (HOCH * weg.mass) - 0.35);
+      const marke: Marke = { vor: letzte, c, d: w.d, ebene, k, teile, mass: flach || klammer || teile[0].bau ? 0 : mass, grund };
+      const neu: Weg = { ...weg, kosten: weg.kosten + w.d + extra + lage + regel, marke };
+      if (ebene === 'zeile') {
+        neu.basis = marke;
+        neu.skript = false;
+        neu.wort = `${weg.wort}${c}`.slice(-12);
+        if (c === '(') neu.offen++;
+        if (c === ')') neu.offen = Math.max(0, neu.offen - 1);
+        if (!weg.basis) [neu.grund, neu.mass] = [grund, flach || klammer ? M : 0.35 * M + 0.65 * mass];
+        else if (!flach && !klammer) [neu.grund, neu.mass] = [0.5 * G + 0.5 * grund, teile[0].bau ? M : 0.7 * M + 0.3 * mass];
+      } else {
+        neu.skript = true;
+        [neu.grund2, neu.mass2] = imSkript ? (flach || klammer ? [G, M] : [0.5 * G + 0.5 * grund, 0.6 * M + 0.4 * mass]) : flach ? [my(k) + 0.38 * HOCH * 0.62 * weg.mass, 0.62 * weg.mass] : [grund, Math.min(mass, weg.mass)];
+      }
+      ziel.push(neu);
+    }
   }
+  /** Die nächstbesten Zeichen für dieses Stück. */
+  private auch(teile: readonly Teil[], c: string): string[] {
+    const alle = this.gemerkt.get(teile.map((t) => this.nummer.get(t.q!)).join()) ?? [];
+    return alle.filter((w) => w.c !== c && w.d < alle[0].d + 0.14).map((w) => w.c);
+  }
+  private readonly masseVon = new Map<string, ReadonlyArray<[number, number]>>();
+  private masse(c: string): ReadonlyArray<[number, number]> {
+    let m = this.masseVon.get(c);
+    if (!m) this.masseVon.set(c, (m = [...(this.muster.get(c) ?? []).map((q): [number, number] => [q.hoch, q.unten]), ...(AUCH[c] ?? [])]));
+    return m;
+  }
+}
+
+const EBENEN = ['zeile', 'hoch', 'tief'] as const;
+/** Diese Zeichen haben keine eigene Größe, an ihnen lässt sich die Zeile nicht ablesen. */
+const FLACH = "−=·:,'";
+/** Aus so vielen Strichen besteht das Zeichen höchstens, sonst sind es zwei. Alle anderen brauchen einen oder zwei. */
+const STRICHE: Record<string, number> = { E: 4, Φ: 4, F: 3, H: 3, A: 3, I: 3, K: 3, k: 3, M: 3, N: 3, m: 3, π: 3, '→': 3, R: 3, B: 3, Y: 3, Σ: 3, '−': 1, '(': 1, ')': 1, c: 1, C: 1, o: 1, O: 1, '0': 2, e: 1, l: 1, L: 1, s: 1, S: 1, '2': 1, '3': 1, '6': 1 };
+/** Bei diesen Zeichen berühren sich die Striche oft nicht. */
+const LOSE = 'ij=:≈5EFHIJKTkπθψΨ→ħΦΩB';
+const ZIFFER = /^[0-9]$/;
+const RECHEN = '+−·:/';
+const VERGLEICH = '=<>≈→';
+const WORT = ['sin', 'cos', 'tan', 'ln', 'lim', 'log'];
+const NAME = ['kin', 'pot', 'ges', 'max', 'min', 'res', 'rück', 'eff', 'ind', 'grenz', 'zentr', 'Gegen'];
+type Skript = Array<[tex: string, zeichen: string]>;
+const istBuchstabe = (c: string): boolean => /^[a-zA-Zα-ωΔΦΨΩħ∂□∞]$/.test(c);
+
+/** Was in einer Formel aufeinander folgen kann. 0 heißt ganz normal, ab 0,3 kommt es nicht vor. */
+function grammatik(weg: Weg, c: string, ebene: Ebene): number {
+  const p = weg.basis?.c ?? '';
+  const [ziffer, rechen, vergleich] = [ZIFFER.test(c), RECHEN.includes(c), VERGLEICH.includes(c)];
+  if (ebene !== 'zeile') {
+    const letzte = weg.marke!;
+    if (vergleich && c !== '→') return 1;
+    if (c === "'" || c === ':' || c === '°' || c === '∫' || c === 'Σ') return 1;
+    if (ebene === 'tief' && !(istBuchstabe(p) && p !== '□') && p !== 'Σ' && p !== '∫') return 1;
+    if (ebene === 'hoch' && !istBuchstabe(p) && !ZIFFER.test(p) && p !== ')' && p !== 'Σ' && p !== '∫') return 1;
+    if (letzte.ebene === ebene) {
+      if (c === ',') return ZIFFER.test(letzte.c) ? 0.03 : 0.12;
+      if (rechen && RECHEN.includes(letzte.c)) return 0.2;
+      if (c === ')') return 0.12;
+      if (ziffer && istBuchstabe(letzte.c)) return 0.05;
+      return c === '·' ? 0.03 : ziffer ? 0 : rechen ? 0.012 : 0.006;
+    }
+    // Ein neuer Index oder eine neue Hochzahl
+    if (c === ',' || c === '·' || c === ')' || c === '/') return 0.3;
+    const wechsel = weg.skript ? 0.03 : 0;
+    if (ebene === 'tief') return wechsel + (ziffer ? 0 : rechen || c === '(' ? 0.12 : 0.008);
+    return wechsel + (ziffer ? (ZIFFER.test(p) ? 0.03 : 0) : c === '−' ? 0.012 : c === '+' ? 0.05 : c === '(' ? 0.06 : !/[eaqbx\d)□]/.test(p) ? 0.06 : 'xntyk'.includes(c) ? 0.012 : 0.03);
+  }
+  const s = weg.wort;
+  const nachWort = WORT.some((w) => s.endsWith(w));
+  // sin, cos, ln … als Ganzes zählen mehr als einzelne Buchstaben
+  // Nach einer Hochzahl wie „⁻“ fehlt noch etwas
+  if (weg.skript && RECHEN.includes(weg.marke!.c)) return 0.2;
+  const bonus = WORT.some((w) => `${s}${c}`.endsWith(w)) ? -0.09 : 0;
+  // Wer ein x schreibt, meint beim nächsten Mal wieder x
+  const wieder = istBuchstabe(c) && s.includes(c) ? -0.014 : c !== '□' && istBuchstabe(c) && (s.includes(c.toLowerCase()) || s.includes(c.toUpperCase())) ? 0.012 : 0;
+  if (!p) return rechen && c !== '−' ? 0.13 : vergleich ? 0.03 : c === ')' || c === ',' || c === "'" || c === '°' ? 0.3 : 0;
+  if (c === ',') return ZIFFER.test(p) && !weg.skript ? 0 : 0.3;
+  if (p === ',') return ziffer ? 0 : 0.3;
+  if (c === "'") return 'fghuvFGHsy'.includes(p) && !weg.skript ? 0.004 : 0.3;
+  if (p === "'") return c === '(' || c === '=' ? 0 : c === "'" ? 0.02 : 0.15;
+  if (c === '°') return ZIFFER.test(p) && !weg.skript ? 0 : 0.25;
+  if (c === ')') return weg.offen ? ('(+−·:/='.includes(p) ? 0.25 : 0) : 0.16;
+  if (rechen || vergleich) {
+    if (p === '(') return c === '−' ? 0 : 0.2;
+    if (VERGLEICH.includes(p)) return c === '−' ? 0 : 0.2;
+    if (RECHEN.includes(p)) return c === '−' && (p === '·' || p === ':') ? 0.03 : 0.2;
+    // In einer Klammer steht kein Gleichheitszeichen
+    if (c === '=' && weg.offen) return 0.12;
+    // „5 = …“ schreibt fast niemand, „s = …“ jeder
+    if (c === '=' && /^\d+$/.test(s)) return 0.05;
+    return c === '·' ? 0.004 : c === '/' ? 0.02 : 0;
+  }
+  if (ziffer) {
+    if (nachWort) return 0;
+    // „x 2“ gibt es nicht: Die Ziffer ist dann eine Hochzahl oder ein Index
+    if (istBuchstabe(p)) return p === '□' ? 0.08 : 0.17;
+    if (p === ')') return 0.12;
+    if (p === '·' && istBuchstabe(s[s.length - 2] ?? '')) return 0.03;
+    return ZIFFER.test(p) && weg.skript ? 0.14 : 0;
+  }
+  if (c === '(') return istBuchstabe(p) && !weg.skript ? -0.012 : 0;
+  // f(x): In der Klammer hinter f steht fast immer x oder t
+  const variable = /[fghuvFGHNsvaEUIPy]'?\($/.test(s) ? ('xt'.includes(c) ? -0.02 : 0.012) : 0;
+  // In einer Funktion von x kommen außer x fast nur a, b, c … vor
+  const fremd = /^([fghy]'*\((x|t)\)|y)=/.exec(s);
+  const passt = fremd && istBuchstabe(c) && c !== '□' && c !== (fremd[2] ?? 'x') && !'abcdemknrπ'.includes(c) ? 0.022 : 0;
+  return bonus + wieder + variable + passt + (istBuchstabe(p) && !nachWort ? 0.004 : 0);
+}
+
+/** Behält nur die aussichtsreichsten Wege. Wege, die ab hier gleich weitergehen, zählen einmal. */
+function kuerze(wege: Weg[]): Weg[] {
+  const da = new Set<string>();
+  const aus: Weg[] = [];
+  for (const w of wege.sort((a, b) => a.kosten - b.kosten)) {
+    if (aus.length >= 36 || (aus.length && w.kosten > aus[0].kosten + 0.24)) break;
+    const key = `${w.wort.slice(-4)}|${w.marke?.ebene}|${w.marke?.c}|${w.offen}|${Math.round(w.grund / (2 * w.mass))}`;
+    if (da.has(key)) continue;
+    da.add(key);
+    aus.push(w);
+  }
+  return aus;
 }
 
 function haengtZusammen(k: Kiste[], luecke: number): boolean {
@@ -513,25 +726,6 @@ function haengtZusammen(k: Kiste[], luecke: number): boolean {
     drin.push(...offen.splice(i, 1));
   }
   return true;
-}
-/** x der tiefsten Stelle, dort knickt der Haken nach oben. */
-const enden = (q: Zug): [Zug, Zug] => [q.slice(0, 2), q.slice(-2)];
-/** Hoch, schmal und nur zu einer Seite gewölbt: Das ist eine Klammer. */
-function bogen(q: Zug, b: Kiste, cap: number): '(' | ')' | null {
-  const [h, n] = [hoch(b), q.length];
-  if (n < 6 || h < 0.75 * cap || h > 2.8 * cap || breit(b) > 0.5 * h) return null;
-  const [oben, unten] = q[1] < q[n - 1] ? enden(q) : [q.slice(-2), q.slice(0, 2)];
-  if (oben[1] > b.o + 0.12 * h || unten[1] < b.u - 0.12 * h) return null;
-  let [links, rechts, lang] = [0, 0, 0];
-  for (let i = 0; i < n; i += 2) {
-    const x = q[i] - (oben[0] + ((unten[0] - oben[0]) * (q[i + 1] - oben[1])) / (unten[1] - oben[1]));
-    links = Math.max(links, -x);
-    rechts = Math.max(rechts, x);
-    if (i) lang += Math.hypot(q[i] - q[i - 2], q[i + 1] - q[i - 1]);
-  }
-  if (lang > 1.4 * Math.hypot(unten[0] - oben[0], unten[1] - oben[1])) return null;
-  if (links > 0.065 * h && rechts < 0.035 * h) return '(';
-  return rechts > 0.09 * h && links < 0.035 * h ? ')' : null;
 }
 function tiefsterPunkt(q: Zug): number {
   let [x, y] = [q[0], -Infinity];
@@ -548,7 +742,6 @@ function istWurzel(q: Zug, b: Kiste): boolean {
   return (b.r - von) / breit(b) > 0.4 && ende > b.l + 0.8 * breit(b) && q[q.length - 1] < b.o + 0.4 * hoch(b);
 }
 
-const ZIFFER = /[0-9]/;
 /** Manche Zeichen meldet das iPad kyrillisch oder als Malkreuz. */
 const GLEICH: Record<string, string> = { Е: 'E', е: 'e', х: 'x', Х: 'X', '×': 'x', о: 'o', О: 'O', а: 'a', А: 'A', с: 'c', С: 'C', р: 'p', Р: 'P', у: 'y', В: 'B', Н: 'H', М: 'M', Т: 'T', К: 'K', µ: 'μ', '∆': 'Δ' };
 function zeichenAus(text: string): Set<string> | null {
@@ -557,74 +750,31 @@ function zeichenAus(text: string): Set<string> | null {
   if (z.size < 2) return null;
   return /[-–−]/.test(text) ? z.add('−') : z;
 }
-/** Eine einzelne tiefe Zahl ist eher 0 als U, zwischen Ziffern steht eher 9 als q. */
-function imZusammenhang(t: Stueck, wo: 'zeile' | 'hoch' | 'tief', vor?: Stueck, nach?: Stueck): Stueck {
-  if (!t.sonst?.length || !t.zeichen) return t;
-  const beiZahl = [vor, nach].some((q) => q && ZIFFER.test(q.zeichen));
-  const nimm = (passt: (c: string) => boolean, spiel: number): Stueck => {
-    if (passt(t.zeichen)) return t;
-    const a = t.sonst!.find((q) => passt(q.c) && q.d < t.kosten + spiel);
-    return a ? { ...t, zeichen: a.c, tex: TEX[a.c] ?? a.c } : t;
-  };
-  if (wo === 'tief') return 'UOoθuV'.includes(t.zeichen) ? nimm((c) => c === '0', 0.06) : 'IlΠ/'.includes(t.zeichen) ? nimm((c) => c === '1', 0.05) : t;
-  if (wo === 'hoch') return ZIFFER.test(t.zeichen) ? t : 'zZsSβBUOoaαμωQΩ'.includes(t.zeichen) ? nimm((c) => ZIFFER.test(c), 0.05) : t;
-  if (beiZahl && 'oOUqIlsSzZ'.includes(t.zeichen)) return nimm((c) => ZIFFER.test(c), 0.03);
-  if (!beiZahl && t.zeichen === '9') return nimm((c) => c === 'q' || c === 'g', 0.04);
-  if (!beiZahl && t.zeichen === '0' && (vor || nach) && vor?.zeichen !== '=') return nimm((c) => 'QUO'.includes(c), 0.01);
-  return t;
-}
-const WORT = ['sin', 'cos', 'tan', 'ln', 'lim', 'log'];
-const NAME = ['kin', 'pot', 'ges', 'max', 'min', 'res', 'rück', 'eff', 'ind', 'grenz', 'zentr', 'Gegen'];
-type Skript = Array<[tex: string, zeichen: string]>;
-/** Aus Zeichen und ihrer Höhe auf der Zeile wird LaTeX. */
-function setzeZusammen(teile: readonly Stueck[], schreib: (t: Stueck) => string): string {
-  if (!teile.length) return '';
-  const fest = teile.filter((t) => !t.flach);
-  const erstes = fest[0];
-  if (!erstes) return teile.map((t) => (t.zeichen === '·' ? ',' : schreib(t))).join(' ');
-  const masse = fest.filter((t) => t.mass).map((t) => t.mass);
-  const cap = HOCH * (masse.length ? Math.max(erstes.mass || 0, mitte(masse)) : hoch(erstes) / HOCH);
-  let grund = erstes.grund;
-  const aus: Array<{ tex: string; zeichen: string; hoch: Skript; tief: Skript }> = [];
-  let ebene = 'zeile' as Ebene;
-  for (const [i, roh] of teile.entries()) {
-    let t = roh;
-    const vor = aus[aus.length - 1];
-    const soll = t.flach || t.mitte === undefined ? grund - 0.38 * cap : grund + (t.mitte * cap) / HOCH;
-    const ab = (t.zeichen ? my(t) - soll : t.grund - grund) / cap;
-    let neu = 'zeile' as Ebene;
-    if (vor && !'=≈→<>:'.includes(t.zeichen || ' ') && !(vor.zeichen && '+−=·:<>≈→/('.includes(vor.zeichen))) {
-      if (t.klammer && hoch(t) > 0.7 * cap) neu = 'zeile';
-      else if (t.zeichen === '·') neu = ebene !== 'zeile' && Math.abs(t.l - teile[i - 1].r) < 0.3 * cap && (ebene === 'hoch' ? ab < -0.28 : ab > 0.3) ? ebene : 'zeile';
-      else if (ab < (ebene === 'hoch' ? -0.17 : -0.24)) neu = 'hoch';
-      else if (ab > (ebene === 'tief' ? 0.12 : 0.2)) neu = 'tief';
-    }
-    // Ein Komma sitzt unten auf der Zeile, ein Malpunkt in der Mitte
-    const linie = neu === 'zeile' ? grund : (teile[i - 1].grund - (teile[i - 1].flach ? 0.13 * cap : 0));
-    const mal = t.zeichen === '·' ? (my(t) - linie) / cap < (neu === 'zeile' ? -0.2 : -0.12) : null;
-    if (neu !== 'zeile' || t.sonst?.length) t = imZusammenhang(t, neu, teile[i - 1], teile[i + 1]);
-    const tex = mal === null ? schreib(t) : mal ? '\\cdot' : ',';
-    const zeichen = mal === null ? t.zeichen : mal ? '·' : ',';
-    if (neu === 'zeile') {
-      aus.push({ tex, zeichen, hoch: [], tief: [] });
-      if (!t.flach && t.zeichen) grund = 0.5 * grund + 0.5 * t.grund;
-    } else vor[neu].push([tex, zeichen]);
-    ebene = neu;
+
+/** So steht ein gelesenes Zeichen in LaTeX. */
+export const alsTex = (c: string): string => TEX[c] ?? c;
+const VON_TEX = new Map(Object.entries(TEX).map(([c, tex]) => [tex, c]));
+/** Und umgekehrt. Leer, wenn das kein einzelnes lesbares Zeichen ist. */
+export const ausTex = (t: string): string => VON_TEX.get(t) ?? (t === '\\phi' ? 'φ' : t === '\\epsilon' ? 'ε' : t === '\\circ' ? '°' : t.length === 1 && (LESBAR.includes(t) || t === '-') ? t : '');
+
+/**
+ * Was wirklich gemeint war, steht jetzt fest. Daraus werden Schriftproben für die Zeichen, die falsch oder nur unsicher
+ * gelesen wurden. Stimmt die Anzahl nicht überein, ist unklar, was wozu gehört, dann wird nichts gemerkt.
+ */
+export function lerneAus(g: Pick<Gelesen, 'stuecke'>, tex: string): Record<string, Glyphe> {
+  const soll = (tex.replace(/\\(?:sin|cos|tan|ln|lim|log)(?![a-zA-Z])/g, (w) => [...w.slice(1)].join(' ')).match(/\\[a-zA-Z]+|[^\s\\{}^_]/g) ?? []).map((t) => (t === '\\sum' ? 'Σ' : ausTex(t))).filter((c) => c && !FLACH.includes(c) && c !== '-');
+  if (soll.length !== g.stuecke.length) return {};
+  const aus: Record<string, Glyphe> = {};
+  const r = (v: number): number => Math.round(v * 100) / 100;
+  for (const [i, s] of g.stuecke.entries()) {
+    const c = soll[i];
+    if (!s.mass || (c === s.zeichen && s.kosten < 0.05)) continue;
+    const k = kiste(s.zuege);
+    // Viel zu groß oder viel zu breit: Dann ist beim Trennen etwas schiefgegangen
+    if (hoch(k) > 45 * s.mass || breit(k) > 40 * s.mass) continue;
+    aus[c] = { w: r(breit(k) / s.mass), zuege: s.zuege.map((q) => q.map((v, j) => r(j % 2 ? (v - s.grund) / s.mass + 9 : (v - k.l) / s.mass))) };
   }
-  const skript = (q: Skript): string => {
-    const wort = q.map(([, c]) => c).join('');
-    return NAME.includes(wort) ? `\\text{${wort}}` : q.map(([t]) => t).join(' ');
-  };
-  let tex = '';
-  for (let i = 0; i < aus.length; i++) {
-    const w = WORT.find((q) => aus.slice(i, i + q.length).map((a) => a.zeichen).join('') === q);
-    const letztes = w ? aus[i + w.length - 1] : aus[i];
-    // „1,5“ ist eine Zahl, die Ziffern bleiben zusammen
-    const zahl = /[\d,]/.test(aus[i].zeichen) && i > 0 && /[\d,]/.test(aus[i - 1].zeichen) && !aus[i - 1].hoch.length;
-    tex += `${zahl || !tex ? '' : ' '}${w ? `\\${w}` : letztes.tex}${letztes.tief.length ? `_{${skript(letztes.tief)}}` : ''}${letztes.hoch.length ? `^{${skript(letztes.hoch)}}` : ''}`;
-    if (w) i += w.length - 1;
-  }
-  return tex;
+  return aus;
 }
 
 /* ---------- Bekannte Formeln ---------- */
@@ -640,6 +790,9 @@ export const kern = (tex: string): string =>
     .replace(/\\([A-Za-z]+)/g, (_, w: string) => String.fromCharCode(0x4e00 + [...w].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9000, 7)))
     .replace(/[{}\s]/g, '')
     .replace(/,/g, '.');
+
+/** Was von Hand gleich aussieht, ist hier gleich: großes und kleines x, 1 und l. Solche Lesarten muss man nicht einzeln anbieten. */
+export const aussehen = (tex: string): string => (tex.match(/\\[a-zA-Z]+|[^\s{}]/g) ?? []).map((q) => KLASSE.get(ausTex(q)) ?? q).join(' ');
 
 export interface Bekannt {
   tex: string;

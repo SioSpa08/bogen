@@ -52,7 +52,8 @@ class Geraet {
         this.ja = true;
         if (this.anderes.ja) for (const g of [this, this.anderes]) {
           g.partner = { id: g.anderes.name, name: g.anderes.name };
-          void g.melde('gekoppelt', g.anderes.name).then(() => setTimeout(() => void g.melde('verbunden'), 300));
+          // Das zweite Gerät erfährt es später, das erste schreibt dann schon
+          void g.melde('gekoppelt', g.anderes.name).then(() => setTimeout(() => void g.melde('verbunden'), g === this ? 1200 : 200));
         }
         return null;
       case 'trenne':

@@ -29,8 +29,9 @@ export async function thema(id: string): Promise<Ansicht> {
   const seite = mach('div', 'thema');
   const kopf = mach('header', 'thema-kopf');
   const k0 = kapitelZuVersuch(id);
-  const zurueck = knopf('still nur-icon', '', 'caret-left', () => gehe(k0 ? `#/kapitel/${k0.id}` : '#/lernen'));
-  zurueck.setAttribute('aria-label', `Zurück zu ${k0?.name ?? 'Start'}`);
+  const her = lage.her ?? (k0 ? { ziel: `#/kapitel/${k0.id}`, name: k0.name } : { ziel: '#/lernen', name: 'Lernecke' });
+  const zurueck = knopf('still nur-icon', '', 'caret-left', () => gehe(her.ziel));
+  zurueck.setAttribute('aria-label', `Zurück zu ${her.name}`);
   zurueck.dataset.zurueck = '';
   kopf.append(zurueck, ueberschrift('h1', t.name, 36));
   seite.append(kopf);
@@ -140,8 +141,9 @@ export async function blatt(id: string): Promise<Ansicht> {
   papier.el.dataset.haupt = adresse(id);
 
   const links = mach('div', 'leiste-links');
-  const raus = knopf('still', k.name, 'caret-left', () => gehe(`#/kapitel/${k.id}`));
-  raus.setAttribute('aria-label', `Zurück zu ${k.name}`);
+  const her = lage.her ?? { ziel: `#/kapitel/${k.id}`, name: k.name };
+  const raus = knopf('still', her.name, 'caret-left', () => gehe(her.ziel));
+  raus.setAttribute('aria-label', `Zurück zu ${her.name}`);
   raus.dataset.zurueck = '';
   links.append(raus);
   const kiste = stiftKiste(['stift', 'bleistift', 'marker', 'radierer']);

@@ -6,7 +6,7 @@ import { type Ansicht, app, gehe, lage } from './lage';
 import { alsApp, beiNetz, installiere, offlineBereit } from './netz';
 import { gibAus } from './pdf';
 import { arbeite, haltKnopf, ploppe } from './regung';
-import { dieSchrift, hatEigene, nutzeProben, nutzeSchrift, type Schriftart, STILE } from './schrift';
+import { dieSchrift, hatEigene, nutzeGelernt, nutzeProben, nutzeSchrift, type Schriftart, STILE } from './schrift';
 import { fehlerText, gelernt, gibText, wissenText } from './ausgabe';
 import { schriftBeispiel } from './schriftprobe';
 import { merkeSprache, type Sprache, SPRACHEN, sprache } from './sprache';
@@ -18,12 +18,13 @@ declare const __VERSION__: string;
 /** Liest Übungsstand und eigene Schrift vom Gerät. */
 export async function ladeSachen(): Promise<void> {
   await raeumeEin();
-  const { proben, staende, halbe, klausur, hefte, ordner } = await alleSachen();
+  const { proben, gelernt, staende, halbe, klausur, hefte, ordner } = await alleSachen();
   lage.hefte = new Map(hefte.map((h) => [h.id, h]));
   lage.ordner = new Map(ordner.map((o) => [o.id, o]));
   lage.staende = new Map(staende.map((s) => [s.id, s]));
   lage.halbe = new Map(halbe.map((h) => [h.id, h]));
   lage.klausur = klausur;
+  nutzeGelernt(gelernt);
   nutzeProben(proben);
 }
 
@@ -189,6 +190,9 @@ export async function einstellungen(): Promise<Ansicht> {
       'Das Löschen hat nicht geklappt'
     );
   });
+  // Die Web-App liegt neben der Vorstellungsseite, dort stehen Datenschutz und Impressum
+  const neben = sprache() === 'en' ? '../en/' : '../';
+  const rechtliches = huelle || android || !location.pathname.endsWith('/app/') ? [] : [zeile('Datenschutz', 'arrow-right', () => location.assign(`${neben}datenschutz/`)), zeile('Impressum', 'arrow-right', () => location.assign(`${neben}impressum/`))];
   haupt.append(
     gruppe('Sprache', sprachen),
     gruppe('Schrift', schriften, zeile(hatEigene() ? 'Meine Buchstaben ändern' : 'Meine Schrift schreiben', 'caret-right', () => gehe('#/schrift'))),
@@ -203,7 +207,8 @@ export async function einstellungen(): Promise<Ansicht> {
         gehe('#/');
       }),
       daten,
-      lizenzen
+      lizenzen,
+      ...rechtliches
     ),
     gruppe('', weg)
   );

@@ -137,12 +137,15 @@ const teile = (tex: string): string[] =>
 const ACHSE = ['t', '\\Delta t', 'x', 's', 'v', 'r', 'd', 'f', 'U', 'I', '\\lambda', 'l', 'h', 'm'];
 export const nachAchse = (g: readonly string[]): string[] => [...g].sort((a, b) => (ACHSE.indexOf(a) + 1 || 99) - (ACHSE.indexOf(b) + 1 || 99));
 
+/** „f(x) = …“ oder „y = …“ mit x: Das ist eine Funktion, auch wenn sie in einem Physikheft steht. */
+export const istFunktion = (tex: string): boolean => /^\s*[a-zA-Z]'*\s*\(\s*x\s*\)\s*=/.test(tex) || (/^\s*y\s*=/.test(tex) && /x/.test(tex) && !/\\(?:alpha|omega|lambda|varphi)|[A-Zghrstuv]/.test(tex.replace(/\\[a-zA-Z]+/g, (w) => (/^\\(?:frac|sqrt|cdot|sin|cos|tan|ln|log|pi|left|right)$/.test(w) ? ' ' : w))));
+
 /** Liest „y = …“. Steht links keine einzelne Größe, kommt `null` zurück. */
 export function liesGleichung(tex: string, frei: readonly string[] = []): Rechnung | null {
   const seiten = tex.split('=').map((q) => q.trim());
   if (seiten.length < 2 || seiten.some((q) => !q)) return null;
   const links = seiten[0].replace(/\s*\(\s*[a-z]\s*\)$/, '').replace(/\\vec\s*\{([^}]*)\}/, '$1');
-  if (!/^(?:\\Delta\s*)?(?:\\[a-zA-Z]+|[A-Za-z])(?:_\{.*\}|_\w)?$/.test(links)) return null;
+  if (!/^(?:\\Delta\s*)?(?:\\[a-zA-Z]+|[A-Za-z])(?:_\{.*\}|_\w)?'*$/.test(links)) return null;
   const rechts = seiten[seiten.length - 1];
   const kopf = links.replace(/_(\w)$/, '_{$1}').replace(/\\text\{(.*?)\}/, '$1');
   const fest = new Set([...Object.keys(FEST), 'e'].filter((k) => k !== kopf && !frei.includes(k) && !(k === 'h' && istHoehe(tex))));

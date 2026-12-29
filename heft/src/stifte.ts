@@ -1,13 +1,21 @@
 import { mach } from './dom';
-import { gleite } from './regung';
-import type { Strich } from './typen';
+import { geh, gleite } from './regung';
+import { type Farben, LEUCHTER, TINTEN, tinteVon, zeichneStrich } from './tinte';
+import type { Linie, Strich } from './typen';
 
-/** Wie dick die Stifte schreiben und wie sehr das Heft die Linien beruhigt. */
+/** Wie die Stifte schreiben und wie sehr das Heft die Linien beruhigt. */
 type Stift = Strich['mit'];
 type Hilfe = 0 | 1 | 2;
 interface Stifte {
   dicke: Record<Stift, number>;
+  /** Fehlt etwas, ist es die normale Tinte und eine durchgezogene Linie. */
+  farbe: Partial<Record<Stift, string>>;
+  linie: Partial<Record<Stift, Linie>>;
+  /** Die zuletzt selbst gemischte Farbe. */
+  eigene: Partial<Record<Stift, string>>;
   hilfe: Hilfe;
+  /** Nur die Stelle unter dem Radierer oder gleich den ganzen Strich, dazu sein Radius auf dem Papier. */
+  radierer: { genau: boolean; r: number };
   /** Beim Schreiben passende Formeln anbieten. */
   formeln: boolean;
 }
@@ -19,7 +27,7 @@ const lade = (): Stifte => {
   } catch {
     /* dann eben normal */
   }
-  return { dicke: { stift: 1, bleistift: 1, marker: 1, ...da.dicke }, hilfe: da.hilfe ?? 1, formeln: da.formeln ?? true };
+  return { dicke: { stift: 1, bleistift: 1, marker: 1, ...da.dicke }, farbe: { ...da.farbe }, linie: { ...da.linie }, eigene: { ...da.eigene }, hilfe: da.hilfe ?? 1, radierer: { genau: false, r: 7, ...da.radierer }, formeln: da.formeln ?? true };
 };
 let stifte: Stifte | null = null;
 export const dieStifte = (): Stifte => (stifte ??= lade());
@@ -83,51 +91,188 @@ export function beruhige(p: readonly number[], hilfe: Hilfe): number[] {
   return aus;
 }
 
-/** Kleine Auswahl unter der Werkzeugleiste: Dicke und Schreibhilfe. */
-export function stiftWahl(w: Stift, zu: () => void): HTMLElement {
+const FARBNAMEN: Record<string, string> = { schwarz: 'Schwarz', rot: 'Rot', gruen: 'Grün', violett: 'Violett', rosa: 'Rosa', blau: 'Blau' };
+const NORMAL: Record<Stift, string> = { stift: 'Blau', bleistift: 'Graphit', marker: 'Gelb' };
+
+/** Eine Reihe Tintenkleckse. Der letzte mischt sich selbst. */
+export function farbReihe(w: Stift, f: Farben, jetzt: string | undefined, nimm: (farbe: string | undefined) => void): HTMLElement {
+  const s = dieStifte();
+  const r = mach('div', 'tinten');
+  r.setAttribute('role', 'radiogroup');
+  r.setAttribute('aria-label', 'Farbe');
+  const waehle = (b: Element): void => {
+    for (const q of r.querySelectorAll('[role=radio]')) q.setAttribute('aria-checked', String(q === b));
+  };
+  for (const v of [undefined, ...Object.keys(w === 'marker' ? LEUCHTER : TINTEN)]) {
+    const b = mach('button', 'klecks');
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', v ? FARBNAMEN[v] : NORMAL[w]);
+    b.setAttribute('aria-checked', String(v === jetzt));
+    b.style.setProperty('--f', tinteVon({ mit: w, farbe: v }, f));
+    b.onclick = () => {
+      waehle(b);
+      nimm(v);
+    };
+    r.append(b);
+  }
+  const selbst = mach('label', 'klecks eigene');
+  const ein = mach('input');
+  ein.type = 'color';
+  const da = jetzt?.startsWith('#') ? jetzt : s.eigene[w];
+  ein.value = da ?? '#0E7C86';
+  ein.setAttribute('role', 'radio');
+  ein.setAttribute('aria-label', 'Eigene Farbe');
+  ein.setAttribute('aria-checked', String(Boolean(jetzt?.startsWith('#'))));
+  const zeig = (): void => {
+    selbst.classList.toggle('leer', !s.eigene[w] && !jetzt?.startsWith('#'));
+    selbst.style.setProperty('--f', tinteVon({ mit: w, farbe: ein.value }, f));
+  };
+  const setz = (): void => {
+    s.eigene[w] = ein.value;
+    zeig();
+    waehle(ein);
+    nimm(ein.value);
+  };
+  // Schon das Antippen nimmt die eigene Farbe, ändern kann man sie dann noch
+  if (da) ein.onclick = setz;
+  ein.oninput = setz;
+  zeig();
+  selbst.append(ein);
+  r.append(selbst);
+  return r;
+}
+
+/** Eine kleine Welle, wie man sie beim Ausprobieren auf den Rand malt. */
+const PROBE = Array.from({ length: 61 }, (_, i) => [10 + i * 4.1, 26 - 9 * Math.sin(i / 6.2) * Math.min(1, i / 8, (60 - i) / 8), 0.5 + 0.25 * Math.sin(i / 9)]).flat();
+
+function reihe<T extends number | string>(name: string, werte: ReadonlyArray<readonly [T, string]>, da: T, setz: (v: T) => void, bilder = false): HTMLElement {
+  const r = mach('div', 'wahl');
+  r.setAttribute('role', 'radiogroup');
+  r.setAttribute('aria-label', name);
+  for (const [v, wort] of werte) {
+    const b = mach('button', '', bilder ? '' : wort);
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(v === da));
+    b.setAttribute('aria-label', wort);
+    if (bilder) b.append(mach('i', `linie ${v}`));
+    b.onclick = () => {
+      setz(v);
+      const alt = [...r.children].find((q) => q.getAttribute('aria-checked') === 'true') as HTMLElement | undefined;
+      for (const q of r.children) q.setAttribute('aria-checked', String(q === b));
+      gleite(alt, b);
+    };
+    r.append(b);
+  }
+  return r;
+}
+/** Ein Keil statt einer Skala: links fein, rechts dick. */
+function keilRegler(name: string, [von, bis, schritt]: readonly [number, number, number], da: number, sag: () => string, setz: (v: number) => void): HTMLElement {
+  const keil = mach('div', 'keil');
+  const r = mach('input', 'dickenregler');
+  Object.assign(r, { type: 'range', min: String(von), max: String(bis), step: String(schritt) });
+  r.setAttribute('aria-label', name);
+  r.value = String(da);
+  r.setAttribute('aria-valuetext', sag());
+  r.oninput = () => {
+    setz(Number(r.value));
+    r.setAttribute('aria-valuetext', sag());
+  };
+  keil.append(r);
+  return keil;
+}
+function tafel(zu: () => void): HTMLElement {
   const box = mach('div', 'stiftwahl');
   box.setAttribute('role', 'group');
-  box.setAttribute('aria-label', 'Stift einstellen');
-  const reihe = <T extends number>(name: string, werte: ReadonlyArray<readonly [T, string]>, da: T, setz: (v: T) => void, bild: boolean): HTMLElement => {
-    const r = mach('div', 'wahl');
-    r.setAttribute('role', 'radiogroup');
-    r.setAttribute('aria-label', name);
-    for (const [v, wort] of werte) {
-      const b = mach('button', '', bild ? '' : wort);
-      b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', String(v === da));
-      b.setAttribute('aria-label', wort);
-      if (bild) {
-        const i = mach('i', 'dicke');
-        i.style.setProperty('--d', `${(w === 'marker' ? 9 : 3.4) * v}px`);
-        b.append(i);
-      }
-      b.onclick = () => {
-        setz(v);
-        merke();
-        const alt = [...r.children].find((q) => q.getAttribute('aria-checked') === 'true') as HTMLElement | undefined;
-        for (const q of r.children) q.setAttribute('aria-checked', String(q === b));
-        gleite(alt, b);
-      };
-      r.append(b);
-    }
-    return r;
-  };
-  const s = dieStifte();
-  box.append(reihe('Dicke', [[0.7, 'Fein'], [1, 'Normal'], [1.5, 'Kräftig']], s.dicke[w], (v) => (s.dicke[w] = v), true));
-  if (w !== 'marker') {
-    const z = mach('div', 'stiftwahl-zeile');
-    z.append(mach('span', '', 'Schreibhilfe'), reihe<Hilfe>('Schreibhilfe', [[0, 'Aus'], [1, 'Leicht'], [2, 'Stark']], s.hilfe, (v) => (s.hilfe = v), false));
-    const f = mach('div', 'stiftwahl-zeile');
-    f.append(mach('span', '', 'Formeln ergänzen'), reihe<0 | 1>('Formeln ergänzen', [[0, 'Aus'], [1, 'An']], s.formeln ? 1 : 0, (v) => (s.formeln = v === 1), false));
-    box.append(z, f);
-  }
-  const draussen = (e: Event): void => {
-    if (box.contains(e.target as Node)) return;
+  const schluss = (): void => {
     document.removeEventListener('pointerdown', draussen, true);
-    box.remove();
+    document.removeEventListener('keydown', taste, true);
+    geh(box);
     zu();
   };
+  const draussen = (e: Event): void => {
+    if (!box.contains(e.target as Node)) schluss();
+  };
+  const taste = (e: KeyboardEvent): void => {
+    if (e.key !== 'Escape') return;
+    e.stopPropagation();
+    // Mit der Tastatur geht es dort weiter, wo man herkam
+    box.parentElement?.querySelector<HTMLElement>("[aria-pressed='true']")?.focus();
+    schluss();
+  };
   document.addEventListener('pointerdown', draussen, true);
+  document.addEventListener('keydown', taste, true);
+  return box;
+}
+
+export function radiererWahl(zu: () => void): HTMLElement {
+  const { radierer } = dieStifte();
+  const box = tafel(zu);
+  box.setAttribute('aria-label', 'Radierer einstellen');
+  box.append(
+    reihe<0 | 1>('Radieren', [[0, 'Ganze Striche'], [1, 'Nur die Stelle']], radierer.genau ? 1 : 0, (v) => {
+      radierer.genau = v === 1;
+      merke();
+    }),
+    keilRegler('Größe', [4, 26, 1], radierer.r, () => `${Math.round((radierer.r * 2 * 5) / 26)} mm`, (v) => {
+      radierer.r = v;
+      merke();
+    })
+  );
+  return box;
+}
+
+/** Kleine Auswahl unter der Werkzeugleiste: Farbe, Dicke, Linie und Schreibhilfe. Gilt nur für diesen Stift. */
+export function stiftWahl(w: Stift, f: Farben, neu: () => void, zu: () => void): HTMLElement {
+  const s = dieStifte();
+  const box = tafel(zu);
+  box.setAttribute('aria-label', 'Stift einstellen');
+  // Ganz oben schreibt der Stift genau so, wie er gleich auf dem Papier schreibt
+  const bild = mach('canvas', 'stiftprobe');
+  const schaerfe = Math.min(3, window.devicePixelRatio || 1);
+  [bild.width, bild.height] = [266 * schaerfe, 52 * schaerfe];
+  const zeig = (): void => {
+    const c = bild.getContext('2d')!;
+    c.setTransform(schaerfe, 0, 0, schaerfe, 0, 0);
+    c.fillStyle = f.papier;
+    c.fillRect(0, 0, 266, 52);
+    zeichneStrich(c, { t: 's', mit: w, p: PROBE, glatt: true, dicke: s.dicke[w], farbe: s.farbe[w], linie: s.linie[w] }, f, false);
+  };
+  const geaendert = (): void => {
+    merke();
+    zeig();
+    neu();
+  };
+  zeig();
+  const farbe = farbReihe(w, f, s.farbe[w], (v) => {
+    if (v) s.farbe[w] = v;
+    else delete s.farbe[w];
+    geaendert();
+  });
+  // Ein Schritt mehr ist immer gleich viel dicker, egal ob fein oder kräftig
+  const dicke = keilRegler('Dicke', [-1, 1, 0.1], Math.round((Math.log(s.dicke[w]) / Math.log(3)) * 10) / 10, () => `${Math.round(100 * s.dicke[w])} %`, (v) => {
+    s.dicke[w] = Math.round(3 ** v * 100) / 100;
+    geaendert();
+  });
+  box.append(bild, farbe, dicke);
+  if (w !== 'marker') {
+    const linie = reihe<Linie | 'voll'>('Linie', [['voll', 'Durchgezogen'], ['strich', 'Gestrichelt'], ['punkt', 'Gepunktet']], s.linie[w] ?? 'voll', (v) => {
+      if (v === 'voll') delete s.linie[w];
+      else s.linie[w] = v;
+      geaendert();
+    }, true);
+    const z = mach('div', 'stiftwahl-zeile');
+    const hilfe = reihe<Hilfe>('Schreibhilfe', [[0, 'Aus'], [1, 'Leicht'], [2, 'Stark']], s.hilfe, (v) => {
+      s.hilfe = v;
+      geaendert();
+    });
+    z.append(mach('span', '', 'Schreibhilfe'), hilfe);
+    const q = mach('div', 'stiftwahl-zeile');
+    const formeln = reihe<0 | 1>('Formeln ergänzen', [[0, 'Aus'], [1, 'An']], s.formeln ? 1 : 0, (v) => {
+      s.formeln = v === 1;
+      geaendert();
+    });
+    q.append(mach('span', '', 'Formeln ergänzen'), formeln);
+    box.append(linie, z, q);
+  }
   return box;
 }

@@ -1,9 +1,12 @@
-import { type Deutung, deute, ergaenze, werteAuf } from './deuten';
-import { ausFormel, besterAusgleich, DIAGRAMM, entpacke, packe, type Punkt } from './diagramm';
-import { hand, knopf, mach } from './dom';
-import { formelSvg } from './formelschrift';
-import { alsErgebnis, einheitVon, FEST, inSI, istWinkel, liesEingabe, liesGleichung, nachAchse, type Rechnung } from './rechnen';
-import { schuettle } from './regung';
+import { type Deutung, deute, ergaenze, lerne, werteAuf } from './deuten';
+import { ausFormel, besterAusgleich, DIAGRAMM, entpacke, loeseZahlen, packe, type Punkt, weite } from './diagramm';
+import { hand, icon, knopf, mach } from './dom';
+import { alsTex, ausTex, type Gelesen } from './formelleser';
+import { formelSvg, formelTafel } from './formelschrift';
+import { alsErgebnis, einheitVon, FEST, inSI, istFunktion, istWinkel, liesEingabe, liesGleichung, nachAchse, type Rechnung } from './rechnen';
+import { schuettle, wachse } from './regung';
+import { eigeneProben } from './schrift';
+import { sichereSchrift } from './speicher';
 import { alsGetipptes, ausGetipptem } from './tippen';
 import { type Formel, KARO, type Kasten, type Seite, type Strich, type Versuch } from './typen';
 
@@ -25,19 +28,22 @@ export function baueKarte(seite: Seite, was: Formel | Strich[], text: string, h:
   const el = mach('div', 'tipp-karte');
   el.setAttribute('role', 'group');
   if (!Array.isArray(was)) {
-    const mathe = seite.fach === 'Mathe';
-    const r = liesGleichung(was.tex, mathe ? NATUR : []);
-    if (!r) return null;
+    const r = rechnungAus(seite, was.tex);
     el.setAttribute('aria-label', 'Formel');
     const zeile = mach('div', 'tipp-zeile');
-    zeile.append(knopf('dunkel', 'Diagramm', 'wave-sine', () => fuelle(el, frageWerte(seite, was, r, h, true))), knopf('', 'Ausrechnen', 'function', () => fuelle(el, frageWerte(seite, was, r, h, false))));
+    if (r) zeile.append(knopf('dunkel', 'Graph', 'wave-sine', () => zeichneOderFrage(el, seite, was, r, h)), knopf('', 'Ausrechnen', 'function', () => fuelle(el, frageWerte(seite, was, r, h, false))));
+    zeile.append(knopf(r ? 'still' : '', 'Ändern', 'pencil-line', () => fuelle(el, lesart(el, seite, was.tex, [], null, was, h))));
     el.append(zeile);
     return el;
   }
   const d = deute(was, seite.fach === 'Mathe', text);
   if (!d) return null;
   el.setAttribute('aria-label', 'Erkannt');
-  if (d.art === 'formel') el.append(...vorschlaege(d.vorschlaege, h));
+  if (d.art === 'formel') {
+    const ys = was.flatMap((s) => s.p.filter((_, i) => i % 3 === 1));
+    const y = Math.min(...ys);
+    el.append(...lesart(el, seite, d.vorschlaege[0], d.vorschlaege.slice(1), d.gelesen, { t: 'f', x: 0, y, w: 0, h: Math.max(...ys) - y, tex: '' }, h));
+  }
   else if (d.art === 'messreihe') el.append(...tabelle(d, h));
   else el.append(...skizze(d, h, Math.max(...was.flatMap((s) => s.p.filter((_, i) => i % 3 === 0))) - Math.min(...was.flatMap((s) => s.p.filter((_, i) => i % 3 === 0)))));
   return el.childElementCount ? el : null;
@@ -53,52 +59,176 @@ export function baueErgaenzung(seite: Seite, striche: Strich[], h: KartenWunsch)
   return el;
 }
 function fuelle(el: HTMLElement, inhalt: HTMLElement[]): void {
-  el.replaceChildren(...inhalt);
+  wachse(el, () => el.replaceChildren(...inhalt));
   el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-function vorschlaege(liste: readonly string[], h: KartenWunsch): HTMLElement[] {
+/* ---------- Eine gelesene Formel ansehen und verbessern ---------- */
+
+const rechnungAus = (seite: Seite, tex: string): Rechnung | null => liesGleichung(tex, seite.fach === 'Mathe' || istFunktion(tex) ? NATUR : []);
+/** Was sich von Hand leicht verwechselt. Jede Gruppe steht füreinander ein. */
+const AEHNLICH = ['1lI/(', '0OoθΦ', '5sS6', '2zZ', 'uvUVνμ', 'aαdq9g', 'pρP', 'wωW', 'xX', 'tfτ+', 'nηmhu', 'ecεEC', 'βB8', 'φψΦΨ', 'λAΔ', 'rγv', 'ygY4', 'kKR', 'TJF7', 'MmHN', 'δσ6∂', 'πn', '+t−', '−=·', '·,', '3', '4'];
+
+/**
+ * Die Formel steht groß da. Wer ein Zeichen antippt, bekommt darunter, was es sonst sein könnte. Was verbessert wurde,
+ * merkt sich der Leser für das nächste Mal.
+ */
+function lesart(el: HTMLElement, seite: Seite, erste: string, andere: readonly string[], g: Gelesen | null, ort: Formel, h: KartenWunsch): HTMLElement[] {
+  let tex = erste;
+  let wahl = -1;
+  const brett = mach('div', 'tafel');
+  const tasten = mach('div', 'tasten');
   const zeile = mach('div', 'tipp-zeile');
-  const aendern = knopf('still', 'Ändern', 'pencil-line', () => {
-    // Ein falsch gelesenes Zeichen verbessert man einfach im Text
+  const liste = mach('div', 'lesarten');
+  const nimm = (neu: string): void => {
+    if (!formelTafel(neu)) return;
+    tex = neu;
+    wahl = -1;
+    zeige();
+  };
+  const merke = (): void => {
+    const neu = g && lerne(g, tex);
+    if (neu) void sichereSchrift(eigeneProben(), neu).catch(() => undefined);
+  };
+  const einsetzen = (): void => {
+    merke();
+    h.ersetze({ t: 'f', x: 0, y: 0, w: 0, h: 0, tex });
+  };
+  const zeige = (): void => {
+    const f = formelTafel(tex);
+    const bild = formelSvg(tex, 34);
+    if (!f || !bild) return;
+    const { satz, teile, felder } = f;
+    brett.replaceChildren(bild);
+    const rand = 34 * 0.085;
+    const [b, hoehe] = [satz.w * 34 + 2 * rand, (satz.auf + satz.ab) * 34 + 2 * rand];
+    const knoepfe = felder.map((q, i) => {
+      const k = mach('button', 'zeichenfeld');
+      k.setAttribute('aria-label', `${i + 1}. Zeichen ändern`);
+      k.setAttribute('aria-expanded', String(q.nr === wahl));
+      Object.assign(k.style, { left: `${(100 * (q.l * 34 + rand - 3)) / b}%`, width: `${(100 * ((q.r - q.l) * 34 + 6)) / b}%`, top: `${(100 * ((q.o + satz.auf) * 34 + rand - 3)) / hoehe}%`, height: `${(100 * ((q.u - q.o) * 34 + 6)) / hoehe}%` });
+      k.onclick = (e) => {
+        e.stopPropagation();
+        waehleFeld(q.nr);
+      };
+      return k;
+    });
+    brett.append(...knoepfe);
+    // Kleine Zeichen trifft man schlecht: Es zählt das nächste, egal ob der Finger genau darauf liegt
+    brett.onclick = (e) => {
+      const r = bild.getBoundingClientRect();
+      const [x, y] = [((e.clientX - r.left) / r.width) * b / 34 - rand / 34, ((e.clientY - r.top) / r.height) * hoehe / 34 - rand / 34 - satz.auf];
+      const weit = (q: (typeof felder)[number]): number => Math.hypot(Math.max(q.l - x, 0, x - q.r), 0.7 * Math.max(q.o - y, 0, y - q.u));
+      const nah = [...felder].sort((p, q) => weit(p) - weit(q))[0];
+      if (nah && weit(nah) < 0.6) waehleFeld(nah.nr);
+    };
+    const waehleFeld = (nr: number): void => {
+      wahl = wahl === nr ? -1 : nr;
+      for (const [i, q] of felder.entries()) knoepfe[i].setAttribute('aria-expanded', String(q.nr === wahl));
+      wachse(el, () => zeigeTasten(teile, felder.map((q) => q.nr)));
+    };
+    zeigeTasten(teile, felder.map((q) => q.nr));
+    const r = rechnungAus(seite, tex);
+    const los = knopf('dunkel', 'Graph', 'wave-sine', () => {
+      merke();
+      if (r) zeichneOderFrage(el, seite, { ...ort, tex }, r, h);
+    });
+    const setz = knopf(r ? '' : 'dunkel', 'Übernehmen', 'check', einsetzen);
+    zeile.replaceChildren(...(r ? [los] : []), setz, knopf('still', 'Tippen', 'pencil-line', tippe));
+    liste.replaceChildren(...[erste, ...andere].filter((q) => q !== tex).slice(0, 3).flatMap((q) => vorschlag(q, () => nimm(q))));
+  };
+  /** Welches gelesene Stück gehört zu diesem Teil der Formel? */
+  const stueckZu = (teile: readonly string[], nrn: readonly number[], nr: number): Gelesen['stuecke'][number] | undefined => {
+    const echte = nrn.filter((n) => ausTex(teile[n]) && !'−=·:,-'.includes(ausTex(teile[n])));
+    return g && echte.length === g.stuecke.length ? g.stuecke[echte.indexOf(nr)] : undefined;
+  };
+  const zeigeTasten = (teile: readonly string[], nrn: readonly number[]): void => {
+    tasten.replaceChildren();
+    tasten.hidden = wahl < 0;
+    if (wahl < 0) return;
+    const [alt, nr] = [teile[wahl], wahl];
+    const c = ausTex(alt) || (alt === '-' ? '−' : '');
+    const tausche = (neu: string, von = nr, bis = nr): void => nimm([...teile.slice(0, von), /^\\[a-zA-Z]+$/.test(neu) ? `${neu} ` : neu, ...teile.slice(bis + 1)].join('').replace(/(\d),(\d)/g, '$1{,}$2'));
+    const s = stueckZu(teile, nrn, nr);
+    // Bei Zahlen stehen immer alle Ziffern da, der Reihe nach
+    const kandidaten = new Set<string>([...(/\d/.test(c) ? '1234567890' : ''), ...(s && s.zeichen !== c ? [s.zeichen] : []), ...(s?.sonst.slice(0, 4) ?? []), ...AEHNLICH.filter((q) => q.includes(c)).join('')]);
+    kandidaten.delete(c);
+    const taste = (name: string, bild: Node | null, tu: () => void): void => {
+      if (!bild) return;
+      const k = mach('button', 'taste');
+      k.setAttribute('aria-label', name);
+      k.append(bild);
+      k.onclick = tu;
+      tasten.append(k);
+    };
+    for (const q of [...kandidaten].slice(0, /\d/.test(c) ? 13 : 9)) taste(q, formelSvg(alsTex(q), 24), () => tausche(alsTex(q).replace(/^\^\{(.*)\}$/, '^{$1}')));
+    // Hoch, tief oder auf die Zeile
+    const vorn = teile.slice(0, nr).filter((q) => q.trim());
+    const allein = /^[\^_]\{$/.test(vorn.slice(-2).join('')) && teile[nr + 1] === '}';
+    const basis = vorn[vorn.length - 1] ?? '';
+    if (allein) {
+      const von = teile.lastIndexOf(vorn[vorn.length - 2], nr);
+      const b = [...vorn].slice(0, -2).pop() ?? '';
+      if (/^(?:[a-zA-Z\d]|\\[a-z]+)$/.test(b)) taste('Auf die Zeile', formelSvg(`${b} ${alt}`, 24), () => tausche(` ${alt}`, von, nr + 1));
+    } else if (/^(?:[a-zA-Z\d]|\\(?!cdot|frac|sqrt|sin|cos|tan|ln|log)[a-z]+)$/i.test(basis) && c && !'=·,+'.includes(c)) {
+      taste('Hochstellen', formelSvg(`${basis}^{${alt}}`, 24), () => tausche(`^{${alt}}`));
+      if (!/\d/.test(basis)) taste('Tiefstellen', formelSvg(`${basis}_{${alt}}`, 24), () => tausche(`_{${alt}}`));
+    }
+    const i = mach('input', 'taste');
+    i.setAttribute('aria-label', 'Anderes Zeichen');
+    i.placeholder = '…';
+    i.autocapitalize = 'off';
+    i.autocomplete = 'off';
+    i.oninput = () => {
+      const q = i.value.trim().slice(-1);
+      if (!q) return;
+      const neu = q === '*' || q === '·' ? '\\cdot' : alsTex(q);
+      if (formelTafel(neu)) tausche(neu);
+      else schuettle(i);
+    };
+    tasten.append(i);
+    if (nrn.length > 1) taste('Zeichen löschen', icon('trash'), () => (allein ? tausche('', teile.lastIndexOf(vorn[vorn.length - 2], nr), nr + 1) : tausche('')));
+  };
+  /** Wer lieber tippt, schreibt die ganze Formel als Text. */
+  const tippe = (): void => {
     const i = mach('input', 'breit');
-    i.value = alsGetipptes(liste[0]);
+    i.value = alsGetipptes(tex);
     i.setAttribute('aria-label', 'Formel');
     i.autocapitalize = 'off';
     i.spellcheck = false;
-    const zeige = mach('span', 'gesetzt');
+    const bild = mach('span', 'gesetzt');
     const ok = knopf('dunkel nur-icon', '', 'check', () => {
-      const tex = ausGetipptem(i.value);
-      if (tex) h.ersetze({ t: 'f', x: 0, y: 0, w: 0, h: 0, tex });
-      else schuettle(i);
+      const neu = ausGetipptem(i.value);
+      if (!neu) return schuettle(i);
+      tex = neu;
+      einsetzen();
     });
     ok.setAttribute('aria-label', 'Einsetzen');
     const zeichne = (): void => {
-      const tex = ausGetipptem(i.value);
-      zeige.replaceChildren(...(tex ? [formelSvg(tex, 25)].filter((q) => q !== null) : []));
+      const neu = ausGetipptem(i.value);
+      bild.replaceChildren(...(neu ? [formelSvg(neu, 25)].filter((q) => q !== null) : []));
     };
     i.oninput = zeichne;
     i.onkeydown = (e) => e.key === 'Enter' && ok.click();
     zeichne();
-    zeile.parentElement?.replaceChildren(zeige, zeile);
-    zeile.replaceChildren(i, ok);
+    const reihe = mach('div', 'tipp-zeile');
+    reihe.append(i, ok);
+    el.replaceChildren(bild, reihe);
     i.focus();
-  });
-  zeile.append(aendern);
-  const knoepfe = knoepfeFuer(liste, h);
-  return knoepfe.length ? [...knoepfe, zeile] : [];
+  };
+  zeige();
+  return brett.childElementCount ? [brett, tasten, zeile, liste] : [];
 }
-function knoepfeFuer(liste: readonly string[], h: KartenWunsch): HTMLElement[] {
-  return liste.flatMap((tex) => {
-    const bild = formelSvg(tex, 25);
-    if (!bild) return [];
-    const b = mach('button', 'vorschlag');
-    b.setAttribute('aria-label', `Formel ${tex}`);
-    b.append(bild);
-    b.onclick = () => h.ersetze({ t: 'f', x: 0, y: 0, w: 0, h: 0, tex });
-    return b;
-  });
+function vorschlag(tex: string, tu: () => void): HTMLElement[] {
+  const bild = formelSvg(tex, 25);
+  if (!bild) return [];
+  const b = mach('button', 'vorschlag');
+  b.setAttribute('aria-label', `Formel ${tex}`);
+  b.append(bild);
+  b.onclick = tu;
+  return [b];
 }
+const knoepfeFuer = (liste: readonly string[], h: KartenWunsch): HTMLElement[] => liste.flatMap((tex) => vorschlag(tex, () => h.ersetze({ t: 'f', x: 0, y: 0, w: 0, h: 0, tex })));
 
 /* ---------- Diagramm aus einer Formel ---------- */
 
@@ -107,8 +237,14 @@ const UEBLICH: Record<string, number> = { t: 10, x: 10, s: 10, v: 10, h: 5, a: 2
 const ueblich = (g: string, tex: string): number => (istWinkel(g, tex) ? 30 : (UEBLICH[g.replace(/_\{.*/, '')] ?? 1));
 const zahl = (v: number): string => (v && (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2).replace(/\.?0*e\+?/, ' · 10^') : String(Number(v.toPrecision(4)))).replace('.', ',');
 
+/** Zeichnet sofort. Nur wenn auf der Seite für dieselbe Größe mehrere Werte stehen, wird vorher gefragt, welcher gilt. */
+function zeichneOderFrage(el: HTMLElement, seite: Seite, d: Formel, r: Rechnung, h: KartenWunsch): void {
+  const teile = frageWerte(seite, d, r, h, true);
+  if (teile.length) fuelle(el, teile);
+}
 function frageWerte(seite: Seite, d: Formel, r: Rechnung, h: KartenWunsch, zeichnen: boolean): HTMLElement[] {
-  const mathe = seite.fach === 'Mathe';
+  const funktion = istFunktion(d.tex) && r.groessen.includes('x');
+  const mathe = seite.fach === 'Mathe' || funktion;
   const auf = werteAuf(seite, new Set([d])).map((w) => ({ ...w, ...inSI(w.wert, w.einheit) }));
   const groessen = nachAchse(r.groessen);
   const mit = (g: string, v: number): string => [zahl(v), einheit[g]].filter(Boolean).join(' ');
@@ -122,7 +258,7 @@ function frageWerte(seite: Seite, d: Formel, r: Rechnung, h: KartenWunsch, zeich
     })
   );
   // Waagerecht kommt am ehesten, wofür kein fester Wert dasteht
-  let x = zeichnen ? (groessen.find((g) => !werte.get(g)!.alle.length) ?? groessen[0]) : '';
+  let x = funktion ? 'x' : zeichnen ? (groessen.find((g) => !werte.get(g)!.alle.length) ?? groessen[0]) : '';
   const felder = new Map<string, HTMLInputElement>();
   const zeilen = mach('div', 'tipp-zeilen');
   const symbol = (g: string, vor = ''): HTMLElement => {
@@ -231,7 +367,7 @@ function frageWerte(seite: Seite, d: Formel, r: Rechnung, h: KartenWunsch, zeich
       if (ergebnisTex) h.darunter({ t: 'f', x: 0, y: 0, w: 0, h: 0, tex: ergebnisTex });
       else schuettle(zeilen);
     })];
-  const los = knopf('dunkel', 'Zeichnen', 'check', () => {
+  const zeichne = (): void => {
     const w: Record<string, number> = {};
     for (const [g, i] of felder) {
       const e = liesEingabe(i.value);
@@ -243,10 +379,23 @@ function frageWerte(seite: Seite, d: Formel, r: Rechnung, h: KartenWunsch, zeich
       w[g] = e.wert;
       if (e.einheit) einheit[g] = e.einheit;
     }
-    const p = ausFormel(d.tex, r, x, w[x], w, einheit);
-    h.dazu(diagramm(mathe ? { ...p, yName: `$${d.tex.split('=')[0].trim()}$`, frei: NATUR.join('|'), ...(x === 'x' ? { beide: true, bei: w[x] / 2 } : {}) } : p));
-  });
-  return [zeilen, los];
+    if (!mathe) {
+      h.dazu(diagramm(ausFormel(d.tex, r, x, w[x], w, einheit)));
+      return;
+    }
+    // Jede Zahl der Funktion wird ein Regler
+    const frei = loeseZahlen(d.tex);
+    const r2 = liesGleichung(frei.tex, NATUR);
+    const [tex, rr, werte] = r2 ? [frei.tex, r2, { ...w, ...frei.werte }] : [d.tex, r, w];
+    const namen = r2 ? Object.keys(frei.werte).join('|') : '';
+    const { bis, beide } = x === 'x' ? weite((v) => rr.rechne({ ...werte, x: v })) : { bis: w[x], beide: false };
+    h.dazu(diagramm({ ...ausFormel(tex, rr, x, bis, werte, einheit), yName: `$${d.tex.split('=')[0].trim()}$`, frei: NATUR.join('|'), ...(namen ? { zahlen: namen } : {}), ...(beide ? { beide: true } : {}), bei: bis / 2 }));
+  };
+  if (![...werte.values()].some((w) => w.alle.length > 1)) {
+    zeichne();
+    return [];
+  }
+  return [zeilen, knopf('dunkel', 'Zeichnen', 'check', zeichne)];
 }
 
 /* ---------- Messreihe ---------- */

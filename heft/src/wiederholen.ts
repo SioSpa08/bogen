@@ -24,7 +24,9 @@ export function nachUeben(s: Pick<Seite, 'stufe'>, gewusst: number, von: number,
 }
 
 /** Der Titel. Ohne einen zählt die erste erkannte Zeile, sonst der Tag. */
-export const titelVon = (s: Seite): string => s.titel || s.text?.split('\n')[0].slice(0, 40) || tagName(s.erstellt);
+/** Alles Getippte auf der Seite, von oben nach unten. */
+export const getippt = (s: Seite): string => s.dinge.flatMap((d) => (d.t === 'f' && d.text ? [d] : [])).sort((a, b) => a.y - b.y).map((d) => d.text!.inhalt).join('\n');
+export const titelVon = (s: Seite): string => s.titel || (s.text || getippt(s)).split('\n')[0].replace(/^[-*] |\$/g, '').slice(0, 40) || tagName(s.erstellt);
 export const tagName = (ms: number): string => new Date(ms).toLocaleDateString(sprache() === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long' });
 
 /** Steht etwas Eigenes darauf? Die stumme Zeichnung auf einem Blatt aus dem Kopf zählt nicht. */
@@ -63,7 +65,7 @@ export function fragen(s: Seite): number[] {
 }
 function randFragen(s: Seite): number[] {
   const zeilen = s.dinge
-    .flatMap((d) => (d.t === 's' && d.mit !== 'marker' ? [spanne(d)] : []))
+    .flatMap((d) => (d.t === 's' && d.mit !== 'marker' && !d.frage ? [spanne(d)] : d.t === 'f' && d.text ? [[d.x, d.y, d.x + d.w, d.y + d.h]] : []))
     .filter(([x1, y1, x2, y2]) => (x1 + x2) / 2 < RAND && (y1 + y2) / 2 > s.kopf)
     .map(([, y1, , y2]) => [y1, y2] as const)
     .sort((a, b) => a[0] - b[0]);

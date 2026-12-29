@@ -158,6 +158,17 @@ export function machSchreibbar(canvas: HTMLCanvasElement, h: Schreiber): void {
     const n = Math.max(1, Math.ceil(Math.hypot(x - ax, y - ay) / 6));
     for (let i = 1; i <= n; i++) h.radiere(ax + ((x - ax) * i) / n, ay + ((y - ay) * i) / n);
     radiert = [x, y];
+    // Man sieht, wie groß der Radierer ist
+    const c = ctx();
+    const { r } = dieStifte().radierer;
+    c.clearRect(ax - r - 3, ay - r - 3, 2 * r + 6, 2 * r + 6);
+    c.save();
+    c.beginPath();
+    c.arc(x, y, r, 0, 7);
+    c.lineWidth = 1.2;
+    c.strokeStyle = h.farben().neben;
+    c.stroke();
+    c.restore();
   };
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -187,8 +198,10 @@ export function machSchreibbar(canvas: HTMLCanvasElement, h: Schreiber): void {
     else if (mit === 'lasso') kreis = [x, y];
     else {
       s = { t: 's', mit, p: [] };
-      const { dicke } = dieStifte();
+      const { dicke, farbe, linie } = dieStifte();
       if (dicke[mit] !== 1) s.dicke = dicke[mit];
+      if (farbe[mit]) s.farbe = farbe[mit];
+      if (linie[mit]) s.linie = linie[mit];
       if (mit !== 'marker') s.glatt = true;
       if (e.pointerType !== 'pen') s.ohneDruck = true;
       canvas.style.mixBlendMode = mit === 'marker' ? (h.farben().dunkel ? 'lighten' : 'multiply') : '';
@@ -223,6 +236,7 @@ export function machSchreibbar(canvas: HTMLCanvasElement, h: Schreiber): void {
     }
     if (radiert) {
       radiert = null;
+      leere();
       h.radiert?.();
     }
     if (kreis) {

@@ -1,10 +1,10 @@
 import { katexToHtml } from '../../src/ui/katexHelper';
-import { reich, t as uebersetzt } from './sprache';
+import { reich, sprache, t as uebersetzt } from './sprache';
 import { fehlende, handAbsatz, handFormel, type HandSatz } from './formelschrift';
 import { komma, type Satz, setze } from './satz';
 import { beiNeuerSchrift, inVorlage } from './schrift';
-import { type Farben, HELL, zeichneStrich } from './tinte';
-import { BREITE, type Ding, HOEHE, KARO, type Kasten, RAND, type Seite } from './typen';
+import { type Farben, HELL, tinteVon, zeichneStrich } from './tinte';
+import { BREITE, type Ding, type Formel, HOEHE, KARO, type Kasten, type Papier, papierVon, RAND, type Seite } from './typen';
 
 const SCHRIFTART = '"IBM Plex Sans", system-ui, sans-serif';
 export const ABSCHNITTE = [['Skizze', 0], ['Gegeben', 9], ['Gesucht', 12], ['Rechnung', 14], ['Ergebnis', 24]] as const;
@@ -18,9 +18,13 @@ type Bild = HTMLImageElement | HTMLCanvasElement;
 const inhalt = new WeakMap<Kasten, Satz | [Bild, Bild | null]>();
 const texte = new Map<string, { satz: Satz; y: number }>();
 const worte = new Map<string, HandSatz>();
+/** Fertige Vorschaubilder, die ältesten fallen heraus. Beim Zurückgehen stehen sie sofort da. */
+const fertige = new Map<string, HTMLCanvasElement>();
+const SO_VIELE = 40;
 beiNeuerSchrift(() => {
   worte.clear();
   texte.clear();
+  fertige.clear();
 });
 
 /** Kurzer Text in Handschrift, gemerkt, weil er bei jedem Neuzeichnen gebraucht wird. */
@@ -55,10 +59,40 @@ async function aufgabenSatz(text: string, platz = Infinity): Promise<{ satz: Sat
 }
 const textKey = (s: Seite): string => `${s.kopf}|${s.aufgabe?.text}`;
 
+/** Getippter Text in der eigenen Schrift, Zeile für Zeile auf den Linien. Kennt die Schrift ein Zeichen nicht, wird gedruckt. */
+export async function textSatz({ inhalt, breite, zeile }: NonNullable<Formel['text']>): Promise<Satz & { grund: number }> {
+  const zeilen = inhalt.split('\n').map((z) => komma(z.replace(/^(\s*)[-*] /, '$1• ')));
+  if (fehlende(inhalt.replace(/\$[^$]*\$/g, '')).length) {
+    // Was getippt ist, bleibt Text: Spitze Klammern sind hier keine Befehle
+    const alsHtml = (z: string): string => z.split(/(\$[^$]*\$)/).map((q, i) => (i % 2 ? reich(q) : q.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`))).join('') || '&nbsp;';
+    const satz = await setze(zeilen.map(alsHtml).join('<br>'), 19, breite);
+    return { ...satz, grund: 21 };
+  }
+  // `y` ist die Grundlinie. Ein Bruch oder eine Wurzel bekommt darüber und darunter ganze Zeilen Platz
+  let [y, tief] = [0, 0];
+  const teile = zeilen.map((z, i) => {
+    const satz = handAbsatz(z, { groesse: 23, zeile, breite, dicke: 2.5 });
+    if (i) y += Math.max(1, Math.ceil((tief + satz.grund - 8) / zeile)) * zeile;
+    const teil = { satz, y };
+    y += (satz.zeilen - 1) * zeile;
+    tief = z.trim() ? satz.h - satz.grund - (satz.zeilen - 1) * zeile : 0;
+    return teil;
+  });
+  const { grund } = teile[0].satz;
+  return {
+    w: Math.max(KARO, ...teile.map((q) => q.satz.w)),
+    h: Math.max(...teile.map((q) => q.y + grund - q.satz.grund + q.satz.h)),
+    grund,
+    male: (c, x, oben, farbe) => {
+      for (const q of teile) q.satz.male(c, x, oben + q.y + grund - q.satz.grund, farbe);
+    },
+  };
+}
+
 async function ladeKasten(d: Kasten): Promise<void> {
   if (inhalt.has(d)) return;
   if (d.t === 'f') {
-    const satz = await formelSatz(d.tex);
+    const satz = d.text ? await textSatz(d.text) : await formelSatz(d.tex);
     // Alte Seiten kennen noch die Maße der gedruckten Fassung
     [d.w, d.h] = [Math.ceil(satz.w), Math.ceil(satz.h)];
     inhalt.set(d, satz);
@@ -142,7 +176,7 @@ export function maleKasten(c: CanvasRenderingContext2D, d: Kasten, f: Farben, x 
     } else c.globalCompositeOperation = 'multiply';
     c.drawImage((f.dunkel && dunkel) || hell, x, y, d.w, d.h);
     c.restore();
-  } else was.male(c, x, y, f.stift, bis);
+  } else was.male(c, x, y, tinteVon({ mit: 'stift', farbe: d.t === 'f' ? d.farbe : undefined }, f), bis);
 }
 
 export interface MalWunsch {
@@ -159,18 +193,20 @@ export interface MalWunsch {
   bis?: number;
 }
 
-export function malePapier(c: CanvasRenderingContext2D, f: Farben, rand = true, breite = BREITE, hoehe = HOEHE, randAb = 0, punkte = false): void {
+export function malePapier(c: CanvasRenderingContext2D, f: Farben, rand = true, breite = BREITE, hoehe = HOEHE, randAb = 0, papier: Papier = 'karo'): void {
   c.fillStyle = f.papier;
   c.fillRect(0, 0, breite, hoehe);
-  // Mathe steht auf Punkten, Physik auf Karo: So sieht man jeder Seite an, wohin sie gehört
-  c.fillStyle = punkte ? f.punkt : f.karo;
-  if (punkte) {
+  c.fillStyle = papier === 'punkte' ? f.punkt : f.karo;
+  if (papier === 'punkte') {
     c.beginPath();
     for (let y = KARO; y < hoehe; y += KARO) for (let x = KARO; x < breite; x += KARO) c.rect(x - 1.1, y - 1.1, 2.2, 2.2);
     c.fill();
-  } else {
-    for (let x = KARO; x < breite; x += KARO) c.fillRect(x - 0.5, 0, 1, hoehe);
-    for (let y = KARO; y < hoehe; y += KARO) c.fillRect(0, y - 0.5, breite, 1);
+  } else if (papier !== 'blanko') {
+    // Eine Zeile ist zwei Kästchen hoch, also 1 cm. Damit liegen Titel und Text auf jedem Papier gleich
+    const zeile = papier === 'linien' ? 2 * KARO : KARO;
+    if (papier === 'linien') c.fillStyle = f.rand;
+    else for (let x = KARO; x < breite; x += KARO) c.fillRect(x - 0.5, 0, 1, hoehe);
+    for (let y = zeile; y < hoehe; y += zeile) c.fillRect(0, y - 0.5, breite, 1);
   }
   if (!rand) return;
   c.fillStyle = f.rand;
@@ -190,8 +226,12 @@ function maleTitel(c: CanvasRenderingContext2D, titel: string, farbe: string, li
   aufLinie(c, s, links, TITEL_LINIE, farbe);
 }
 
-export function maleSeite(c: CanvasRenderingContext2D, s: Seite, { farben: f = HELL, ohneTitel, hinweis, ohne, alles, ohneVersuch, bis = Infinity }: MalWunsch = {}): void {
-  malePapier(c, f, true, BREITE, HOEHE, s.plan?.randAb, s.fach === 'Mathe');
+export function maleSeite(c: CanvasRenderingContext2D, s: Seite, wunsch: MalWunsch = {}): void {
+  for (const _ of maleStueckweise(c, s, wunsch));
+}
+/** Hält nach ein paar Strichen kurz an, damit ein volles Blatt niemanden aufhält. */
+function* maleStueckweise(c: CanvasRenderingContext2D, s: Seite, { farben: f = HELL, ohneTitel, hinweis, ohne, alles, ohneVersuch, bis = Infinity }: MalWunsch): Generator<void> {
+  malePapier(c, f, true, BREITE, HOEHE, s.plan?.randAb, papierVon(s));
   c.textBaseline = 'alphabetic';
   if (!ohneTitel) {
     if (s.titel) maleTitel(c, s.titel, f.text, s.plan?.randAb ? KARO : undefined, !s.druck);
@@ -207,7 +247,13 @@ export function maleSeite(c: CanvasRenderingContext2D, s: Seite, { farben: f = H
   for (const q of s.rand ?? []) inVorlage(() => handAbsatz(q.text, { groesse: 21, zeile: KARO, breite: RAND - 2 * KARO, dicke: 2.1 })).male(c, KARO, q.y + 2, f.text);
   for (const d of s.druck ?? []) if ((alles || !d.spaeter) && !(ohneVersuch && d.versuch) && (d.frage ?? 0) <= bis) d.male(c, f);
   for (const d of s.dinge) if (d.t !== 's' && !ohne?.has(d)) maleKasten(c, d, f);
-  for (const d of s.dinge) if (d.t === 's' && !ohne?.has(d)) zeichneStrich(c, d, f);
+  yield;
+  let n = 0;
+  for (const d of s.dinge) {
+    if (d.t !== 's' || ohne?.has(d)) continue;
+    zeichneStrich(c, d, f);
+    if (++n % 12 === 0) yield;
+  }
 }
 
 /** Kleines Bild der Seite, auf Wunsch nur der obere Teil. */
@@ -219,4 +265,29 @@ export function vorschau(canvas: HTMLCanvasElement, s: Seite, breite: number, ho
   const k = (breite * dpr) / BREITE;
   c.setTransform(k, 0, 0, k, 0, 0);
   maleSeite(c, s, { farben });
+}
+
+const schild = (s: Seite, breite: number, hoehe: number, f: Farben): string => [s.id, s.geaendert, Math.round(breite), Math.round(hoehe), f.dunkel, sprache()].join('|');
+function zeige(ziel: HTMLCanvasElement, bild: HTMLCanvasElement): void {
+  [ziel.width, ziel.height] = [bild.width, bild.height];
+  ziel.getContext('2d')!.drawImage(bild, 0, 0);
+}
+/** Das Vorschaubild, falls es schon einmal gezeichnet wurde. */
+export function ausVorrat(ziel: HTMLCanvasElement, s: Seite, breite: number, hoehe: number, f: Farben): boolean {
+  const bild = fertige.get(schild(s, breite, hoehe, f));
+  if (bild) zeige(ziel, bild);
+  return Boolean(bild);
+}
+/** Dasselbe wie `vorschau`, aber in kleinen Schritten. Zu sehen ist erst das fertige Bild. */
+export function* vorschauSanft(ziel: HTMLCanvasElement, s: Seite, breite: number, hoehe: number, f: Farben): Generator<void> {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const bild = document.createElement('canvas');
+  [bild.width, bild.height] = [Math.round(breite * dpr), Math.round(hoehe * dpr)];
+  const c = bild.getContext('2d')!;
+  const k = (breite * dpr) / BREITE;
+  c.setTransform(k, 0, 0, k, 0, 0);
+  yield* maleStueckweise(c, s, { farben: f });
+  zeige(ziel, bild);
+  fertige.set(schild(s, breite, hoehe, f), bild);
+  if (fertige.size > SO_VIELE) fertige.delete(fertige.keys().next().value!);
 }

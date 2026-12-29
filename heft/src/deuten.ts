@@ -3,17 +3,17 @@ import { ALLE_PHYSIK } from './abitur';
 import { THEMEN_ALLE } from './blaetter';
 import { abschnitt } from './abschnitt';
 import { packe, type Punkt } from './diagramm';
-import { type Bekannt, Formelleser, merkliste, type Zug } from './formelleser';
+import { aussehen, type Bekannt, Formelleser, type Gelesen, lerneAus, merkliste, type Zug } from './formelleser';
 import { KAPITEL } from './lernen';
 import { SAMMLUNG } from './formelsammlung';
 import { alsErgebnis, FEST, liesWert, rechneZahl } from './rechnen';
-import { beiNeuerSchrift, eigeneProben } from './schrift';
+import { beiNeuerSchrift, eigeneProben, gelernteProben, type Glyphe, nutzeGelernt, type Proben } from './schrift';
 import type { Ding, Seite, Strich } from './typen';
 import { spanne } from './wiederholen';
 
 /** Versteht, was jemand auf die Seite geschrieben hat: eine Formel, eine Messreihe oder ein skizziertes Diagramm. */
 export type Deutung =
-  | { art: 'formel'; vorschlaege: string[] }
+  | { art: 'formel'; vorschlaege: string[]; gelesen: Gelesen }
   | { art: 'messreihe'; xName: string; yName: string; x: string[]; y: string[] }
   | { art: 'skizze'; kurve: string; nullY: number; xName: string; yName: string };
 
@@ -25,7 +25,16 @@ interface Formelwissen extends Bekannt {
 }
 let liste: Formelwissen[] | null = null;
 beiNeuerSchrift(() => (leser = null));
-export const derLeser = (): Formelleser => (leser ??= new Formelleser(eigeneProben()));
+export const derLeser = (): Formelleser => (leser ??= new Formelleser(eigeneProben(), gelernteProben()));
+/** Merkt sich, wie verbesserte Zeichen aussehen, je Zeichen die letzten vier. Zurück kommt der neue Stand, wenn es etwas zu merken gab. */
+export function lerne(g: Gelesen, tex: string): Proben | null {
+  const neu = Object.entries(lerneAus(g, tex));
+  if (!neu.length) return null;
+  const alle: Record<string, Glyphe[]> = Object.fromEntries(Object.entries(gelernteProben()).map(([c, q]) => [c, [...q]]));
+  for (const [c, q] of neu) alle[c] = [q, ...(alle[c] ?? [])].slice(0, 4);
+  nutzeGelernt(alle);
+  return alle;
+}
 /** Jede Formel, die in EF bis Q2 vorkommt, mit dem, worum es dort geht. */
 export function alleFormeln(): Formelwissen[] {
   if (liste) return liste;
@@ -94,7 +103,11 @@ export function liesFormel(zuege: readonly Zug[], mathe = false, text = ''): Deu
   // Passt eine bekannte Formel fast genau, steht sie vorn. Sonst zuerst, was wirklich da steht
   const sicher = bekannt.filter((q) => q.d < 0.13).map((q) => q.tex);
   const rest = bekannt.filter((q) => q.d >= 0.13).map((q) => q.tex);
-  return { art: 'formel', vorschlaege: [...new Set([...sicher, g.tex, ...rest])].slice(0, 3) };
+  const alle = [...sicher.slice(0, 1), g.tex, ...sicher.slice(1), ...g.andere, ...rest];
+  // Die Reihenfolge bleibt: Von gleich aussehenden zählt die erste
+  const da = new Set<string>();
+  const vorschlaege = alle.filter((tex) => !da.has(aussehen(tex)) && da.add(aussehen(tex)));
+  return { art: 'formel', vorschlaege: vorschlaege.slice(0, 4), gelesen: g };
 }
 
 /* ---------- Messreihe ---------- */
@@ -327,8 +340,8 @@ export function werteAuf(seite: Seite, ohne: ReadonlySet<Ding> = new Set()): Wer
     if (w && Number.isFinite(w.wert)) aus.push({ ...w, y });
   };
   for (const m of (seite.aufgabe?.text ?? '').matchAll(/\$([^$]+)\$\s*([^\s$,.;]*)/g)) dazu(`${m[1]}${/\d\s*$/.test(m[1]) ? m[2] : ''}`, 0);
-  const offen = new Set(seite.dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker' && !ohne.has(d)));
-  for (const d of seite.dinge) if (d.t === 'f' && !ohne.has(d)) dazu(d.tex, d.y);
+  const offen = new Set(seite.dinge.filter((d): d is Strich => d.t === 's' && d.mit !== 'marker' && !d.frage && !ohne.has(d)));
+  for (const d of seite.dinge) if (d.t === 'f' && !d.text && !ohne.has(d)) dazu(d.tex, d.y);
   while (offen.size) {
     const [s] = offen;
     const [x, y] = [s.p[0], s.p[1]];
