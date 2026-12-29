@@ -238,3 +238,4 @@ code { font: 15px ui-monospace, Menlo, monospace; }
   .laden li { grid-template-columns: 1fr auto; }
   .laden li p { grid-column: 1 / -1; grid-row: 2; }
 }
+.spaeter { justify-self: end; color: var(--neben); white-space: nowrap; }

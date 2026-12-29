@@ -166,7 +166,7 @@ export function seite(t, zahlen, kapitel, uebersetzt) {
 
 <section class="laden" id="laden">
   <div class="worte"><h2>${heil(t.installieren.h)}</h2><p>${heil(t.installieren.p)}</p></div>
-  <ul>${t.installieren.zeilen.map(([n, p, k, wo], i) => `<li><h3>${n}</h3><p>${heil(p)}</p><a class="knopf ${i ? '' : 'dunkel'}" href="${wo}" aria-label="${heil(`${k}: ${n}`)}">${k}</a></li>`).join('')}</ul>
+  <ul>${t.installieren.zeilen.map(([n, p, k, wo], i) => `<li><h3>${n}</h3><p>${heil(p)}</p>${wo ? `<a class="knopf ${i ? '' : 'dunkel'}" href="${wo}" aria-label="${heil(`${k}: ${n}`)}">${k}</a>` : `<span class="spaeter">${t.installieren.spaeter}</span>`}</li>`).join('')}</ul>
 </section>
 
 <section class="ausblick">

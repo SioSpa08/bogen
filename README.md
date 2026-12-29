@@ -1,10 +1,10 @@
-![Bogen](seite/bilder/banner-en.svg)
+[![Bogen](seite/bilder/banner-en.svg)](https://siospa08.github.io/bogen/en/)
 
 [Deutsch](README.de.md)
 
 **The notebook that quizzes you.** You take notes with the pencil, cover what you want to know by heart, and bring it back from memory. For iPad, Mac, Android and the browser. Free, no account, works offline.
 
-The website, the browser version and the downloads go online with the first release. Until then you can build it yourself, see below.
+**[Open in browser](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [What it looks like](https://siospa08.github.io/bogen/en/)
 
 <table>
 <tr>
@@ -23,7 +23,9 @@ The website, the browser version and the downloads go online with the first rele
 
 ## Get Bogen
 
-- **Browser:** Open and add it to your Home Screen. After the first load it works offline.
+The browser version is online. The files for iPad, Mac and Android come with the first release. Until then you can build them yourself, see below.
+
+- **Browser:** [Open](https://siospa08.github.io/bogen/app/) and add it to your Home Screen. After the first load it works offline.
 - **iPad:** Sideload the `.ipa` with AltStore, Sideloadly or a similar tool. Needs iPadOS 18.
 - **Mac:** Unpack the `.zip`, move Bogen to Applications and open it. The first time, allow it in System Settings under “Privacy & Security”.
 - **Android:** Install the `.apk`. Android 10 or later, made for tablets. Not tried on a real device yet, feedback is welcome.

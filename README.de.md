@@ -1,10 +1,10 @@
-![Bogen](seite/bilder/banner-de.svg)
+[![Bogen](seite/bilder/banner-de.svg)](https://siospa08.github.io/bogen/)
 
 [English](README.md)
 
 **Das Heft, das dich abfragt.** Du schreibst mit dem Stift mit, deckst zu, was du können willst, und holst es aus dem Kopf zurück. Für iPad, Mac, Android und den Browser. Kostenlos, ohne Konto, läuft ohne Internet.
 
-Website, Browserfassung und Downloads kommen mit der ersten Veröffentlichung. Bis dahin kannst du Bogen selbst bauen, siehe unten.
+**[Im Browser öffnen](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [So sieht es aus](https://siospa08.github.io/bogen/)
 
 <table>
 <tr>
@@ -23,7 +23,9 @@ Website, Browserfassung und Downloads kommen mit der ersten Veröffentlichung. B
 
 ## Bogen bekommen
 
-- **Browser:** Öffnen und auf den Home-Bildschirm legen. Nach dem ersten Laden geht es ohne Internet.
+Die Browserfassung ist online. Die Dateien für iPad, Mac und Android kommen mit der ersten Veröffentlichung. Bis dahin kannst du sie selbst bauen, siehe unten.
+
+- **Browser:** [Öffnen](https://siospa08.github.io/bogen/app/) und auf den Home-Bildschirm legen. Nach dem ersten Laden geht es ohne Internet.
 - **iPad:** Die `.ipa` mit AltStore, Sideloadly oder etwas Ähnlichem installieren. Ab iPadOS 18.
 - **Mac:** Die `.zip` entpacken, Bogen in „Programme“ legen und öffnen. Beim ersten Mal in den Systemeinstellungen unter „Datenschutz & Sicherheit“ erlauben.
 - **Android:** Die `.apk` installieren. Ab Android 10, gedacht für Tablets. Noch auf keinem echten Gerät ausprobiert, Rückmeldungen sind willkommen.
