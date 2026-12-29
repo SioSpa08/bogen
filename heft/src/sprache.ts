@@ -14,7 +14,10 @@ const KEY = 'bogen-sprache';
 let jetzt: Sprache = 'de';
 try {
   const da = localStorage.getItem(KEY);
-  if (da && da in SPRACHEN) jetzt = da as Sprache;
+  // Im Rahmen auf der Website zählt die Sprache der Seite, gemerkt wird sie nicht
+  const wunsch = new URLSearchParams(globalThis.location?.search).get('sprache');
+  if (wunsch && wunsch in SPRACHEN) jetzt = wunsch as Sprache;
+  else if (da && da in SPRACHEN) jetzt = da as Sprache;
   else if (!Object.keys(localStorage).some((k) => k.startsWith('bogen-'))) {
     // Der allererste Start: Es zählt die Sprache des Geräts. Wer Bogen schon kennt, behält seine
     const geraet = (globalThis as { bogenGeraet?: string }).bogenGeraet ?? navigator.language;

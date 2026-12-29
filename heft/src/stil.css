@@ -346,8 +346,6 @@ a.knopf { color: inherit; text-decoration: none; }
 .lesetext summary { min-height: 44px; line-height: 44px; cursor: pointer; }
 .einstellung .gruppe > .halten { width: 100%; min-height: 52px; justify-content: flex-start; padding: 0 18px; border: 0; border-radius: 0; background: none; color: var(--korrektur); font-weight: 400; }
 .reihe { display: flex; flex-wrap: wrap; gap: 12px; }
-.weitergabe { display: grid; gap: 14px; }
-.weitergabe > .knopf { justify-self: start; }
 .lizenzen { padding-left: 16px; }
 .lizenzen summary { min-height: 44px; align-content: center; }
 .lizenzen pre { padding: 4px 0 16px; font: 13px/19px inherit; font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -696,7 +694,6 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
 /* Hochformat und kleinere Bildschirme */
 @media (max-width: 1000px) {
   .start-kopf, .start-inhalt, .thema > .inhalt { padding-inline: 24px; }
-  .start-oben { height: 404px; gap: 20px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
   .weiter-text { flex-direction: column; align-items: stretch; }
   .teil { gap: 24px; }
   .thema-koerper { grid-template-columns: minmax(0, 1fr); padding: 0 24px; }
@@ -719,11 +716,9 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
   .weiter-karte { grid-template-columns: minmax(0, 1fr); height: auto; }
   .weiter-karte .heute-bild { height: 160px; border-right: 0; }
   .start-kopf, .start-inhalt, .thema > .inhalt { padding-inline: 16px; }
-  .start-oben { height: auto; grid-template-columns: minmax(0, 1fr); }
   .schreibblatt { height: 300px; }
   .start-kopf .suche { width: 150px; }
   .teil { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .weg-stufe { grid-template-columns: 84px minmax(0, 1fr); }
   .kapitel-ende { margin-left: 0; }
   .kopf-rechts .suche { width: 120px; }
   .thema-kopf { flex-wrap: wrap; }
@@ -772,13 +767,5 @@ body:has(.ergebnis) .meldung { bottom: calc(112px + env(safe-area-inset-bottom))
 .dicke { display: block; width: 30px; height: var(--d); margin: 0 auto; border-radius: 9px; background: currentColor; }
 
 /* Startseite: Themen unter jedem Kapitel und alle Arbeitsblätter */
-.kapitel-spalte { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.themen-liste { display: grid; }
-.themen-liste a { display: flex; align-items: center; min-height: 36px; color: var(--neben); font-size: 15px; line-height: 20px; text-decoration: none; }
-.themen-liste a:active { color: var(--text); }
-.waehlt .themen-liste { visibility: hidden; }
-.kapitelwahl { overflow-x: auto; max-width: 100%; justify-self: start; scrollbar-width: none; }
-.kapitelwahl button { flex: none; white-space: nowrap; }
-.blatt-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 0 32px; }
 .tipp-karte.leise { gap: 2px; padding: 6px; }
 .tipp-karte.leise .vorschlag { min-height: 46px; background: none; }

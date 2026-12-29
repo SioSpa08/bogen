@@ -1,0 +1,172 @@
+{
+ "zahlen": {
+  "kapitel": 32,
+  "zettel": 91,
+  "versuche": 95,
+  "klausuren": 13
+ },
+ "kapitel": [
+  [
+   "Mechanik",
+   "Bewegung"
+  ],
+  [
+   "Mechanik",
+   "Kräfte"
+  ],
+  [
+   "Mechanik",
+   "Energie und Impuls"
+  ],
+  [
+   "Mechanik",
+   "Kreis und Gravitation"
+  ],
+  [
+   "Mechanik",
+   "Relativität"
+  ],
+  [
+   "Elektrizität",
+   "Elektrisches Feld"
+  ],
+  [
+   "Elektrizität",
+   "Kondensator"
+  ],
+  [
+   "Elektrizität",
+   "Magnetfeld"
+  ],
+  [
+   "Elektrizität",
+   "Teilchen sortieren und beschleunigen"
+  ],
+  [
+   "Elektrizität",
+   "Induktion"
+  ],
+  [
+   "Wellen",
+   "Schwingungen"
+  ],
+  [
+   "Wellen",
+   "Wellen"
+  ],
+  [
+   "Wellen",
+   "Licht als Welle"
+  ],
+  [
+   "Quanten",
+   "Quanten"
+  ],
+  [
+   "Atome",
+   "Kern und Hülle"
+  ],
+  [
+   "Atome",
+   "Quantenmodell und Röntgen"
+  ],
+  [
+   "Atome",
+   "Radioaktivität"
+  ],
+  [
+   "Atome",
+   "Kernenergie"
+  ],
+  [
+   "Wärme",
+   "Temperatur und Wärme"
+  ],
+  [
+   "Wärme",
+   "Gase und Hauptsätze"
+  ],
+  [
+   "Wärme",
+   "Strahlung und Klima"
+  ],
+  [
+   "Mathe",
+   "Funktionen"
+  ],
+  [
+   "Mathe",
+   "Ableitung"
+  ],
+  [
+   "Mathe",
+   "Kurvenuntersuchung"
+  ],
+  [
+   "Mathe",
+   "Vektoren und Geraden"
+  ],
+  [
+   "Mathe",
+   "Funktionen anwenden"
+  ],
+  [
+   "Mathe",
+   "e-Funktion"
+  ],
+  [
+   "Mathe",
+   "Integral"
+  ],
+  [
+   "Mathe",
+   "Winkel und Ebenen"
+  ],
+  [
+   "Mathe",
+   "Wahrscheinlichkeit"
+  ],
+  [
+   "Mathe",
+   "Binomialverteilung"
+  ],
+  [
+   "Mathe",
+   "Normalverteilung"
+  ]
+ ],
+ "englisch": {
+  "Bewegung": "Motion",
+  "Kräfte": "Forces",
+  "Energie und Impuls": "Energy and momentum",
+  "Kreis und Gravitation": "Circular motion and gravitation",
+  "Relativität": "Relativity",
+  "Elektrisches Feld": "Electric field",
+  "Kondensator": "Capacitor",
+  "Magnetfeld": "Magnetic field",
+  "Teilchen sortieren und beschleunigen": "Sorting and accelerating particles",
+  "Induktion": "Induction",
+  "Schwingungen": "Oscillations",
+  "Wellen": "Waves",
+  "Licht als Welle": "Light as a wave",
+  "Quanten": "Quanta",
+  "Kern und Hülle": "Nucleus and shell",
+  "Quantenmodell und Röntgen": "Quantum model and X-rays",
+  "Radioaktivität": "Radioactivity",
+  "Kernenergie": "Nuclear energy",
+  "Temperatur und Wärme": "Temperature and Heat",
+  "Gase und Hauptsätze": "Gases and the Laws of Heat",
+  "Strahlung und Klima": "Radiation and Climate",
+  "Funktionen": "Functions",
+  "Ableitung": "Derivative",
+  "Kurvenuntersuchung": "Curve sketching",
+  "Vektoren und Geraden": "Vectors and lines",
+  "Funktionen anwenden": "Applying functions",
+  "e-Funktion": "Exponential function",
+  "Integral": "Integral",
+  "Winkel und Ebenen": "Angles and planes",
+  "Wahrscheinlichkeit": "Probability",
+  "Binomialverteilung": "Binomial distribution",
+  "Normalverteilung": "Normal distribution"
+ }
+}

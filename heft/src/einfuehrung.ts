@@ -1,4 +1,5 @@
 import { knopf, mach } from './dom';
+import { vorschau } from './netz';
 import { KURVE, ruhig } from './regung';
 
 /** Ein Zettel, der beim ersten Mal zeigt, wofür etwas da ist. */
@@ -34,6 +35,7 @@ export const ohneHinweis = (): void => laufend();
  */
 export function fuehre(ansicht: string, hinweise: readonly Hinweis[]): void {
   laufend();
+  if (vorschau) return;
   const schon = gesehen();
   if (schon.has('alle')) return;
   const offen = hinweise.map((h, i) => ({ ...h, id: `${ansicht}.${i}` })).filter((h) => !schon.has(h.id));

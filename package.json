@@ -11,6 +11,8 @@
     "lint": "biome check src tests heft",
     "heft": "vite --config heft/vite.config.ts",
     "ipad": "npm run heft:build && xcodegen --spec ios/project.yml && open ios/Bogen.xcodeproj",
+    "android": "npm run heft:build && ./android/baue.sh",
+    "seite": "npm run heft:build && node seite/baue.mjs",
     "heft:build": "tsc --noEmit -p heft && vite build --config heft/vite.config.ts",
     "test": "vitest run",
     "test:e2e": "playwright test"

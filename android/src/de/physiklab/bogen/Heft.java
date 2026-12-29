@@ -166,8 +166,6 @@ public final class Heft extends Activity {
             Uri u = r.getUrl();
             if ("data".equals(u.getScheme()) || "blob".equals(u.getScheme())) return null;
             String pfad = u.getPath() == null ? "" : u.getPath().replaceFirst("^/", "");
-            // Offline ist die App von selbst, der Hintergrunddienst des Browsers bleibt weg
-            if (pfad.equals("registerSW.js")) return antwort(200, "text/javascript", new ByteArrayInputStream(new byte[0]));
             if (HOST.equals(u.getHost())) {
                 try {
                     return antwort(200, art(pfad), getAssets().open("heft/" + pfad));

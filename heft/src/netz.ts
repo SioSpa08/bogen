@@ -20,9 +20,13 @@ export const offlineBereit = (): boolean => bereit;
 /** Läuft Bogen schon wie eine App, ohne Browser drumherum? */
 export const alsApp = (): boolean => Boolean(huelle || android) || matchMedia('(display-mode: standalone)').matches || Boolean((navigator as { standalone?: boolean }).standalone);
 
+/** Auf der Vorstellungsseite läuft ein einzelner Versuch in einem Rahmen. */
+export const vorschau = typeof location !== 'undefined' && new URLSearchParams(location.search).has('vorschau');
+
 const GESAGT = 'bogen-offline';
 export function starteNetz(): void {
-  if (huelle || android) return;
+  if (huelle || android || vorschau) return;
+  if (import.meta.env.PROD) navigator.serviceWorker?.register('./sw.js').catch(() => undefined);
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     anfrage = e as Anfrage;

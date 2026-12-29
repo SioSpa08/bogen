@@ -10,6 +10,8 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
+      // Angemeldet wird in netz.ts, denn in der Android-App und in der kleinen Vorschau auf der Website braucht es das nicht
+      injectRegister: null,
       manifest: {
         name: 'Bogen',
         short_name: 'Bogen',

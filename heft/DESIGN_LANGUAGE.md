@@ -1,6 +1,6 @@
 # Bogen: Designregeln
 
-Bogen ist ein digitales Physik-Heft fürs iPad mit Apple Pencil. Der Name kommt vom Abdeckbogen. Diese Datei gilt für jeden Bildschirm. Was hier nicht steht, kommt nicht einfach dazu.
+Bogen ist ein Heft zum Schreiben und Lernen, zuerst fürs iPad mit Apple Pencil, dazu für Mac, Android und den Browser. Der Name kommt vom Abdeckbogen. Diese Datei gilt für jeden Bildschirm. Was hier nicht steht, kommt nicht einfach dazu.
 
 ## 1. Haltung
 
@@ -14,7 +14,7 @@ Bogen ist ein digitales Physik-Heft fürs iPad mit Apple Pencil. Der Name kommt 
 **Frei:** Bewegung und Material des Blatts, Ton der Texte.
 
 **Zwei Regeln, die alles zusammenhalten:**
-- Was auf Papier steht oder etwas benennt, ist Handschrift. Was man drückt, ist gedruckt.
+- Handschrift steht nur auf Papier und auf dem Etikett eines Hefts. Bedienung und Überschriften stehen in IBM Plex Sans, gedruckte Aufgabenblätter in einer Buchschrift.
 - Keine Untertitel und Erklärsätze. Ein Zustand wird gezeigt, nicht beschrieben.
 
 ## 2. Umfang
@@ -36,7 +36,7 @@ Bogen ist ein digitales Physik-Heft fürs iPad mit Apple Pencil. Der Name kommt 
 | Physik Lab | Versuche, Formeln und Aufgaben, passend zur Seite. Ein Tipp legt sie aufs Papier, ein Versuch läuft dort sofort. |
 | Meine Schrift | Man schreibt jedes Zeichen einmal vor. Danach stehen Titel, Formeln und Beschriftungen in der eigenen Handschrift da. |
 
-**Später, nur wenn es beim Benutzen fehlt:** eigene Fächer, Abgleich über iCloud.
+**Später, nur wenn es beim Benutzen fehlt:** Abgleich über iCloud.
 **Nie:** Ordner in Ordnern, Farbpaletten, Sticker, Punkte und Serien, Chat.
 
 ### Das Kästchen
@@ -49,11 +49,26 @@ Beim ersten Mal stehen beim Herleiten alle Merkworte im Rand, beim zweiten nur d
 
 ## 3. Aufbau
 
-### Bildschirm „Start“: sofort weitermachen
-- Oben links ein leeres Blatt zum Losschreiben, rechts das eine Blatt, das jetzt dran ist. Nur dort gibt es den Bernstein-Knopf.
-- *Physik* und *Mathe* sind zwei Hälften mit eigener Papierfarbe. Physik steht auf Karo, Mathe auf Punkten.
-- Beim ersten Mal kommt genau eine Frage: EF, Q1 oder Q2. Danach zeigt der Lernweg nur diese Stufe, umschalten geht jederzeit.
-- Darunter die eigenen Seiten, der Lernweg und die Arbeitsblätter der Stufe.
+### Bildschirm „Start“: das Regal
+- Nur Ordner und Hefte, dazu die Suche, ein Knopf *Lernen* und die Einstellungen. Keine Reiter.
+- Ein Heft hat einen von vier Umschlägen, ein Etikett und ein Fach. Neue Seiten bekommen dieses Fach. Im zuletzt benutzten Heft steckt das Lesezeichen in Bernstein.
+- Aufgeschlagen liegt oben ein Stück Papier zum Losschreiben, darunter die Seiten.
+- Bogen öffnet dort, wo man zuletzt geschrieben hat.
+
+### Bildschirm „Lernen“: die Lernecke
+- Oben genau eine Sache, die jetzt dran ist. Darunter die Kapitel als Karte: Eine Linie zeigt, was worauf aufbaut.
+- Lernzettel und Arbeitsblätter liegen hier und nie zwischen den eigenen Seiten.
+
+### Gedruckte Blätter
+- Rechenblätter und Klausuraufgaben sehen aus wie gedruckt und liegen neben der eigenen Seite. Zahlen und Messwerte sind jedes Mal neu.
+- Nach dem Auswerten steht unter jeder Teilaufgabe, was hätte dastehen müssen, mit Punkten zum Ankreuzen.
+
+### Einstellungen
+- Gruppen aus Zeilen wie in den Einstellungen des iPads. Lose Knöpfe und Erklärabsätze gibt es dort nicht.
+
+### Zwei Geräte
+- Beide zeigen dieselbe Zahl, beide bestätigen. Danach läuft der Abgleich ohne weiteres Zutun, es gibt keinen Knopf dafür.
+- Beschriebenes verschwindet dabei nie: Bei Streit bleiben beide Fassungen, Gelöschtes liegt erst im Papierkorb. Auf eine Seite, auf der gerade jemand schreibt, kommt nichts.
 
 ### Bildschirm „Kapitel“
 - Je Teil links die Versuche, rechts eine Tabelle mit drei Zeilen: *Verstehen*, *Üben*, *Können*. In dieser Reihenfolge lernt man.
