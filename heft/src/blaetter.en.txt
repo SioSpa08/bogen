@@ -1,0 +1,977 @@
+# Worksheets in English, line by line like blaetter.txt. Titles stay German here, their names come from en.txt.
+#
+@found-uniform-motion
+! Two cars: how do you see in the t-s graph which one is faster and where they meet? | The slope is the velocity: steeper means faster. | Meeting: that is where the lines cross. | Set $s_1 = v_1 \cdot t$ and $s_2 = s_0 + v_2 \cdot t$ equal.
+H Treffpunkt zweier Autos
+h Car 2 has a head start of $s_0$, car 1 is faster. When does it catch up?
+- Both distances | s_1 = v_1 \cdot t, \quad s_2 = s_0 + v_2 \cdot t
+- What does meeting mean? | v_1 \cdot t = s_0 + v_2 \cdot t
+- Solve for t | t = \frac{s_0}{v_1 - v_2} | Only the difference of the velocities counts.
+@ef-track
+H Beschleunigung auf der Luftkissenbahn
+h A weight $m_H$ pulls the glider $m$ over a pulley. No friction. How large is $a$?
+- What pulls? | F = m_H \cdot g
+- What is moved? | m_{tot} = m + m_H | The weight moves along too.
+- Newton 2 | m_H \cdot g = (m + m_H) \cdot a
+- Solve for a | a = \frac{m_H}{m + m_H} \cdot g
+! Why does a never get larger than g, even if the weight is huge? | The weight has to accelerate itself too. | If $m_H$ is very large, $\frac{m_H}{m + m_H}$ is almost 1. | Then it simply falls freely, namely with g.
+@ef-fall
+H Fallzeit und Endgeschwindigkeit
+h A ball falls from height h, without air. Find t and v at the ground.
+- Distance-time law | h = \frac{1}{2} \cdot g \cdot t^2
+- Fall time | t = \sqrt{\frac{2 \cdot h}{g}}
+- Velocity | v = g \cdot t = \sqrt{2 \cdot g \cdot h}
+- What is missing? | \text{the mass } m | Without air all bodies fall equally fast.
+! Why does a feather fall more slowly than a ball, but not in a vacuum? | In air, air resistance slows it down. | The feather is light and has a large area, so the braking force matters a lot. | In a vacuum only the weight acts. In $m \cdot a = m \cdot g$ the m cancels out.
+@ef-throw
+H Wurfparabel beim waagerechten Wurf
+h A ball leaves height $h$ horizontally with $v_0$. Find the path $y(x)$.
+- Sideways | x = v_0 \cdot t | uniform
+- Downwards | y = h - \frac{1}{2} \cdot g \cdot t^2 | free fall
+- Get rid of time | t = \frac{x}{v_0}
+- Substitute | y = h - \frac{g}{2 \cdot v_0^2} \cdot x^2 | A parabola, open downwards.
+H Wurfweite
+h The same ball. How far does it get?
+- At the ground | y = 0
+- Fall time | t = \sqrt{\frac{2 \cdot h}{g}}
+- Into x | x_{max} = v_0 \cdot \sqrt{\frac{2 \cdot h}{g}}
+! Two balls start at the same height: one falls, one is thrown horizontally. Which is down first? | Both at the same time. | The motions sideways and downwards do not disturb each other. | Downwards it is the same free fall for both.
+@found-forces-3d
+H Resultierende Kraft
+h Two forces $F_1$ and $F_2$ are perpendicular to each other. Find size and direction.
+- How do you add them? | \vec{F}_{res} = \vec{F}_1 + \vec{F}_2 | Arrow to arrow, parallelogram of forces.
+- Size | F_{res} = \sqrt{F_1^2 + F_2^2} | Pythagoras
+- Direction | \tan(\alpha) = \frac{F_2}{F_1}
+! When is a body in equilibrium although three forces pull on it? | The resultant is zero. | Drawn arrow to arrow they form a closed triangle. | Then it stays at rest or keeps moving uniformly.
+@ef-incline
+H Beschleunigung am Hang
+h A block slides down a slope with angle $\alpha$ and friction coefficient $\mu$. Find $a$.
+- Down the slope | F_H = m \cdot g \cdot \sin(\alpha)
+- Onto the slope | F_N = m \cdot g \cdot \cos(\alpha)
+- Friction | F_R = \mu \cdot F_N = \mu \cdot m \cdot g \cdot \cos(\alpha)
+- Newton 2 | m \cdot a = F_H - F_R
+- Solve for a | a = g \cdot (\sin(\alpha) - \mu \cdot \cos(\alpha)) | The mass cancels out.
+H Grenzwinkel
+h From which angle on does the block start to slide by itself? Coefficient of static friction $\mu_H$.
+- Still just at rest | F_H = F_{static}
+- Substitute | m \cdot g \cdot \sin(\alpha) = \mu_H \cdot m \cdot g \cdot \cos(\alpha)
+- Divide | \tan(\alpha) = \mu_H | This is how you measure static friction with a board.
+! Why does a heavy block not slide faster than a light one? | The downhill force grows with m, and so does friction. | But inertia grows with m too. | In $m \cdot a = \dots$ the mass cancels out.
+@found-hooke
+H Zwei Federn hintereinander
+h Two equal springs of stiffness $D$ hang from each other. How stiff is the whole thing?
+- Force in each spring | F | The same in both.
+- Extension of each spring | s = \frac{F}{D}
+- Together | s_{tot} = 2 \cdot \frac{F}{D}
+- Equivalent stiffness | D_{tot} = \frac{F}{s_{tot}} = \frac{D}{2} | Half as stiff.
+H Energie in der Feder
+h Derive the elastic energy from the F-s graph.
+- Force | F = D \cdot s | line through the origin
+- Work in the graph? | \text{area under the line}
+- Triangle | E = \frac{1}{2} \cdot s \cdot F = \frac{1}{2} \cdot D \cdot s^2
+@found-energy-skate
+H Tempo unten in der Halfpipe
+h Start from rest at height h, without friction. How fast are you at the bottom?
+- Top | E = m \cdot g \cdot h
+- Bottom | E = \frac{1}{2} \cdot m \cdot v^2
+- Set equal | m \cdot g \cdot h = \frac{1}{2} \cdot m \cdot v^2
+- Solve for v | v = \sqrt{2 \cdot g \cdot h} | The shape of the track does not matter.
+! With friction the skater no longer gets as high. Has energy disappeared? | No, energy is always conserved. | Part of it turns into heat through friction. | $E_{pot} + E_{kin} + E_{heat}$ stays the same.
+@ef-collision
+H Unelastischer Stoß
+h Cart 1 runs into cart 2 at rest and they stick together. Find their common velocity u.
+- What is conserved? | p_{before} = p_{after} | Momentum, not kinetic energy.
+- Write it down | m_1 \cdot v_1 = (m_1 + m_2) \cdot u
+- Solve for u | u = \frac{m_1}{m_1 + m_2} \cdot v_1
+! What is conserved in an elastic collision, and what in an inelastic one? | Momentum is conserved in both. | Kinetic energy is only conserved in an elastic collision. | In an inelastic one, part of it turns into deformation and heat.
+@ef-looping
+H Mindesthöhe für den Looping
+h From which height h does the car have to start so that it does not fall at the top of a loop with radius R?
+- Just enough at the top | m \cdot g = \frac{m \cdot v^2}{R} | The weight is exactly enough as centripetal force.
+- Speed at the top | v^2 = g \cdot R
+- Energy | m \cdot g \cdot h = m \cdot g \cdot 2R + \frac{1}{2} \cdot m \cdot v^2
+- Substitute | h = 2R + \frac{1}{2} \cdot R = 2.5 \cdot R
+! Which force holds you in the bend? Is there a centrifugal force? | You need a force towards the centre: the centripetal force. | It is not a force of its own, here it is the track plus the weight. | Only those riding along feel the centrifugal force. From outside it is inertia.
+@ef-circle-kepler
+H Drittes Keplersches Gesetz
+h A planet orbits the Sun. Show that $\frac{T^2}{r^3}$ is the same for all planets.
+- What holds it? | G \cdot \frac{M \cdot m}{r^2} = \frac{m \cdot v^2}{r}
+- Speed on the circle | v = \frac{2\pi \cdot r}{T}
+- Substitute | G \cdot \frac{M}{r^2} = \frac{4\pi^2 \cdot r}{T^2}
+- Rearrange | \frac{T^2}{r^3} = \frac{4\pi^2}{G \cdot M} | Only the mass of the Sun is on the right.
+H Masse der Sonne
+h You only know the distance r and the period T of the Earth. Find M.
+- Force equals force | G \cdot \frac{M \cdot m}{r^2} = m \cdot \frac{4\pi^2}{T^2} \cdot r
+- Solve for M | M = \frac{4\pi^2 \cdot r^3}{G \cdot T^2} | The mass of the Earth cancels out.
+! When is a planet fastest, and why? | When it is closest to the Sun. | The line from Sun to planet sweeps out equal areas in equal times (Kepler 2). | Closer means a shorter line, so it has to be faster.
+@ef-cavendish
+H Masse der Erde
+h Cavendish measured G. How does that give you the mass of the Earth?
+- Weight at the ground | F = m \cdot g
+- The same with G | F = G \cdot \frac{M \cdot m}{R^2}
+- Set equal | M = \frac{g \cdot R^2}{G} | About $6 \cdot 10^{24}$ kg.
+! Why was it so hard to measure G? | The attraction between two lead spheres is tiny. | You need a thin wire that twists even at the smallest force. | A light pointer makes the rotation visible.
+@ef-lightclock
+H Zeitdilatation mit der Lichtuhr
+h A light clock of height $L$ flies past at $v$. How long does one tick take for you?
+- Inside the clock | L = c \cdot \Delta t_0
+- Seen from outside | \text{path } c \cdot \Delta t \text{ is slanted} | c is the same for everyone.
+- Pythagoras | (c \cdot \Delta t)^2 = (v \cdot \Delta t)^2 + (c \cdot \Delta t_0)^2
+- Solve for dt | \Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}} | Moving clocks run slower.
+! Muons only live for 2 µs and still reach the ground. How is that possible? | Without relativity they would only get about 660 m far. | For us their clock runs slower, so they live longer. | For the muon the distance to the ground is shorter. Both fit together.
+@em-coulomb
+H Feldstärke einer Punktladung
+h Derive the electric field of a charge $Q$ from Coulomb's law.
+- Force on a test charge q | F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q \cdot q}{r^2}
+- What is E? | E = \frac{F}{q} | Force per charge
+- Substitute | E = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q}{r^2} | Twice as far away: a quarter.
+! What does a field line picture tell you, and what may never happen in it? | The arrows show where a positive charge is pushed. | Dense lines mean a strong field. | Field lines never cross, because the force has only one direction.
+@em-capacitor
+H Kapazität des Plattenkondensators
+h Plates of area $A$, spacing $d$. Derive $C$.
+- Field between the plates | E = \frac{U}{d}
+- Charge makes a field | \frac{Q}{A} = \varepsilon_0 \cdot E
+- Substitute | Q = \varepsilon_0 \cdot \frac{A}{d} \cdot U
+- C is charge per volt | C = \frac{Q}{U} = \varepsilon_0 \cdot \frac{A}{d} | With an insulator, $\varepsilon_r$ is added as a factor.
+H Energie im Kondensator
+h Derive the energy from the Q-U graph.
+- Relationship | Q = C \cdot U | line through the origin
+- Energy in the graph? | \text{area under the line}
+- Triangle | E = \frac{1}{2} \cdot Q \cdot U = \frac{1}{2} \cdot C \cdot U^2
+! You pull the plates apart. What happens to U if the source is disconnected? | The charge Q has nowhere to go, it stays the same. | C gets smaller, so $U = \frac{Q}{C}$ gets larger. | The energy rises too. It comes from your work while pulling.
+@em-rc-rl
+H Entladen eines Kondensators
+h A capacitor $C$ discharges through $R$. Derive $U(t)$.
+- Loop rule | U_C + R \cdot I = 0
+- Current is charge per time | I = \dot{Q} = C \cdot \dot{U}
+- Equation | \dot{U} = -\frac{1}{R \cdot C} \cdot U | The change is proportional to the value.
+- Solution | U(t) = U_0 \cdot e^{-\frac{t}{R \cdot C}}
+H Halbwertszeit beim Entladen
+h After what time is the voltage half as large?
+- Condition | \frac{U_0}{2} = U_0 \cdot e^{-\frac{t}{R \cdot C}}
+- Logarithm | \ln\left(\frac{1}{2}\right) = -\frac{t}{R \cdot C}
+- Solve for t | t_H = \ln(2) \cdot R \cdot C
+! Why does the largest current flow at the start of charging? | At the start the capacitor is empty and has no voltage across it. | The whole voltage is across the resistor: $I_0 = \frac{U_0}{R}$. | The fuller it gets, the less is left for the resistor.
+@em-millikan
+H Ladung eines Öltröpfchens
+h A droplet hovers between two plates. Find its charge $q$.
+- What does hovering mean? | F_{el} = F_G
+- Substitute | q \cdot \frac{U}{d} = m \cdot g
+- Solve for q | q = \frac{m \cdot g \cdot d}{U}
+- Where does m come from? | m = \rho \cdot \frac{4}{3}\pi \cdot r^3 | You get r from the falling speed.
+! What did Millikan discover? | All measured charges are multiples of the same smallest charge. | That is the elementary charge $e = 1.6 \cdot 10^{-19}$ C. | So charge only comes in portions.
+@found-magnet
+! What does the magnetic field of a bar magnet and of a straight wire look like? | For a bar magnet the lines run outside from north to south. | Around a wire they form circles. | Right-hand grip: thumb along the current, fingers show B.
+! Why can you not separate the north and south pole? | If you saw a magnet apart, you get two new ones with two poles each. | Magnetic field lines have no beginning and no end. | Inside they run back from south to north.
+@em-leiterschaukel
+H Von der Kraft auf den Leiter zur Lorentzkraft
+h Derive the force on a single electron from $F = I \cdot l \cdot B$.
+- Current as charge | I = \frac{N \cdot e}{t}
+- Distance of the electrons | l = v \cdot t
+- Substitute | F = \frac{N \cdot e}{t} \cdot v \cdot t \cdot B = N \cdot e \cdot v \cdot B
+- For one electron | F_L = e \cdot v \cdot B
+! In which direction does the swing move, and how do you reverse it? | Right-hand rule: thumb current (from plus to minus), index finger field, middle finger force. | To reverse it: swap the current or turn the magnet around. | If you reverse both, the direction stays the same.
+@em-braun
+H Bahn im Querfeld
+h An electron flies between two plates (voltage $U_y$, spacing $d$) at $v_0$. Find $y(x)$.
+- Sideways | x = v_0 \cdot t
+- Force across it | F = e \cdot \frac{U_y}{d} \Rightarrow a = \frac{e \cdot U_y}{m \cdot d}
+- Deflection | y = \frac{1}{2} \cdot a \cdot t^2 = \frac{e \cdot U_y}{2 \cdot m \cdot d \cdot v_0^2} \cdot x^2
+- With $U_B$ | v_0^2 = \frac{2 \cdot e \cdot U_B}{m}
+- Result | y = \frac{U_y}{4 \cdot d \cdot U_B} \cdot x^2 | e and m are gone.
+H Tempo nach dem Beschleunigen
+h An electron passes through the voltage $U_B$. How fast is it?
+- Energy from the field | E = e \cdot U_B
+- turns into | e \cdot U_B = \frac{1}{2} \cdot m \cdot v^2
+- Solve for v | v = \sqrt{\frac{2 \cdot e \cdot U_B}{m}}
+! What does the path in a capacitor have in common with a horizontal throw? | Lengthwise the speed stays the same. | A constant force acts across it, so there the acceleration is uniform. | That is why both give a parabola.
+@em-fadenstrahl
+H Radius der Kreisbahn
+h An electron flies at $v$ perpendicular to a magnetic field $B$. Find the radius.
+- Which force? | F_L = e \cdot v \cdot B
+- What does it do? | F_Z = \frac{m \cdot v^2}{r} | It always points to the centre.
+- Set equal | e \cdot v \cdot B = \frac{m \cdot v^2}{r}
+- Solve for r | r = \frac{m \cdot v}{e \cdot B}
+H Spezifische Ladung des Elektrons
+h You measure $U_B$, $B$ and $r$. Find $\frac{e}{m}$.
+- Speed from $U_B$ | v = \sqrt{\frac{2 \cdot e \cdot U_B}{m}}
+- Circular path | v = \frac{e \cdot B \cdot r}{m}
+- Square, set equal | \frac{2 \cdot e \cdot U_B}{m} = \frac{e^2 \cdot B^2 \cdot r^2}{m^2}
+- Solve for e over m | \frac{e}{m} = \frac{2 \cdot U_B}{B^2 \cdot r^2}
+H Wien-Filter
+h An electric and a magnetic field are crossed. Which particles fly straight on?
+- Two forces | F_{el} = q \cdot E, \quad F_L = q \cdot v \cdot B
+- Straight on means | q \cdot E = q \cdot v \cdot B
+- Solve for v | v = \frac{E}{B} | Charge and mass do not matter.
+! Why does an electron not get faster in a magnetic field? | The Lorentz force is always perpendicular to the motion. | It only changes the direction and does no work. | That is why v stays the same and the path is a circle.
+@em-hall-coil
+H Hall-Spannung
+h A current $I$ flows through a thin plate (width $b$, thickness $d$), with $B$ perpendicular to it. Derive $U_H$.
+- Balance inside the conductor | e \cdot \frac{U_H}{b} = e \cdot v \cdot B
+- So | U_H = v \cdot b \cdot B
+- Current | I = n \cdot e \cdot v \cdot b \cdot d
+- Substitute | U_H = \frac{1}{n \cdot e} \cdot \frac{I \cdot B}{d}
+! How does a Hall probe measure a magnetic field? | The Lorentz force pushes electrons to one side. | A surplus builds up there, and you measure $U_H$ between the sides. | $U_H$ is proportional to B, so you can read B directly.
+@em-mass-spec
+H Masse aus dem Radius
+h An ion $q$ passes through a Wien filter and then flies a half circle of radius $r$ in the field $B_2$. Find $m$.
+- Speed after the filter | v = \frac{E}{B_1}
+- Circular path | r = \frac{m \cdot v}{q \cdot B_2}
+- Solve for m | m = \frac{q \cdot B_2 \cdot r}{v}
+- Substitute | m = \frac{q \cdot B_1 \cdot B_2 \cdot r}{E}
+! Why does the mass spectrometer need a velocity filter? | The radius depends on m and on v. | Only if all are equally fast does a difference in radius come from the mass. | Heavier isotopes then fly the larger arc.
+@em-cyclotron
+H Umlaufzeit im Zyklotron
+h Show that the period does not depend on the radius.
+- Circular path | r = \frac{m \cdot v}{q \cdot B}
+- One turn | T = \frac{2\pi \cdot r}{v}
+- Substitute | T = \frac{2\pi \cdot m}{q \cdot B} | r and v are gone, so the alternating voltage always fits.
+! Where does the particle get faster, and where is the limit? | Only in the gap, where the electric field accelerates it. | In the halves the magnetic field only keeps it on the half circle. | Close to c the particle gains inertia, T gets longer and the rhythm no longer fits.
+@em-induction
+H Induktionsspannung durch Bewegung
+h A conducting loop of width $b$ is pulled out of a field $B$ at $v$. Derive $U$.
+- Flux | \Phi = B \cdot A = B \cdot b \cdot s
+- What changes? | \frac{\Delta A}{\Delta t} = b \cdot v
+- Law of induction | U = -\frac{\Delta \Phi}{\Delta t}
+- Result | |U| = B \cdot b \cdot v
+H Wechselspannung im Generator
+h A coil (N, A) rotates with $\omega$ in the field $B$. Derive $U(t)$.
+- Flux | \Phi(t) = B \cdot A \cdot \cos(\omega \cdot t)
+- Law of induction | U = -N \cdot \dot{\Phi}
+- Differentiate | U(t) = N \cdot B \cdot A \cdot \omega \cdot \sin(\omega \cdot t)
+- Peak value | U_0 = N \cdot B \cdot A \cdot \omega
+! Which two ways are there to induce a voltage? | The magnetic flux $\Phi = B \cdot A$ has to change. | Way 1: B gets stronger or weaker. | Way 2: the area in the field changes, for example by rotating.
+@em-thomson-ring
+! Why does the ring jump up when you switch on? | The current in the coil rises, so the flux in the ring changes. | A voltage is induced in the ring and a current flows. | According to Lenz its field acts against the cause: the fields repel each other.
+! Why does a slotted ring stay put, and what does cooling change? | In the slotted ring there is a voltage but no circular current. | Without a current there is no opposing field, so no force. | Cold metal conducts better: more current, higher jump.
+@em-transformer
+H Spannungen am Transformator
+h Two coils ($N_1$, $N_2$) on the same iron core. Derive the voltage ratio.
+- In common | \dot{\Phi} | The same flux passes through both coils.
+- Coil 1 | U_1 = -N_1 \cdot \dot{\Phi}
+- Coil 2 | U_2 = -N_2 \cdot \dot{\Phi}
+- Divide | \frac{U_1}{U_2} = \frac{N_1}{N_2}
+! Why does a transformer not work with direct voltage? | Direct current makes a magnetic field that does not change. | Without a change of flux there is no induction. | Only when switching on or off is there a voltage for a moment.
+@cap-powergrid
+H Verlust in der Leitung
+h A power station sends the power $P$ through a line of resistance $R$. Why does high voltage help?
+- Current in the line | I = \frac{P}{U}
+- Loss as heat | P_V = R \cdot I^2
+- Substitute | P_V = R \cdot \frac{P^2}{U^2} | Ten times the voltage: only one hundredth of the loss.
+! Describe the way from the power station to the socket. | A transformer steps the voltage up for the long line. | Little current means little heat in the cables. | Outside the town and in the street, transformers step it down again to 230 V.
+@wave-pendulum
+H Schwingungsdauer des Federpendels
+h A mass $m$ hangs on a spring of stiffness $D$. Derive $T$.
+- Restoring force | F = -D \cdot s
+- Newton 2 | m \cdot \ddot{s} = -D \cdot s
+- Trial solution | s(t) = s_0 \cdot \sin(\omega \cdot t)
+- Substitute | m \cdot \omega^2 = D \Rightarrow \omega = \sqrt{\frac{D}{m}}
+- T from omega | T = \frac{2\pi}{\omega} = 2\pi \cdot \sqrt{\frac{m}{D}}
+! What does T depend on for a simple pendulum, and what not? | On the length l and the field strength g: $T = 2\pi \cdot \sqrt{\frac{l}{g}}$. | Not on the mass. | For small angles not on the displacement either.
+@wave-pohl
+! What is resonance, and why can it be dangerous? | You drive a system almost exactly at its natural frequency. | Then energy is added at the right moment in every oscillation. | If damping is weak, the amplitude becomes huge, for example in bridges.
+! How do you recognise strong and weak damping in the resonance curve? | Weak damping: a high, narrow peak. | Strong damping: a flat, broad hump. | The peak lies almost at the natural frequency.
+@wave-oscillator
+H Frequenz des Schwingkreises
+h A charged capacitor $C$ is connected to a coil $L$. Derive $f$.
+- Loop rule | \frac{Q}{C} + L \cdot \ddot{Q} = 0
+- Rearrange | \ddot{Q} = -\frac{1}{L \cdot C} \cdot Q | The same form as for the spring pendulum.
+- Angular frequency | \omega = \frac{1}{\sqrt{L \cdot C}}
+- Frequency | f = \frac{1}{2\pi \cdot \sqrt{L \cdot C}}
+! Compare the LC circuit with a spring pendulum. | Charge Q corresponds to displacement, current I to velocity. | Energy moves between the electric field (C) and the magnetic field (L). | The resistance damps like friction.
+@found-wave-basics
+H Wellengleichung
+h A wave travels to the right at $c$. On the left it oscillates with $s_0 \cdot \sin(\omega t)$. Find $s(x, t)$.
+- Delay at x | \Delta t = \frac{x}{c}
+- It oscillates later there | s(x,t) = s_0 \cdot \sin(\omega \cdot (t - \frac{x}{c}))
+- With T and lambda | s(x,t) = s_0 \cdot \sin\left(2\pi \cdot \left(\frac{t}{T} - \frac{x}{\lambda}\right)\right)
+H Wellengeschwindigkeit
+h Find the relationship between $c$, $\lambda$ and $f$.
+- In the time T | \text{the wave travels exactly } \lambda
+- Speed is distance over time | c = \frac{\lambda}{T} = \lambda \cdot f
+! What moves in a wave, and what does not? | Energy travels on, matter does not. | Every particle only oscillates about its place. | Across the direction of travel: transverse wave. Along it: longitudinal wave, for example sound.
+@wave-ripple
+! Explain diffraction at a narrow slit with Huygens. | Every point of a wavefront sends out new circular waves. | Only one of them gets through a narrow slit. | Behind it, it spreads as a circle in all directions.
+H Verstärkung und Auslöschung
+h Two sources oscillate in step. When is it loud at a point, and when silent?
+- What counts? | \Delta s = |s_2 - s_1| | the path difference
+- Reinforcement | \Delta s = k \cdot \lambda, \quad k = 0, 1, 2, \dots
+- Cancellation | \Delta s = \left(k + \frac{1}{2}\right) \cdot \lambda | Crest meets trough.
+@wave-standing-pol
+H Eigenfrequenzen einer Saite
+h A string of length $L$ is fixed at both ends. Which frequencies fit?
+- At the ends | \text{nodes}
+- Waves that fit | L = n \cdot \frac{\lambda}{2}
+- Wavelength | \lambda_n = \frac{2 \cdot L}{n}
+- Frequency | f_n = \frac{c}{\lambda_n} = n \cdot \frac{c}{2 \cdot L}
+! How can you tell that light is a transverse wave? | Two crossed polarising filters let no light through. | That only works if something oscillates across the direction of travel. | Sound is longitudinal and cannot be polarised.
+@wave-optics
+H Maxima beim Doppelspalt
+h Light falls on two slits with spacing $d$. At which angles is it bright?
+- Path difference | \Delta s = d \cdot \sin(\alpha) | right-angled triangle at the slit
+- Bright if | \Delta s = k \cdot \lambda
+- Together | \sin(\alpha_k) = \frac{k \cdot \lambda}{d}
+H Wellenlänge messen
+h Screen at distance $a$, distance $x$ from the brightest fringe to the first one next to it. Find $\lambda$.
+- At the screen | \tan(\alpha) = \frac{x}{a}
+- Small angle | \sin(\alpha) \approx \tan(\alpha)
+- Substitute | \frac{\lambda}{d} = \frac{x}{a}
+- Solve for lambda | \lambda = \frac{x \cdot d}{a}
+! Why does a grating give sharper lines than a double slit? | In a grating very many waves overlap. | If the angle is only slightly off, together they cancel out. | What remains are narrow, bright maxima.
+@wave-michelson
+H Wellenlänge aus Ringen
+h You move a mirror by $\Delta x$ and count $N$ new rings. Find $\lambda$.
+- Detour of the light | \Delta s = 2 \cdot \Delta x | there and back
+- One new ring per | \lambda
+- Together | 2 \cdot \Delta x = N \cdot \lambda
+- Solve for lambda | \lambda = \frac{2 \cdot \Delta x}{N}
+! What did the Michelson experiment show about the ether? | People wanted to measure the ether wind caused by the motion of the Earth. | When it was rotated, the pattern did not shift. | So light needs no medium, and c is the same everywhere.
+@app-em-wave-3d
+! How can an electromagnetic wave travel without a medium? | A changing B field creates a circular electric field. | A changing E field creates a circular magnetic field. | So they create each other and travel off at c.
+! Put the electromagnetic spectrum in order of rising frequency. | Radio, microwaves, infrared, visible light. | Then ultraviolet, X-rays, gamma. | A higher frequency means a shorter wavelength and more energy per photon.
+@q-photo
+H Gegenspannung beim Photoeffekt
+h Light of frequency $f$ hits a metal with work function $W_A$. Derive the stopping voltage $U_G$.
+- One photon brings | E = h \cdot f
+- Release costs | W_A
+- The rest is motion | E_{kin} = h \cdot f - W_A
+- Slowing down | e \cdot U_G = h \cdot f - W_A
+- Solve for $U_G$ | U_G = \frac{h}{e} \cdot f - \frac{W_A}{e} | The slope is $\frac{h}{e}$ for every metal.
+! Why does the photoelectric effect contradict the wave model? | Below the threshold frequency no electron comes out, no matter how bright the light is. | Brighter light releases more electrons, but not faster ones. | The electrons come out at once. That only fits if light consists of portions.
+@q-doubleslit
+H De-Broglie-Wellenlänge
+h Electrons are accelerated with $U_B$. What wavelength do they have?
+- Particle as a wave | \lambda = \frac{h}{p}
+- Momentum from the energy | e \cdot U_B = \frac{p^2}{2 \cdot m}
+- Solve for p | p = \sqrt{2 \cdot m \cdot e \cdot U_B}
+- Substitute | \lambda = \frac{h}{\sqrt{2 \cdot m \cdot e \cdot U_B}}
+! Single photons hit a double slit. What do you see, and what does it mean? | Every photon makes exactly one dot, where exactly is chance. | After many photons the fringe pattern still appears. | The wave function gives the probability: $|\psi|^2$.
+! What happens if you measure which slit the photon passes through? | The fringe pattern disappears. | Only two stripes behind the slits remain. | Path information and interference exclude each other (complementarity).
+@q-bragg
+H Bragg-Bedingung
+h Radiation hits lattice planes with spacing $d$ at the angle $\theta$. When is there a reflection?
+- Compare two rays | \text{the lower one travels further}
+- Detour on each side | d \cdot \sin(\theta)
+- Together | \Delta s = 2 \cdot d \cdot \sin(\theta)
+- Bright if | 2 \cdot d \cdot \sin(\theta) = k \cdot \lambda
+! Why are the rings in the electron diffraction tube proof of waves? | Particles would only make a spot. | Rings come from interference at the graphite planes. | More voltage makes the rings smaller, just as $\lambda = \frac{h}{p}$ predicts.
+@q-machzehnder
+! What does the delayed-choice experiment show? | You only decide after the first beam splitter whether to measure the path or interference. | Still, the result always fits the late decision. | So the photon had no fixed path before that.
+! What does the uncertainty relation say, and what does it not say? | Position and momentum are never both fixed as precisely as you like: $\Delta x \cdot \Delta p \geq \frac{h}{4\pi}$. | This is not caused by poor instruments. | It is a property of nature.
+@nuc-rutherford
+H Kleinster Abstand zum Kern
+h An alpha particle with $E_{kin}$ flies straight at a nucleus (charge $Z$). How close does it get?
+- At the turning point | E_{kin} = E_{pot} | All the energy is in the field.
+- Potential energy | E_{pot} = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{2e \cdot Z \cdot e}{d}
+- Solve for d | d = \frac{2 \cdot Z \cdot e^2}{4\pi \cdot \varepsilon_0 \cdot E_{kin}}
+! What did Rutherford conclude from his experiment? | Almost all alpha particles fly straight through: the atom is almost empty. | A few are strongly deflected or bounce back. | So the positive charge and almost all the mass sit in a tiny nucleus.
+@nuc-spectroscopy
+! Why do gases only emit certain colours? | Electrons in the atom only have certain energies. | When they jump down, the difference is released as a photon: $\Delta E = h \cdot f$. | Every element has its own levels, so its own lines.
+! How do the dark lines in the spectrum of the Sun arise? | The hot surface of the Sun emits all colours. | The cooler gas above it absorbs exactly the colours that match its atoms. | These Fraunhofer lines reveal the elements.
+@nuc-bohr
+H Wellenlänge einer Wasserstofflinie
+h An electron jumps from level $m$ to level $n$. Calculate $\lambda$.
+- Energy of one level | E_n = -13.6\,\text{eV} \cdot \frac{1}{n^2}
+- Difference | \Delta E = 13.6\,\text{eV} \cdot \left(\frac{1}{n^2} - \frac{1}{m^2}\right)
+- Photon | \Delta E = \frac{h \cdot c}{\lambda}
+- Solve for lambda | \lambda = \frac{h \cdot c}{\Delta E} | From 3 to 2: 656 nm, red.
+! What is an orbital, and why is it not an orbit? | It shows with what probability you find the electron where. | A fixed orbit would have exact position and momentum, which is impossible. | An orbiting electron would also radiate energy all the time.
+@nuc-franck-hertz
+! Explain the curve in the Franck-Hertz experiment. | Up to 4.9 V the electrons only collide elastically and the current rises. | At 4.9 eV they give their energy to mercury atoms and can no longer overcome the stopping voltage. | At 9.8 V it happens twice, and so on.
+H Licht aus dem Franck-Hertz-Rohr
+h Mercury takes up 4.9 eV. What light does it give off afterwards?
+- Energy back as a photon | \Delta E = \frac{h \cdot c}{\lambda}
+- Solve for lambda | \lambda = \frac{h \cdot c}{\Delta E}
+- Numbers | \lambda = \frac{1240\,\text{eV} \cdot \text{nm}}{4.9\,\text{eV}} = 253\,\text{nm} | Ultraviolet, invisible.
+@nuc-well
+H Energie im Potentialtopf
+h An electron is locked in a well of width $L$. Derive $E_n$.
+- At the walls | \psi = 0 | like a string fixed at both ends
+- Waves that fit | \lambda_n = \frac{2 \cdot L}{n}
+- Momentum | p_n = \frac{h}{\lambda_n} = \frac{n \cdot h}{2 \cdot L}
+- Energy | E_n = \frac{p_n^2}{2 \cdot m} = \frac{h^2}{8 \cdot m \cdot L^2} \cdot n^2
+! Where does the well model not fit real atoms? | The walls are not vertical in the atom, the potential goes like $\frac{1}{r}$. | In the well the gap between levels grows, in the atom it gets smaller. | Atoms are also three-dimensional.
+@q-xray
+H Kurzwellige Grenze
+h Electrons hit the anode after the voltage $U_B$. What is the shortest wavelength?
+- Energy of one electron | E = e \cdot U_B
+- In the best case | h \cdot f_{max} = e \cdot U_B | Everything goes into a single photon.
+- With $c = \lambda \cdot f$ | \lambda_{min} = \frac{h \cdot c}{e \cdot U_B}
+! How do bremsstrahlung and the sharp peaks arise? | Bremsstrahlung: electrons are slowed down in the field of the nuclei, any energy is possible. | Peaks: an electron knocks one out of the innermost shell. | An outer one moves in and emits a photon of fixed energy, typical of the metal.
+@nuc-radiation
+! Compare alpha, beta and gamma radiation. | Alpha: helium nucleus, ionises strongly, paper is enough. | Beta: fast electron, a few millimetres of aluminium. | Gamma: photon, only weakened by lead, not deflected by a magnetic field.
+! How does a Geiger-Müller tube work? | A tube of gas with a wire at high voltage in the middle. | Radiation knocks electrons out of gas atoms, and towards the wire there are more and more. | This avalanche is a short current pulse: a click.
+H Halbwertsdicke
+h Gamma radiation gets weaker as $I = I_0 \cdot e^{-\mu \cdot d}$. At which thickness is half still left?
+- Condition | \frac{1}{2} = e^{-\mu \cdot d}
+- Logarithm | \ln\left(\frac{1}{2}\right) = -\mu \cdot d
+- Solve for d | d_H = \frac{\ln(2)}{\mu}
+@nuc-decay
+H Zerfallsgesetz
+h Every second the same fraction $\lambda$ of the nuclei decays. Derive $N(t)$.
+- Activity | A = -\dot{N} = \lambda \cdot N
+- Function that is its own derivative | N(t) = N_0 \cdot e^{-\lambda \cdot t}
+- Half-life | \frac{N_0}{2} = N_0 \cdot e^{-\lambda \cdot T_H}
+- Solve for T | T_H = \frac{\ln(2)}{\lambda}
+H Alter mit C-14
+h A bone still contains the fraction $\frac{N}{N_0}$ of its C-14. How old is it?
+- Decay law | \frac{N}{N_0} = e^{-\lambda \cdot t}
+- Logarithm | \ln\left(\frac{N}{N_0}\right) = -\lambda \cdot t
+- With the half-life | t = -\frac{T_H}{\ln(2)} \cdot \ln\left(\frac{N}{N_0}\right) | $T_H = 5730$ years
+! Can you predict when a particular nucleus will decay? | No, that is pure chance. | You can only predict how many out of many nuclei decay. | The more nuclei, the better the curve fits.
+@nuc-standard-model
+! What happens to the quarks in beta minus decay? | A d quark turns into a u quark, so the neutron becomes a proton. | This creates a W particle of the weak interaction. | It decays into an electron and an antineutrino.
+! Why did Pauli propose the neutrino? | Beta electrons have very different energies. | With only two particles the energy would always have to be the same. | A third, invisible particle takes the rest with it.
+@nuc-fission
+H Energie aus dem Massendefekt
+h In a fission the fragments together are lighter by $\Delta m$. How much energy is released?
+- Mass defect | \Delta m = m_{before} - m_{after}
+- Einstein | E = \Delta m \cdot c^2
+- For 1 u | E = 931.5\,\text{MeV} | One uranium fission gives about 200 MeV.
+! How is a chain reaction controlled? | Every fission releases two to three neutrons. | Water slows them down, because slow neutrons split better. | Control rods absorb neutrons until on average exactly one new fission follows.
+! Why do fission and fusion both release energy? | What matters is the binding energy per nucleon. | It is largest for iron. | Light nuclei gain by fusing, heavy ones by splitting.
+@nuc-fusion
+H Energie der Fusion
+h Deuterium and tritium turn into helium and a neutron. Calculate the energy.
+- Before | m_D + m_T = 2.01410\,\text{u} + 3.01605\,\text{u} = 5.03015\,\text{u}
+- After | m_{He} + m_n = 4.00260\,\text{u} + 1.00866\,\text{u} = 5.01126\,\text{u}
+- Difference | \Delta m = 0.01889\,\text{u}
+- Energy | E = 0.01889 \cdot 931.5\,\text{MeV} = 17.6\,\text{MeV}
+! Why does fusion need millions of degrees? | Both nuclei are positive and repel each other. | Only very close up does the strong interaction pull them together. | Hot means fast: only fast nuclei get close enough.
+@m-potenz
+H Symmetrie nachweisen
+h Show that $f(x) = x^3 - 4x$ is symmetric about the origin.
+- Substitute minus x | f(-x) = (-x)^3 - 4 \cdot (-x)
+- Signs | f(-x) = -x^3 + 4x
+- Factor out the minus | f(-x) = -(x^3 - 4x) = -f(x) | So it is symmetric about the origin.
+! Why does $x^{-2}$ have no value at 0, and what happens next to it? | It means $\frac{1}{x^2}$, and you may not divide by 0. | Close to 0 the denominator is tiny, so the value becomes huge. | It goes up on both sides because $x^2$ is never negative.
+@m-nullstellen
+H Ausklammern
+h Find all zeros of $f(x) = x^3 - 5x^2 + 6x$.
+- Factor out x | x \cdot (x^2 - 5x + 6) = 0
+- The first one | x_1 = 0
+- pq formula | x_{2/3} = \frac{5}{2} \pm \sqrt{\frac{25}{4} - 6} = \frac{5}{2} \pm \frac{1}{2}
+- The others | x_2 = 3, \quad x_3 = 2
+H Ersetzen
+h Solve $x^4 - 5x^2 + 4 = 0$. There are only even exponents.
+- z for x² | z^2 - 5z + 4 = 0
+- pq formula | z_{1/2} = \frac{5}{2} \pm \frac{3}{2}
+- So | z_1 = 4, \quad z_2 = 1
+- Back to x | x = 2, \quad x = -2, \quad x = 1, \quad x = -1
+! Can a cubic function have no zero at all? | No. Its ends point in different directions. | So it has to cross the x-axis at least once. | More than three zeros are not possible either.
+@m-verschieben
+H Riesenrad
+h At the bottom it is 2 m, at the top 42 m, one turn takes 8 min. You get on at the bottom. Find the height h(t).
+- Amplitude | a = \frac{42 - 2}{2} = 20
+- Middle | d = \frac{42 + 2}{2} = 22
+- Period | b = \frac{2\pi}{8} = \frac{\pi}{4}
+- Start at the bottom | c = 2 | The sine starts in the middle, which is a quarter turn later.
+- Function | h(t) = 20 \cdot \sin\left(\frac{\pi}{4} \cdot (t - 2)\right) + 22
+! Why does $(x + 2)^2$ shift the parabola to the left? | The vertex is where the bracket is 0. | That is at x = −2, so on the left. | Every value is reached 2 steps earlier.
+@m-sekante
+H Ableitung mit dem Grenzwert
+h Differentiate $f(x) = 3x^2$ without using the power rule.
+- Secant | m = \frac{3 \cdot (x + h)^2 - 3x^2}{h}
+- Expand | m = \frac{6xh + 3h^2}{h}
+- Cancel h | m = 6x + 3h
+- h towards 0 | f'(x) = 6x
+! Average speed or speedometer: which belongs to the secant, which to the tangent? | The average speed is the whole distance over the whole time, so the secant. | The speedometer shows the speed at this moment, so the tangent. | If you make the time shorter and shorter, one turns into the other.
+@m-ableiten
+H Tangente und Normale
+h Find both for $f(x) = x^2 - 4x + 5$ at x = 3.
+- Point | f(3) = 9 - 12 + 5 = 2
+- Derivative | f'(x) = 2x - 4 \Rightarrow f'(3) = 2
+- Tangent | t(x) = 2 \cdot (x - 3) + 2 = 2x - 4
+- Slope of the normal | m_n = -\frac{1}{2}
+- Normal | n(x) = -\frac{1}{2} \cdot (x - 3) + 2 = -\frac{1}{2} \cdot x + \frac{7}{2}
+H Ableiten mit Kehrwert
+h Differentiate $f(x) = 2x^3 - \frac{3}{x} + 7$.
+- As a power | f(x) = 2x^3 - 3x^{-1} + 7
+- Differentiate one by one | f'(x) = 6x^2 + 3x^{-2}
+- As a fraction | f'(x) = 6x^2 + \frac{3}{x^2}
+! You only see the curve of f'. Where does f have a maximum? | Where f' crosses the x-axis from above to below. | Before that f' is positive, so f rises. | After that f' is negative, so f falls.
+@m-extrema
+H Extrempunkte finden
+h Examine $f(x) = x^3 - 6x^2 + 9x$.
+- Differentiate | f'(x) = 3x^2 - 12x + 9, \quad f''(x) = 6x - 12
+- Set to zero | x^2 - 4x + 3 = 0 \Rightarrow x_1 = 1, \quad x_2 = 3
+- Check at 1 | f''(1) = -6 < 0 \Rightarrow H(1 \mid 4)
+- Check at 3 | f''(3) = 6 > 0 \Rightarrow T(3 \mid 0)
+! Why is f'(x) = 0 not enough for an extremum? | It only means that the tangent is horizontal. | For $x^3$ this is so at 0, but the curve rises before and after it. | Only a sign change of f' makes it a maximum or minimum.
+@m-wendepunkt
+H Wendetangente
+h Find the inflection point of $f(x) = x^3 - 3x^2 + 4$ and the tangent there.
+- Differentiate twice | f'(x) = 3x^2 - 6x, \quad f''(x) = 6x - 6
+- Set to zero | 6x - 6 = 0 \Rightarrow x = 1
+- Check | f'''(x) = 6 \neq 0
+- Point and slope | W(1 \mid 2), \quad f'(1) = -3
+- Tangent | t(x) = -3 \cdot (x - 1) + 2 = -3x + 5
+! f counts the inhabitants of a town. What do f' > 0 and f'' < 0 mean? | f' > 0: the town is still growing. | f'' < 0: but the growth gets smaller every year. | The curve rises while bending to the right.
+@m-vektor
+H Parallelogramm ergänzen
+h A(1|0|2), B(4|1|3) and C(6|5|4) are three corners of ABCD. Find D.
+- Idea | \vec{AD} = \vec{BC}
+- Vector | \vec{BC} = \begin{pmatrix} 2 \\ 4 \\ 1 \end{pmatrix}
+- Starting from A | D(1 + 2 \mid 0 + 4 \mid 2 + 1) = D(3 \mid 4 \mid 3)
+- Check | \vec{AB} = \vec{DC} = \begin{pmatrix} 3 \\ 1 \\ 1 \end{pmatrix}
+! What is the difference between the point (2|1|3) and the vector with the same numbers? | The point is a fixed place. | The vector is a displacement and may start anywhere. | If it starts at the origin, it ends exactly at the point. Then it is called a position vector.
+@m-gerade
+H Liegt der Punkt darauf?
+h Does P(8|4|9) lie on the line through A(2|1|0) and B(4|2|3)?
+- Direction | \vec{AB} = \begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}
+- Three rows | 2 + 2r = 8, \quad 1 + r = 4, \quad 3r = 9
+- Every time | r = 3 | Yes, P lies on it.
+H Flugzeug
+h It starts at A(0|10|1) and moves on by (4|3|0) every minute, all in km.
+- After t minutes | \vec{x} = \begin{pmatrix} 0 \\ 10 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}
+- After 6 min | P(24 \mid 28 \mid 1)
+- Speed | v = \sqrt{4^2 + 3^2} = 5 | 5 km per minute, so 300 km/h.
+! Why does the same line have many different equations? | Any point of the line will do as a start. | Any multiple of the direction vector will do as a direction. | Only r then belongs to a different point each time.
+@m-lage
+H Schnittpunkt berechnen
+h g starts at (1|0|2) with (1|2|1), h at (4|0|1) with (−1|1|1).
+- Set equal | 1 + r = 4 - s, \quad 2r = s, \quad 2 + r = 1 + s
+- Substitute | 1 + r = 4 - 2r \Rightarrow r = 1, \quad s = 2
+- Check | 2 + 1 = 1 + 2 | The third row fits.
+- Point | S(2 \mid 2 \mid 3)
+! Two flight paths cross. Do the planes collide? | Only if both are there at the same time. | If the parameter is time, r and s must be equal. | Otherwise only the paths cross, one after the other.
+@m-zaun
+H Die sparsamste Dose
+h A can holds 1000 cm³. For which radius does it need the least metal?
+- Metal | O = 2\pi \cdot r^2 + 2\pi \cdot r \cdot h
+- Constraint | \pi \cdot r^2 \cdot h = 1000 \Rightarrow h = \frac{1000}{\pi \cdot r^2}
+- Only r left | O(r) = 2\pi \cdot r^2 + \frac{2000}{r}
+- Differentiate | O'(r) = 4\pi \cdot r - \frac{2000}{r^2} = 0
+- Radius | r = \sqrt[3]{\frac{500}{\pi}} \approx 5.42 | Then h = 10.84 cm, exactly twice as large.
+! Why do you have to check the edges in optimisation problems? | The derivative only finds horizontal places. | The largest value can also lie at the edge of the allowed range. | The tangent does not have to be horizontal there.
+@m-steckbrief
+H Steckbrief einer Parabel
+h It passes through (0|1) and has its maximum at (2|5).
+- Approach | f(x) = a \cdot x^2 + b \cdot x + c
+- Conditions | f(0) = 1, \quad f(2) = 5, \quad f'(2) = 0
+- Equations | c = 1, \quad 4a + 2b + 1 = 5, \quad 4a + b = 0
+- Solve | b = -4a \Rightarrow a = -1, \quad b = 4
+- Result | f(x) = -x^2 + 4x + 1
+H Gauß-Verfahren
+h Solve: x + y + z = 6, 2x − y + z = 3, x + 2y − z = 2.
+- Row 2 minus 2 · row 1 | -3y - z = -9
+- Row 3 minus row 1 | y - 2z = -4
+- y gone | -7z = -21 \Rightarrow z = 3
+- Backwards | y = 2z - 4 = 2, \quad x = 6 - y - z = 1
+! Two pieces of road are to be joined smoothly. Which conditions do you need? | Same point: there is no gap. | Same first derivative: there is no kink. | Same second derivative: you do not have to jerk the steering wheel.
+@m-schar
+H Ortskurve der Hochpunkte
+h Find it for $f_k(x) = -x^2 + 2k \cdot x$.
+- Differentiate | f_k'(x) = -2x + 2k = 0 \Rightarrow x = k
+- Check | f_k''(x) = -2 < 0
+- Maximum | y = -k^2 + 2k^2 = k^2 \Rightarrow H_k(k \mid k^2)
+- Replace k | k = x \Rightarrow y = x^2
+! How do you calculate with a parameter k? | As with a fixed number that you do not know yet. | When differentiating with respect to x, a single k drops out, a factor k stays. | If you divide by k, you have to look at k = 0 separately.
+@m-efunktion
+H Das x aus dem Exponenten holen
+h Solve $5 \cdot 2^x = 60$.
+- Divide by 5 | 2^x = 12
+- ln on both sides | x \cdot \ln(2) = \ln(12)
+- Solve for x | x = \frac{\ln(12)}{\ln(2)} \approx 3.58
+! Why is the base almost always e? | Because $e^x$ is its own derivative. | With any other base the factor ln(a) is added. | Nothing is lost, because $a^x$ is the same as $e^{\ln(a) \cdot x}$.
+@m-kette
+H Produktregel mit e
+h Find the extrema of $f(x) = x^2 \cdot e^{-x}$.
+- Factors | u = x^2, \quad v = e^{-x}
+- Derivatives | u' = 2x, \quad v' = -e^{-x}
+- Product rule | f'(x) = 2x \cdot e^{-x} - x^2 \cdot e^{-x}
+- Factor out | f'(x) = x \cdot (2 - x) \cdot e^{-x}
+- Set to zero | x_1 = 0, \quad x_2 = 2 | There is a minimum at 0 and a maximum at 2.
+H Kettenregel
+h Differentiate $f(x) = (3x + 1)^4$.
+- Outer and inner | u(v) = v^4, \quad v(x) = 3x + 1
+- Derivatives | u'(v) = 4v^3, \quad v'(x) = 3
+- Multiply | f'(x) = 4 \cdot (3x + 1)^3 \cdot 3 = 12 \cdot (3x + 1)^3
+! Why does the exponential function help you with $(x - 3) \cdot e^{2x} = 0$? | It is never 0, because it is always positive. | A product is only 0 if one factor is 0. | So the bracket has to be 0: x = 3.
+@m-wachstum
+H Kaffee kühlt ab
+h It is 90 °C hot, the room is at 20 °C. After 10 min it is 55 °C. When is it 30 °C?
+- Approach | f(t) = 20 + 70 \cdot e^{-k \cdot t}
+- After 10 min | 35 = 70 \cdot e^{-10k}
+- Solve for k | k = \frac{\ln(2)}{10} \approx 0.0693
+- 30 °C | 10 = 70 \cdot e^{-k \cdot t}
+- Time | t = \frac{\ln(7)}{k} \approx 28 | A good 28 minutes.
+! What is the difference between linear and exponential growth? | Linear: in equal times the same amount is always added. | Exponential: in equal times it is always multiplied by the same factor. | In the long run exponential growth always wins.
+@m-umkehr
+H Ableitung von ln
+h Derive it. You only know that $e^x$ is its own derivative.
+- Inverse | e^{\ln(x)} = x
+- Differentiate both sides | e^{\ln(x)} \cdot (\ln(x))' = 1 | on the left with the chain rule
+- Simplify | x \cdot (\ln(x))' = 1
+- Result | (\ln(x))' = \frac{1}{x}
+! Why does ln(−2) not exist? | ln(−2) asks: e to what power gives −2? | But $e^x$ is always positive. | So there is no answer. ln(x) only exists for x > 0.
+@m-summe
+H Unter- und Obersumme
+h Calculate for $f(x) = x^2$ from 0 to 2 with four rectangles.
+- Width | \Delta x = \frac{2}{4} = 0.5
+- Lower sum | U = 0.5 \cdot (0 + 0.25 + 1 + 2.25) = 1.75
+- Upper sum | O = 0.5 \cdot (0.25 + 1 + 2.25 + 4) = 3.75
+- Exact | \int_{0}^{2} x^2\,dx = \frac{8}{3} \approx 2.67 | Lies in between.
+! A curve shows the inflow of a pool. What do area and integral tell you? | Area above the axis: this much water is added. | Area below the axis: this much runs out. | The integral is the difference, so the total change.
+@m-hauptsatz
+H Den Hauptsatz anwenden
+h Calculate $\int_{0}^{2} (3x^2 - 4x + 1)\,dx$.
+- Antiderivative | F(x) = x^3 - 2x^2 + x
+- Upper limit | F(2) = 8 - 8 + 2 = 2
+- Lower limit | F(0) = 0
+- Result | F(2) - F(0) = 2
+! Why is the derivative of the area exactly the function? | Go a tiny bit h further: a narrow strip is added. | It is almost a rectangle of height f(x) and width h. | If you divide the increase by h, f(x) is left. So F' = f.
+@m-zwischen
+H Obere minus untere Kurve
+h Calculate it for $f(x) = 2x$ and $g(x) = x^2$.
+- Intersections | x^2 = 2x \Rightarrow x_1 = 0, \quad x_2 = 2
+- Upper minus lower | A = \int_{0}^{2} (2x - x^2)\,dx
+- Antiderivative | A = \left[x^2 - \frac{x^3}{3}\right]_{0}^{2}
+- Substitute | A = 4 - \frac{8}{3} = \frac{4}{3}
+H Fläche mit der x-Achse
+h How large is it in total for $f(x) = x^3 - 4x$?
+- Zeros | x_1 = -2, \quad x_2 = 0, \quad x_3 = 2
+- Antiderivative | F(x) = \frac{x^4}{4} - 2x^2
+- Left | \int_{-2}^{0} f(x)\,dx = 0 - (4 - 8) = 4
+- Right | \int_{0}^{2} f(x)\,dx = (4 - 8) - 0 = -4
+- Area | A = |4| + |-4| = 8 | The integral over everything would be 0.
+! Both curves lie below the x-axis. Is “upper minus lower” still right? | Yes. The distance between the curves does not depend on the axis. | If you shift both up by the same amount, the shift drops out when subtracting. | You only have to know which one is on top.
+@m-rotation
+H Volumen eines Kegels
+h Derive the formula. The line $f(x) = \frac{r}{h} \cdot x$ rotates from 0 to h.
+- Approach | V = \pi \cdot \int_{0}^{h} \left(\frac{r}{h} \cdot x\right)^2\,dx
+- In front of the integral | V = \pi \cdot \frac{r^2}{h^2} \cdot \int_{0}^{h} x^2\,dx
+- Integrate | V = \pi \cdot \frac{r^2}{h^2} \cdot \frac{h^3}{3}
+- Cancel | V = \frac{1}{3} \cdot \pi \cdot r^2 \cdot h
+! Why is it f(x)² in the integral and not f(x)? | A slice through the solid is a circle. | Its radius is f(x), so its area is $\pi \cdot f(x)^2$. | You add up areas of circles, not heights.
+@m-unendlich
+H Fläche ohne Ende
+h How large is the area under $e^{-2x}$ from x = 0 on?
+- Up to b | \int_{0}^{b} e^{-2x}\,dx = \left[-\frac{1}{2} \cdot e^{-2x}\right]_{0}^{b}
+- Substitute | = \frac{1}{2} - \frac{1}{2} \cdot e^{-2b}
+- b becomes huge | e^{-2b} \to 0
+- Result | A = \frac{1}{2}
+! Under $\frac{1}{x^2}$ the area is finite, under $\frac{1}{x}$ it is not. How can that be? | Both curves approach the axis, but at different speeds. | For $\frac{1}{x^2}$ the sum always stays below 1. | For $\frac{1}{x}$ it is ln(b), and that grows beyond any number.
+@m-skalar
+H Rechtwinkliges Dreieck
+h A(1|1|0), B(3|2|2) and C(2|3|−2). Show the right angle and calculate the area.
+- Starting from A | \vec{AB} = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}, \quad \vec{AC} = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}
+- Dot product | 2 \cdot 1 + 1 \cdot 2 + 2 \cdot (-2) = 0 | Right angle at A.
+- Lengths | |\vec{AB}| = 3, \quad |\vec{AC}| = 3
+- Area | A = \frac{1}{2} \cdot 3 \cdot 3 = 4.5
+! What does the dot product have to do with work in physics? | Work is force times distance, but only with the part of the force along the path. | That is exactly what the dot product calculates: $W = \vec{F} \cdot \vec{s}$. | If the force is perpendicular to the path, both are zero.
+@m-ebene
+H Von drei Punkten zur Gleichung
+h E passes through (1|0|2) and has the directions (1|1|0) and (0|1|1).
+- Perpendicular to both | n_1 + n_2 = 0, \quad n_2 + n_3 = 0
+- Choose a number | n_1 = 1 \Rightarrow n_2 = -1, \quad n_3 = 1
+- Equation | x_1 - x_2 + x_3 = d
+- Substitute a point | d = 1 - 0 + 2 = 3
+- Result | E: x_1 - x_2 + x_3 = 3
+! $x_3$ is missing in the equation of a plane. How does the plane lie? | Then $x_3$ may have any value. | So you can go up and down as you like and stay in the plane. | It is parallel to the $x_3$-axis, so it stands upright like a wall.
+@m-durchstoss
+H Schnittpunkt
+h The line starts at (1|1|5) with (1|2|1). Where does it meet $2x_1 + x_2 - x_3 = 4$?
+- Substitute | 2 \cdot (1 + r) + (1 + 2r) - (5 + r) = 4
+- Simplify | 3r - 2 = 4 \Rightarrow r = 2
+- Point | S(3 \mid 5 \mid 7)
+- Check | 6 + 5 - 7 = 4
+H Schnittwinkel
+h The same line and the same plane. How large is the angle?
+- Dot product | \vec{n} \cdot \vec{u} = 2 + 2 - 1 = 3
+- Lengths | |\vec{n}| = \sqrt{6}, \quad |\vec{u}| = \sqrt{6}
+- Sine | \sin(\alpha) = \frac{3}{6} = \frac{1}{2}
+- Angle | \alpha = 30^\circ
+! Why do you use the sine for a line and a plane instead of the cosine? | The cosine gives the angle between the line and the normal vector. | The normal vector is perpendicular to the plane. | So the rest up to 90° is missing to the plane, and the sine takes care of that.
+@m-abstand
+H Lotfußpunkt
+h P(4|1|5) and E: $2x_1 + x_2 + 2x_3 = 10$. How large is the distance?
+- Perpendicular through P | \vec{x} = \begin{pmatrix} 4 \\ 1 \\ 5 \end{pmatrix} + r \cdot \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}
+- Substitute | 19 + 9r = 10 \Rightarrow r = -1
+- Foot of the perpendicular | F(2 \mid 0 \mid 3)
+- Distance | d = |r| \cdot |\vec{n}| = 1 \cdot 3 = 3
+! Why is the perpendicular path to the plane the shortest? | Go from P at an angle to another point of the plane. | This path is the longest side of a right-angled triangle. | By Pythagoras it is always longer than the perpendicular.
+@m-baum
+H Ziehen ohne Zurücklegen
+h 3 red and 2 blue balls, you draw two. How likely are they to have the same colour?
+- Red twice | \frac{3}{5} \cdot \frac{2}{4} = \frac{6}{20}
+- Blue twice | \frac{2}{5} \cdot \frac{1}{4} = \frac{2}{20}
+- Together | P = \frac{8}{20} = 40\,\%
+H Unabhängig oder nicht
+h P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.3. Check it and calculate $P_A(B)$.
+- Product | P(A) \cdot P(B) = 0.2
+- Comparison | 0.2 \neq 0.3 | So not independent.
+- Conditional | P_A(B) = \frac{0.3}{0.4} = 75\,\%
+! A test detects 95 % of ill people. Why are you still usually healthy if it says “positive”? | The 95 % only hold if you are already ill. | If the illness is rare, mostly healthy people are tested. | Then even a few false alarms are more than all the real hits.
+@m-erwartung
+H Glücksrad durchrechnen
+h A wheel of fortune pays €10 with 10 %, €2 with 30 %, otherwise nothing. X is the payout.
+- Expected value | \mu = 0.1 \cdot 10 + 0.3 \cdot 2 = 1.60 | The fair stake is €1.60.
+- Variance | V = 0.1 \cdot 8.4^2 + 0.3 \cdot 0.4^2 + 0.6 \cdot 1.6^2 = 8.64
+- Spread | \sigma = \sqrt{8.64} \approx 2.94
+! Two games have the same expected value but different σ. What does that mean for you? | In the long run you win the same amount in both. | With a large σ it varies strongly: rarely a lot, often nothing. | With a small σ every game is close to the mean.
+@m-binomial
+H Raten im Test
+h 5 questions with 5 answers each, you just guess. X counts the correct ones.
+- Model | n = 5, \quad p = 0.2
+- Exactly two | P(X = 2) = \binom{5}{2} \cdot 0.2^2 \cdot 0.8^3 \approx 20.5\,\%
+- None correct | P(X = 0) = 0.8^5 \approx 32.8\,\%
+- At least one | P(X \geq 1) = 1 - 0.8^5 \approx 67.2\,\%
+! You draw cards without replacement. Is that a Bernoulli chain? | No, the probability changes after every draw. | In a Bernoulli chain p must always stay the same. | But if you draw from a very large set, the error is tiny.
+@m-sigma
+H Ist der Würfel gezinkt?
+h In 600 rolls there are 125 sixes. Is that still normal?
+- Middle | \mu = 600 \cdot \frac{1}{6} = 100
+- Spread | \sigma = \sqrt{600 \cdot \frac{1}{6} \cdot \frac{5}{6}} \approx 9.13
+- 95 % range | 100 \pm 1.96 \cdot 9.13 \approx 100 \pm 17.9
+- Comparison | 125 > 117.9 | Conspicuous, but not a proof.
+! Why do surveys state the number of people asked? | The spread of the proportion shrinks with the square root of n. | Four times as many people halve the uncertainty. | With 100 people a deviation of 10 percentage points is still chance, with 10 000 it no longer is.
+@m-testen
+H Rechtsseitiger Test
+h Someone says the coin shows heads too often. You toss it 20 times, α = 5 %. From when on do you believe it?
+- Hypothesis | p \leq 0.5 | This is what you want to disprove.
+- From 14 | P(X \geq 14) \approx 5.8\,\% | too much
+- From 15 | P(X \geq 15) \approx 2.1\,\% | fits
+- Rule | X \geq 15 \Rightarrow \text{reject}
+! You do not reject the hypothesis. Does that prove it? | No. The result merely still fits it. | It also fits many other values of p. | Perhaps you just measured too little: that would be a type II error.
+@m-normal
+H Abfüllanlage
+h The bottles contain 500 ml on average, σ is 4 ml. How many have less than 492 ml?
+- Distance in σ | \frac{492 - 500}{4} = -2
+- Within 2σ | P \approx 95.4\,\%
+- Outside | 100\,\% - 95.4\,\% = 4.6\,\%
+- Only below | P(X < 492) \approx 2.3\,\%
+! Why is the probability of being exactly 180 cm tall equal to zero? | Exactly here means: to infinitely many digits. | The area above a single point has no width. | Only a range makes sense, for example 179.5 to 180.5 cm.
+@m-konfidenz
+H Wie viele fragen?
+h The 95 % interval should be at most 0.04 wide. You know nothing about p.
+- Width | 2 \cdot 1.96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}} \leq 0.04
+- Worst case | h = 0.5 \Rightarrow h \cdot (1 - h) = 0.25
+- Solve for n | n \geq \left(\frac{3.92}{0.04}\right)^2 \cdot 0.25
+- Result | n \geq 2401
+! Prediction interval or confidence interval: what is the difference? | Prediction: you know p and predict the number of successes. | Confidence: you know the number of successes and estimate p. | One goes from the whole to the sample, the other the opposite way.
+# Beschriften: Die Zeichnung ohne Text liegt auf dem Bogen, die fertige darunter.
+@ef-throw
+? Label the velocities and the dashed path.
+@ef-incline
+? Label all forces on the block and the angle.
+@found-energy-skate
+? Which bar shows which energy?
+@ef-looping
+? Label the forces and enter the starting height needed.
+@ef-cavendish
+? Label the spheres, the force and the scale.
+@em-capacitor
+? Label all parts. What is between the plates?
+@em-millikan
+? Label the forces on the droplet. Does it hover, rise or sink?
+@em-leiterschaukel
+? Label the poles, the field and the forces.
+@em-braun
+? Label the voltages and the parts of the tube.
+@em-fadenstrahl
+? Label the arrows and the radius.
+@em-hall-coil
+? Label forces, current and motion of the electrons.
+@em-mass-spec
+? Label source, filter and magnetic field. Which track is the heavier ion?
+@em-cyclotron
+? Enter the poles and what you can read from the values.
+@em-induction
+? Label poles, field and area. Which curve is the voltage?
+@em-transformer
+? Enter where input and output are and what changes with the number of turns.
+@found-wave-basics
+? Enter wavelength and direction of travel. How does a particle move?
+@wave-oscillator
+? Label the components and the two energies.
+@wave-standing-pol
+? Mark nodes and antinodes. What is at the bottom of the light path?
+@wave-michelson
+? Label mirrors, splitter and screen.
+@wave-optics
+? Label everything from the laser to the screen.
+@q-photo
+? Label the energies in the bars and the voltage.
+@q-bragg
+? Label the parts of the tube and the rings.
+@nuc-rutherford
+? Label nucleus, projectile and impact parameter.
+@nuc-spectroscopy
+? Label the parts of the setup. Which gas do the lines belong to?
+@nuc-bohr
+? Label the levels and the transition.
+@nuc-franck-hertz
+? Label the parts of the tube and the axes.
+@q-xray
+? Label tube and spectrum. What does the left edge of the curve mean?
+@nuc-radiation
+? Which radiation takes which path? Label the setup too.
+@nuc-decay
+? Label the axes and the half-lives.
+@nuc-fission
+? Label the parts of the reactor.
+@nuc-standard-model
+? Which quarks are these, and what flies away?
+# Formeln aus dem Kopf: & Titel | Fach, dann Name | Formel
+& Bewegung | Mechanik
+= Uniform motion | s = v \cdot t
+= Distance when accelerating | s = \frac{1}{2} \cdot a \cdot t^2
+= Speed after time t | v = a \cdot t
+= Speed without time | v^2 = 2 \cdot a \cdot s
+= Fall time from height h | t = \sqrt{\frac{2 \cdot h}{g}}
+= Path of a horizontal throw | y = h - \frac{g}{2 \cdot v_0^2} \cdot x^2
+& Kräfte | Mechanik
+= Newton's second law | F = m \cdot a
+= Weight | F_G = m \cdot g
+= Downhill force | F_H = m \cdot g \cdot \sin(\alpha)
+= Normal force on a slope | F_N = m \cdot g \cdot \cos(\alpha)
+= Friction force | F_R = \mu \cdot F_N
+= Hooke's law | F = D \cdot s
+= Newton's third law | F_{AB} = -F_{BA}
+& Energie und Impuls | Mechanik
+= Potential energy | E = m \cdot g \cdot h
+= Kinetic energy | E = \frac{1}{2} \cdot m \cdot v^2
+= Elastic energy | E = \frac{1}{2} \cdot D \cdot s^2
+= Work | W = F \cdot s \cdot \cos(\alpha)
+= Power | P = \frac{W}{t}
+= Momentum | p = m \cdot v
+= Inelastic collision | u = \frac{m_1 \cdot v_1 + m_2 \cdot v_2}{m_1 + m_2}
+& Kreis und Gravitation | Mechanik
+= Orbital speed | v = \frac{2\pi \cdot r}{T} = \omega \cdot r
+= Centripetal force | F_Z = \frac{m \cdot v^2}{r} = m \cdot \omega^2 \cdot r
+= Law of gravitation | F = G \cdot \frac{m_1 \cdot m_2}{r^2}
+= Kepler's third law | \frac{T_1^2}{T_2^2} = \frac{a_1^3}{a_2^3}
+= Gravitational field strength | g = G \cdot \frac{M}{R^2}
+= Time dilation | \Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}}
+= Length contraction | l = l_0 \cdot \sqrt{1 - \frac{v^2}{c^2}}
+& Elektrisches Feld | Elektrizität
+= Coulomb force | F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q_1 \cdot Q_2}{r^2}
+= Field strength | E = \frac{F}{q}
+= Field in a parallel-plate capacitor | E = \frac{U}{d}
+= Capacitance | C = \frac{Q}{U}
+= Parallel-plate capacitor | C = \varepsilon_0 \cdot \varepsilon_r \cdot \frac{A}{d}
+= Energy in a capacitor | E = \frac{1}{2} \cdot C \cdot U^2
+= Acceleration by a voltage | e \cdot U = \frac{1}{2} \cdot m \cdot v^2
+= Discharging | U(t) = U_0 \cdot e^{-\frac{t}{R \cdot C}}
+& Magnetfeld und Teilchen | Elektrizität
+= Force on a conductor | F = I \cdot l \cdot B
+= Lorentz force | F_L = q \cdot v \cdot B
+= Radius of the circular path | r = \frac{m \cdot v}{q \cdot B}
+= Specific charge | \frac{e}{m} = \frac{2 \cdot U_B}{B^2 \cdot r^2}
+= Velocity filter | v = \frac{E}{B}
+= Field in a long coil | B = \mu_0 \cdot \mu_r \cdot \frac{N}{l} \cdot I
+= Hall voltage | U_H = R_H \cdot \frac{I \cdot B}{d}
+& Induktion | Elektrizität
+= Magnetic flux | \Phi = B \cdot A \cdot \cos(\alpha)
+= Law of induction | U = -N \cdot \dot{\Phi}
+= Generator | U(t) = N \cdot B \cdot A \cdot \omega \cdot \sin(\omega \cdot t)
+= Self-induction | U = -L \cdot \dot{I}
+= Energy in a coil | E = \frac{1}{2} \cdot L \cdot I^2
+= Transformer | \frac{U_1}{U_2} = \frac{N_1}{N_2}
+= Line loss | P_V = R \cdot I^2
+& Schwingungen | Wellen
+= Frequency and period | f = \frac{1}{T}, \quad \omega = 2\pi \cdot f
+= Harmonic oscillation | s(t) = s_0 \cdot \sin(\omega \cdot t)
+= Spring pendulum | T = 2\pi \cdot \sqrt{\frac{m}{D}}
+= Simple pendulum | T = 2\pi \cdot \sqrt{\frac{l}{g}}
+= LC circuit | T = 2\pi \cdot \sqrt{L \cdot C}
+& Wellen und Interferenz | Wellen
+= Wave speed | c = \lambda \cdot f
+= Wave equation | s(x,t) = s_0 \cdot \sin\left(2\pi \cdot \left(\frac{t}{T} - \frac{x}{\lambda}\right)\right)
+= Reinforcement | \Delta s = k \cdot \lambda
+= Cancellation | \Delta s = \left(k + \frac{1}{2}\right) \cdot \lambda
+= Maxima of a grating | \sin(\alpha_k) = \frac{k \cdot \lambda}{d}
+= Minima of a single slit | \sin(\alpha_k) = \frac{k \cdot \lambda}{b}
+= Standing wave, two fixed ends | \lambda_n = \frac{2 \cdot L}{n}
+& Photonen und Materiewellen | Quanten
+= Energy of a photon | E = h \cdot f
+= Momentum of a photon | p = \frac{h}{\lambda}
+= Photoelectric effect | E_{kin} = h \cdot f - W_A
+= Threshold frequency | f_G = \frac{W_A}{h}
+= De Broglie wavelength | \lambda = \frac{h}{m \cdot v}
+= Bragg condition | 2 \cdot d \cdot \sin(\theta) = k \cdot \lambda
+= Uncertainty | \Delta x \cdot \Delta p \geq \frac{h}{4\pi}
+& Atomhülle | Atome
+= Energy levels of hydrogen | E_n = -13.6\,\text{eV} \cdot \frac{1}{n^2}
+= Photon of a transition | h \cdot f = E_m - E_n
+= Potential well | E_n = \frac{h^2}{8 \cdot m \cdot L^2} \cdot n^2
+= Limit of the X-ray spectrum | \lambda_{min} = \frac{h \cdot c}{e \cdot U_B}
+= Moseley for the K-alpha line | f = \frac{3}{4} \cdot f_R \cdot (Z - 1)^2
+& Atomkern | Atome
+= Decay law | N(t) = N_0 \cdot e^{-\lambda \cdot t}
+= Half-life | T_H = \frac{\ln(2)}{\lambda}
+= Activity | A = \lambda \cdot N
+= Absorption of gamma radiation | I = I_0 \cdot e^{-\mu \cdot d}
+= Energy from mass | E = \Delta m \cdot c^2
+= Distance law | I = \frac{P}{4\pi \cdot r^2}
+& Funktionen | Mathe
+= pq formula | x_{1/2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
+= Symmetric about the y-axis | f(-x) = f(x)
+= Symmetric about the origin | f(-x) = -f(x)
+= Negative exponent | x^{-n} = \frac{1}{x^n}
+= Root as a power | \sqrt{x} = x^{\frac{1}{2}}
+= Period of the sine | T = \frac{2\pi}{b}
+& Ableitung | Mathe
+= Average rate of change | \frac{f(b) - f(a)}{b - a}
+= Derivative as a limit | f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+= Power rule | (x^n)' = n \cdot x^{n-1}
+= Tangent | t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)
+= Slope of the normal | m_n = -\frac{1}{f'(x_0)}
+& Kurvenuntersuchung | Mathe
+= Extremum, necessary | f'(x) = 0
+= Maximum | f'(x) = 0, \quad f''(x) < 0
+= Minimum | f'(x) = 0, \quad f''(x) > 0
+= Inflection point | f''(x) = 0, \quad f'''(x) \neq 0
+= Saddle point | f'(x) = 0, \quad f''(x) = 0, \quad f'''(x) \neq 0
+& Vektoren | Mathe
+= From A to B | \vec{AB} = \vec{b} - \vec{a}
+= Length | |\vec{v}| = \sqrt{v_1^2 + v_2^2 + v_3^2}
+= Midpoint of A and B | \vec{m} = \frac{1}{2} \cdot (\vec{a} + \vec{b})
+= Line | \vec{x} = \vec{a} + r \cdot \vec{u}
+& Funktionen anwenden | Mathe
+= Cubic function | f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d
+= Maximum at (p|q) | f(p) = q, \quad f'(p) = 0
+= Inflection point at (p|q) | f(p) = q, \quad f''(p) = 0
+= Join without a kink | f(x_0) = g(x_0), \quad f'(x_0) = g'(x_0)
+& e-Funktion | Mathe
+= Derivative of e to the kx | (e^{k \cdot x})' = k \cdot e^{k \cdot x}
+= Product rule | (u \cdot v)' = u' \cdot v + u \cdot v'
+= Chain rule | (u(v(x)))' = u'(v(x)) \cdot v'(x)
+= Derivative of ln | (\ln(x))' = \frac{1}{x}
+= Different base | a^x = e^{\ln(a) \cdot x}
+= Doubling time | T = \frac{\ln(2)}{k}
+= Bounded growth | f(t) = S - (S - f(0)) \cdot e^{-k \cdot t}
+& Integral | Mathe
+= Fundamental theorem | \int_{a}^{b} f(x)\,dx = F(b) - F(a)
+= Antiderivative of a power | F(x) = \frac{x^{n+1}}{n+1}
+= Antiderivative of e to the kx | F(x) = \frac{1}{k} \cdot e^{k \cdot x}
+= Antiderivative of 1 over x | F(x) = \ln(|x|)
+= Area between two curves | A = \int_{a}^{b} (f(x) - g(x))\,dx
+= Mean value | \frac{1}{b - a} \cdot \int_{a}^{b} f(x)\,dx
+= Solid of revolution | V = \pi \cdot \int_{a}^{b} f(x)^2\,dx
+& Winkel und Ebenen | Mathe
+= Dot product | \vec{a} \cdot \vec{b} = a_1 \cdot b_1 + a_2 \cdot b_2 + a_3 \cdot b_3
+= Angle between vectors | \cos(\alpha) = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}
+= Plane, parametric form | \vec{x} = \vec{a} + r \cdot \vec{u} + s \cdot \vec{v}
+= Plane, normal form | (\vec{x} - \vec{a}) \cdot \vec{n} = 0
+= Angle between line and plane | \sin(\alpha) = \frac{|\vec{n} \cdot \vec{u}|}{|\vec{n}| \cdot |\vec{u}|}
+= Distance from point to plane | d = \frac{|(\vec{p} - \vec{a}) \cdot \vec{n}|}{|\vec{n}|}
+& Wahrscheinlichkeit | Mathe
+= Conditional probability | P_A(B) = \frac{P(A \cap B)}{P(A)}
+= Independent | P(A \cap B) = P(A) \cdot P(B)
+= Opposite | P(\overline{A}) = 1 - P(A)
+= Expected value | \mu = \sum_{i} x_i \cdot P(X = x_i)
+= Standard deviation | \sigma = \sqrt{\sum_{i} (x_i - \mu)^2 \cdot P(X = x_i)}
+& Binomialverteilung | Mathe
+= Exactly k successes | P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}
+= n choose k | \binom{n}{k} = \frac{n!}{k! \cdot (n - k)!}
+= Expected value | \mu = n \cdot p
+= Standard deviation | \sigma = \sqrt{n \cdot p \cdot (1 - p)}
+= At least k successes | P(X \geq k) = 1 - P(X \leq k - 1)
+= 95 % range | \mu \pm 1.96 \cdot \sigma
+& Normalverteilung | Mathe
+= Bell curve | \varphi(x) = \frac{1}{\sigma \cdot \sqrt{2\pi}} \cdot e^{-\frac{(x - \mu)^2}{2 \cdot \sigma^2}}
+= Probability | P(a \leq X \leq b) = \int_{a}^{b} \varphi(x)\,dx
+= 95 % interval for p | h \pm 1.96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}}
+= Sample size needed | n \geq \left(\frac{2 \cdot 1.96}{\text{width}}\right)^2 \cdot 0.25

@@ -1,0 +1,1295 @@
+// Study sheets in English, line by line like lernen.txt. Headings stay German here, their names come from en.txt.
+//
+//
+//
+# bewegung | Bewegung | Mechanik | EF | Bewegung
+## Gleichförmig | found-uniform-motion
+? Make car A faster. What does that do to its line in the t-s graph? | slope, steeper, faster
+It gets steeper. The t-s graph shows where the car is at any time. Whoever covers more distance in the same time has the steeper line. So the slope is the velocity.
+= v = \frac{\Delta s}{\Delta t} | 1 m/s is 3.6 km/h.
+? What does uniform mean? | constant, equal times, equal distances
+The velocity stays the same, in size and in direction. The same distance is added in every equal time interval. The t-s graph is a straight line, the t-v graph a horizontal one.
+= s(t) = s_0 + v \cdot t | $s_0$ is the position at the start.
+? What does the area under the t-v graph mean? | rectangle, distance
+Height times width is $v \cdot t$, which is the distance. This also holds when v changes. Then you add up many narrow rectangles.
+* Slope in the t-s graph: velocity. Area in the t-v graph: distance.
+? Average or instant: what does the speedometer show? | instant, short time, tangent
+The speedometer shows the instantaneous velocity. For that you take a very short time interval. In the graph it is the slope of the tangent. For the average you divide the whole distance by the whole time.
+= v(t) = \dot{s}(t) | The derivative of position with respect to time.
+?? A train travels at 144 km/h. How long does it take for 100 km? | convert, 40 m/s, 42 minutes
+Convert first: 144 km/h is 40 m/s. Then divide the distance by the speed.
+= t = \frac{\Delta s}{v} = \frac{100\,000\,\text{m}}{40\,\frac{\text{m}}{\text{s}}} = 2500\,\text{s} | just under 42 minutes
+## Gleichmäßig beschleunigt | ef-track + ef-fall
+? The glider starts from rest. How far has it gone after twice the time? | four times, quadratic, parabola
+Four times as far, because it keeps getting faster. The distance grows with the square of the time, and the t-s graph is a parabola.
+= s(t) = \frac{1}{2} \cdot a \cdot t^2 | Start from rest at s = 0.
+? What does an acceleration of 2 m/s² tell you? | change, velocity, per second
+Every second, 2 m/s are added. Acceleration is the change of velocity per time. Braking is an acceleration too, it just points against the motion.
+= a = \frac{\Delta v}{\Delta t}, \quad v(t) = a \cdot t
+? Where does the ½ in the distance formula come from? | triangle, area
+In the t-v graph, v rises as a straight line from 0 to $a \cdot t$. The distance is the area below it, and that is a triangle, not a rectangle.
+= s = \frac{1}{2} \cdot t \cdot (a \cdot t) = \frac{1}{2} \cdot a \cdot t^2
+? What does free fall have to do with this? | g, mass, inertia, air
+It is exactly this kind of motion, with $a = g = 9.81\,\frac{\text{m}}{\text{s}^2}$. Without air everything falls equally fast: a heavy ball is pulled harder but has proportionally more inertia. After 1 s it has fallen 4.9 m, after 2 s already 19.6 m.
+? You know a and s but not t. How do you get v? | substitute t
+Work out the time from $v = a \cdot t$ and substitute it.
+= s = \frac{v^2}{2 \cdot a} \Rightarrow v = \sqrt{2 \cdot a \cdot s} | Also the braking distance: twice the speed, four times the distance.
+## Wurf | ef-throw
+? At which angle does the ball fly furthest? Try it. | 45 degrees, flatter, height
+45° is only best if it lands at the same height and the air does not slow it down. If it starts higher up, a flatter angle is better.
+? How do you split a throw into two simple motions? | horizontal, vertical, independent
+No force acts horizontally, so that speed stays the same. Only gravity acts vertically, so there the acceleration is uniform. Both happen at the same time without disturbing each other.
+= v_x = v_0 \cdot \cos(\alpha), \quad v_y = v_0 \cdot \sin(\alpha) - g \cdot t
+? Is the ball briefly at rest at its highest point? | no, vertical zero, horizontal
+No. Only $v_y$ is zero there, it keeps $v_x$ all the time. The acceleration is still g downwards there as well.
+= t_S = \frac{v_0 \cdot \sin(\alpha)}{g} | This is how long it takes to the top.
+? How far does it get if it lands at the same height? | twice the rise time
+Without air, going up and coming down take equally long, so the flight time is $2 \cdot t_S$.
+= x = v_x \cdot 2 \cdot t_S = \frac{v_0^2 \cdot \sin(2\alpha)}{g} | Largest at $2\alpha = 90^\circ$.
+? How does air change the path? | shorter, steeper, asymmetric
+Air resistance always points against the motion. The ball flies less far and less high, and it comes down more steeply than it went up.
+?? A ball rolls off a 0.8 m high table at 3 m/s. Where does it land? | fall time, horizontal, 1.2 m
+This is a horizontal throw. Vertically the ball simply falls freely, so only the height decides the time. For that long it keeps moving horizontally at 3 m/s.
+= t = \sqrt{\frac{2 \cdot h}{g}} = 0.40\,\text{s}, \quad x = v \cdot t = 1.2\,\text{m}
+# kraefte | Kräfte | Mechanik | EF | Kräfte
+## Newtons Gesetze | found-forces-3d
+? Set the two forces so that they cancel out. | equal size, opposite
+They must be equally large and point in exactly opposite directions. Then the sum of all forces is zero and the forces are balanced.
+? Do you need a force to keep something moving? | no, inertia, uniform
+No. Without a resultant force a body stays at rest or keeps moving in a straight line at the same speed. That is the law of inertia, Newton 1. Things stop in everyday life because of friction.
+? So what does a force do? | accelerates, mass
+It changes the velocity, in its own direction. The larger the mass, the smaller the change. 1 N makes 1 kg faster by 1 m/s every second.
+= \vec{F}_{res} = m \cdot \vec{a} | Newton 2
+? You push against a wall. What does the wall do? | pushes back, equally hard
+It pushes back just as hard. Forces only come in pairs, equal in size and opposite. That is Newton 3, action and reaction.
+? A book lies on the table. Is that Newton 3? | one body, two bodies, balance
+The weight and the force from the table both act on the book. That is a balance of forces, not Newton 3. The partner of the weight acts on another body: the book pulls the Earth.
+* Balance: two forces on one body. Newton 3: two forces on two bodies.
+?? You pull a sledge (60 kg) with 300 N, friction is 60 N. How large is a? | subtract, resultant force, 4 m/s²
+Only what is left over accelerates it: 300 N minus 60 N.
+= a = \frac{F_{res}}{m} = \frac{240\,\text{N}}{60\,\text{kg}} = 4.0\,\frac{\text{m}}{\text{s}^2}
+## Reibung am Hang | ef-incline
+? Slowly make the slope steeper. Why does the block suddenly start to slide? | downhill force, static friction, larger
+The downhill force grows with the angle. As soon as it is larger than the largest possible static friction, the block slides.
+? Why do you split the weight into components? | parallel, perpendicular
+The block can only move along the slope. The part parallel to the slope drives it, the part perpendicular to it presses it against the slope.
+= F_H = m \cdot g \cdot \sin(\alpha), \quad F_N = m \cdot g \cdot \cos(\alpha)
+To check: on level ground, at 0°, $F_H$ must be 0. Only the sine fits that.
+? What is the difference between static and kinetic friction? | adjusts, maximum, smaller
+Static friction adjusts. It is exactly as large as needed, but only up to a maximum. Once the block slides, kinetic friction acts. It is fixed and usually smaller.
+= F_{static} \leq \mu_H \cdot F_N, \quad F_{kinetic} = \mu_G \cdot F_N
+? Does a larger contact area help against sliding? | no, normal force
+Not in this model. Only the normal force and the two surfaces matter. Area and speed do not appear in the formula.
+? How do you check whether $a = g \cdot \sin(\alpha)$ can be right? | limiting case, 0 degrees, 90 degrees
+With the limiting cases without friction. At 0°, $a = 0$ and the block stays put. At 90°, $a = g$, which is free fall.
+* Trying the limiting cases is the fastest check for any formula.
+?? The slope is 30°, $\mu_G$ is 0.2. How large is a? | downhill force minus friction, mass cancels, 3.2
+Downhill force minus kinetic friction, divided by the mass. The mass cancels out.
+= a = g \cdot (\sin(\alpha) - \mu_G \cdot \cos(\alpha)) = 3.2\,\frac{\text{m}}{\text{s}^2}
+## Federkraft | found-hooke
+? Hang on twice the mass. What happens to the extension? | double, proportional, straight line
+It doubles. Force and extension are proportional. In the s-F graph everything lies on a straight line through the origin.
+= F = D \cdot s | Hooke's law
+? What does D = 40 N/m mean? | stiffness, slope, newtons per metre
+The spring constant D says how stiff the spring is. Here you need 0.4 N for every centimetre. In the s-F graph D is the slope.
+? How do you measure D? | masses, extension, line
+You hang on different masses and measure the extension each time. The force is $F = m \cdot g$. If 100 g stretch the spring by 5 cm, then
+= D = \frac{0.981\,\text{N}}{0.05\,\text{m}} \approx 19.6\,\frac{\text{N}}{\text{m}} | Better: many readings and a line of best fit.
+? When does the law no longer hold? | overstretched, elastic
+When you overstretch the spring. Then it does not return completely and the graph becomes curved. The law only holds in the elastic range.
+? Why does a stretched spring store ½ · D · s² and not D · s²? | force grows, average, area
+While stretching, the force only grows from 0 to $D \cdot s$. On average it is just half as large. Stretched twice as far, the spring holds four times the energy.
+= E_{spring} = \frac{1}{2} \cdot D \cdot s^2
+?? A spring (200 N/m) is compressed by 10 cm and launches a ball (50 g). How fast does it get? | elastic energy, kinetic energy, 6.3 m/s
+The elastic energy of 1.0 J turns completely into kinetic energy.
+= \frac{1}{2} \cdot D \cdot s^2 = \frac{1}{2} \cdot m \cdot v^2 \Rightarrow v = s \cdot \sqrt{\frac{D}{m}} = 6.3\,\frac{\text{m}}{\text{s}}
+# energie | Energie und Impuls | Mechanik | EF | Energie und Impuls
+## Energieerhaltung | found-energy-skate
+? Does the skater get higher on the other side than at the start? | no, same height, friction
+No. Without friction they get exactly as high, with friction a little less each time. Height means potential energy, and there is no more than at the beginning.
+? Where is the energy at the top, at the bottom and in between? | potential energy, kinetic energy, sum
+At the top it is all potential, at the bottom all kinetic, in between it is both. The sum stays the same.
+= E_{pot} = m \cdot g \cdot h, \quad E_{kin} = \frac{1}{2} \cdot m \cdot v^2
+? When do you prefer to calculate with energy instead of forces? | start, end, path does not matter
+When only start and end matter. Without friction the shape of the path in between makes no difference. With forces you would have to look at every point separately.
+= E_{before} = E_{after} | holds in a closed system
+? How do you calculate with friction? | heat, work
+The friction force turns energy into heat along the distance s. That energy is then missing from potential and kinetic energy, but it has not disappeared.
+= m \cdot g \cdot h_1 = m \cdot g \cdot h_2 + F_R \cdot s | Start and end at rest
+? What is the difference between energy and power? | per time, watt
+Power says how fast energy is transferred. If you run up the stairs instead of walking, you need the same energy but deliver more power.
+= P = \frac{\Delta E}{\Delta t} | 1 W is 1 J per second.
+?? A skater starts 3 m up. How fast are they at the bottom without friction? | set equal, mass cancels, 7.7 m/s
+The potential energy turns completely into kinetic energy. The mass cancels out.
+= m \cdot g \cdot h = \frac{1}{2} \cdot m \cdot v^2 \Rightarrow v = \sqrt{2 \cdot g \cdot h} = 7.7\,\frac{\text{m}}{\text{s}}
+## Impuls und Stoß | ef-collision | m1=2, m2=2, v2=0
+? Two equally heavy carts, the right one at rest. What happens in the collision? | swap, stops
+The left one stops, the right one moves on at its speed. In an elastic collision of equal masses they swap velocities.
+? What is momentum? | mass, velocity, direction, sign
+Mass times velocity, you can think of it as how hard something is to stop. It has a direction. That is why you calculate with signs: plus to the right, minus to the left.
+= p = m \cdot v | Unit: kg · m/s
+? Why is the total momentum conserved? | Newton 3, equally strong, equally long
+In the collision the carts push each other equally hard and for equally long, just in opposite directions (Newton 3). Whatever momentum one loses, the other gains. No resultant force may act from outside.
+= F \cdot \Delta t = \Delta p | the impulse
+? How do you calculate an elastic collision? | momentum, kinetic energy, two equations
+With two equations: momentum and kinetic energy are the same before and after. For cart 1 this gives
+= u_1 = \frac{(m_1 - m_2) \cdot v_1 + 2 \cdot m_2 \cdot v_2}{m_1 + m_2} | For $u_2$ swap 1 and 2 everywhere.
+? Why does a crumple zone protect you? | longer time, smaller force
+In the crash the momentum has to drop to zero, nothing changes that. If it takes longer, the force is smaller.
+?? A cart (2 kg, 3 m/s) hits one at rest (1 kg) and they stick together. How fast are they? | inelastic, together, 2 m/s
+This is an inelastic collision. Momentum is conserved, kinetic energy is not: 9 J become 6 J, the rest turns into heat.
+= u = \frac{m_1 \cdot v_1}{m_1 + m_2} = 2.0\,\frac{\text{m}}{\text{s}}
+# gravitation | Kreis und Gravitation | Mechanik | EF | Kreis und Gravitation
+## Kreisbewegung | ef-looping | startHeightR=2
+? The car starts as high as the loop. Does it make it round? | no, speed at the top, too slow
+No. At the top it would have no kinetic energy left. But it needs speed there, otherwise it leaves the track before that.
+? A merry-go-round at constant speed: are you being accelerated? | direction changes, towards the centre
+Yes. The speed stays the same, but the direction keeps changing. This acceleration always points to the centre.
+= v = \frac{2\pi \cdot r}{T} = \omega \cdot r, \quad \omega = \frac{2\pi}{T}
+? Twice the speed in a bend: how much more force does it take? | four times, square
+Four times as much. A car of 1000 kg at 20 m/s already needs 8000 N in a bend of radius 50 m.
+= F_Z = \frac{m \cdot v^2}{r} = m \cdot \omega^2 \cdot r
+? Where does the centripetal force come from? | real force, friction, rope, gravitation
+It is not an extra force. A force that is already there takes the role: static friction for the car, the wire for the hammer throw, gravitation for the Moon. That is why you set that force equal to $F_Z$ in problems.
+? The rope snaps. Where does the ball fly? | straight on, tangent
+Straight on, along the tangent to the circle. Not outwards, because nothing pulls it there.
+?? A car (1000 kg) takes a bend of radius 40 m at 50 km/h. Which force holds it? | static friction, 4.8 kN
+The static friction of the tyres. It has to provide the whole centripetal force, almost half the weight. That does not work on ice.
+= F_Z = \frac{m \cdot v^2}{r} = \frac{1000\,\text{kg} \cdot (13.9\,\frac{\text{m}}{\text{s}})^2}{40\,\text{m}} = 4.8\,\text{kN}
+## Gravitationsgesetz | ef-cavendish
+? Increase the distance between the spheres. How does the force change? | square, a quarter, weaker
+It decreases with the square of the distance. Twice the distance means a quarter of the force. The distance is measured from centre to centre.
+= F = G \cdot \frac{m_1 \cdot m_2}{r^2} | $G = 6.67 \cdot 10^{-11}\,\frac{\text{m}^3}{\text{kg} \cdot \text{s}^2}$
+? Does an apple pull the Earth too? | equally hard, Newton 3, inertia
+Yes, just as hard as the Earth pulls the apple. But the Earth has so much inertia that you notice nothing.
+? Where does the value g = 9.81 m/s² come from? | mass of the Earth, radius, set equal
+From the mass and the radius of the Earth. If you set the weight equal to the gravitational force, the mass of the body cancels out.
+= g = G \cdot \frac{M}{R^2} | That is why all bodies fall equally fast.
+? Why do astronauts float in the ISS? | falling, around the Earth
+Not because there is no gravity. At a height of 400 km, g is still 8.7 m/s². They fall around the Earth together with the station, so nothing presses them to the floor.
+? What is a gravitational field? | force per mass, place
+Every mass makes other masses feel a force at every place. The field strength is the force per mass, and that is exactly g. Close to the ground the field is uniform, around the whole planet it is radial.
+?? How large is g on the Moon? | mass of the Moon, radius, one sixth
+The same formula, only with $M = 7.35 \cdot 10^{22}$ kg and R = 1737 km. That is about one sixth of the value on Earth.
+= g_M = G \cdot \frac{M}{R^2} = 1.6\,\frac{\text{m}}{\text{s}^2}
+## Planetenbahnen | ef-circle-kepler
+? Change the starting speed. What shape is the orbit? | ellipse, focus, circle
+Usually an ellipse, and the Sun is at one focus, not in the middle. That is Kepler 1. The circle is only the special case with exactly the right speed. From 1.41 times that speed on, the planet does not come back.
+? Where is the planet fastest? | close to the Sun, equal areas
+Where it is closest to the Sun. The line to the Sun sweeps out equal areas in equal times. That is Kepler 2.
+? Mars is 1.52 times as far away as the Earth. How long is its year? | Kepler 3, square, cube
+According to Kepler 3, the square of the period and the cube of the semi-major axis belong together. This holds for all bodies that orbit the same central body.
+= \frac{T_1^2}{a_1^3} = \frac{T_2^2}{a_2^3} | Mars: $T = \sqrt{1.52^3} = 1.87$ years
+? How fast does a satellite have to fly? | gravitation, centripetal force, higher is slower
+Here gravitation is the centripetal force. Set them equal and solve for v: the mass of the satellite cancels out.
+= v = \sqrt{\frac{G \cdot M}{r}} | The higher, the slower. ISS: 7.7 km/s
+? Why does a TV satellite always stand at the same spot? | same period, equator
+One orbit takes it exactly as long as the Earth takes for one rotation, and it flies above the equator. That only works at a height of about 36 000 km.
+? How did people find out that the Earth orbits the Sun? | Copernicus, Galileo, Kepler, Newton
+For a long time the Earth stood at the centre of the world view (geocentric). Copernicus put the Sun at the centre (heliocentric). Galileo saw moons orbiting Jupiter, so not everything turns around the Earth. Kepler found the ellipses, Newton explained them with gravitation.
+# relativ | Relativität | Mechanik | EF
+## Zeit ist nicht für alle gleich | ef-lightclock
+? Make the clock faster. Does it tick more or less often for you? | less often, slower, longer path
+Less often. For you the light runs at an angle and has a longer path. It still only travels at c, so each tick takes longer.
+? Which two assumptions are behind this? | same laws, same speed of light
+First: the same laws hold in all reference frames that do not accelerate. Second: in a vacuum, light has the same speed for everyone, no matter how the lamp or the observer moves.
+= c = 299\,792\,458\,\frac{\text{m}}{\text{s}} | about $3 \cdot 10^8$ m/s
+? By which factor does it take longer? | gamma, proper time
+$\Delta t_0$ is the proper time. It is measured by a clock that is present at both events. Everyone else measures a longer time.
+= \Delta t = \gamma \cdot \Delta t_0, \quad \gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} | At 60 % of c, $\gamma = 1.25$.
+? Why do you notice nothing of this on a train? | much slower than light, gamma almost 1
+Because γ is almost exactly 1 at such speeds. Even at 10 % of the speed of light it only makes half a percent. Atomic clocks in satellites do notice it.
+? So whose clock really runs slower? | both, symmetric
+It is symmetric. For the pilot it is you who is moving, so your clock runs slower. That is not a contradiction: the two of you disagree about what is simultaneous.
+?? A spaceship flies at 0.8 c. 10 years pass on Earth. And on board? | gamma, 6 years
+At 80 % of c, $\gamma = 1.67$. The shorter proper time passes on board.
+= \Delta t_0 = \frac{\Delta t}{\gamma} = \frac{10\,\text{years}}{1.67} = 6\,\text{years}
+## Länge und Gleichzeitigkeit | ef-lightclock | beta=0.9
+? Two lightning bolts hit a moving train, front and back. Are they simultaneous? | observer, reference frame
+That depends on the observer. If they are simultaneous for the platform, then for the people on the train the front one strikes first. Simultaneity only holds within one reference frame.
+? Is a fast spaceship the same length for you? | shorter, direction of motion
+No, it is shorter, but only in the direction of motion. $l_0$ is the proper length, measured by someone who flies along.
+= l = \frac{l_0}{\gamma} = l_0 \cdot \sqrt{1 - \frac{v^2}{c^2}}
+? What evidence is there for this? | muons, lifetime
+Muons are created at a height of about 10 km and live for 2.2 µs on average. At 99.8 % of c, $\gamma \approx 16$. For us they live about 35 µs and so cover roughly 10 km. That is why we detect them on the ground.
+? And from the muon's point of view? | shorter distance
+Its own clock runs normally. Instead the distance to the ground is 16 times shorter, only a good 600 m. Both views lead to the same result.
+? Why does nothing with mass reach the speed of light? | energy, infinite
+The closer you get to c, the more energy every bit of speed takes. For c itself it would be infinite.
+= E = \gamma \cdot m \cdot c^2 | At rest, $E_0 = m \cdot c^2$ remains.
+?? A spaceship 100 m long flies past at 0.6 c. How long do you measure it to be? | gamma 1.25, 80 m
+At 60 % of c, $\gamma = 1.25$. Height and width do not change.
+= l = \frac{l_0}{\gamma} = \frac{100\,\text{m}}{1.25} = 80\,\text{m}
+# efeld | Elektrisches Feld | Elektrizität | Q1 | Elektrisches Feld
+## Ladung, Kraft und Feld | em-coulomb
+? Halve the distance. How does the force change? | four times, square
+It becomes four times as large. Coulomb's law has the same form as the law of gravitation. But there are two kinds of charge: like charges repel, unlike charges attract.
+= F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q_1 \cdot Q_2}{r^2} | $\varepsilon_0 = 8.85 \cdot 10^{-12}\,\frac{\text{As}}{\text{Vm}}$
+? How do you measure how strong a field is at some place? | test charge, force per charge
+With a small test charge q. You divide the force by q. Then the result depends only on the field, not on the test charge.
+= \vec{E} = \frac{\vec{F}}{q} | Unit: N/C, which is the same as V/m.
+? In which direction does E point? | positive charge, from plus to minus
+In the direction of the force on a positive charge, so from plus to minus. An electron is pulled exactly the other way.
+? When is a field uniform? | same everywhere, parallel, plates
+When E has the same size and direction everywhere. The field lines are then parallel and equally dense, for example between two large plates. Around a point charge the field is radial and gets weaker further out.
+? Why are you safe from lightning in a car? | metal, electrons shift, no field inside
+In metal the electrons shift until their own field exactly cancels the outer one on the inside. This is called electrostatic induction. No field is left inside, which makes it a Faraday cage.
+?? Two spheres carry 1 µC each and are 10 cm apart. How large is the force? | substitute, 0.9 N
+Almost as large as the weight of a bar of chocolate, with only one millionth of a coulomb.
+= F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{(10^{-6}\,\text{C})^2}{(0.1\,\text{m})^2} = 0.90\,\text{N}
+## Spannung und schnelle Elektronen | em-braun
+? Increase the accelerating voltage. Is the beam deflected more? | less, faster, shorter time in the field
+No, less. The electrons are faster and so spend less time between the plates. The field has less time to pull them sideways.
+? What is voltage? | energy per charge
+Energy per charge. If a charge passes through 1 V, it gains 1 J per coulomb. Between two plates the force is the same everywhere, and that gives the link to the field strength.
+= U = \frac{\Delta E}{q}, \quad E = \frac{U}{d} | On the right, E is the field strength and d the plate spacing.
+? How much energy is one electronvolt? | electron, one volt
+The energy an electron gains at 1 V: $1\,\text{eV} = 1.6 \cdot 10^{-19}$ J. That is handy: at 1500 V it has 1500 eV.
+? Which three sections does the path to the screen have? | accelerated, parabola, straight on
+First it is accelerated lengthwise. In the deflecting field the path is a parabola, because a constant force acts sideways. After that no force acts any more and it goes straight on.
+? Up to when may you use $\frac{1}{2} \cdot m \cdot v^2$? | ten percent, speed of light
+Up to about 10 % of the speed of light. Electrons already reach that at roughly 2.6 kV. Above that you need the theory of relativity.
+?? An electron passes through 500 V. How fast is it then? | set equal, root, 13 000 km/s
+The electrical energy turns completely into kinetic energy.
+= e \cdot U = \frac{1}{2} \cdot m \cdot v^2 \Rightarrow v = \sqrt{\frac{2 \cdot e \cdot U}{m}} = 1.3 \cdot 10^7\,\frac{\text{m}}{\text{s}}
+? What is the difference between potential and voltage? | point, zero point, difference
+Potential belongs to one point: energy per charge, measured from a chosen zero point. Voltage is the difference between two potentials. Lines of equal potential are perpendicular to the field lines.
+## Die kleinste Ladung | em-millikan
+? Make the droplet hover. What holds then? | electric force, weight, equal
+The electric force upwards is just as large as the weight downwards. There is no friction because it is at rest. The small buoyancy in air is usually left out.
+= q \cdot \frac{U}{d} = m \cdot g
+? How do you weigh something you can hardly see? | falling speed, air friction, radius
+You switch off the field and measure how fast it sinks. Then the air friction is as large as the weight. This gives the radius, and with the density the mass.
+= 6\pi \cdot \eta \cdot r \cdot v = \frac{4}{3}\pi \cdot r^3 \cdot \rho \cdot g \Rightarrow r = \sqrt{\frac{9 \cdot \eta \cdot v}{2 \cdot \rho \cdot g}}
+? What do you see if you measure very many droplets? | multiples, gaps, quantised
+The charges only lie at multiples of $1.6 \cdot 10^{-19}$ C, with nothing in between. So charge comes in portions, it is quantised.
+= q = n \cdot e, \quad e = 1.602 \cdot 10^{-19}\,\text{C}
+? Measured in $10^{-19}$ C: 3.2 and 4.8 and 8.0. How do you find e? | common divisor, difference
+You look for the largest portion that fits a whole number of times into all values. Here that is 1.6, because there are 2, 3 and 5 portions. The differences help in the search.
+# kondensator | Kondensator | Elektrizität | Q1
+## Ladung speichern | em-capacitor
+? The source stays connected. Push the plates together. What does the charge do? | more, larger capacitance, same voltage
+It gets larger. The voltage is fixed but the capacitance rises, so more charge flows onto the plates.
+= C = \frac{Q}{U} | Charge per volt. 1 F is 1 C/V.
+? What does the capacitance depend on, and what not? | area, spacing, dielectric
+Only on how it is built: area, spacing and the material in between. Not on U or Q. Twice the voltage means twice the charge, the ratio stays the same.
+= C = \varepsilon_0 \cdot \varepsilon_r \cdot \frac{A}{d}
+? What does glass between the plates do? | polarisation, opposing field, weaker
+In glass the charges inside the molecules shift a little, which is called polarisation. This creates an opposing field, and for the same charge the field gets weaker. So at the same voltage more charge fits in.
+? Source connected or disconnected: what stays the same in each case? | voltage, charge
+Connected: the voltage U stays the same. Disconnected: the charge Q stays the same, because it has nowhere to go.
+* Before every capacitor problem, first settle: does U stay the same, or Q?
+? Where is the energy? | field, voltage squared
+In the electric field between the plates. A camera flash with 100 µF and 300 V stores 4.5 J and releases it in about a millisecond.
+= E = \frac{1}{2} \cdot C \cdot U^2
+?? A 100 µF capacitor is connected to 12 V. How much charge and energy does it store? | 1.2 mC, 7.2 mJ
+= Q = C \cdot U = 1.2\,\text{mC}, \quad E = \frac{1}{2} \cdot C \cdot U^2 = 7.2\,\text{mJ}
+## Laden und Entladen | em-rc-rl
+? Make the resistance larger. Does the capacitor charge faster? | slower, less current, equally full
+No, slower, because less current flows. In the end it is just as full, since only the source voltage decides that.
+? Why does charging get slower and slower? | opposing voltage, current drops
+The fuller the capacitor, the larger its own voltage. Less is left for the resistor, so the current drops. Less current charges more slowly.
+= U_C(t) = U_0 \cdot \left(1 - e^{-\frac{t}{R \cdot C}}\right)
+? What does $R \cdot C$ mean? | time constant, 37 percent, second
+It is the time constant $\tau$, measured in seconds. When discharging, 37 % is left after $\tau$ and less than 1 % after $5 \cdot \tau$. With 100 Ω and 10 mF, $\tau = 1$ s.
+= U_C(t) = U_0 \cdot e^{-\frac{t}{R \cdot C}} | Discharging. The current now flows the other way.
+? How do you get C from a measured curve? | logarithm, line, slope
+You plot the logarithm of the voltage against time. That gives a straight line with slope $-\frac{1}{R \cdot C}$. If R is known, C follows.
+? What does the area under the I(t) curve mean? | charge
+Current times time is charge. So the whole area is the stored charge.
+= Q = \int I(t)\,dt = C \cdot U_0
+?? 10 kΩ and 100 µF: when is the capacitor half full? | time constant, one second, ln 2
+The time constant $R \cdot C$ is 1 s. Reaching half takes a little less.
+= t = R \cdot C \cdot \ln(2) = 0.69\,\text{s}
+# magnetfeld | Magnetfeld | Elektrizität | Q1 | Magnetfeld und Teilchen
+## Kraft auf einen Strom | em-leiterschaukel + found-magnet
+? Double the current. What does the force on the conductor do? | double, proportional
+It doubles. The force is proportional to the current, the length of the conductor in the field and the flux density. It is largest when the conductor is perpendicular to the field. If it lies parallel to the field, there is no force.
+= F = B \cdot I \cdot l | Conductor perpendicular to the field
+? How is B defined in the first place? | force, current, length, tesla
+B is called magnetic flux density: force per current and length. The unit is the tesla. The Earth's field is about 50 µT, an MRI scanner 1.5 to 3 T.
+= B = \frac{F}{I \cdot l} | 1 T is 1 N/(A · m).
+? How do you find the direction of the force? | right hand, thumb, index finger, middle finger
+With the right hand: thumb in the direction of the current (from plus to minus), index finger in the direction of B, then the middle finger shows the force. For the motion of electrons you use the left hand.
+? Where does a magnetic field come from? | moving charge, current, coil
+From moving charges, so from currents. In a permanent magnet the electrons in the atoms provide it. Inside a long coil the field is almost uniform, and an iron core makes it much stronger.
+= B = \mu_0 \cdot \mu_r \cdot \frac{N \cdot I}{l} | long coil with N turns
+? What is different from the electric field? | at rest, moving, across, along
+An E field also pulls on charges at rest, along the field lines. A magnetic field only acts on moving charges, at right angles to field and motion.
+?? 5 cm of wire, 4 A, 0.3 T: how large is the force? | multiply, 0.06 N
+= F = B \cdot I \cdot l = 0.3\,\text{T} \cdot 4\,\text{A} \cdot 0.05\,\text{m} = 0.06\,\text{N}
+## Elektronen auf der Kreisbahn | em-fadenstrahl
+? Make the magnetic field stronger. What happens to the circle? | smaller, larger force
+It gets smaller, because the Lorentz force is larger and the curve tighter. With more accelerating voltage it gets larger, because then the electrons are faster.
+= F_L = e \cdot v \cdot B | if v is perpendicular to B
+? Why is it exactly a circle and not a spiral? | perpendicular, same speed, same radius
+The Lorentz force is always perpendicular to the motion, so it does not make the electron any faster. With the same speed and the same force the curvature is the same everywhere. That is a circle.
+= r = \frac{m \cdot v}{e \cdot B} | from Lorentz force equals centripetal force
+? And if it enters the field at an angle? | helix, components
+Then you split v into components. The part perpendicular to the field makes a circle, the part parallel to it stays unchanged. Together that is a helix. This is how particles from the Sun reach the poles and cause the northern lights.
+? Why can you see the beam? | gas, collisions, glow
+There is a little gas in the tube. The electrons excite atoms, and these give off the energy as light. You do not see the electron itself.
+? Why do we measure $\frac{e}{m}$? | mass of the electron
+With this path alone you cannot separate e and m. Together with e from the Millikan experiment you get the mass of the electron.
+= m = \frac{1.602 \cdot 10^{-19}\,\text{C}}{1.76 \cdot 10^{11}\,\frac{\text{C}}{\text{kg}}} \approx 9.1 \cdot 10^{-31}\,\text{kg}
+?? 250 V and 1 mT: how large does the circle get? | first the speed, 5.3 cm
+First the speed from the voltage: $v = 9.4 \cdot 10^6$ m/s. Then substitute.
+= r = \frac{m \cdot v}{e \cdot B} = 5.3\,\text{cm}
+## Hall-Effekt | em-hall-coil
+? Make the plate thinner. What does the Hall voltage do? | larger, faster electrons
+It gets larger. The same current has to pass through a smaller cross-section, so the electrons are faster. Faster means a larger Lorentz force.
+? Why does the sideways shift stop at some point? | balance, electric field
+Electrons gather on one side and are missing on the other. This creates a transverse electric field that pulls back. Once both forces are equal, the current flows straight again.
+= U_H = R_H \cdot \frac{I \cdot B}{d}, \quad R_H = \frac{1}{n \cdot e} | d is the thickness, n the number of electrons per volume.
+? Why use semiconductors and not copper? | fewer charge carriers, faster
+In a semiconductor there are far fewer mobile charges. For the same current they have to be faster, and the Hall voltage becomes large enough to measure.
+? How fast are electrons in a cable? | very slow, drift
+Surprisingly slow. At 1 A in a copper wire of 1 mm² it is only about 0.07 mm/s. The light still comes on at once, because electrons start moving everywhere in the wire at the same time.
+? What does the sign of the Hall voltage reveal? | electrons, holes
+Whether negative electrons or positive holes carry the current. Switch it in the experiment: the voltage reverses although the current stays the same.
+?? 1 A flows through copper foil 0.1 mm thick, B is 1 T. How large is the Hall voltage? | tiny, less than a microvolt
+Copper has very many free electrons, $n = 8.5 \cdot 10^{28}$ per m³. That is why the voltage is tiny.
+= U_H = \frac{I \cdot B}{n \cdot e \cdot d} = 0.73\,\mu\text{V}
+# teilchen | Teilchen sortieren und beschleunigen | Elektrizität | Q1
+## Massenspektrometer | em-mass-spec
+? Two isotopes, equally fast. Which one flies the larger arc? | heavier, more inertia
+The heavier one. The Lorentz force is the same for both, but the heavier one has more inertia and is deflected less.
+? Which stages does an ion pass through? | ionise, accelerate, filter, deflect, measure
+First the atom is ionised, because only charged particles can be steered. Then accelerate, filter by speed, deflect in the magnetic field and measure at the detector.
+= v = \frac{E}{B_1}, \quad r = \frac{m \cdot v}{q \cdot B_2} | Filter with $B_1$, deflection with $B_2$
+? How far apart do the two ions land? | diameter, two radii
+After a half circle each ion lands at a distance of $2r$ from where it entered. So the two points differ by twice the difference of the radii.
+= \Delta x = 2 \cdot (r_2 - r_1) = \frac{2 \cdot v}{q \cdot B_2} \cdot (m_2 - m_1)
+? Would it also work without a filter, just with a fixed accelerating voltage? | yes, root, weaker
+Yes, but the separation is weaker. Then v depends on the mass too, and the radius only grows with the square root of m.
+= r = \frac{1}{B} \cdot \sqrt{\frac{2 \cdot m \cdot U}{q}}
+? What is this used for? | isotopes, age, doping
+To measure tiny amounts: isotopes for dating, pollutants in water, doping agents in blood.
+?? C-12 and C-13, singly charged, $10^5$ m/s, 0.1 T: how far apart do they land? | radii, twice the difference, 2.1 cm
+The radii are 12.44 cm and 13.48 cm. The separation is twice the difference, so 2.1 cm.
+## Zyklotron | em-cyclotron | bField=0.5, uDee=5
+? Increase the voltage at the gap. Is the particle faster in the end? | no, fewer turns
+No. It just needs fewer turns to reach the edge. How fast it is in the end depends on the magnetic field and the largest radius R.
+= v = \frac{q \cdot B \cdot R}{m}, \quad E_{kin} = \frac{(q \cdot B \cdot R)^2}{2 \cdot m}
+? Why do you need an alternating voltage? | reverse, half a turn
+After half a turn the particle crosses the gap in the other direction. For it to be accelerated again, the field must have reversed by then. The two hollow halves are called dees, and there is no electric field inside them.
+? Why does the frequency stay the same although it gets faster? | larger circle, same time
+Twice the speed means twice the radius and therefore twice the path. The time for one turn stays the same.
+= f = \frac{q \cdot B}{2\pi \cdot m} | Proton at 1.5 T: about 23 MHz
+? Where is the limit? | relativistic, frequency no longer fits
+When the particle gets close to the speed of light, one turn takes longer. Then the fixed frequency no longer fits. In the experiment this happens at 1.5 T. That is why a synchrotron keeps adjusting field and frequency and holds the radius fixed.
+? What are cyclotrons used for? | medicine, tumour, tracers
+Mainly in medicine: to produce radioactive substances for PET scans and to irradiate tumours with protons.
+# induktion | Induktion | Elektrizität | Q1 | Induktion
+## Fluss und Spannung | em-induction
+? Turn the coil twice as fast. What changes about the voltage? | twice as high, twice the frequency
+Two things: it alternates twice as often, and it becomes twice as high. After all, the flux changes twice as fast.
+? What is magnetic flux? | field, area, angle
+It says how much magnetic field passes through an area. $\varphi$ is the angle between the field and the perpendicular to the area. If the area is parallel to the field, nothing passes through.
+= \Phi = B \cdot A \cdot \cos(\varphi) | Unit: T · m², also called weber
+? Is a large flux enough for a voltage? | no, change, slope
+No. Only a change induces a voltage. In the t-Φ graph the voltage is N times the slope, apart from the sign.
+= U_{ind} = -N \cdot \dot{\Phi}
+? In which position of the coil is the voltage largest? | flux zero, changes fastest
+Exactly when the flux is zero. There it changes fastest. When the flux is largest, the voltage is briefly zero, just like sine and cosine.
+? What pushes the electrons when a conductor moves through a field? | Lorentz force
+The Lorentz force. The electrons move along with the conductor and are pushed towards one end. At constant speed
+= U = B \cdot l \cdot v | Conductor, field and motion are perpendicular to each other.
+?? 200 turns, 10 cm². In 0.1 s, B rises from 0 to 0.5 T. What voltage appears? | change of flux, 1 volt
+The flux changes by $0.5\,\text{T} \cdot 0.001\,\text{m}^2 = 5 \cdot 10^{-4}\,\text{Wb}$.
+= |U_{ind}| = N \cdot \frac{\Delta\Phi}{\Delta t} = 1.0\,\text{V}
+## Lenz und Selbstinduktion | em-thomson-ring
+? Switch the coil on. In which direction does the field of the ring point? | opposite, repulsion
+Against the growing field of the coil. Two opposing fields repel each other, and the ring jumps up.
+? Why is there a minus in the law of induction? | against its cause, conservation of energy
+The induced current always acts against its cause. That is Lenz's law. The other way round it would keep amplifying itself, and you would get energy from nothing.
+? Why does a magnet fall slowly through a copper pipe? | eddy currents, braking, heat
+In the pipe the flux changes and circular currents flow. These eddy currents brake the magnet. Its potential energy turns into heat in the copper. Eddy current brakes work the same way.
+? Why does a coil resist being switched on? | self-induction, current rises slowly
+The growing current changes the coil's own flux. This induces an opposing voltage in the coil itself, and the current only rises slowly. L is called inductance, its unit is the henry.
+= U_{ind} = -L \cdot \dot{I} | Self-induction
+? Why is there a spark when you switch off? | current changes fast, high voltage, energy
+The current drops very quickly, so for a moment a very high voltage appears. The energy for it was stored in the magnetic field of the coil.
+= E = \frac{1}{2} \cdot L \cdot I^2 | like the capacitor, only with L and I
+?? A 0.5 H coil carries 2 A and is switched off within 1 ms. What voltage appears? | 1000 volts
+= |U_{ind}| = L \cdot \frac{\Delta I}{\Delta t} = 0.5\,\text{H} \cdot \frac{2\,\text{A}}{0.001\,\text{s}} = 1000\,\text{V}
+## Transformator und Stromnetz | em-transformer + cap-powergrid
+? Halve the turns on the right. What do voltage and current do? | half the voltage, ratio
+The voltage on the right halves, because the same flux passes through every turn. For the currents the ratio is exactly the other way round.
+= \frac{U_1}{U_2} = \frac{N_1}{N_2}, \quad \frac{I_1}{I_2} = \frac{N_2}{N_1} | without losses
+? Do you get the higher voltage for free? | no, conservation of energy, less current
+No. The power stays the same at best: more voltage means less current.
+= U_1 \cdot I_1 = U_2 \cdot I_2
+? Why is the core made of thin sheets? | eddy currents, insulated
+In a solid core large eddy currents would flow and heat it up. Thin sheets, insulated from each other, interrupt them.
+? The mains socket has 230 V. How high is the peak? | effective value, square root of 2, 325
+230 V is the effective (rms) value: a direct voltage of 230 V would heat a toaster just as much. The peak is 325 V.
+= U_{rms} = \frac{U_0}{\sqrt{2}}
+?? Work it out: 100 MW through a line with 10 Ω, at 110 kV and at 380 kV. | current, square, loss
+At 110 kV, 909 A flow and 8.3 MW are lost in the line. At 380 kV it is only 263 A and 0.7 MW. The loss grows with the square of the current.
+= P_V = R \cdot I^2 | simplified as in a simple circuit
+# schwingungen | Schwingungen | Wellen | Q1 | Schwingungen
+## Harmonische Schwingung | wave-pendulum
+? Double the amplitude. Does one oscillation take longer now? | no, same time, faster
+No. The pendulum has further to go, but it is also faster. For the spring pendulum the two cancel exactly.
+? When is an oscillation called harmonic? | restoring force, proportional, sine
+When the restoring force is proportional to the displacement and always points to the rest position. Then $s(t)$ is a sine curve.
+= F = -D \cdot s, \quad s(t) = s_0 \cdot \sin(\omega \cdot t) | $\omega = 2\pi \cdot f = \frac{2\pi}{T}$
+? Where is the pendulum fastest, and where is its acceleration largest? | rest position, turning point
+Fastest at the rest position, where the force is zero. The acceleration is largest at the turning points, where it stops for a moment.
+= v(t) = s_0 \cdot \omega \cdot \cos(\omega \cdot t), \quad a(t) = -\omega^2 \cdot s(t)
+? Where does the energy go during one oscillation? | elastic energy, kinetic energy, back and forth
+It moves back and forth between elastic and kinetic energy, twice per oscillation. The sum stays the same.
+= \frac{1}{2} \cdot D \cdot s_0^2 = \frac{1}{2} \cdot m \cdot v_{max}^2
+? What determines the period? | mass, spring constant, length
+For the spring, mass and stiffness; for the simple pendulum, length and gravitational field strength. A string of 1 m needs about 2 s. For the string this only holds for small angles, otherwise the restoring force is no longer proportional.
+= T = 2\pi \cdot \sqrt{\frac{m}{D}}, \quad T = 2\pi \cdot \sqrt{\frac{l}{g}}
+## Dämpfung und Resonanz | wave-pohl
+? Slowly raise the driving frequency. When does the amplitude become largest? | natural frequency, resonance
+When you drive it almost exactly at its natural frequency. That is resonance. Above it the amplitude gets smaller again.
+? At which frequency does the wheel oscillate in the end? | driving frequency, not natural frequency
+At the driving frequency. At first the natural oscillation is mixed in, but it is damped away. This is called the transient.
+* Natural frequency: what the system does on its own. Driving frequency: what you force on it.
+? Why does the amplitude grow so much at the natural frequency of all places? | force along the motion, energy, quarter period
+Then the wheel lags a quarter of an oscillation behind the drive, and the drive always points along the motion. Energy is added at every moment, like pushing a swing in the right rhythm.
+? Why does it not become infinitely large? | damping, balance
+As the amplitude grows, so does the loss through damping. At some point as much energy is lost per oscillation as is added.
+? How does an oscillation without a drive die away? | exponentially, same fraction
+If friction is proportional to speed, the amplitude decreases exponentially. Each oscillation loses the same fraction, not the same amount.
+= s_0(t) = s_0 \cdot e^{-\delta \cdot t}
+?? An oscillation drops to half within 10 s. How large is it after 30 s? | one eighth, same fraction
+A quarter after 20 s, an eighth after 30 s. In equal times the same fraction is always lost.
+= \delta = \frac{\ln(2)}{10\,\text{s}} = 0.069\,\frac{1}{\text{s}}
+## Schwingkreis | wave-oscillator
+? Take a larger coil. Does the oscillation get faster? | slower, inertia
+No, slower. The coil resists every change of the current. It acts like a larger mass on a spring.
+? What moves back and forth here? | energy, electric field, magnetic field
+Energy, between the electric field in the capacitor and the magnetic field in the coil. When the capacitor is full, the current is zero. When it is empty, the current is largest.
+= \frac{1}{2} \cdot C \cdot U_0^2 = \frac{1}{2} \cdot L \cdot I_0^2
+? The capacitor is empty. Why does the current not stop? | self-induction, charges the other way
+The coil keeps it going through self-induction. It flows on and charges the capacitor the other way round. Then it goes back.
+? How long does one oscillation take? | inductance, capacitance, root
+Larger L or C means slower. With 10 mH and 1 µF it is about 1.6 kHz.
+= T = 2\pi \cdot \sqrt{L \cdot C} | Thomson's formula
+? Why does the oscillation die away, and how do you prevent it? | resistance, heat, feedback
+In the resistance energy turns into heat. If you supply exactly as much energy in the right rhythm, the amplitude stays the same. This is called feedback.
+?? 10 mH and 100 nF: at which frequency does the circuit oscillate? | Thomson, 5 kHz
+= f = \frac{1}{2\pi \cdot \sqrt{L \cdot C}} = 5.0\,\text{kHz} | within the audible range
+# wellen | Wellen | Wellen | Q1 | Wellen und Interferenz
+## Was eine Welle ist | found-wave-basics
+? Increase only the amplitude. Does that make the wave faster? | no, more energy
+No. Speed, frequency and wavelength stay the same, it just carries more energy.
+? Two pictures, both look like a sine. What is the difference? | one place, one moment, period, wavelength
+Plotted against time you see how one particle oscillates. From crest to crest is the period T. Plotted against position it is a photo of the whole wave. From crest to crest is the wavelength.
+? What does the speed of a wave depend on? | medium
+On the medium. If you choose a higher frequency, the wavelength gets smaller in the same medium. Sound at 440 Hz has a wavelength of 0.78 m in air (343 m/s).
+= c = \lambda \cdot f
+? Which points oscillate exactly alike, which exactly opposite? | wavelength, half a wavelength, phase
+One whole wavelength apart they oscillate alike, they are in phase. Half a wavelength apart they oscillate in opposite directions.
+? How do you write a wave as a formula? | time, position, sine
+Every point does the same oscillation as the start, only later. That is why time and position appear together in the sine.
+= s(x,t) = s_0 \cdot \sin\left(2\pi \cdot \left(\frac{t}{T} - \frac{x}{\lambda}\right)\right) | travels to the right
+?? Sound travels at 340 m/s. How long is the wave at 680 Hz? | speed divided by frequency, half a metre
+= \lambda = \frac{c}{f} = \frac{340\,\frac{\text{m}}{\text{s}}}{680\,\text{Hz}} = 0.50\,\text{m}
+## Beugung und Interferenz | wave-ripple
+? Two sources in step. Why does the water stay calm in some places? | crest meets trough, cancellation, half a wavelength
+There one wave arrives exactly half a wavelength later than the other (or one and a half, two and a half). Crest meets trough and they cancel out.
+? Two waves meet. What happens to them afterwards? | undisturbed, add
+While they overlap, the displacements add up. After that both travel on as if nothing had happened. This is called superposition.
+? Why can you hear someone around the corner but not see them? | diffraction, wavelength, opening
+Behind an obstacle waves also spread sideways, which is called diffraction. It is strong when the opening is about as large as the wavelength. Sound has roughly a metre, light only about half a micrometre.
+? Why do two lamps not give a pattern? | coherent, fixed phase
+For a steady pattern both waves need the same frequency and a fixed shift between them. This is called coherent. Two lamps are not. That is why you split the light of a single source.
+? What happens when a wave gets slower? | refraction, same frequency, shorter wavelength
+The frequency stays the same, so the wavelength gets shorter. If it hits the boundary at an angle, it bends. That is refraction.
+= \frac{\sin(\alpha)}{\sin(\beta)} = \frac{c_1}{c_2} | Angles measured from the normal
+? How does Huygens explain that waves go round corners? | elementary waves, new front
+Every point of a wavefront is the start of a circular elementary wave. Together they form the new front. At a narrow slit only one piece is left, so the wave behind it spreads out in circles.
+? A wave hits a smooth wall. Where does it go? | reflection, angle of incidence, angle of reflection
+It is reflected. The angle of incidence and the angle of reflection are equal, both measured from the normal. At a fixed end a crest turns into a trough.
+## Stehende Wellen und Polarisation | wave-standing-pol
+? Why do some points of the string always stay at rest? | there and back, node, cancel
+The wave is reflected at the end and meets itself. At the nodes the outgoing and returning waves always cancel. The antinodes lie in between, and nodes are $\frac{\lambda}{2}$ apart.
+? What is different from a travelling wave? | no energy, different amplitude
+Overall it carries no energy along. Every point has its own fixed amplitude, and between two nodes all points oscillate in step.
+? Which waves fit if one end is loose? | antinode, quarter wavelength
+There is a node at the fixed end and an antinode at the loose one. So only odd quarters of the wavelength fit in.
+= L = (2n - 1) \cdot \frac{\lambda}{4} | two fixed ends: $L = n \cdot \frac{\lambda}{2}$
+? Why does the same note sound different on a guitar and a flute? | harmonics, timbre
+Both oscillate in the fundamental and in harmonics at the same time. The fundamental is the same, the mixture is different. You hear that as timbre.
+? Turn the lower filter to 90°. Why does it get dark? | transverse, polarisation, perpendicular
+The first filter only lets one direction of oscillation through, the second only the part along its own direction. At 90° nothing is left. This only works with transverse waves.
+= I = I_0 \cdot (\cos(\alpha))^2 | Malus's law
+?? A 65 cm long string sounds at 110 Hz. How fast does the wave travel on it? | fundamental, twice the length, 143 m/s
+In the fundamental exactly half a wave fits on the string, so $\lambda$ is 1.30 m.
+= c = \lambda \cdot f = 1.30\,\text{m} \cdot 110\,\text{Hz} = 143\,\frac{\text{m}}{\text{s}}
+# licht | Licht als Welle | Wellen | Q1
+## Doppelspalt und Gitter | wave-optics
+? Move the slits closer together. What do the fringes do? | further apart
+They move apart. With a smaller spacing the angle has to be larger for the path difference to be a whole wavelength again.
+= d \cdot \sin(\alpha_k) = k \cdot \lambda | Maxima for double slit and grating
+? Red and blue light: which fringes lie further out? | red, longer wavelength
+The red ones, because their wavelength is longer. White light therefore gives a white fringe in the middle and spectra further out, violet inside, red outside.
+?? A grating has 500 lines per mm. Where does red laser light (633 nm) appear? | spacing 2 micrometres, angle
+The spacing is $d = \frac{1\,\text{mm}}{500} = 2$ µm. With a grating the angles are large, so you may no longer treat sine and tangent as equal.
+= \sin(\alpha_1) = \frac{633\,\text{nm}}{2000\,\text{nm}} = 0.317 \Rightarrow \alpha_1 = 18.5^\circ
+? Where is it dark for a single slit? | slit width, whole wavelength, minimum
+Here it is the other way round: if the path difference between the edges is a whole wavelength, everything cancels in pairs.
+= b \cdot \sin(\alpha_k) = k \cdot \lambda | Minima, k = 1, 2, 3. b is the slit width.
+? Why are the double-slit fringes not equally bright? | single slit, envelope
+Each of the two slits is itself a single slit. Its broad pattern lies over the fine fringes as an envelope.
+## Interferometer | wave-michelson
+? Move the mirror by a quarter of the wavelength. What does bright turn into? | dark, there and back, half a wavelength
+Dark. The light travels the distance there and back, so the detour is twice as large: half a wavelength.
+= \Delta s = 2 \cdot \Delta x
+? How is the interferometer built? | beam splitter, two arms, mirrors
+A half-silvered mirror splits the light into two arms. There is a mirror at the end of each arm. Back at the splitter both parts overlap and travel to the screen.
+? How precisely can you measure with it? | fraction of the wavelength
+To fractions of a wavelength. 100 rings with a red laser (633 nm) are only 32 µm of mirror travel. With arms several kilometres long, gravitational waves are measured this way.
+? Why use a laser and not a light bulb? | coherent, long wave trains
+Interference only happens while both parts come from the same wave train. For a lamp the wave trains are very short, for a laser they are long. This length is called the coherence length.
+? How is this connected to the theory of relativity? | ether, speed of light, no difference
+It was used to look for the ether, a medium for light. The motion of the Earth should have shifted the pattern, but that did not happen. If the speed of light is the same for everyone, this is clear at once.
+?? The mirror moves 31.6 µm and you count 100 changes from bright to bright. What is the wavelength of the light? | twice the path, 632 nm
+When the mirror moves a little, the light path grows by twice as much. It is red laser light.
+= \lambda = \frac{2 \cdot \Delta s}{N} = \frac{63.2\,\mu\text{m}}{100} = 632\,\text{nm}
+## Elektromagnetische Wellen | app-em-wave-3d
+? Look at the wave. How are E, B and the direction of the wave related? | perpendicular, simultaneous
+All three are perpendicular to each other. Far from the transmitter E and B are in phase, so they are largest at the same time and zero at the same time.
+? How do you create such a wave? | accelerated charge, dipole, antenna
+With charges that are accelerated. In an antenna electrons oscillate back and forth. You can picture this dipole as an LC circuit bent open into a rod.
+?? How long is a suitable antenna for 100 MHz? | half a wavelength, 1.5 metres
+A rod of half a wavelength oscillates best, like a standing wave. Here $\lambda = 3$ m, so 1.5 m.
+= L = \frac{\lambda}{2}, \quad \lambda = \frac{c}{f}
+? How did Maxwell know that light is such a wave? | speed of light, constants
+His equations gave the speed, and it was exactly the speed of light.
+= c = \frac{1}{\sqrt{\varepsilon_0 \cdot \mu_0}} = 3.0 \cdot 10^8\,\frac{\text{m}}{\text{s}}
+? What distinguishes Wi-Fi, light and X-rays? | wavelength, frequency
+Only the wavelength and therefore the frequency. Wi-Fi at 2.4 GHz has 12.5 cm, visible light 380 to 780 nm, X-rays less than about 10 nm.
+# quanten | Quanten | Quanten | Q1 | Photonen und Materiewellen
+## Photoeffekt | q-photo | wavelengthNm=680
+? Red light, no current. Make it brighter. Do electrons come out now? | no, frequency, energy per photon
+No. A single photon has too little energy, and more photons do not change that. Only a shorter wavelength, that is a higher frequency, helps.
+= E = h \cdot f = \frac{h \cdot c}{\lambda} | $h = 6.63 \cdot 10^{-34}$ Js
+? Then what does brighter light do? | more photons, more electrons
+More photons per second and therefore more electrons, so a larger current. The individual electrons do not get faster.
+? Light at 400 nm hits a metal with $W_A = 2.0$ eV. How much energy is left? | 3.1 minus 2.0
+The photon brings $\frac{1240\,\text{eV nm}}{400\,\text{nm}} = 3.1$ eV. The work function of 2.0 eV is used up to release the electron. At most 1.1 eV is left.
+= E_{kin} = h \cdot f - W_A
+? How do you measure h with this? | line, slope, threshold frequency
+You measure the energy for several frequencies and plot it. It is a straight line with slope h, the same for every metal. Where it crosses the f-axis lies the threshold frequency.
+= f_G = \frac{W_A}{h}
+? Does a photon also have momentum? | yes, h over lambda
+Yes, although it has no mass. This formula also holds for electrons, and that is exactly what the next part is about.
+= p = \frac{h}{\lambda}
+## Teilchen sind auch Wellen | q-bragg
+? Increase the voltage. Do the rings get larger or smaller? | smaller, faster, shorter wavelength
+Smaller. The electrons are faster, have more momentum and therefore a shorter wavelength. A shorter wavelength means smaller angles.
+= \lambda = \frac{h}{p} = \frac{h}{m \cdot v} | De Broglie, on the right only for v much smaller than c
+? Why use graphite and not a double slit? | spacing, atoms, short wavelength
+At 5000 V the wavelength is only about 17 pm, smaller than an atom. Only the planes of atoms in a crystal will do as a grating.
+? Why do you see rings and not single points? | many crystals, all directions
+The graphite consists of many tiny crystals pointing in all directions. Some always fit the Bragg condition. Because they are spread all around, a cone forms, which is a ring on the screen.
+= 2 \cdot d \cdot \sin(\theta) = k \cdot \lambda | The beam is deflected by $2\theta$.
+? Why do you notice nothing of the wavelength of a football? | tiny, large momentum
+Its momentum is huge. With 0.43 kg and 20 m/s it is about $8 \cdot 10^{-35}$ m. No slit in the world is that small.
+? What is this used for? | electron microscope, resolution
+In the electron microscope. The shorter the wavelength, the finer the details you can separate, much finer than with light.
+?? An electron is accelerated with 5 kV. What is its wavelength? | momentum, 17 pm
+First find the momentum from the energy, then $\lambda = \frac{h}{p}$.
+= \lambda = \frac{h}{\sqrt{2 \cdot m \cdot e \cdot U}} = 17\,\text{pm} | smaller than an atom
+## Wahrscheinlichkeit | q-doubleslit + q-machzehnder
+? The photons arrive one by one. So where does the fringe pattern come from? | each photon, both paths, probability
+Every photon is described by a wave function that passes through both slits and interferes with itself. It determines where a hit is likely. Only many hits show the pattern.
+? What exactly does the wave function ψ tell you? | square, probability
+Its absolute square is the probability density for a hit at that place. Where a single photon lands is truly random and not just a lack of knowledge.
+= P \sim |\psi|^2
+? Two beam splitters, equally long paths. Why does the same detector always click? | interference, cancel, second beam splitter
+At the second beam splitter both paths overlap. In one direction they reinforce each other, in the other they cancel. If you remove it, each detector clicks in half of the cases.
+? Can you measure the path and still see interference? | no, complementarity
+No. As soon as you know the path completely, the pattern is gone. This is called complementarity. A photon is neither a wave nor a particle but a quantum object.
+? Why does a beam spread out when you make the slit narrower? | uncertainty, position sharper, momentum less sharp
+You fix the position more precisely, so the momentum across it becomes less certain. Having both as precise as you like is impossible in principle. That is Heisenberg's uncertainty relation.
+= \Delta x \cdot \Delta p \geq \frac{h}{4\pi}
+? What does the Copenhagen interpretation say? | before the measurement, probability, measurement decides
+Before the measurement a quantum object has no definite position. The wave function only gives probabilities, and only the measurement fixes a value. That is how Bohr and Heisenberg saw it.
+# atomhuelle | Kern und Hülle | Atome | Q2 | Atomhülle
+## Wie ein Atom aufgebaut ist | nuc-rutherford
+? Aim more precisely at the nucleus. How does the deflection change? | larger, back, closer
+It gets larger. The closer the alpha particle passes the nucleus, the harder it is repelled. On a direct hit it flies back.
+? Why does this not fit the old model, in which the charge is spread everywhere? | spread out, too weak
+Spread over the whole atom, the field would be far too weak to turn fast alpha particles around. The positive charge must sit in a very small space.
+? How large is the nucleus compared with the atom? | tiny, cherry, stadium
+The atom has a diameter of about $10^{-10}$ m, the nucleus about $10^{-14}$ m. If the atom were a football stadium, the nucleus would be the size of a cherry. Still, almost all the mass is in it.
+? What do Z, N and A tell you? | protons, neutrons, nucleons, isotopes
+Z is the number of protons and determines the element. N is the number of neutrons. Isotopes have the same Z but different N.
+= A = Z + N
+? What could this model not explain? | radiate, collapse, lines
+Orbiting electrons are accelerated all the time. They would have to radiate, lose energy and fall into the nucleus. But atoms are stable and only emit very specific colours.
+? How were atoms pictured before and after? | Dalton, Thomson, Rutherford, Bohr
+Dalton: small, indivisible spheres. Thomson: a positive mass with electrons in it like raisins in a cake. Rutherford: a tiny nucleus and an almost empty shell. Bohr: electrons on fixed energy levels.
+## Linien und Energiestufen | nuc-bohr + nuc-spectroscopy
+? A jump from 3 to 2 or from 2 to 1: which photon has more energy? | 2 to 1, larger gap
+The one from 2 to 1. Higher up, the levels get closer and closer together. From 3 to 2 it is 1.89 eV (red, 656 nm), from 2 to 1 already 10.2 eV (ultraviolet, 122 nm).
+= E_n = -13.6\,\text{eV} \cdot \frac{1}{n^2} | Hydrogen
+? Why are the energies negative? | bound, free, zero
+Zero means: the electron is just free. In the atom it has less, so you have to put energy in to release it. From the ground state that is 13.6 eV, the ionisation energy.
+? When does an atom absorb a photon? | exactly matching energy
+Only if its energy exactly matches a gap between two levels. From the ionisation energy on, any energy is allowed, and the rest becomes motion.
+= h \cdot f = E_m - E_n | m is the upper level.
+? Which jumps can you see? | to level 2, Balmer
+Only jumps to level 2, the Balmer series, and of those only the first lines. Jumps to level 1 are ultraviolet (Lyman), to level 3 infrared (Paschen).
+? What is right about Bohr's model, and what is not? | levels, no orbits
+The energy levels are very accurate for hydrogen. But there are no fixed circular orbits, and the model fails for atoms with several electrons. The quantum model in the next chapter is better.
+?? In hydrogen an electron jumps from 3 to 2. What colour is the light? | 1.89 eV, 656 nm, red
+= \Delta E = 13.6\,\text{eV} \cdot \left(\frac{1}{4} - \frac{1}{9}\right) = 1.89\,\text{eV} | 656 nm, red
+## Franck-Hertz-Versuch | nuc-franck-hertz
+? Slowly turn up the voltage. Why does the current suddenly drop? | give off energy, stopping voltage, 4.9
+At 4.9 eV the electrons can excite a mercury atom. After that they are so slow that they cannot get past the stopping voltage any more.
+? Why do they lose almost no energy before that? | elastic, heavy atom
+Before that the collisions are elastic. A mercury atom is more than 300 000 times heavier than an electron. The electron bounces off like a ball off a wall and keeps its speed.
+? What is the small stopping voltage for? | sort out the slow ones
+It sorts out the slow electrons. Without it, those that have just given off their energy would arrive too, and you would see no drop.
+? Why measure the distance between the maxima and not the first maximum? | shifted, difference
+In the real device the whole curve is shifted a little because the electrodes are made of different metals. The distance is not affected by that. It is the excitation energy: 4.9 eV for mercury, about 19 eV for neon.
+= \Delta E = e \cdot \Delta U
+? What does the experiment prove? | levels in collisions too
+Atoms only take up certain energies in collisions too, not just with light. So the energy levels are a property of the atom.
+?? What light does the mercury give off afterwards? | 253 nm, ultraviolet, invisible
+Ultraviolet. The atom gives off the 4.9 eV again as a single photon.
+= \lambda = \frac{h \cdot c}{\Delta E} = \frac{1240\,\text{eV nm}}{4.9\,\text{eV}} = 253\,\text{nm}
+# quantenatom | Quantenmodell und Röntgen | Atome | Q2
+## Potentialtopf | nuc-well
+? Make the well half as wide. What happens to the energy? | four times, square
+It becomes four times as large. A shorter wave has more momentum, and the energy grows with the square of the momentum.
+= E_n = \frac{h^2}{8 \cdot m \cdot L^2} \cdot n^2 | At a width of 1 nm, $E_1 = 0.38$ eV.
+? Why can the electron not simply lie still? | uncertainty, zero-point energy
+It is locked in, so its position is known fairly precisely. Then its momentum must be uncertain and cannot be exactly zero. The smallest energy $E_1$ is called zero-point energy.
+? Where do you find the electron most often at n = 2? | two places, zero in the middle
+In two places, left and right. Exactly in the middle $|\psi|^2$ is zero, you never find it there. It is like the node of a standing wave.
+? What do dyes have to do with this? | long molecules, length, colour
+In long molecules some electrons can move along the whole chain, almost as in the well. The longer the chain, the smaller the gaps between the levels, and the further the absorbed colour shifts towards red.
+? How do you get from the well to a real atom? | three directions, orbitals, Pauli
+With the potential of the nucleus in three directions. Instead of one number n you need four quantum numbers, and instead of orbits there are orbitals. According to Pauli every electron has its own combination. This gives the shells and the periodic table.
+= Z_n = 2 \cdot n^2 | this many electrons fit into shell n
+?? The well is 1 nm wide. What is the smallest energy? | n equals 1, 0.38 eV
+= E_1 = \frac{h^2}{8 \cdot m \cdot L^2} = 0.38\,\text{eV} | For n = 2 it is four times as much.
+## Röntgenstrahlung | q-xray
+? Increase the voltage. What changes in the spectrum, and what stays? | shorter limit, peaks stay
+The curve starts at shorter wavelengths, and there is more radiation overall. This is bremsstrahlung: electrons are slowed down in the metal. The sharp peaks stay where they are. They belong to the metal and are called characteristic radiation.
+= \lambda_{min} = \frac{h \cdot c}{e \cdot U_B} | At 35 kV: 35 pm
+? Why is this called the inverse photoelectric effect? | electron, photon, reversed
+In the photoelectric effect a photon gives its energy to an electron. Here an electron gives its energy to a photon, and at the limit even all of it.
+? What do $K_\alpha$ and $K_\beta$ mean? | into the K shell, from L, from M
+An electron is missing in the innermost shell, the K shell. If the replacement comes from the L shell, it is $K_\alpha$, from the M shell $K_\beta$. Moseley's law holds for $K_\alpha$.
+= \Delta E = 13.6\,\text{eV} \cdot (Z - 1)^2 \cdot \frac{3}{4} | Copper (Z = 29): 8.0 keV
+? Why do the peaks only appear above a certain voltage? | knock out, binding energy
+The electron first needs enough energy to knock one out of the K shell. For copper that is 9 keV.
+? Why do you see the bones in the picture? | calcium, more absorption, shadow
+Bones contain a lot of calcium. Heavy atoms absorb X-rays much more strongly than the light ones in tissue. So what you see is a shadow.
+# radioaktiv | Radioaktivität | Atome | Q2 | Atomkern
+## Strahlungsarten | nuc-radiation
+? Go through the shields. What still gets through? | paper, aluminium, lead
+Paper already stops alpha, a few millimetres of aluminium stop beta. Gamma only gets weaker, even in lead.
+? What do the three kinds of radiation consist of? | helium nucleus, electron, photon
+Alpha is helium nuclei, beta minus fast electrons from the nucleus, gamma high-energy photons. With alpha the nucleus loses two protons and two neutrons, with gamma only energy.
+= {}^{A}_{Z}X \rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}He | Alpha decay
+? What does a magnetic field do to them? | opposite, not gamma
+Alpha and beta are deflected in opposite directions, beta much more because electrons are so light. Gamma has no charge and flies straight on.
+? How do you protect yourself? | distance, shielding, time
+Keep your distance, shield, stay only briefly. For a small source twice the distance already means a quarter of the radiation. In matter gamma radiation decreases exponentially.
+= I(d) = I_0 \cdot e^{-\mu \cdot d}
+? Why is alpha harmless outside but dangerous when inhaled? | skin, ionises strongly
+The outer layer of skin stops it. In the lungs it gives all its energy to living cells in a tiny space. That is why it counts 20 times as much as gamma in the equivalent dose. The unit is the sievert.
+= H = w_R \cdot D | D is energy per mass, in gray.
+## Strahlung messen | nuc-radiation
+? How does a counter tube work? | gas, ionised, avalanche, current pulse
+In a tube filled with gas there is a high voltage between wire and wall. Radiation knocks electrons out of the atoms. They are accelerated and set off an avalanche: a short current pulse, a click. It is called a Geiger-Müller tube.
+?? Without a source it clicks 20 times a minute, with the source 140 times. What do you measure? | background, subtract, 120
+The background comes from the surroundings, so you subtract it. 120 per minute come from the source, that is 2 per second.
+? Does the tube count all decays? | only part of them, dead time
+No, only what flies in and triggers something there. After each click it is also blind for a moment, which is the dead time. So the count rate is lower than the activity.
+? How do you make the tracks visible? | cloud chamber, droplets
+In a cloud chamber fine droplets form along the track. Alpha leaves short, thick tracks, beta long, thin ones.
+?? 1 cm of lead absorbs half of some gamma radiation. How much do you need for 99 %? | half-value layer, seven layers
+Every centimetre lets half through. After 7 cm less than one hundredth is left.
+= \frac{I}{I_0} = \left(\frac{1}{2}\right)^{7} = \frac{1}{128} | Here 1 cm is the half-value layer.
+? What does radiation do to the body? | ionises, cells, DNA, dose
+It ionises molecules in the cells, including the DNA. The body repairs much of it by itself. At a high dose cells die, at a low dose only the risk of cancer rises a little. About 2 mSv a year from the surroundings is normal.
+## Zerfallsgesetz | nuc-decay
+? Which nucleus decays next? | chance, impossible
+Nobody can say, it is chance. Nuclei do not age: even a very old nucleus decays in the next second with the same probability.
+? What is left after three half-lives? | one eighth, always half
+One eighth. The remainder halves each time: one half, one quarter, one eighth. The curve never reaches zero.
+= N(t) = N_0 \cdot e^{-\lambda \cdot t}, \quad T_H = \frac{\ln(2)}{\lambda}
+? What is activity? | decays per second, becquerel
+The number of decays per second, measured in becquerels. For the same number of nuclei, the substance with the shorter half-life radiates more strongly but is gone sooner.
+= A = \lambda \cdot N
+?? A piece of wood still contains a quarter of its C-14. How old is it? | two half-lives, 11460
+One quarter means two half-lives, so $2 \cdot 5730 = 11\,460$ years. While the tree is alive it takes in new C-14. Only after that does the clock start.
+? How do you read the half-life from a series of measurements? | subtract background, logarithm, line
+First subtract the background, because something always radiates from the surroundings. Then plot the logarithm: this gives a straight line with slope $-\lambda$.
+?? Iodine-131 has a half-life of 8 days. How much is left after 30 days? | 30 divided by 8, 7 percent
+That is 3.75 half-lives.
+= \frac{N}{N_0} = \left(\frac{1}{2}\right)^{\frac{30}{8}} = 0.074 | a good 7 %
+? Uranium-238 does not turn into lead at once. What happens in between? | decay chain, alpha, beta, stable
+The new nucleus is itself radioactive and keeps decaying until a stable one is left. This is called a decay chain. It takes 8 alpha and 6 beta decays to reach lead-206.
+## Betazerfall und Quarks | nuc-standard-model
+? Where does the electron come from if there is none in the nucleus? | neutron, proton, created
+It is only created in the decay. A neutron turns into a proton, and an electron and an antineutrino come out. The atomic number rises by one.
+= n \rightarrow p + e^- + \overline{\nu}_e
+? What are the proton and the neutron made of? | up, down, thirds
+Of three quarks: the proton of uud, the neutron of udd. The u has the charge $+\frac{2}{3}e$, the d has $-\frac{1}{3}e$. Check it: you get 1 and 0.
+? What must stay the same in every reaction? | charge, energy, lepton number, baryon number
+Energy, momentum and charge, and also the number of baryons and of leptons. Antiparticles count as minus one. That is why an antineutrino appears with the electron and not a neutrino.
+? What is different in beta plus decay? | proton becomes neutron, positron
+A proton turns into a neutron, and a positron and a neutrino are created. This only works inside a nucleus, because the neutron is heavier than the proton. A free proton does not decay.
+= p \rightarrow n + e^+ + \nu_e
+? Which four fundamental forces are there, and what carries them? | strong, weak, electromagnetic, gravitation
+The strong force (gluons) holds quarks together, the electromagnetic one (photons) acts on charges, the weak one (W and Z particles) causes beta decay. For gravitation no particle has been detected.
+# kernenergie | Kernenergie | Atome | Q2
+## Kernspaltung | nuc-fission
+? Pull out the control rods. What happens? | more neutrons, chain reaction grows
+Fewer neutrons are absorbed, each fission triggers more than one new one, and the power rises. In normal operation exactly one follows on average. This is called critical and is the desired state.
+? Why is a nucleus lighter than its separate parts together? | mass defect, binding energy
+When it is put together, binding energy is released, and energy has mass. The difference is called the mass defect.
+= E_B = \Delta m \cdot c^2 | 1 u corresponds to 931.5 MeV.
+? Where does the energy of fission come from? | binding energy per nucleon, more tightly bound
+In uranium each nucleon is bound with about 7.6 MeV, in the fragments with about 8.5 MeV. For roughly 235 nucleons that makes about 200 MeV per fission.
+? Why do the neutrons have to be slowed down? | slow ones split better, moderator
+Slow neutrons split uranium-235 much more easily than fast ones. Water usually serves as the moderator. Its hydrogen nuclei are almost as heavy as neutrons and take a lot of energy in a collision.
+? How much is there in 1 kg of uranium-235? | coal, tonnes
+If all of it is split, about $8 \cdot 10^{13}$ J. For that you would have to burn about 2800 tonnes of coal. But the fragments go on radiating for a long time, some substances in the waste for hundreds of thousands of years.
+?? How much energy is in the mass defect of helium-4? | 0.0304 u, 28.3 MeV
+Two protons and two neutrons separately are heavier than the finished nucleus by 0.0304 u.
+= E = \Delta m \cdot c^2 = 0.0304 \cdot 931.5\,\text{MeV} = 28.3\,\text{MeV} | 7.1 MeV per nucleon
+## Kernfusion | nuc-fusion
+? Raise the temperature. Why does it only work at millions of degrees? | repulsion, fast, tunnelling
+Both nuclei are positive and repel each other. Only fast ones get close enough for the strong force to grab them. They manage the last bit through tunnelling.
+? Which reaction is meant for power plants? | deuterium, tritium, helium, neutron
+Deuterium and tritium, because that works at the lowest temperature. Of the 17.6 MeV the neutron gets 14.1 MeV and the helium nucleus 3.5 MeV.
+= {}^{2}_{1}H + {}^{3}_{1}H \rightarrow {}^{4}_{2}He + n + 17.6\,\text{MeV}
+? Which gives more per kilogram, fusion or fission? | fusion, per nucleon
+Fusion. Per nucleon it is $\frac{17.6}{5} = 3.5$ MeV, for fission only about 0.85 MeV. That is roughly four times as much.
+? Why are 15 million degrees enough for the Sun but not for a reactor? | pressure, density, larger
+The pressure in the Sun is enormous, and it has time: only little fuses there per cubic metre. A reactor is small and the gas is thin, so it needs about 150 million degrees.
+? How do you hold something that hot? | magnetic field, plasma
+With magnetic fields. At this temperature the gas is a plasma of charges. They run on helices around the field lines and hardly touch the wall. You know this from the electron beam tube.
+? Why does it end at iron? | maximum, binding energy
+Nuclei around iron and nickel are the most tightly bound. For heavier ones you would have to put energy in. That is why fusion in stars ends there.
+# funktionen | Funktionen | Mathe | EF | Funktionen
+## Potenzfunktionen | m-potenz
+? What does the exponent do to the curve? Try it out. | even, odd, negative
+Even exponent: both ends point in the same direction. Odd exponent: the ends point in different directions. Negative exponent: the curve has a gap at 0 and approaches the x-axis further out.
+? How do you prove symmetry? | substitute minus x, same, reversed
+Substitute −x. If the same comes out, the curve is symmetric about the y-axis. If exactly the opposite comes out, it is symmetric about the origin.
+= f(-x) = f(x) | symmetric about the y-axis
+= f(-x) = -f(x) | symmetric about the origin
+? What does a negative exponent mean? | reciprocal, no division by zero
+It means the reciprocal. That is why x must not be 0.
+= x^{-n} = \frac{1}{x^n}
+? For a sum of powers, how do you see where the ends go? | largest exponent, sign
+Far out only the term with the largest exponent counts. For $f(x) = -x^3 + 5 \cdot x^2$ that is $-x^3$: it goes up on the left and down on the right.
+?? Is $f(x) = x^4 - 3 \cdot x^2$ symmetric? | only even exponents, y-axis
+Yes, about the y-axis. There are only even exponents, so the minus disappears when you substitute.
+= f(-x) = (-x)^4 - 3 \cdot (-x)^2 = x^4 - 3 \cdot x^2 = f(x)
+## Nullstellen | m-nullstellen
+? What is a zero? | f(x) equals zero, x-axis
+A value x where f(x) = 0. There the curve meets the x-axis.
+? When is a product zero? | one factor is enough
+When at least one factor is zero. That is why the form with brackets is so handy: you simply read off the zeros.
+= f(x) = a \cdot (x - x_1) \cdot (x - x_2) \cdot (x - x_3)
+? Push two zeros on top of each other. What happens? | double, touch, sign
+The curve only touches the axis and turns back. That is a double zero, and the factor is then squared.
+? Every term contains an x. What do you do? | factor out, first x, then bracket
+Factor out x. Then either x = 0 or the bracket is zero.
+? How do you solve a quadratic equation? | divide by a first, pq formula
+First rearrange it so that there is a 1 in front of $x^2$ and 0 on the right. Then use the pq formula. If there is something negative under the root, there is no solution.
+= x^2 + p \cdot x + q = 0 \Rightarrow x_{1/2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
+?? Where does $f(x) = x^3 - 2 \cdot x^2 - 8 \cdot x$ have zeros? | factor out, pq formula, three of them
+First factor out x, then solve the bracket with the pq formula. The zeros are 0, 4 and −2.
+= x \cdot (x^2 - 2x - 8) = 0, \quad x_{2/3} = 1 \pm \sqrt{1 + 8} = 1 \pm 3
+## Verschieben und strecken | m-verschieben
+? What does the d at the end do? | up, down
+It shifts the whole curve up, or down if d is negative.
+= g(x) = f(x) + d
+? Why does $(x - 3)^2$ shift to the right and not to the left? | later, x has to be larger
+The vertex is where the bracket becomes zero, so at x = 3. Every value comes 3 later.
+= g(x) = f(x - c) | c greater than zero: to the right
+? What does the factor a in front do? | stretch, compress, reflect
+It stretches in the y-direction. For a between 0 and 1 the curve gets flatter, for negative a it is reflected in the x-axis.
+? What does a factor b right next to x do? | faster, period
+Everything happens b times as fast, the curve gets narrower. For the sine the period gets shorter.
+= f(x) = a \cdot \sin(b \cdot (x - c)) + d, \quad T = \frac{2\pi}{b}
+? What do a and d mean for a sine curve? | amplitude, midline
+a is the amplitude, the largest displacement. d is the height of the midline. You read both from the highest and the lowest value.
+= a = \frac{max - min}{2}, \quad d = \frac{max + min}{2}
+?? The water is at most 7 m and at least 3 m high, repeating every 12 h. What is the function? | amplitude 2, middle 5, b
+The middle is 5 m, the amplitude 2 m. Here time starts at medium, rising water.
+= f(t) = 2 \cdot \sin\left(\frac{2\pi}{12} \cdot t\right) + 5
+# ableitung | Ableitung | Mathe | EF | Ableitung
+## Von der Sekante zur Tangente | m-sekante
+? How fast does something change on average? | difference, difference, secant
+Difference of the values divided by difference of the positions. That is the average rate of change, in the picture the slope of the secant.
+= m = \frac{f(x_0 + h) - f(x_0)}{h}
+? Make h smaller and smaller. What happens to the line? | second point moves closer, tangent
+The second point moves towards the first. The secant becomes the tangent, which only touches the curve there.
+? What is the derivative at a point? | limit, instantaneous, slope
+The limit of the secant slopes as h goes to 0. That is the local rate of change, so the slope at exactly this moment.
+= f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}
+? Why may you not simply put h = 0? | dividing by zero
+Then you would have 0 over 0. You first have to cancel and then let h go to 0.
+?? Derive $f(x) = x^2$ using the limit. | binomial formula, cancel, 2x
+Expand, $x^2$ drops out, cancel h. What is left is 2x + h, and h goes to 0.
+= \frac{(x+h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h \to 2x
+? What does f' mean in a word problem? | unit, per
+How fast the quantity is changing right now. The unit is that of f divided by that of x, for example litres per minute.
+## Graphisch ableiten und Regeln | m-ableiten
+? Drag the point. What does the lower curve draw? | slope, height
+The slope of the upper one. Where f is steep, f' is far from the x-axis.
+? Where does f' have a zero? | horizontal, maximum, minimum
+Where f is horizontal, so at maxima, minima and saddle points.
+? How do you differentiate a power? | exponent to the front, one less
+The exponent moves to the front as a factor and becomes 1 smaller. This also holds for negative exponents.
+= f(x) = x^n \Rightarrow f'(x) = n \cdot x^{n-1}
+? What happens to sums, factors and numbers without x? | one by one, stay, drop out
+You differentiate terms one by one. A factor stays. A number without x drops out, because it does not change the slope.
+= (a \cdot f(x) + g(x))' = a \cdot f'(x) + g'(x)
+? How do you set up a tangent? | point, slope, substitute
+The slope is $f'(x_0)$, the point is $(x_0|f(x_0))$. The normal is perpendicular to it.
+= t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)
+= m_n = -\frac{1}{f'(x_0)} | Normal
+?? Find the tangent to $f(x) = x^3 - 2x$ at x = 2. | f(2) = 4, f'(2) = 10
+The point is (2|4). The derivative $3x^2 - 2$ is 10 there.
+= t(x) = 10 \cdot (x - 2) + 4 = 10x - 16
+# untersuchung | Kurvenuntersuchung | Mathe | EF | Kurvenuntersuchung
+## Hoch- und Tiefpunkte | m-extrema
+? When does f rise and when does it fall? | sign of f'
+If f' is positive, f rises. If f' is negative, f falls. This is called monotonicity.
+? Where do you look for maxima and minima? | f' equals zero, necessary
+Where f' is zero. That is the necessary condition: in the middle of the curve there is no extremum without a horizontal tangent.
+= f'(x_E) = 0
+? Why is that not enough on its own? | saddle point, x³
+The curve can become horizontal and still keep rising, like $x^3$ at 0. That is a saddle point. Set slider a to 0.
+? How do you check which it is? | sign change, second derivative
+With the sign change of f': from plus to minus is a maximum, from minus to plus a minimum. Or with the second derivative.
+= f''(x_E) < 0 \Rightarrow \text{maximum}, \quad f''(x_E) > 0 \Rightarrow \text{minimum}
+* If $f''(x_E) = 0$, that says nothing at all. Then only the sign change helps.
+? When does the edge matter? | interval, global
+When only a certain range is asked for. The largest value can also lie at the edge, so always work out the values there too.
+?? Find the extrema of $f(x) = x^3 - 3x$. | ±1, substitute, maximum and minimum
+From $3x^2 - 3 = 0$ you get x = 1 or x = −1. With f''(x) = 6x there is a maximum at −1 and a minimum at 1.
+= H(-1 \mid 2), \quad T(1 \mid -2)
+## Krümmung und Wendepunkte | m-wendepunkt
+? How do you drive along the curve, turning left or right? | steering wheel, f''
+Imagine driving on it from left to right. If f'' is positive, you steer left. If f'' is negative, you steer right.
+? What is an inflection point? | curvature changes, steering wheel straight
+There the curvature changes and the steering wheel is straight for a moment. The slope is largest or smallest there.
+? How do you find it? | f'' equals zero, f''' not zero
+f''(x) = 0 is necessary. It is certain if f'' changes its sign there or f''' is not zero.
+= f''(x_W) = 0 \quad \text{and} \quad f'''(x_W) \neq 0
+? What is a saddle point? | inflection point, horizontal
+An inflection point with a horizontal tangent: f' and f'' are both zero.
+? What does an inflection point mean in a word problem? | strongest increase, turning
+There the quantity changes fastest. If f counts everyone who has had the flu, it is the day with the most new cases. After that it goes on more slowly.
+?? Find the inflection point of $f(x) = x^3 - 6x^2 + 5$. | 6x minus 12, x equals 2
+f''(x) = 6x − 12 is zero at x = 2, and f''' = 6 is not zero. The point is W(2|−11), the slope there is −12.
+# vektoren | Vektoren und Geraden | Mathe | EF | Vektoren
+## Punkte und Vektoren | m-vektor
+? What is the difference between a point and a vector? | place, displacement
+A point is a place. A vector is a displacement: so far forwards, so far to the right, so far up. It has no fixed starting point.
+? How do you get from A to B? | tip minus foot
+Coordinates of B minus coordinates of A.
+= \vec{AB} = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \\ b_3 - a_3 \end{pmatrix}
+? How long is a vector? | Pythagoras, root
+Pythagoras twice: first in the ground plane, then upwards. The distance between two points is the length of the vector between them.
+= |\vec{v}| = \sqrt{v_1^2 + v_2^2 + v_3^2}
+? When do two vectors point in the same direction? | multiple, collinear
+When one is a multiple of the other. They are called collinear. If the factor is negative, they point in exactly opposite directions.
+= \vec{v} = r \cdot \vec{u}
+? Where is the midpoint between A and B? | mean
+The mean in every coordinate.
+= M\left(\frac{a_1 + b_1}{2} \mid \frac{a_2 + b_2}{2} \mid \frac{a_3 + b_3}{2}\right)
+?? A(1|2|0) and B(3|5|6): how far apart are they? | vector (2|3|6), 7
+= |\vec{AB}| = \sqrt{2^2 + 3^2 + 6^2} = \sqrt{49} = 7
+## Geraden | m-gerade
+? How do you describe a line in space? | starting point, direction, parameter
+Go to one point of the line and then any number of times in its direction. The first vector is called the position vector, the second the direction vector.
+= g: \vec{x} = \vec{a} + r \cdot \vec{u}
+? What does r mean? | steps, each point a number
+How many steps you take. Exactly one point belongs to each number r. At r = 0 you are at A, with negative r you go backwards.
+? How do you set up the line through A and B? | AB as direction
+A as the start, the vector from A to B as the direction. At r = 1 you are at B, between 0 and 1 on the segment.
+= g: \vec{x} = \vec{a} + r \cdot (\vec{b} - \vec{a})
+? How do you check whether a point lies on the line? | same r, three rows
+Substitute it and solve each row for r. Only if the same r comes out everywhere does it lie on the line.
+? A plane moves on by $\vec{u}$ every minute. How fast is it? | length, per minute
+As fast as the vector is long. For motion the parameter is time.
+= v = |\vec{u}| \text{ per minute}
+?? Does P(1|6|7) lie on the line through A(4|0|1) with direction (−1|2|2)? | r equals 3, everywhere
+Yes. From 4 − r = 1, 2r = 6 and 1 + 2r = 7 you get r = 3 every time.
+## Lage zweier Geraden | m-lage
+? How can two lines lie in space? | four cases
+They are identical, parallel, intersect or are skew. Skew only exists in space: not parallel and still no meeting point.
+? What do you check first? | directions, multiples
+Whether the direction vectors are multiples of each other. If so, the lines are parallel or identical.
+? The directions are multiples. What next? | substitute a point
+Substitute the starting point of one into the other. If it lies on it, they are identical. Otherwise they are truly parallel.
+? The directions are not multiples. And now? | set equal, three equations, check
+Set them equal. That gives three equations for r and s. You solve two of them and use the third as a check.
+= \vec{a} + r \cdot \vec{u} = \vec{b} + s \cdot \vec{v}
+* If the third equation fits, they intersect. If it does not, they are skew.
+?? Do the lines in the picture intersect? | r = 2, s = 2, S(1|3|3)
+g starts at (3|1|1) with (−1|1|1), h at (3|5|1) with (−1|−1|1). Row 1 gives r = s, row 2 then 1 + r = 5 − r, so r = 2. Row 3 fits: 3 = 3. The point is S(1|3|3).
+# optimieren | Funktionen anwenden | Mathe | Q1 | Funktionen anwenden
+## Extremwertaufgaben | m-zaun
+? 20 m of fence, one side is the wall. When is the area largest? Try it. | x equals 5, twice as wide
+At x = 5 m. The meadow is then 10 m wide and 50 m² in area.
+? Which function do you need? | target function, what should be large
+A formula for whatever should be as large or as small as possible. That is the target function. It usually has two unknowns at first.
+= A = x \cdot y
+? How do you get rid of one unknown? | constraint, rearrange, substitute
+With the constraint. Here the fence is 20 m long. Rearrange and substitute, then A only depends on x.
+= 2x + y = 20 \Rightarrow A(x) = x \cdot (20 - 2x)
+? And then? | differentiate, zero, check, edges
+Solve A'(x) = 0, check with A'' and compare the edges. Finally answer the question in a sentence.
+= A'(x) = 20 - 4x = 0 \Rightarrow x = 5, \quad A''(x) = -4 < 0
+? Which x are allowed at all? | domain, no negative lengths
+Only those for which all lengths are positive. Here x is between 0 and 10.
+?? A square of cardboard (12 cm) becomes an open box, a square of side x is cut away at each corner. When does it hold the most? | 12 minus 2x, x equals 2, 128
+= V(x) = x \cdot (12 - 2x)^2, \quad V'(x) = 12 \cdot (x - 2) \cdot (x - 6)
+At x = 6 there is no base left, so x = 2 cm is right. Then it holds 128 cm³.
+## Steckbriefe | m-steckbrief
+? Drag H and T. Why is there only one matching cubic curve? | four unknowns, four conditions
+It has four numbers: a, b, c and d. Two extrema give exactly four conditions.
+= f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d
+? How do you translate a maximum at (−1|3)? | point and slope, two equations
+Into two equations: one for the point, one for the horizontal tangent.
+= f(-1) = 3, \quad f'(-1) = 0
+? How do you translate an inflection point? | f'' equals zero
+Also into two: the point lies on the curve, and the second derivative is zero there.
+= f(x_W) = y_W, \quad f''(x_W) = 0
+? What does symmetry give you? | only even, only odd, fewer unknowns
+Symmetric about the y-axis: only even exponents. Symmetric about the origin: only odd ones. That removes half of the unknowns.
+? How do you solve the equations? | Gauss, row echelon form, backwards
+With Gaussian elimination: subtract rows from each other so that only one unknown is left at the bottom. Then substitute from bottom to top.
+?? A cubic curve has point symmetry and its minimum at (1|−2). What is it? | a and c, two equations
+Point symmetry means $f(x) = a \cdot x^3 + c \cdot x$. From a + c = −2 and 3a + c = 0 you get a = 1 and c = −3.
+= f(x) = x^3 - 3x
+## Funktionsscharen | m-schar
+? What is the k in $f_k(x) = x^2 - k \cdot x$? | parameter, many functions
+A parameter. For every number k you get a curve of its own, and all of them together are the family. When calculating, you treat k like a number.
+? Where is the minimum, depending on k? | differentiate, solve for x
+= f_k'(x) = 2x - k = 0 \Rightarrow x = \frac{k}{2}, \quad T_k\left(\frac{k}{2} \mid -\frac{k^2}{4}\right)
+? On which curve do all the minima lie? | locus, replace k
+Solve x for k and substitute it into y. That is the locus.
+= k = 2x \Rightarrow y = -\frac{(2x)^2}{4} = -x^2
+? Which point lies on all the curves? | common point, k drops out
+The origin. Set two different k equal: only x = 0 is left, because k drops out there.
+?? For which k is the minimum at y = −9? | k² equals 36, two solutions
+= -\frac{k^2}{4} = -9 \Rightarrow k = 6 \text{ or } k = -6
+# efunktion | e-Funktion | Mathe | Q1 | e-Funktion
+## Exponentialfunktion | m-efunktion
+? What distinguishes $2^x$ from $x^2$? | x in the exponent, times instead of plus
+In $2^x$ the x is in the exponent. Every step to the right multiplies the function by 2. In the end this grows faster than any power.
+? Through which point do all curves $a^x$ pass? | to the power of zero, one
+Through (0|1), because every positive number to the power of 0 is 1. They never touch the x-axis.
+? Set a so that the slope at 0 is exactly 1. Which number is that? | 2.718, Euler's number
+It is e, Euler's number.
+= e \approx 2.718
+? What is so special about $e^x$? | its own derivative
+It is its own derivative: at every point the slope is as large as the value.
+= f(x) = e^x \Rightarrow f'(x) = e^x
+? How do you write $a^x$ with base e? | ln(a), exponent
+Every base is a power of e. That is why a single exponential function is enough.
+= a^x = e^{\ln(a) \cdot x}
+?? How much does $f(x) = 3 \cdot 2^x$ grow from x = 0 to x = 5? | times 32, from 3 to 96
+The value rises from 3 to 96. Every step doubles it, so in total times $2^5 = 32$.
+## Ableitungsregeln | m-kette
+? What is a composite function? | inner, outer, function inside a function
+One function sits inside another. In $e^{3x}$ the outer one is the exponential function, the inner one is 3x.
+? How do you differentiate it? | outer times inner, chain rule
+Outer derivative times inner derivative. The inside stays as it is.
+= (u(v(x)))' = u'(v(x)) \cdot v'(x)
+? What does that mean for $e^{k \cdot x}$? Change k. | k moves to the front
+The factor k moves to the front. At k = 2 the curve is everywhere twice as steep as it is high.
+= f(x) = e^{k \cdot x} \Rightarrow f'(x) = k \cdot e^{k \cdot x}
+? How do you differentiate a product? | u'v plus uv'
+First one factor, then the other, and add both.
+= (u \cdot v)' = u' \cdot v + u \cdot v'
+? What do sine and cosine turn into? | in a circle, minus
+In turn: sin, cos, −sin, −cos and sin again.
+= \sin(x)' = \cos(x), \quad \cos(x)' = -\sin(x)
+?? Differentiate $f(x) = x \cdot e^{-2x}$. Where is the maximum? | product and chain, x equals 0.5
+= f'(x) = 1 \cdot e^{-2x} + x \cdot (-2) \cdot e^{-2x} = (1 - 2x) \cdot e^{-2x}
+The exponential function is never 0, so the bracket decides: x = 0.5.
+## Wachstum und Zerfall | m-wachstum
+? How do you recognise exponential growth? | same factor, same time
+In equal times it is always multiplied by the same factor, it does not gain the same amount.
+= f(t) = f(0) \cdot e^{k \cdot t} | k less than 0: decay
+? What does the speed of growth depend on? | on the amount, proportional
+On the amount itself. Twice as many bacteria have twice as many offspring.
+= f'(t) = k \cdot f(t)
+? After what time does it double? | ln 2 over k
+It always takes equally long, no matter where you start. For decay it is the half-life.
+= T = \frac{\ln(2)}{|k|}
+? Why can it not go on like this for ever? Set it to bounded. | space, food, bound
+At some point space or food runs out. Bounded growth has a limit S, and the distance to it shrinks exponentially.
+= f(t) = S - (S - f(0)) \cdot e^{-k \cdot t}
+?? 200 bacteria, after 3 h there are 1600. What is the function? | factor 8, k equals 0.693
+The factor within 3 h is 8, so they double every hour.
+= 8 = e^{3k} \Rightarrow k = \frac{\ln(8)}{3} = 0.693, \quad f(t) = 200 \cdot e^{0.693 \cdot t}
+## Logarithmus | m-umkehr
+? Which question does ln(x) answer? | e to what power
+“e to what power gives x?” That is why ln(e) = 1 and ln(1) = 0.
+= y = e^x \Leftrightarrow x = \ln(y)
+? How do you get the curve of ln from that of $e^x$? | reflect, swap
+By reflecting it in the line y = x, because x and y swap roles. ln(x) only exists for x greater than 0.
+? How do you solve $e^{2x} = 5$? | ln on both sides
+Take ln on both sides. Then the x is out of the exponent.
+= 2x = \ln(5) \Rightarrow x = \frac{\ln(5)}{2} = 0.805
+? When does a function have an inverse? | every y only once, monotonic
+When every y-value occurs only once, for example if it only rises. That is why the square root is only the inverse of $x^2$ for x from 0 on.
+? How steep is ln(x)? | reciprocal
+Reflecting turns the slope into its reciprocal.
+= f(x) = \ln(x) \Rightarrow f'(x) = \frac{1}{x}
+? Which rules do you need? | times becomes plus, exponent to the front
+= \ln(a \cdot b) = \ln(a) + \ln(b), \quad \ln(a^r) = r \cdot \ln(a)
+# integral | Integral | Mathe | Q1 | Integral
+## Vom Rechteck zum Integral | m-summe
+? How much water is in the tub if the inflow keeps changing? | short times, area, sum of products
+Divide the time into short pieces in which almost nothing changes, and each time calculate inflow times time. In the picture these are narrow rectangles below the curve.
+? Take more rectangles. What happens to the lower and upper sum? | get closer, same limit
+Both approach the same number. This limit is the integral.
+= \int_{a}^{b} f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i) \cdot \Delta x
+? What does the integral mean in a word problem? | rate becomes amount, unit
+A rate of change becomes the total change. Litres per minute times minutes gives litres.
+? Does an area below the x-axis count too? | negative, balance
+Yes, but as negative. The integral is a balance: inflow minus outflow.
+? How do you get the amount at the end? | start plus integral
+The starting value is added.
+= F(b) = F(a) + \int_{a}^{b} f(t)\,dt
+?? Over 10 min the inflow rises steadily from 0 to 6 litres per minute. How much comes together? | triangle, 30 litres
+The area is a triangle.
+= \int_{0}^{10} 0.6 \cdot t\,dt = \frac{1}{2} \cdot 10 \cdot 6 = 30 \text{ litres}
+## Hauptsatz | m-hauptsatz
+? Drag x to the right. When does the lower curve grow, when does it fall? | f positive, f negative
+If f is positive, area is added. If f is negative, some is taken away. The zero in between is the maximum of F.
+? What is an antiderivative? | differentiate backwards, plus c
+A function F whose derivative is f. So differentiating and integrating cancel each other. Any number c may be added at the end, it drops out when differentiating.
+= F'(x) = f(x)
+? How do you calculate an integral with it? | upper minus lower limit
+Antiderivative at the upper limit minus antiderivative at the lower one. That is the fundamental theorem.
+= \int_{a}^{b} f(x)\,dx = F(b) - F(a)
+? How do you find an antiderivative? | exponent plus one, divide
+Raise the exponent by 1, then divide by it. Differentiate to check.
+= f(x) = x^n \Rightarrow F(x) = \frac{x^{n+1}}{n+1} | for n not equal to −1
+= f(x) = e^{k \cdot x} \Rightarrow F(x) = \frac{1}{k} \cdot e^{k \cdot x}
+? And for $\frac{1}{x}$? | ln, absolute value
+There the power rule does not work, because you would have to divide by 0.
+= f(x) = \frac{1}{x} \Rightarrow F(x) = \ln(|x|)
+?? Calculate $\int_{1}^{3} (x^2 + 1)\,dx$. | antiderivative, 12 minus 4 thirds
+= \left[\frac{x^3}{3} + x\right]_{1}^{3} = (9 + 3) - \left(\frac{1}{3} + 1\right) = \frac{32}{3}
+## Flächen berechnen | m-zwischen
+? How large is the area between f and the x-axis? | zeros, one by one, absolute value
+First find the zeros, then integrate each piece separately and add the absolute values. Otherwise the parts above and below cancel.
+? How large is the area between two curves? | upper minus lower
+Integrate the difference, upper minus lower curve. It does not matter whether a piece lies below the x-axis.
+= A = \int_{a}^{b} (f(x) - g(x))\,dx
+? Where do the limits come from? | set equal, intersections
+From the intersections: solve f(x) = g(x). If they intersect more often, you need several integrals.
+? How large is the mean value of a function? | area divided by width
+The area, spread over a rectangle of the same width.
+= \frac{1}{b - a} \cdot \int_{a}^{b} f(x)\,dx
+?? $f(x) = 4 - x^2$ and $g(x) = x + 2$: how large is the area in between? | −2 and 1, 4.5
+From $4 - x^2 = x + 2$ you get x = −2 and x = 1.
+= A = \int_{-2}^{1} (2 - x - x^2)\,dx = \left[2x - \frac{x^2}{2} - \frac{x^3}{3}\right]_{-2}^{1} = 4.5
+## Körper und Flächen ohne Ende | m-rotation + m-unendlich
+? The curve rotates about the x-axis. What shape is a thin slice? | circle, radius f(x)
+A circle with radius f(x). Its area is $\pi \cdot f(x)^2$.
+? How do you get from the slices to the volume? | add up, integral
+Add up all the thin slices, in other words integrate.
+= V = \pi \cdot \int_{a}^{b} f(x)^2\,dx
+? Can an area be infinitely long and still have a finite size? | limit, 1 over x²
+Yes, if the curve gets smaller fast enough. You calculate up to a limit b and then let b grow larger and larger.
+= \int_{1}^{b} \frac{1}{x^2}\,dx = 1 - \frac{1}{b} \to 1
+? Does this work for $\frac{1}{x}$ too? | ln(b), no limit
+No. The area is ln(b), and that keeps growing for ever, even if very slowly.
+?? $f(x) = \sqrt{x}$ rotates about the x-axis from 0 to 4. How large is the volume? | root disappears, 8 pi
+= V = \pi \cdot \int_{0}^{4} x\,dx = \pi \cdot \frac{4^2}{2} = 8\pi \approx 25.1
+# ebenen | Winkel und Ebenen | Mathe | Q1 | Winkel und Ebenen
+## Skalarprodukt | m-skalar
+? How do you multiply two vectors? | row by row, add, one number
+Row by row, then add everything. The result is a number, not a vector.
+= \vec{a} \cdot \vec{b} = a_1 \cdot b_1 + a_2 \cdot b_2 + a_3 \cdot b_3
+? Turn b. When is the dot product zero? | right angle, perpendicular
+Exactly when the vectors are perpendicular. For an acute angle it is positive, for an obtuse one negative.
+= \vec{a} \cdot \vec{b} = 0 \Leftrightarrow \vec{a} \perp \vec{b}
+? How do you calculate the angle? | cosine, by both lengths
+Dot product divided by the product of the lengths, then invert the cosine.
+= \cos(\alpha) = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}
+? How large is the angle between two lines? | direction vectors, at most 90 degrees
+The one between their direction vectors. The smaller one counts, so you take the absolute value on top.
+? What does the dot product tell you about a triangle? | right angle, at the corner
+Whether there is a right angle at a corner. Take the two vectors that start from this corner.
+?? What is the angle between (1|2|2) and (2|1|2)? | 8 over 9, 27.3 degrees
+= \cos(\alpha) = \frac{2 + 2 + 4}{3 \cdot 3} = \frac{8}{9} \Rightarrow \alpha \approx 27.3^\circ
+## Ebenen | m-ebene
+? How many points do you need for a plane? | three, not on one line
+Three that do not lie on one line. A starting point and two directions give the parametric form.
+= E: \vec{x} = \vec{a} + r \cdot \vec{u} + s \cdot \vec{v}
+? What is a normal vector? | perpendicular, to all directions
+A vector that is perpendicular to the plane. It is perpendicular to both direction vectors.
+= \vec{n} \cdot \vec{u} = 0 \quad \text{and} \quad \vec{n} \cdot \vec{v} = 0
+? How do you get from it to the coordinate form? | numbers in front of the x, substitute a point
+Its coordinates stand in front of the x. You get the right-hand side by substituting a point of the plane.
+= E: n_1 \cdot x_1 + n_2 \cdot x_2 + n_3 \cdot x_3 = d
+? What is the normal form? | vector in the plane, perpendicular
+From a point A of the plane, the way to any other point is perpendicular to $\vec{n}$.
+= (\vec{x} - \vec{a}) \cdot \vec{n} = 0
+? How do you draw a plane? | axes, two coordinates zero
+With its intersections with the axes. Set two coordinates to 0 and work out the third.
+?? A plane cuts the axes at 4, 5 and 3. What is its equation? | reciprocals, times 60
+Divide by each intercept, then multiply by 60.
+= \frac{x_1}{4} + \frac{x_2}{5} + \frac{x_3}{3} = 1 \Rightarrow 15x_1 + 12x_2 + 20x_3 = 60
+## Gerade und Ebene | m-durchstoss
+? How do you find the point where a line meets the plane? | substitute, r, back
+Substitute the coordinates of the line into the plane, work out r and put it back into the line.
+? What does it mean if r drops out? | parallel, inside it
+The line is parallel to the plane. If the equation is still true, it even lies completely in it.
+= \vec{n} \cdot \vec{u} = 0
+? What angle does it make with the plane? | sine, normal vector
+The cosine would give the angle to the normal vector. The angle to the plane is the rest up to 90°, hence the sine.
+= \sin(\alpha) = \frac{|\vec{n} \cdot \vec{u}|}{|\vec{n}| \cdot |\vec{u}|}
+? How do two planes lie relative to each other? | normal vectors, line of intersection
+If the normal vectors are multiples, the planes are parallel or identical. Otherwise they intersect in a line. The angle between them is the one between the normal vectors.
+= \cos(\alpha) = \frac{|\vec{n_1} \cdot \vec{n_2}|}{|\vec{n_1}| \cdot |\vec{n_2}|}
+?? Where does the line through (0|1|4) with direction (1|1|−2) meet the plane $x_1 + x_2 + 2x_3 = 6$? | substitute, r equals 1.5
+Substituted: r + (1 + r) + 2 · (4 − 2r) = 6. This gives 9 − 2r = 6, so r = 1.5.
+= S(1.5 \mid 2.5 \mid 1)
+## Abstände | m-abstand
+? What is the distance of a point from a plane? | shortest path, perpendicular
+The length of the shortest path. It is always perpendicular to the plane, so along the normal vector.
+? How do you find it with an auxiliary line? | perpendicular, foot, length
+Set up a line through P in the direction $\vec{n}$ and intersect it with the plane. That is the foot of the perpendicular F. The distance is the length from P to F.
+= g: \vec{x} = \vec{p} + r \cdot \vec{n}
+? Can you do it in one step? | substitute, divide by the length
+Yes, with Hesse's formula: substitute the point, divide by the length of $\vec{n}$.
+= d = \frac{|n_1 \cdot p_1 + n_2 \cdot p_2 + n_3 \cdot p_3 - d_E|}{|\vec{n}|} | $d_E$ is the right-hand side of the plane.
+? How do you reflect a point in the plane? | twice the path
+Go from P to the foot of the perpendicular and then the same distance again.
+= \vec{p'} = \vec{p} + 2 \cdot \vec{PF}
+? And the distance of a point from a line? | perpendicular to the direction, dot product
+Find the point F on the line where the path from P is perpendicular to the direction.
+= \vec{PF} \cdot \vec{u} = 0
+?? P(2|4|5) and $x_1 + x_2 + 2x_3 = 6$: how large is the distance? | 10 over root 6, 4.08
+= d = \frac{|2 + 4 + 10 - 6|}{\sqrt{1 + 1 + 4}} = \frac{10}{\sqrt{6}} \approx 4.08
+# wahrscheinlich | Wahrscheinlichkeit | Mathe | Q2 | Wahrscheinlichkeit
+## Bäume und Bedingungen | m-baum
+? How do you calculate in a tree diagram? | along a path times, paths plus
+Along a path you multiply. Different paths are added. At every fork the branches add up to 1.
+? What does $P_A(B)$ mean? | condition, A has already happened
+The probability of B if you already know that A has happened. It stands on the second branch.
+= P_A(B) = \frac{P(A \cap B)}{P(A)}
+? The test is positive. Are you ill? Set it to few ill people. | false alarm, many healthy people
+Often not. If there are many more healthy than ill people, most positive tests come from false alarms. That is Bayes' theorem.
+= P_{pos}(K) = \frac{P(K) \cdot P_K(pos)}{P(pos)}
+? When are two events independent? | changes nothing, product
+When one does not change the other in any way.
+= P(A \cap B) = P(A) \cdot P(B)
+? What is the two-way table for? | intersections, margins, add
+It shows all four combinations. The intersections are in the middle, the sums at the edges. With it you turn the tree around.
+?? 1 % are ill. The test detects 95 % of them and gives a false alarm for 5 % of the healthy. You are positive. How likely are you to be ill? | 0.95 % out of 5.9 %, 16 percent
+= \frac{0.01 \cdot 0.95}{0.01 \cdot 0.95 + 0.99 \cdot 0.05} = \frac{0.0095}{0.059} \approx 16\,\%
+## Erwartungswert und Streuung | m-erwartung
+? What is a random variable? | a number for each outcome
+It assigns a number to each outcome, for example the winnings. All probabilities together add up to 1.
+? What can you expect in the long run? | value times probability, centre of gravity
+The expected value: each value times its probability. In the picture it is the point where the bars are balanced.
+= \mu = E(X) = \sum_{i} x_i \cdot P(X = x_i)
+? When is a game fair? Set it up. | expected value zero
+When the expected winnings are 0, so the stake exactly equals the mean payout. Here that is €1.60.
+? What does the standard deviation measure? | how far off, root
+How strongly the values spread around µ. The variance is the mean squared deviation, σ is its square root.
+= \sigma = \sqrt{\sum_{i} (x_i - \mu)^2 \cdot P(X = x_i)}
+?? €2 stake, with 20 % you get €5 back, with 30 % €2. How much do you win on average? | payout minus stake, −40 cents
+= \mu = 0.2 \cdot 5 + 0.3 \cdot 2 - 2 = -0.40 | in euros per game
+# binomial | Binomialverteilung | Mathe | Q2 | Binomialverteilung
+## Bernoulli-Ketten | m-binomial
+? What is a Bernoulli trial? | only two outcomes, success
+A trial with only two outcomes: success or failure. If you repeat it n times with the same probability p, it is a Bernoulli chain.
+? How many paths lead to exactly k successes? | binomial coefficient, n choose k
+As many as there are ways to choose k places out of n.
+= \binom{n}{k} = \frac{n!}{k! \cdot (n - k)!}
+? How likely are exactly k successes? | number of paths, times path
+Number of paths times the probability of one path.
+= P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}
+? How do you calculate “at least”? | opposite, 1 minus
+With the opposite. “At least k” means: not at most k − 1.
+= P(X \geq k) = 1 - P(X \leq k - 1)
+? Where is the middle and how wide is the distribution? | n times p, root
+= \mu = n \cdot p, \quad \sigma = \sqrt{n \cdot p \cdot (1 - p)}
+?? How often do you have to roll a die to get at least one six with 90 %? | no six, ln, 13 times
+Opposite: no six may have at most 10 %. Round up to 13 rolls.
+= \left(\frac{5}{6}\right)^n \leq 0.1 \Rightarrow n \geq \frac{\ln(0.1)}{\ln\left(\frac{5}{6}\right)} = 12.6
+## Sigma-Regeln | m-sigma
+? How many successes are normal? | range around µ, multiples of σ
+Most values lie close to µ. How close is measured in σ. This works well if σ is larger than 3.
+? Which three rules do you need? | 68, 95, 99.7
+= P(\mu - \sigma \leq X \leq \mu + \sigma) \approx 68.3\,\%
+= P(\mu - 2\sigma \leq X \leq \mu + 2\sigma) \approx 95.4\,\%
+= P(\mu - 3\sigma \leq X \leq \mu + 3\sigma) \approx 99.7\,\%
+? And if you want exactly 95 %? | 1.96
+Then you take 1.96σ. For 90 % it is 1.64σ, for 99 % it is 2.58σ.
+? What is a prediction interval? | p known, range for successes
+You know p and predict where the number of successes lies with 95 %. If it falls outside, it is conspicuous.
+= [\mu - 1.96 \cdot \sigma; \mu + 1.96 \cdot \sigma]
+? Do proportions get more precise as n grows? | root of n, four times
+Yes, but slowly. For half the width you need four times as many trials.
+?? You toss a coin 100 times. Between which numbers does “heads” lie with about 95 %? | 50, σ equals 5, 41 to 59
+= \mu = 50, \quad \sigma = \sqrt{100 \cdot 0.5 \cdot 0.5} = 5, \quad 50 \pm 9.8
+So between 41 and 59.
+## Hypothesen testen | m-testen
+? What is the null hypothesis? | hypothesis you want to disprove
+A hypothesis about p, for example “the coin is fair”. You only give it up if the result hardly fits.
+? When do you reject it? | rejection region, significance level
+From a number K on that is reached with a probability of at most 5 % if the hypothesis is true. These 5 % are the significance level.
+= P(X \geq K) \leq \alpha
+? What is a type I error? | false alarm, true and still rejected
+The hypothesis is true, but you reject it because chance played a trick on you.
+? What is a type II error? | missed, false and still kept
+The hypothesis is false, but you do not notice. How large it is depends on the true p. Move it.
+? Can you make both errors small? | shift the limit, more trials
+Not by shifting K, because then the other one grows. Only more trials make both smaller.
+? In which direction do you test? | larger, smaller, both
+The alternative hypothesis tells you. “More than” means right-tailed, “less than” left-tailed, “different from” two-tailed with 2.5 % on each side.
+?? 50 tosses, you suspect too many heads. From when on do you reject “fair” at 5 %? | from 32, 3.2 percent
+P(X ≥ 31) is still 5.9 %, P(X ≥ 32) only 3.2 %. So from 32 heads on.
+# normal | Normalverteilung | Mathe | Q2 | Normalverteilung
+## Glockenkurve | m-normal
+? What is different from the binomial distribution? | continuous, any value, area
+The values are no longer counted but measured, for example body heights. There are any number of values in between.
+? Where is the probability here? | area under the curve, integral
+In the area under the curve. A single exact value has the probability 0. The whole area is 1.
+= P(a \leq X \leq b) = \int_{a}^{b} \varphi(x)\,dx
+? What do µ and σ do to the bell? | middle, width, inflection points
+µ is the middle. σ is the width: the inflection points lie exactly at µ − σ and µ + σ. The wider, the flatter.
+= \varphi(x) = \frac{1}{\sigma \cdot \sqrt{2\pi}} \cdot e^{-\frac{(x - \mu)^2}{2 \cdot \sigma^2}}
+? What may you replace with the bell? | binomial distribution, σ larger than 3
+A binomial distribution with the same µ and σ, if σ is larger than 3. That is why the sigma rules hold.
+?? µ = 100 and σ = 15: how many lie above 130? | two sigma, 2.3 percent
+130 lies 2σ above the middle. Within 2σ there are 95.4 %, outside 4.6 %. Half of that is at the top: 2.3 %.
+## Vom Anteil zur Wahrheit | m-konfidenz
+? You do not know p. What does a survey tell you? | sample, estimated, margin
+The proportion h in the sample is only an estimate of the real p. Another sample gives another h.
+? What is a confidence interval? | all p that fit
+All p that still fit your h. The larger the sample, the narrower it is.
+= h - 1.96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}} \leq p \leq h + 1.96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}}
+? What do the 95 % mean? Look at the 20 samples. | method, not the single one
+If you do this very often, about 95 % of the intervals contain the true p. You do not know whether your own is one of them.
+? How many people do you have to ask? | set the width, rearrange, 0.5
+Decide how wide the interval may be at most and solve for n. If you know nothing about p, take 0.5, then you are on the safe side.
+= n \geq \left(\frac{2 \cdot 1.96}{\text{width}}\right)^2 \cdot 0.25
+?? 400 of 1000 people asked are in favour. Where is p? | h equals 0.4, plus minus 3 percent
+= 0.4 \pm 1.96 \cdot \sqrt{\frac{0.4 \cdot 0.6}{1000}} = 0.4 \pm 0.030
+So between 37 % and 43 %.

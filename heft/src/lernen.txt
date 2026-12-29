@@ -1,0 +1,1295 @@
+// Lernzettel, in der Reihenfolge, in der sie aufeinander aufbauen.
+// # Kennung | Kapitel | Fach | Stufe | Formelblatt      ## Teil | Versuch + Versuch | Regler=Wert, …
+// ? Frage im Rand (erst selbst beantworten) | Stichwort, Stichwort      ?? Rechenbeispiel, kommt bei „Aus dem Kopf“ nicht vor
+//      = Formel | Bemerkung      * Merksatz      sonst: Absatz
+# bewegung | Bewegung | Mechanik | EF | Bewegung
+## Gleichförmig | found-uniform-motion
+? Mach Wagen A schneller. Was heißt das für seine Gerade im t-s-Diagramm? | Steigung, steiler, schneller
+Sie wird steiler. Im t-s-Diagramm steht, wo der Wagen zu jeder Zeit ist. Wer in derselben Zeit mehr Weg schafft, hat die steilere Gerade. Die Steigung ist also die Geschwindigkeit.
+= v = \frac{\Delta s}{\Delta t} | 1 m/s sind 3,6 km/h.
+? Was heißt gleichförmig? | konstant, gleiche Zeit, gleicher Weg
+Die Geschwindigkeit bleibt gleich, im Betrag und in der Richtung. In gleichen Zeiten kommt immer gleich viel Weg dazu. Das t-s-Diagramm ist eine Gerade, das t-v-Diagramm eine waagerechte Linie.
+= s(t) = s_0 + v \cdot t | $s_0$ ist der Ort beim Start.
+? Was bedeutet die Fläche unter dem t-v-Diagramm? | Rechteck, Weg
+Höhe mal Breite ist $v \cdot t$, also der Weg. Das gilt auch, wenn sich v ändert. Dann zählt man viele schmale Rechtecke zusammen.
+* Steigung im t-s-Diagramm: Geschwindigkeit. Fläche im t-v-Diagramm: Weg.
+? Durchschnitt oder Moment: Was zeigt der Tacho? | Moment, kurze Zeit, Tangente
+Der Tacho zeigt die Momentangeschwindigkeit. Dafür nimmt man ein sehr kurzes Zeitstück. Im Diagramm ist das die Steigung der Tangente. Für den Durchschnitt teilt man den ganzen Weg durch die ganze Zeit.
+= v(t) = \dot{s}(t) | Die Ableitung des Ortes nach der Zeit.
+?? Ein ICE fährt 144 km/h. Wie lange braucht er für 100 km? | umrechnen, 40 m/s, 42 Minuten
+Zuerst umrechnen: 144 km/h sind 40 m/s. Dann den Weg durch die Geschwindigkeit teilen.
+= t = \frac{\Delta s}{v} = \frac{100\,000\,\text{m}}{40\,\frac{\text{m}}{\text{s}}} = 2500\,\text{s} | knapp 42 Minuten
+## Gleichmäßig beschleunigt | ef-track + ef-fall
+? Der Schlitten startet in Ruhe. Wie weit ist er nach doppelter Zeit? | vierfach, quadratisch, Parabel
+Viermal so weit. Er wird ja immer schneller. Der Weg wächst mit dem Quadrat der Zeit, das t-s-Diagramm ist eine Parabel.
+= s(t) = \frac{1}{2} \cdot a \cdot t^2 | Start in Ruhe bei s = 0.
+? Was sagt eine Beschleunigung von 2 m/s²? | Änderung, Geschwindigkeit, pro Sekunde
+In jeder Sekunde kommen 2 m/s dazu. Die Beschleunigung ist die Änderung der Geschwindigkeit pro Zeit. Auch Bremsen ist eine Beschleunigung, sie zeigt nur gegen die Bewegung.
+= a = \frac{\Delta v}{\Delta t}, \quad v(t) = a \cdot t
+? Woher kommt das ½ im Weg-Zeit-Gesetz? | Dreieck, Fläche
+Im t-v-Diagramm steigt v als Gerade von 0 auf $a \cdot t$. Der Weg ist die Fläche darunter, und die ist ein Dreieck, kein Rechteck.
+= s = \frac{1}{2} \cdot t \cdot (a \cdot t) = \frac{1}{2} \cdot a \cdot t^2
+? Was hat der freie Fall damit zu tun? | g, Masse, träge, Luft
+Er ist genau so eine Bewegung, mit $a = g = 9{,}81\,\frac{\text{m}}{\text{s}^2}$. Ohne Luft fällt alles gleich schnell: Eine schwere Kugel wird stärker gezogen, ist aber im selben Verhältnis träger. Nach 1 s sind es 4,9 m, nach 2 s schon 19,6 m.
+? Du kennst a und s, aber nicht t. Wie kommst du an v? | t einsetzen
+Die Zeit aus $v = a \cdot t$ ausrechnen und einsetzen.
+= s = \frac{v^2}{2 \cdot a} \Rightarrow v = \sqrt{2 \cdot a \cdot s} | Auch der Bremsweg: doppeltes Tempo, vierfacher Weg.
+## Wurf | ef-throw
+? Bei welchem Winkel fliegt der Ball am weitesten? Probier es. | 45 Grad, flacher, Höhe
+45° ist nur dann am besten, wenn er auf derselben Höhe landet und die Luft nicht bremst. Startet er höher, ist ein flacherer Winkel besser.
+? Wie zerlegst du den Wurf in zwei einfache Bewegungen? | waagerecht, senkrecht, unabhängig
+Waagerecht wirkt keine Kraft, dort bleibt das Tempo gleich. Senkrecht wirkt nur die Gewichtskraft, dort wird gleichmäßig beschleunigt. Beide laufen gleichzeitig ab, ohne sich zu stören.
+= v_x = v_0 \cdot \cos(\alpha), \quad v_y = v_0 \cdot \sin(\alpha) - g \cdot t
+? Ist der Ball am höchsten Punkt kurz in Ruhe? | nein, senkrecht null, waagerecht
+Nein. Nur $v_y$ ist dort null, $v_x$ hat er die ganze Zeit. Die Beschleunigung ist auch dort g nach unten.
+= t_S = \frac{v_0 \cdot \sin(\alpha)}{g} | So lange dauert es bis nach oben.
+? Wie weit kommt er, wenn er gleich hoch landet? | doppelte Steigzeit
+Ohne Luft dauern Aufstieg und Fall gleich lang, die Flugzeit ist also $2 \cdot t_S$.
+= x = v_x \cdot 2 \cdot t_S = \frac{v_0^2 \cdot \sin(2\alpha)}{g} | Am größten bei $2\alpha = 90^\circ$.
+? Was ändert die Luft an der Bahn? | kürzer, steiler, unsymmetrisch
+Der Luftwiderstand zeigt immer gegen die Bewegung. Der Ball fliegt kürzer und niedriger, und er kommt steiler herunter, als er gestartet ist.
+?? Eine Kugel rollt mit 3 m/s von einem 0,8 m hohen Tisch. Wo landet sie? | Fallzeit, waagerecht, 1,2 m
+Das ist ein waagerechter Wurf. Senkrecht fällt die Kugel einfach frei, also bestimmt nur die Höhe die Zeit. So lange fliegt sie waagerecht mit 3 m/s weiter.
+= t = \sqrt{\frac{2 \cdot h}{g}} = 0{,}40\,\text{s}, \quad x = v \cdot t = 1{,}2\,\text{m}
+# kraefte | Kräfte | Mechanik | EF | Kräfte
+## Newtons Gesetze | found-forces-3d
+? Stell die beiden Kräfte so ein, dass sie sich aufheben. | gleich groß, entgegengesetzt
+Beide müssen gleich groß sein und genau entgegengesetzt zeigen. Dann ist die Summe aller Kräfte null, die Kräfte sind im Gleichgewicht.
+? Braucht man eine Kraft, damit etwas in Bewegung bleibt? | nein, Trägheit, gleichförmig
+Nein. Ohne resultierende Kraft bleibt ein Körper in Ruhe oder bewegt sich geradeaus mit gleichem Tempo weiter. Das ist das Trägheitsgesetz, Newton 1. Dass Dinge im Alltag stehen bleiben, liegt an der Reibung.
+? Was macht eine Kraft dann? | beschleunigt, Masse
+Sie ändert die Geschwindigkeit, und zwar in ihre eigene Richtung. Je größer die Masse, desto kleiner die Änderung. 1 N macht 1 kg in jeder Sekunde um 1 m/s schneller.
+= \vec{F}_{res} = m \cdot \vec{a} | Newton 2
+? Du drückst gegen eine Wand. Was macht die Wand? | drückt zurück, gleich stark
+Sie drückt genauso stark zurück. Kräfte gibt es nur paarweise, gleich groß und entgegengesetzt. Das ist Newton 3, actio und reactio.
+? Ein Buch liegt auf dem Tisch. Ist das Newton 3? | ein Körper, zwei Körper, Gleichgewicht
+Gewichtskraft und Tischkraft wirken beide auf das Buch. Das ist ein Gleichgewicht, nicht Newton 3. Die Gegenkraft zur Gewichtskraft wirkt auf einen anderen Körper: Das Buch zieht die Erde an.
+* Gleichgewicht: zwei Kräfte auf einen Körper. Newton 3: zwei Kräfte auf zwei Körper.
+?? Du ziehst einen Schlitten (60 kg) mit 300 N, die Reibung beträgt 60 N. Wie groß ist a? | abziehen, resultierende Kraft, 4 m/s²
+Beschleunigt wird nur mit dem, was übrig bleibt: 300 N minus 60 N.
+= a = \frac{F_{res}}{m} = \frac{240\,\text{N}}{60\,\text{kg}} = 4{,}0\,\frac{\text{m}}{\text{s}^2}
+## Reibung am Hang | ef-incline
+? Mach den Hang langsam steiler. Warum rutscht der Klotz plötzlich los? | Hangabtriebskraft, Haftreibung, größer
+Die Hangabtriebskraft wächst mit dem Winkel. Sobald sie größer ist als die größte mögliche Haftreibung, rutscht er los.
+? Warum zerlegst du die Gewichtskraft? | parallel, senkrecht
+Der Klotz kann sich nur am Hang entlang bewegen. Der Teil parallel zum Hang treibt ihn an, der Teil senkrecht dazu drückt ihn auf den Hang.
+= F_H = m \cdot g \cdot \sin(\alpha), \quad F_N = m \cdot g \cdot \cos(\alpha)
+Zur Kontrolle: Auf ebenem Boden, also bei 0°, muss $F_H = 0$ sein. Das passt nur zum Sinus.
+? Was ist der Unterschied zwischen Haft- und Gleitreibung? | passt sich an, Höchstwert, kleiner
+Haftreibung passt sich an. Sie ist genau so groß wie nötig, aber nur bis zu einem Höchstwert. Rutscht der Klotz, wirkt die Gleitreibung. Sie ist fest und meistens kleiner.
+= F_{Haft} \leq \mu_H \cdot F_N, \quad F_{Gleit} = \mu_G \cdot F_N
+? Hilft eine größere Auflagefläche gegen das Rutschen? | nein, Normalkraft
+In diesem Modell nicht. Es zählen nur die Normalkraft und die beiden Oberflächen. Fläche und Tempo kommen in der Formel nicht vor.
+? Woran prüfst du, ob $a = g \cdot \sin(\alpha)$ stimmen kann? | Grenzfall, 0 Grad, 90 Grad
+An den Grenzfällen ohne Reibung. Bei 0° ist $a = 0$, der Klotz bleibt stehen. Bei 90° ist $a = g$, das ist freier Fall.
+* Grenzfälle einsetzen ist die schnellste Kontrolle für jede Formel.
+?? Der Hang hat 30°, $\mu_G$ ist 0,2. Wie groß ist a? | Hangabtrieb minus Reibung, Masse kürzt sich, 3,2
+Hangabtriebskraft minus Gleitreibung, geteilt durch die Masse. Die Masse kürzt sich weg.
+= a = g \cdot (\sin(\alpha) - \mu_G \cdot \cos(\alpha)) = 3{,}2\,\frac{\text{m}}{\text{s}^2}
+## Federkraft | found-hooke
+? Häng die doppelte Masse an. Was macht die Dehnung? | doppelt, proportional, Gerade
+Sie verdoppelt sich. Kraft und Dehnung sind proportional. Im s-F-Diagramm liegt alles auf einer Geraden durch den Ursprung.
+= F = D \cdot s | Hookesches Gesetz
+? Was bedeutet D = 40 N/m? | Härte, Steigung, Newton pro Meter
+Die Federkonstante D sagt, wie hart die Feder ist. Hier braucht man 0,4 N für jeden Zentimeter. Im s-F-Diagramm ist D die Steigung.
+? Wie misst du D? | Massen, Dehnung, Gerade
+Man hängt verschiedene Massen an und misst jeweils die Dehnung. Die Kraft ist $F = m \cdot g$. Dehnen 100 g die Feder um 5 cm, dann ist
+= D = \frac{0{,}981\,\text{N}}{0{,}05\,\text{m}} \approx 19{,}6\,\frac{\text{N}}{\text{m}} | Besser: viele Messwerte und eine Ausgleichsgerade.
+? Wann gilt das Gesetz nicht mehr? | überdehnt, elastisch
+Wenn man die Feder überdehnt. Dann geht sie nicht mehr ganz zurück, und das Diagramm wird krumm. Das Gesetz gilt nur im elastischen Bereich.
+? Warum steckt in der gespannten Feder ½ · D · s² und nicht D · s²? | Kraft wächst, Mittelwert, Fläche
+Beim Dehnen wächst die Kraft erst von 0 auf $D \cdot s$. Im Mittel ist sie nur halb so groß. Doppelt gedehnt steckt viermal so viel Energie darin.
+= E_{Spann} = \frac{1}{2} \cdot D \cdot s^2
+?? Eine Feder (200 N/m) ist 10 cm gespannt und schießt eine Kugel (50 g) ab. Wie schnell wird sie? | Spannenergie, Bewegungsenergie, 6,3 m/s
+Die Spannenergie von 1,0 J wird ganz zu Bewegungsenergie.
+= \frac{1}{2} \cdot D \cdot s^2 = \frac{1}{2} \cdot m \cdot v^2 \Rightarrow v = s \cdot \sqrt{\frac{D}{m}} = 6{,}3\,\frac{\text{m}}{\text{s}}
+# energie | Energie und Impuls | Mechanik | EF | Energie und Impuls
+## Energieerhaltung | found-energy-skate
+? Kommt der Skater auf der anderen Seite höher als beim Start? | nein, gleich hoch, Reibung
+Nein. Ohne Reibung kommt er genau gleich hoch, mit Reibung jedes Mal etwas weniger. Höhe heißt Lageenergie, und mehr als am Anfang ist nicht da.
+? Wo steckt die Energie oben, unten und dazwischen? | Lageenergie, Bewegungsenergie, Summe
+Oben steckt alles in der Lage, unten alles in der Bewegung, dazwischen in beidem. Die Summe bleibt gleich.
+= E_{pot} = m \cdot g \cdot h, \quad E_{kin} = \frac{1}{2} \cdot m \cdot v^2
+? Wann rechnest du lieber mit Energie als mit Kräften? | Anfang, Ende, Weg egal
+Wenn nur Anfang und Ende wichtig sind. Wie die Bahn dazwischen aussieht, ist ohne Reibung egal. Mit Kräften müsste man jede Stelle einzeln betrachten.
+= E_{vorher} = E_{nachher} | gilt in einem abgeschlossenen System
+? Wie rechnest du mit Reibung? | Wärme, Arbeit
+Die Reibungskraft wandelt auf dem Weg s Energie in Wärme um. Diese Energie fehlt dann bei Lage und Bewegung, verschwunden ist sie nicht.
+= m \cdot g \cdot h_1 = m \cdot g \cdot h_2 + F_R \cdot s | Start und Ende in Ruhe
+? Was ist der Unterschied zwischen Energie und Leistung? | pro Zeit, Watt
+Leistung sagt, wie schnell Energie umgesetzt wird. Wer die Treppe rennt statt geht, braucht dieselbe Hubenergie, leistet aber mehr.
+= P = \frac{\Delta E}{\Delta t} | 1 W ist 1 J pro Sekunde.
+?? Ein Skater startet 3 m hoch. Wie schnell ist er unten, wenn nichts reibt? | gleichsetzen, Masse kürzt sich, 7,7 m/s
+Die Lageenergie wird ganz zu Bewegungsenergie. Die Masse kürzt sich weg.
+= m \cdot g \cdot h = \frac{1}{2} \cdot m \cdot v^2 \Rightarrow v = \sqrt{2 \cdot g \cdot h} = 7{,}7\,\frac{\text{m}}{\text{s}}
+## Impuls und Stoß | ef-collision | m1=2, m2=2, v2=0
+? Gleich schwere Wagen, der rechte steht. Was passiert beim Stoß? | tauschen, bleibt stehen
+Der linke bleibt stehen, der rechte fährt mit seinem Tempo weiter. Beim elastischen Stoß gleicher Massen tauschen sie ihre Geschwindigkeiten.
+? Was ist der Impuls? | Masse, Geschwindigkeit, Richtung, Vorzeichen
+Masse mal Geschwindigkeit, man kann ihn sich als Schwung vorstellen. Er hat eine Richtung. Darum rechnet man mit Vorzeichen: nach rechts plus, nach links minus.
+= p = m \cdot v | Einheit: kg · m/s
+? Warum bleibt der gesamte Impuls erhalten? | Newton 3, gleich stark, gleich lang
+Beim Stoß drücken die Wagen gleich stark und gleich lang aufeinander, nur entgegengesetzt (Newton 3). Was der eine an Impuls verliert, bekommt der andere. Von außen darf dabei keine resultierende Kraft wirken.
+= F \cdot \Delta t = \Delta p | der Kraftstoß
+? Wie rechnest du einen elastischen Stoß aus? | Impuls, Bewegungsenergie, zwei Gleichungen
+Mit zwei Gleichungen: Impuls und Bewegungsenergie sind vorher und nachher gleich. Daraus folgt für Wagen 1
+= u_1 = \frac{(m_1 - m_2) \cdot v_1 + 2 \cdot m_2 \cdot v_2}{m_1 + m_2} | Für $u_2$ überall 1 und 2 tauschen.
+? Warum schützt eine Knautschzone? | längere Zeit, kleinere Kraft
+Der Impuls muss beim Aufprall auf null, daran ändert sich nichts. Dauert das länger, ist die Kraft kleiner.
+?? Ein Wagen (2 kg, 3 m/s) stößt einen ruhenden (1 kg), beide bleiben aneinander hängen. Wie schnell sind sie? | unelastisch, gemeinsam, 2 m/s
+Das ist ein unelastischer Stoß. Der Impuls bleibt erhalten, die Bewegungsenergie nicht: Aus 9 J werden 6 J, der Rest wird zu Wärme.
+= u = \frac{m_1 \cdot v_1}{m_1 + m_2} = 2{,}0\,\frac{\text{m}}{\text{s}}
+# gravitation | Kreis und Gravitation | Mechanik | EF | Kreis und Gravitation
+## Kreisbewegung | ef-looping | startHeightR=2
+? Der Wagen startet so hoch wie der Looping. Schafft er ihn? | nein, Tempo oben, zu langsam
+Nein. Oben hätte er keine Bewegungsenergie mehr übrig. Er braucht dort aber Tempo, sonst löst er sich schon vorher von der Bahn.
+? Karussell mit gleichem Tempo: Wird man da beschleunigt? | Richtung ändert sich, zur Mitte
+Ja. Das Tempo bleibt gleich, aber die Richtung ändert sich dauernd. Diese Beschleunigung zeigt immer zur Mitte.
+= v = \frac{2\pi \cdot r}{T} = \omega \cdot r, \quad \omega = \frac{2\pi}{T}
+? Doppeltes Tempo in der Kurve: Wie viel mehr Kraft braucht es? | vierfach, Quadrat
+Viermal so viel. Ein Auto mit 1000 kg und 20 m/s braucht in einer Kurve mit 50 m Radius schon 8000 N.
+= F_Z = \frac{m \cdot v^2}{r} = m \cdot \omega^2 \cdot r
+? Woher kommt die Zentripetalkraft? | echte Kraft, Reibung, Seil, Gravitation
+Sie ist keine zusätzliche Kraft. Eine vorhandene Kraft übernimmt die Rolle: beim Auto die Haftreibung, beim Hammerwurf das Seil, beim Mond die Gravitation. In Aufgaben setzt man deshalb diese Kraft gleich $F_Z$.
+? Das Seil reißt. Wohin fliegt die Kugel? | geradeaus, Tangente
+Geradeaus weiter, entlang der Tangente an den Kreis. Nicht nach außen, denn dorthin zieht sie nichts.
+?? Ein Auto (1000 kg) fährt mit 50 km/h durch eine Kurve mit 40 m Radius. Welche Kraft hält es? | Haftreibung, 4,8 kN
+Die Haftreibung der Reifen. Sie muss die ganze Zentripetalkraft liefern, also fast die Hälfte der Gewichtskraft. Auf Eis geht das nicht.
+= F_Z = \frac{m \cdot v^2}{r} = \frac{1000\,\text{kg} \cdot (13{,}9\,\frac{\text{m}}{\text{s}})^2}{40\,\text{m}} = 4{,}8\,\text{kN}
+## Gravitationsgesetz | ef-cavendish
+? Vergrößere den Abstand der Kugeln. Wie ändert sich die Kraft? | Quadrat, ein Viertel, schwächer
+Sie wird mit dem Quadrat des Abstands kleiner. Doppelter Abstand heißt ein Viertel der Kraft. Gemessen wird von Mittelpunkt zu Mittelpunkt.
+= F = G \cdot \frac{m_1 \cdot m_2}{r^2} | $G = 6{,}67 \cdot 10^{-11}\,\frac{\text{m}^3}{\text{kg} \cdot \text{s}^2}$
+? Zieht ein Apfel auch die Erde an? | gleich stark, Newton 3, träge
+Ja, genauso stark wie die Erde den Apfel. Die Erde ist aber so träge, dass man davon nichts merkt.
+? Woher kommt der Wert g = 9,81 m/s²? | Erdmasse, Erdradius, gleichsetzen
+Aus Masse und Radius der Erde. Setzt man die Gewichtskraft gleich der Gravitationskraft, kürzt sich die Masse des Körpers.
+= g = G \cdot \frac{M}{R^2} | Darum fallen alle Körper gleich schnell.
+? Warum schweben Astronauten in der ISS? | fallen, um die Erde
+Nicht weil dort keine Gravitation wäre. In 400 km Höhe ist g noch 8,7 m/s². Sie fallen zusammen mit der Station um die Erde herum, also drückt sie nichts auf den Boden.
+? Was ist ein Gravitationsfeld? | Kraft pro Masse, Ort
+Jede Masse sorgt dafür, dass andere Massen an jedem Ort eine Kraft spüren. Die Feldstärke ist die Kraft pro Masse, und das ist genau g. Nah am Boden ist das Feld homogen, um den ganzen Planeten radial.
+?? Wie groß ist g auf dem Mond? | Mondmasse, Mondradius, ein Sechstel
+Dieselbe Formel, nur mit $M = 7{,}35 \cdot 10^{22}$ kg und R = 1737 km. Das ist etwa ein Sechstel von der Erde.
+= g_M = G \cdot \frac{M}{R^2} = 1{,}6\,\frac{\text{m}}{\text{s}^2}
+## Planetenbahnen | ef-circle-kepler
+? Verändere das Starttempo. Welche Form hat die Bahn? | Ellipse, Brennpunkt, Kreis
+Meistens eine Ellipse, und die Sonne steht in einem Brennpunkt, nicht in der Mitte. Das ist Kepler 1. Der Kreis ist nur der Sonderfall mit genau passendem Tempo. Ab dem 1,41-Fachen davon kommt der Planet nicht mehr zurück.
+? Wo ist der Planet am schnellsten? | nah an der Sonne, gleiche Flächen
+Dort, wo er der Sonne am nächsten ist. Die Linie zur Sonne überstreicht in gleichen Zeiten gleiche Flächen. Das ist Kepler 2.
+? Mars ist 1,52-mal so weit weg wie die Erde. Wie lange dauert sein Jahr? | Kepler 3, Quadrat, dritte Potenz
+Nach Kepler 3 gehören Quadrat der Umlaufzeit und dritte Potenz der großen Halbachse zusammen. Das gilt für alle Körper, die um denselben Zentralkörper kreisen.
+= \frac{T_1^2}{a_1^3} = \frac{T_2^2}{a_2^3} | Mars: $T = \sqrt{1{,}52^3} = 1{,}87$ Jahre
+? Wie schnell muss ein Satellit fliegen? | Gravitation, Zentripetalkraft, höher langsamer
+Die Gravitation ist hier die Zentripetalkraft. Gleichsetzen und nach v auflösen: Die Masse des Satelliten kürzt sich weg.
+= v = \sqrt{\frac{G \cdot M}{r}} | Je höher, desto langsamer. ISS: 7,7 km/s
+? Warum steht ein Fernsehsatellit immer an derselben Stelle? | gleiche Umlaufzeit, Äquator
+Er braucht für einen Umlauf genauso lange wie die Erde für eine Drehung und fliegt über dem Äquator. Das geht nur in etwa 36 000 km Höhe.
+? Wie kam man darauf, dass die Erde um die Sonne kreist? | Kopernikus, Galilei, Kepler, Newton
+Lange stand im Weltbild die Erde in der Mitte (geozentrisch). Kopernikus setzte die Sonne ins Zentrum (heliozentrisch). Galilei sah Monde um den Jupiter kreisen, also dreht sich nicht alles um die Erde. Kepler fand die Ellipsen, Newton erklärte sie mit der Gravitation.
+# relativ | Relativität | Mechanik | EF
+## Zeit ist nicht für alle gleich | ef-lightclock
+? Mach die Uhr schneller. Tickt sie für dich öfter oder seltener? | seltener, langsamer, längerer Weg
+Seltener. Für dich läuft das Licht schräg und hat einen längeren Weg. Es läuft trotzdem nur mit c, also dauert jeder Tick länger.
+? Welche zwei Annahmen stecken dahinter? | gleiche Gesetze, Lichtgeschwindigkeit gleich
+Erstens: In allen Bezugssystemen ohne Beschleunigung gelten dieselben Gesetze. Zweitens: Licht hat im Vakuum für alle dasselbe Tempo, egal wie sich Lampe oder Beobachter bewegen.
+= c = 299\,792\,458\,\frac{\text{m}}{\text{s}} | rund $3 \cdot 10^8$ m/s
+? Um welchen Faktor dauert es länger? | Gamma, Eigenzeit
+$\Delta t_0$ ist die Eigenzeit. Sie misst eine Uhr, die bei beiden Ereignissen selbst dabei ist. Alle anderen messen eine längere Zeit.
+= \Delta t = \gamma \cdot \Delta t_0, \quad \gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} | Bei 60 % von c ist $\gamma = 1{,}25$.
+? Warum merkst du davon im Zug nichts? | viel langsamer als Licht, Gamma fast 1
+Weil γ bei solchen Geschwindigkeiten fast genau 1 ist. Selbst bei 10 % der Lichtgeschwindigkeit macht es nur ein halbes Prozent aus. Atomuhren in Satelliten merken es aber.
+? Wessen Uhr geht denn wirklich langsamer? | beide, symmetrisch
+Das ist symmetrisch. Für den Piloten bist du es, der sich bewegt, also geht deine Uhr langsamer. Ein Widerspruch ist das nicht: Beide sind sich nicht einig, was gleichzeitig ist.
+?? Ein Raumschiff fliegt mit 0,8 c. Auf der Erde vergehen 10 Jahre. Und an Bord? | Gamma, 6 Jahre
+Bei 80 % von c ist $\gamma = 1{,}67$. An Bord vergeht die kürzere Eigenzeit.
+= \Delta t_0 = \frac{\Delta t}{\gamma} = \frac{10\,\text{Jahre}}{1{,}67} = 6\,\text{Jahre}
+## Länge und Gleichzeitigkeit | ef-lightclock | beta=0.9
+? Zwei Blitze treffen einen fahrenden Zug, vorn und hinten. Sind sie gleichzeitig? | Beobachter, Bezugssystem
+Das hängt vom Beobachter ab. Sind sie es für den Bahnsteig, dann schlägt für die Leute im Zug der vordere zuerst ein. Gleichzeitigkeit gilt nur in einem Bezugssystem.
+? Ist ein schnelles Raumschiff für dich gleich lang? | kürzer, Bewegungsrichtung
+Nein, kürzer, aber nur in Bewegungsrichtung. $l_0$ ist die Eigenlänge, gemessen von jemandem, der mitfliegt.
+= l = \frac{l_0}{\gamma} = l_0 \cdot \sqrt{1 - \frac{v^2}{c^2}}
+? Welchen Beweis gibt es dafür? | Myonen, Lebensdauer
+Myonen entstehen in etwa 10 km Höhe und leben im Mittel 2,2 µs. Bei 99,8 % von c ist $\gamma \approx 16$. Für uns leben sie etwa 35 µs und schaffen damit rund 10 km. Darum misst man sie am Boden.
+? Und aus Sicht des Myons? | Strecke kürzer
+Seine eigene Uhr geht normal. Dafür ist die Strecke zum Boden 16-mal kürzer, nur gut 600 m. Beide Sichtweisen kommen zum selben Ergebnis.
+? Warum erreicht nichts mit Masse die Lichtgeschwindigkeit? | Energie, unendlich
+Je näher man c kommt, desto mehr Energie braucht jedes bisschen Tempo. Für c selbst wäre es unendlich viel.
+= E = \gamma \cdot m \cdot c^2 | In Ruhe bleibt $E_0 = m \cdot c^2$.
+?? Ein 100 m langes Raumschiff fliegt mit 0,6 c vorbei. Wie lang misst du es? | Gamma 1,25, 80 m
+Bei 60 % von c ist $\gamma = 1{,}25$. Höhe und Breite ändern sich nicht.
+= l = \frac{l_0}{\gamma} = \frac{100\,\text{m}}{1{,}25} = 80\,\text{m}
+# efeld | Elektrisches Feld | Elektrizität | Q1 | Elektrisches Feld
+## Ladung, Kraft und Feld | em-coulomb
+? Halbiere den Abstand. Wie ändert sich die Kraft? | vierfach, Quadrat
+Sie wird viermal so groß. Das Coulomb-Gesetz hat dieselbe Form wie das Gravitationsgesetz. Nur gibt es zwei Arten Ladung: Gleiche stoßen sich ab, verschiedene ziehen sich an.
+= F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q_1 \cdot Q_2}{r^2} | $\varepsilon_0 = 8{,}85 \cdot 10^{-12}\,\frac{\text{As}}{\text{Vm}}$
+? Wie misst du, wie stark ein Feld an einem Ort ist? | Probeladung, Kraft pro Ladung
+Mit einer kleinen Probeladung q. Man teilt die Kraft durch q. Dann hängt das Ergebnis nur noch vom Feld ab, nicht von der Probeladung.
+= \vec{E} = \frac{\vec{F}}{q} | Einheit: N/C, das ist dasselbe wie V/m.
+? In welche Richtung zeigt E? | positive Ladung, von plus nach minus
+In die Richtung der Kraft auf eine positive Ladung, also von plus nach minus. Ein Elektron wird genau andersherum gezogen.
+? Wann ist ein Feld homogen? | überall gleich, parallel, Platten
+Wenn E überall gleich groß ist und gleich zeigt. Die Feldlinien sind dann parallel und gleich dicht, zum Beispiel zwischen zwei großen Platten. Um eine Punktladung ist das Feld radial und wird nach außen schwächer.
+? Warum bist du im Auto vor Blitzen sicher? | Metall, Elektronen verschieben sich, innen kein Feld
+Im Metall verschieben sich Elektronen, bis ihr eigenes Feld das äußere innen genau aufhebt. Das heißt Influenz. Innen bleibt kein Feld übrig, das ist ein Faradayscher Käfig.
+?? Zwei Kugeln tragen je 1 µC und sind 10 cm auseinander. Wie groß ist die Kraft? | einsetzen, 0,9 N
+Fast so groß wie die Gewichtskraft einer Tafel Schokolade, bei nur einem Millionstel Coulomb.
+= F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{(10^{-6}\,\text{C})^2}{(0{,}1\,\text{m})^2} = 0{,}90\,\text{N}
+## Spannung und schnelle Elektronen | em-braun
+? Erhöhe die Beschleunigungsspannung. Wird der Strahl stärker abgelenkt? | schwächer, schneller, kürzer im Feld
+Nein, schwächer. Die Elektronen sind schneller und dadurch kürzer zwischen den Platten. Das Feld hat weniger Zeit, sie zur Seite zu ziehen.
+? Was ist Spannung? | Energie pro Ladung
+Energie pro Ladung. Durchläuft eine Ladung 1 V, bekommt sie pro Coulomb 1 J. Zwischen zwei Platten ist die Kraft überall gleich, daraus folgt der Zusammenhang mit der Feldstärke.
+= U = \frac{\Delta E}{q}, \quad E = \frac{U}{d} | Rechts ist E die Feldstärke, d der Plattenabstand.
+? Wie viel Energie ist ein Elektronvolt? | Elektron, ein Volt
+Die Energie, die ein Elektron bei 1 V gewinnt: $1\,\text{eV} = 1{,}6 \cdot 10^{-19}$ J. Praktisch: Bei 1500 V hat es 1500 eV.
+? Welche drei Abschnitte hat der Weg bis zum Schirm? | beschleunigt, Parabel, geradeaus
+Erst wird längs beschleunigt. Im Querfeld ist die Bahn eine Parabel, weil quer eine konstante Kraft wirkt. Danach wirkt keine Kraft mehr, es geht geradeaus weiter.
+? Bis wann darfst du mit $\frac{1}{2} \cdot m \cdot v^2$ rechnen? | zehn Prozent, Lichtgeschwindigkeit
+Bis etwa 10 % der Lichtgeschwindigkeit. Elektronen erreichen das schon bei rund 2,6 kV. Darüber braucht man die Relativitätstheorie.
+?? Ein Elektron durchläuft 500 V. Wie schnell ist es dann? | gleichsetzen, Wurzel, 13 000 km/s
+Die elektrische Energie wird ganz zu Bewegungsenergie.
+= e \cdot U = \frac{1}{2} \cdot m \cdot v^2 \Rightarrow v = \sqrt{\frac{2 \cdot e \cdot U}{m}} = 1{,}3 \cdot 10^7\,\frac{\text{m}}{\text{s}}
+? Was ist der Unterschied zwischen Potential und Spannung? | Punkt, Nullpunkt, Differenz
+Das Potential gehört zu einem Punkt: Energie pro Ladung, gemessen ab einem gewählten Nullpunkt. Die Spannung ist die Differenz zweier Potentiale. Linien mit gleichem Potential stehen senkrecht auf den Feldlinien.
+## Die kleinste Ladung | em-millikan
+? Bring das Tröpfchen zum Schweben. Was gilt dann? | elektrische Kraft, Gewichtskraft, gleich groß
+Die elektrische Kraft nach oben ist genauso groß wie die Gewichtskraft nach unten. Reibung gibt es nicht, weil es ruht. Den kleinen Auftrieb in Luft lässt man meistens weg.
+= q \cdot \frac{U}{d} = m \cdot g
+? Wie wiegt man etwas, das man kaum sieht? | Sinkgeschwindigkeit, Luftreibung, Radius
+Man schaltet das Feld aus und misst, wie schnell es sinkt. Dann ist die Luftreibung so groß wie die Gewichtskraft. Daraus folgt der Radius, und mit der Dichte die Masse.
+= 6\pi \cdot \eta \cdot r \cdot v = \frac{4}{3}\pi \cdot r^3 \cdot \rho \cdot g \Rightarrow r = \sqrt{\frac{9 \cdot \eta \cdot v}{2 \cdot \rho \cdot g}}
+? Was sieht man, wenn man sehr viele Tröpfchen misst? | Vielfache, Lücken, gequantelt
+Die Ladungen liegen nur bei Vielfachen von $1{,}6 \cdot 10^{-19}$ C, dazwischen gibt es nichts. Ladung kommt also in Portionen, sie ist gequantelt.
+= q = n \cdot e, \quad e = 1{,}602 \cdot 10^{-19}\,\text{C}
+? Gemessen in $10^{-19}$ C: 3,2 und 4,8 und 8,0. Wie findest du e? | gemeinsamer Teiler, Differenz
+Man sucht die größte Portion, die in alle Werte ganz hineinpasst. Hier sind das 1,6, denn es sind 2, 3 und 5 Portionen. Die Differenzen helfen beim Suchen.
+# kondensator | Kondensator | Elektrizität | Q1
+## Ladung speichern | em-capacitor
+? Die Quelle bleibt dran. Schieb die Platten zusammen. Was macht die Ladung? | mehr, Kapazität größer, Spannung gleich
+Sie wird größer. Die Spannung ist fest, aber die Kapazität steigt, also fließt mehr Ladung auf die Platten.
+= C = \frac{Q}{U} | Ladung pro Volt. 1 F ist 1 C/V.
+? Wovon hängt die Kapazität ab und wovon nicht? | Fläche, Abstand, Dielektrikum
+Nur vom Bau: Fläche, Abstand und Material dazwischen. Nicht von U oder Q. Doppelte Spannung heißt doppelte Ladung, der Quotient bleibt gleich.
+= C = \varepsilon_0 \cdot \varepsilon_r \cdot \frac{A}{d}
+? Was macht Glas zwischen den Platten? | Polarisation, Gegenfeld, schwächer
+Im Glas verschieben sich die Ladungen in den Molekülen ein wenig, das heißt Polarisation. Dadurch entsteht ein Gegenfeld, das Feld wird bei gleicher Ladung schwächer. So passt bei gleicher Spannung mehr Ladung hinein.
+? Quelle dran oder Quelle ab: Was bleibt jeweils gleich? | Spannung, Ladung
+Dran: Die Spannung U bleibt gleich. Ab: Die Ladung Q bleibt gleich, denn sie kann nirgends hin.
+* Vor jeder Kondensator-Aufgabe zuerst klären: Bleibt U gleich oder Q?
+? Wo steckt die Energie? | Feld, Spannung Quadrat
+Im elektrischen Feld zwischen den Platten. Ein Blitzgerät mit 100 µF und 300 V speichert 4,5 J und gibt sie in etwa einer Millisekunde ab.
+= E = \frac{1}{2} \cdot C \cdot U^2
+?? Ein Kondensator mit 100 µF liegt an 12 V. Wie viel Ladung und Energie speichert er? | 1,2 mC, 7,2 mJ
+= Q = C \cdot U = 1{,}2\,\text{mC}, \quad E = \frac{1}{2} \cdot C \cdot U^2 = 7{,}2\,\text{mJ}
+## Laden und Entladen | em-rc-rl
+? Mach den Widerstand größer. Lädt der Kondensator schneller? | langsamer, weniger Strom, gleich voll
+Nein, langsamer, denn es fließt weniger Strom. Am Ende ist er trotzdem genauso voll, denn dafür zählt nur die Spannung der Quelle.
+? Warum wird das Laden immer langsamer? | Gegenspannung, Strom sinkt
+Je voller der Kondensator, desto größer seine eigene Spannung. Für den Widerstand bleibt weniger übrig, also sinkt der Strom. Weniger Strom lädt langsamer.
+= U_C(t) = U_0 \cdot \left(1 - e^{-\frac{t}{R \cdot C}}\right)
+? Was bedeutet $R \cdot C$? | Zeitkonstante, 37 Prozent, Sekunde
+Es ist die Zeitkonstante $\tau$ mit der Einheit Sekunde. Beim Entladen sind nach $\tau$ noch 37 % da, nach $5 \cdot \tau$ weniger als 1 %. Mit 100 Ω und 10 mF ist $\tau = 1$ s.
+= U_C(t) = U_0 \cdot e^{-\frac{t}{R \cdot C}} | Entladen. Der Strom fließt jetzt andersherum.
+? Wie holst du C aus einer Messkurve? | Logarithmus, Gerade, Steigung
+Man trägt den Logarithmus der Spannung über der Zeit auf. Das ergibt eine Gerade mit der Steigung $-\frac{1}{R \cdot C}$. Ist R bekannt, folgt C.
+? Was bedeutet die Fläche unter der I(t)-Kurve? | Ladung
+Strom mal Zeit ist Ladung. Die ganze Fläche ist also die gespeicherte Ladung.
+= Q = \int I(t)\,dt = C \cdot U_0
+?? 10 kΩ und 100 µF: Wann ist der Kondensator halb voll? | Zeitkonstante, eine Sekunde, ln 2
+Die Zeitkonstante $R \cdot C$ ist 1 s. Bis zur Hälfte dauert es etwas kürzer.
+= t = R \cdot C \cdot \ln(2) = 0{,}69\,\text{s}
+# magnetfeld | Magnetfeld | Elektrizität | Q1 | Magnetfeld und Teilchen
+## Kraft auf einen Strom | em-leiterschaukel + found-magnet
+? Verdopple den Strom. Was macht die Kraft auf den Leiter? | doppelt, proportional
+Sie verdoppelt sich. Die Kraft ist proportional zu Strom, Leiterlänge im Feld und Feldstärke. Sie ist am größten, wenn der Leiter senkrecht zum Feld steht. Liegt er parallel dazu, gibt es keine Kraft.
+= F = B \cdot I \cdot l | Leiter senkrecht zum Feld
+? Wie ist B überhaupt definiert? | Kraft, Strom, Länge, Tesla
+B heißt magnetische Flussdichte: Kraft pro Strom und Länge. Die Einheit ist Tesla. Das Erdfeld hat etwa 50 µT, ein MRT 1,5 bis 3 T.
+= B = \frac{F}{I \cdot l} | 1 T ist 1 N/(A · m).
+? Wie findest du die Richtung der Kraft? | rechte Hand, Daumen, Zeigefinger, Mittelfinger
+Mit der rechten Hand: Daumen in Stromrichtung (von plus nach minus), Zeigefinger in Richtung B, dann zeigt der Mittelfinger die Kraft. Für die Bewegung von Elektronen nimmt man die linke Hand.
+? Woher kommt ein Magnetfeld? | bewegte Ladung, Strom, Spule
+Von bewegten Ladungen, also von Strömen. Im Dauermagneten sorgen die Elektronen in den Atomen dafür. In einer langen Spule ist das Feld innen fast homogen, ein Eisenkern verstärkt es stark.
+= B = \mu_0 \cdot \mu_r \cdot \frac{N \cdot I}{l} | lange Spule mit N Windungen
+? Was ist anders als beim elektrischen Feld? | ruhend, bewegt, quer, längs
+Ein E-Feld zieht auch an ruhenden Ladungen, und zwar längs der Feldlinien. Ein Magnetfeld wirkt nur auf bewegte Ladungen, und zwar quer zu Feld und Bewegung.
+?? 5 cm Draht, 4 A, 0,3 T: Wie groß ist die Kraft? | multiplizieren, 0,06 N
+= F = B \cdot I \cdot l = 0{,}3\,\text{T} \cdot 4\,\text{A} \cdot 0{,}05\,\text{m} = 0{,}06\,\text{N}
+## Elektronen auf der Kreisbahn | em-fadenstrahl
+? Mach das Magnetfeld stärker. Was passiert mit dem Kreis? | kleiner, größere Kraft
+Er wird kleiner, denn die Lorentzkraft ist größer und die Kurve enger. Mit mehr Beschleunigungsspannung wird er größer, denn dann sind die Elektronen schneller.
+= F_L = e \cdot v \cdot B | wenn v senkrecht zu B steht
+? Warum ist es genau ein Kreis und keine Spirale? | senkrecht, Tempo gleich, Radius gleich
+Die Lorentzkraft steht immer senkrecht zur Bewegung, sie macht das Elektron also nicht schneller. Bei gleichem Tempo und gleicher Kraft ist die Krümmung überall gleich. Das ist ein Kreis.
+= r = \frac{m \cdot v}{e \cdot B} | aus Lorentzkraft gleich Zentripetalkraft
+? Und wenn es schräg ins Feld fliegt? | Schraubenlinie, zerlegen
+Dann zerlegt man v. Der Teil senkrecht zum Feld macht einen Kreis, der Teil parallel bleibt unverändert. Zusammen ist das eine Schraubenlinie. So kommen Teilchen von der Sonne zu den Polen und machen Polarlicht.
+? Warum sieht man den Strahl? | Gas, Stöße, leuchten
+In der Röhre ist etwas Gas. Die Elektronen stoßen Atome an, und die geben die Energie als Licht ab. Das Elektron selbst sieht man nicht.
+? Wozu misst man $\frac{e}{m}$? | Masse des Elektrons
+Allein mit dieser Bahn kann man e und m nicht trennen. Zusammen mit e aus dem Millikan-Versuch bekommt man die Masse des Elektrons.
+= m = \frac{1{,}602 \cdot 10^{-19}\,\text{C}}{1{,}76 \cdot 10^{11}\,\frac{\text{C}}{\text{kg}}} \approx 9{,}1 \cdot 10^{-31}\,\text{kg}
+?? 250 V und 1 mT: Wie groß wird der Kreis? | erst das Tempo, 5,3 cm
+Zuerst das Tempo aus der Spannung: $v = 9{,}4 \cdot 10^6$ m/s. Dann einsetzen.
+= r = \frac{m \cdot v}{e \cdot B} = 5{,}3\,\text{cm}
+## Hall-Effekt | em-hall-coil
+? Mach das Plättchen dünner. Was macht die Hall-Spannung? | größer, schnellere Elektronen
+Sie wird größer. Derselbe Strom muss durch weniger Querschnitt, also sind die Elektronen schneller. Schneller heißt größere Lorentzkraft.
+? Warum hört das Verschieben zur Seite irgendwann auf? | Gleichgewicht, elektrisches Feld
+Auf einer Seite sammeln sich Elektronen, auf der anderen fehlen sie. Dadurch entsteht ein elektrisches Querfeld, das zurückzieht. Sind beide Kräfte gleich groß, fließt der Strom wieder geradeaus.
+= U_H = R_H \cdot \frac{I \cdot B}{d}, \quad R_H = \frac{1}{n \cdot e} | d ist die Dicke, n die Zahl der Elektronen pro Volumen.
+? Warum nimmt man Halbleiter und kein Kupfer? | weniger Ladungsträger, schneller
+Im Halbleiter gibt es viel weniger bewegliche Ladungen. Für denselben Strom müssen sie schneller sein, und die Hall-Spannung wird messbar groß.
+? Wie schnell sind Elektronen im Kabel? | sehr langsam, Drift
+Erstaunlich langsam. Bei 1 A in einem Kupferdraht mit 1 mm² sind es nur etwa 0,07 mm/s. Das Licht geht trotzdem sofort an, weil sich überall im Draht gleichzeitig Elektronen in Bewegung setzen.
+? Was verrät das Vorzeichen der Hall-Spannung? | Elektronen, Löcher
+Ob negative Elektronen oder positive Löcher den Strom tragen. Stell im Versuch um: Die Spannung dreht sich, obwohl der Strom gleich bleibt.
+?? 1 A fließt durch eine 0,1 mm dicke Kupferfolie, B ist 1 T. Wie groß ist die Hall-Spannung? | winzig, weniger als ein Mikrovolt
+Kupfer hat sehr viele freie Elektronen, $n = 8{,}5 \cdot 10^{28}$ pro m³. Darum ist die Spannung winzig.
+= U_H = \frac{I \cdot B}{n \cdot e \cdot d} = 0{,}73\,\mu\text{V}
+# teilchen | Teilchen sortieren und beschleunigen | Elektrizität | Q1
+## Massenspektrometer | em-mass-spec
+? Zwei Isotope, gleich schnell. Welches fliegt den größeren Bogen? | schwerer, träger
+Das schwerere. Die Lorentzkraft ist bei beiden gleich, aber das schwerere ist träger und lässt sich weniger ablenken.
+? Welche Stationen durchläuft ein Ion? | ionisieren, beschleunigen, filtern, ablenken, messen
+Erst wird das Atom ionisiert, denn nur geladene Teilchen lassen sich lenken. Dann beschleunigen, nach Tempo filtern, im Magnetfeld ablenken und am Detektor messen.
+= v = \frac{E}{B_1}, \quad r = \frac{m \cdot v}{q \cdot B_2} | Filter mit $B_1$, Ablenkung mit $B_2$
+? Wie weit liegen die beiden Auftreffpunkte auseinander? | Durchmesser, zwei Radien
+Nach einem Halbkreis trifft jedes Ion im Abstand $2r$ vom Eintritt auf. Die beiden Punkte unterscheiden sich also um den doppelten Radiusunterschied.
+= \Delta x = 2 \cdot (r_2 - r_1) = \frac{2 \cdot v}{q \cdot B_2} \cdot (m_2 - m_1)
+? Ginge es auch ohne Filter, nur mit fester Beschleunigungsspannung? | ja, Wurzel, schwächer
+Ja, aber es trennt schwächer. Dann hängt auch v von der Masse ab, und der Radius wächst nur noch mit der Wurzel aus m.
+= r = \frac{1}{B} \cdot \sqrt{\frac{2 \cdot m \cdot U}{q}}
+? Wofür braucht man das? | Isotope, Alter, Doping
+Um winzige Mengen zu bestimmen: Isotope für Altersbestimmungen, Schadstoffe im Wasser, Doping im Blut.
+?? C-12 und C-13, einfach geladen, $10^5$ m/s, 0,1 T: Wie weit liegen sie auseinander? | Radien, doppelte Differenz, 2,1 cm
+Die Radien sind 12,44 cm und 13,48 cm. Der Abstand ist die doppelte Differenz, also 2,1 cm.
+## Zyklotron | em-cyclotron | bField=0.5, uDee=5
+? Erhöhe die Spannung am Spalt. Ist das Teilchen am Ende schneller? | nein, weniger Umläufe
+Nein. Es braucht nur weniger Umläufe bis zum Rand. Wie schnell es am Ende ist, bestimmen Magnetfeld und größter Radius R.
+= v = \frac{q \cdot B \cdot R}{m}, \quad E_{kin} = \frac{(q \cdot B \cdot R)^2}{2 \cdot m}
+? Warum braucht man eine Wechselspannung? | umpolen, halber Umlauf
+Nach einem halben Umlauf fliegt das Teilchen in die andere Richtung durch den Spalt. Damit es wieder beschleunigt wird, muss das Feld dann umgepolt sein. Die beiden hohlen Hälften heißen Duanten, innen gibt es kein elektrisches Feld.
+? Warum bleibt der Takt immer gleich, obwohl es schneller wird? | größerer Kreis, gleiche Zeit
+Doppeltes Tempo heißt doppelter Radius und damit doppelter Weg. Die Zeit für einen Umlauf bleibt gleich.
+= f = \frac{q \cdot B}{2\pi \cdot m} | Proton bei 1,5 T: etwa 23 MHz
+? Wo ist die Grenze? | relativistisch, Takt passt nicht
+Kommt das Teilchen in die Nähe der Lichtgeschwindigkeit, dauert ein Umlauf länger. Dann passt der feste Takt nicht mehr. Im Versuch passiert das bei 1,5 T. Im Synchrotron passt man deshalb Feld und Takt laufend an und hält den Radius fest.
+? Wofür nutzt man Zyklotrone? | Medizin, Tumor, Präparate
+Vor allem in der Medizin: um radioaktive Stoffe für PET-Aufnahmen herzustellen und um Tumore mit Protonen zu bestrahlen.
+# induktion | Induktion | Elektrizität | Q1 | Induktion
+## Fluss und Spannung | em-induction
+? Dreh die Spule doppelt so schnell. Was ändert sich an der Spannung? | doppelt so hoch, doppelte Frequenz
+Zwei Dinge: Sie wechselt doppelt so oft, und sie wird doppelt so hoch. Der Fluss ändert sich ja doppelt so schnell.
+? Was ist der magnetische Fluss? | Feld, Fläche, Winkel
+Er sagt, wie viel Magnetfeld durch eine Fläche geht. $\varphi$ ist der Winkel zwischen dem Feld und der Senkrechten auf der Fläche. Liegt die Fläche parallel zum Feld, geht nichts hindurch.
+= \Phi = B \cdot A \cdot \cos(\varphi) | Einheit: T · m², auch Weber
+? Reicht ein großer Fluss für eine Spannung? | nein, Änderung, Steigung
+Nein. Nur eine Änderung induziert eine Spannung. Im t-Φ-Diagramm ist die Spannung bis auf das Vorzeichen N-mal die Steigung.
+= U_{ind} = -N \cdot \dot{\Phi}
+? Bei welcher Stellung der Spule ist die Spannung am größten? | Fluss null, ändert sich am schnellsten
+Genau dann, wenn der Fluss null ist. Dort ändert er sich am schnellsten. Ist der Fluss am größten, ist die Spannung kurz null, wie bei Sinus und Kosinus.
+? Was schiebt die Elektronen an, wenn sich ein Leiter im Feld bewegt? | Lorentzkraft
+Die Lorentzkraft. Die Elektronen bewegen sich mit dem Leiter mit und werden dabei zu einem Ende gedrückt. Bei konstantem Tempo gilt
+= U = B \cdot l \cdot v | Leiter, Feld und Bewegung stehen senkrecht aufeinander.
+?? 200 Windungen, 10 cm². In 0,1 s steigt B von 0 auf 0,5 T. Welche Spannung entsteht? | Flussänderung, 1 Volt
+Der Fluss ändert sich um $0{,}5\,\text{T} \cdot 0{,}001\,\text{m}^2 = 5 \cdot 10^{-4}\,\text{Wb}$.
+= |U_{ind}| = N \cdot \frac{\Delta\Phi}{\Delta t} = 1{,}0\,\text{V}
+## Lenz und Selbstinduktion | em-thomson-ring
+? Schalte die Spule ein. In welche Richtung zeigt das Feld des Rings? | entgegengesetzt, Abstoßung
+Gegen das wachsende Feld der Spule. Zwei entgegengesetzte Felder stoßen sich ab, der Ring springt hoch.
+? Warum steht im Induktionsgesetz ein Minus? | Ursache entgegen, Energieerhaltung
+Der Induktionsstrom wirkt immer seiner Ursache entgegen. Das ist die Lenzsche Regel. Andersherum würde er sich selbst verstärken, und man bekäme Energie aus dem Nichts.
+? Warum fällt ein Magnet langsam durch ein Kupferrohr? | Wirbelströme, bremsen, Wärme
+Im Rohr ändert sich der Fluss, es fließen Kreisströme. Diese Wirbelströme bremsen den Magneten. Seine Lageenergie wird zu Wärme im Kupfer. So arbeiten auch Wirbelstrombremsen.
+? Warum wehrt sich eine Spule gegen das Einschalten? | Selbstinduktion, Strom steigt langsam
+Der wachsende Strom ändert ihren eigenen Fluss. Das induziert in ihr selbst eine Gegenspannung, und der Strom steigt nur langsam. L heißt Induktivität, die Einheit ist Henry.
+= U_{ind} = -L \cdot \dot{I} | Selbstinduktion
+? Warum gibt es beim Ausschalten einen Funken? | Strom ändert sich schnell, hohe Spannung, Energie
+Der Strom fällt sehr schnell ab, also entsteht kurz eine sehr hohe Spannung. Die Energie dafür steckte im Magnetfeld der Spule.
+= E = \frac{1}{2} \cdot L \cdot I^2 | wie beim Kondensator, nur mit L und I
+?? Eine Spule mit 0,5 H führt 2 A und wird in 1 ms abgeschaltet. Welche Spannung entsteht? | 1000 Volt
+= |U_{ind}| = L \cdot \frac{\Delta I}{\Delta t} = 0{,}5\,\text{H} \cdot \frac{2\,\text{A}}{0{,}001\,\text{s}} = 1000\,\text{V}
+## Transformator und Stromnetz | em-transformer + cap-powergrid
+? Halbiere die Windungen rechts. Was machen Spannung und Strom? | halbe Spannung, Verhältnis
+Die Spannung rechts halbiert sich, denn durch jede Windung geht derselbe Fluss. Für die Ströme gilt das Verhältnis genau andersherum.
+= \frac{U_1}{U_2} = \frac{N_1}{N_2}, \quad \frac{I_1}{I_2} = \frac{N_2}{N_1} | ohne Verluste
+? Bekommst du die höhere Spannung umsonst? | nein, Energieerhaltung, weniger Strom
+Nein. Die Leistung bleibt höchstens gleich: Mehr Spannung heißt weniger Strom.
+= U_1 \cdot I_1 = U_2 \cdot I_2
+? Warum besteht der Kern aus dünnen Blechen? | Wirbelströme, isoliert
+In einem massiven Kern würden große Wirbelströme fließen und ihn heizen. Dünne, voneinander isolierte Bleche unterbrechen sie.
+? In der Steckdose sind 230 V. Wie hoch ist die Spitze? | Effektivwert, Wurzel 2, 325
+230 V ist der Effektivwert: Eine Gleichspannung von 230 V würde einen Toaster genauso heizen. Die Spitze liegt bei 325 V.
+= U_{eff} = \frac{U_0}{\sqrt{2}}
+?? Rechne nach: 100 MW durch eine Leitung mit 10 Ω, bei 110 kV und bei 380 kV. | Strom, Quadrat, Verlust
+Bei 110 kV fließen 909 A, in der Leitung gehen 8,3 MW verloren. Bei 380 kV sind es nur 263 A und 0,7 MW. Der Verlust wächst mit dem Quadrat des Stroms.
+= P_V = R \cdot I^2 | vereinfacht wie bei einem einfachen Stromkreis
+# schwingungen | Schwingungen | Wellen | Q1 | Schwingungen
+## Harmonische Schwingung | wave-pendulum
+? Verdopple die Amplitude. Dauert eine Schwingung jetzt länger? | nein, gleich lang, schneller
+Nein. Das Pendel hat einen weiteren Weg, ist aber auch schneller. Beim Federpendel hebt sich das genau auf.
+? Wann heißt eine Schwingung harmonisch? | Rückstellkraft, proportional, Sinus
+Wenn die Rückstellkraft proportional zur Auslenkung ist und immer zur Ruhelage zeigt. Dann ist $s(t)$ eine Sinuskurve.
+= F = -D \cdot s, \quad s(t) = s_0 \cdot \sin(\omega \cdot t) | $\omega = 2\pi \cdot f = \frac{2\pi}{T}$
+? Wo ist das Pendel am schnellsten, und wo wird es am stärksten beschleunigt? | Ruhelage, Umkehrpunkt
+Am schnellsten in der Ruhelage, dort ist die Kraft null. Am stärksten beschleunigt wird es an den Umkehrpunkten, dort steht es kurz still.
+= v(t) = s_0 \cdot \omega \cdot \cos(\omega \cdot t), \quad a(t) = -\omega^2 \cdot s(t)
+? Wohin geht die Energie im Lauf einer Schwingung? | Spannenergie, Bewegungsenergie, hin und her
+Sie wandert zwischen Spannenergie und Bewegungsenergie hin und her, zweimal pro Schwingung. Die Summe bleibt gleich.
+= \frac{1}{2} \cdot D \cdot s_0^2 = \frac{1}{2} \cdot m \cdot v_{max}^2
+? Was bestimmt die Schwingungsdauer? | Masse, Federkonstante, Länge
+Bei der Feder Masse und Härte, beim Fadenpendel Länge und Ortsfaktor. Ein Faden mit 1 m braucht etwa 2 s. Beim Faden gilt das nur für kleine Winkel, sonst ist die Rückstellkraft nicht mehr proportional.
+= T = 2\pi \cdot \sqrt{\frac{m}{D}}, \quad T = 2\pi \cdot \sqrt{\frac{l}{g}}
+## Dämpfung und Resonanz | wave-pohl
+? Erhöhe langsam die Erregerfrequenz. Wann wird der Ausschlag am größten? | Eigenfrequenz, Resonanz
+Wenn man fast genau mit der Eigenfrequenz anregt. Das ist die Resonanz. Darüber wird der Ausschlag wieder kleiner.
+? Mit welcher Frequenz schwingt das Rad am Ende? | Erregerfrequenz, nicht Eigenfrequenz
+Mit der Erregerfrequenz. Am Anfang mischt sich noch die Eigenschwingung dazu, aber die wird weggedämpft. Das nennt man Einschwingen.
+* Eigenfrequenz: was das System allein macht. Erregerfrequenz: was du ihm aufzwingst.
+? Warum wächst der Ausschlag gerade bei der Eigenfrequenz so stark? | Kraft in Bewegungsrichtung, Energie, Viertel Periode
+Dann läuft das Rad dem Antrieb um eine Viertelschwingung hinterher, und der Antrieb zeigt immer in Bewegungsrichtung. In jedem Moment kommt Energie dazu, wie beim Schaukeln mit dem richtigen Takt.
+? Warum wird er nicht unendlich groß? | Dämpfung, Gleichgewicht
+Mit dem Ausschlag wächst auch der Verlust durch Dämpfung. Irgendwann geht pro Schwingung so viel Energie verloren, wie dazukommt.
+? Wie nimmt eine Schwingung ohne Antrieb ab? | exponentiell, gleicher Anteil
+Ist die Reibung proportional zum Tempo, nimmt die Amplitude exponentiell ab. Pro Schwingung geht immer derselbe Anteil verloren, nicht derselbe Betrag.
+= s_0(t) = s_0 \cdot e^{-\delta \cdot t}
+?? Eine Schwingung fällt in 10 s auf die Hälfte. Wie groß ist sie nach 30 s? | ein Achtel, gleicher Anteil
+Nach 20 s ein Viertel, nach 30 s ein Achtel. In gleichen Zeiten geht immer derselbe Anteil verloren.
+= \delta = \frac{\ln(2)}{10\,\text{s}} = 0{,}069\,\frac{1}{\text{s}}
+## Schwingkreis | wave-oscillator
+? Nimm eine größere Spule. Wird die Schwingung schneller? | langsamer, träge
+Nein, langsamer. Die Spule wehrt sich gegen jede Änderung des Stroms. Sie wirkt wie eine größere Masse am Federpendel.
+? Was wandert hier hin und her? | Energie, elektrisches Feld, Magnetfeld
+Energie, zwischen dem elektrischen Feld im Kondensator und dem Magnetfeld in der Spule. Ist der Kondensator voll, ist der Strom null. Ist er leer, ist der Strom am größten.
+= \frac{1}{2} \cdot C \cdot U_0^2 = \frac{1}{2} \cdot L \cdot I_0^2
+? Der Kondensator ist leer. Warum hört der Strom nicht auf? | Selbstinduktion, lädt andersherum
+Die Spule hält ihn durch Selbstinduktion aufrecht. Er fließt weiter und lädt den Kondensator andersherum auf. Dann geht es zurück.
+? Wie lange dauert eine Schwingung? | Induktivität, Kapazität, Wurzel
+Größeres L oder C heißt langsamer. Mit 10 mH und 1 µF sind es rund 1,6 kHz.
+= T = 2\pi \cdot \sqrt{L \cdot C} | Thomsonsche Schwingungsgleichung
+? Warum klingt die Schwingung ab, und wie verhindert man das? | Widerstand, Wärme, Rückkopplung
+Im Widerstand wird Energie zu Wärme. Führt man im richtigen Takt genauso viel Energie nach, bleibt die Amplitude gleich. Das heißt Rückkopplung.
+?? 10 mH und 100 nF: Mit welcher Frequenz schwingt der Kreis? | Thomson, 5 kHz
+= f = \frac{1}{2\pi \cdot \sqrt{L \cdot C}} = 5{,}0\,\text{kHz} | im hörbaren Bereich
+# wellen | Wellen | Wellen | Q1 | Wellen und Interferenz
+## Was eine Welle ist | found-wave-basics
+? Mach nur die Amplitude größer. Wird die Welle dadurch schneller? | nein, mehr Energie
+Nein. Tempo, Frequenz und Wellenlänge bleiben gleich, sie transportiert nur mehr Energie.
+? Zwei Bilder, beide sehen wie ein Sinus aus. Was ist der Unterschied? | ein Ort, ein Moment, Periode, Wellenlänge
+Über der Zeit aufgetragen sieht man, wie ein Teilchen schwingt. Von Berg zu Berg ist es die Periode T. Über dem Ort aufgetragen ist es ein Foto der ganzen Welle. Von Berg zu Berg ist es die Wellenlänge.
+? Wovon hängt das Tempo einer Welle ab? | Medium
+Vom Medium. Gibst du eine höhere Frequenz vor, wird im selben Medium die Wellenlänge kleiner. Schall mit 440 Hz hat in Luft (343 m/s) eine Wellenlänge von 0,78 m.
+= c = \lambda \cdot f
+? Welche Punkte schwingen genau gleich, welche genau entgegengesetzt? | Wellenlänge, halbe Wellenlänge, Phase
+Im Abstand von einer ganzen Wellenlänge schwingen sie gleich, sie sind in Phase. Bei einer halben Wellenlänge schwingen sie entgegengesetzt.
+? Wie schreibt man eine Welle in einer Formel auf? | Zeit, Ort, Sinus
+Jeder Punkt macht dieselbe Schwingung wie der Anfang, nur später. Darum stehen Zeit und Ort zusammen im Sinus.
+= s(x,t) = s_0 \cdot \sin\left(2\pi \cdot \left(\frac{t}{T} - \frac{x}{\lambda}\right)\right) | läuft nach rechts
+?? Schall läuft mit 340 m/s. Wie lang ist die Welle bei 680 Hz? | Tempo durch Frequenz, halber Meter
+= \lambda = \frac{c}{f} = \frac{340\,\frac{\text{m}}{\text{s}}}{680\,\text{Hz}} = 0{,}50\,\text{m}
+## Beugung und Interferenz | wave-ripple
+? Zwei Quellen im Takt. Warum bleibt das Wasser an manchen Stellen ruhig? | Berg trifft Tal, Auslöschung, halbe Wellenlänge
+Dort kommt die eine Welle genau eine halbe Wellenlänge später an als die andere (oder anderthalb, zweieinhalb). Berg trifft Tal, sie löschen sich aus.
+? Zwei Wellen treffen sich. Was passiert danach mit ihnen? | ungestört, addieren
+Solange sie sich überlagern, addieren sich die Auslenkungen. Danach laufen beide weiter, als wäre nichts gewesen. Das heißt Superposition.
+? Warum hörst du jemanden hinter der Ecke, siehst ihn aber nicht? | Beugung, Wellenlänge, Öffnung
+Wellen laufen hinter einem Hindernis auch zur Seite, das heißt Beugung. Sie ist stark, wenn die Öffnung ähnlich groß ist wie die Wellenlänge. Schall hat rund einen Meter, Licht nur etwa einen halben Mikrometer.
+? Warum geben zwei Lampen kein Muster? | kohärent, feste Phase
+Für ein festes Muster müssen beide Wellen dieselbe Frequenz haben und immer gleich zueinander versetzt sein. Das heißt kohärent. Zwei Lampen sind es nicht. Darum teilt man das Licht einer einzigen Quelle auf.
+? Was passiert, wenn eine Welle langsamer wird? | Brechung, Frequenz gleich, Wellenlänge kürzer
+Die Frequenz bleibt gleich, also wird die Wellenlänge kürzer. Trifft sie schräg auf die Grenze, knickt sie ab. Das ist Brechung.
+= \frac{\sin(\alpha)}{\sin(\beta)} = \frac{c_1}{c_2} | Winkel zum Lot gemessen
+? Wie erklärt Huygens, dass Wellen um die Ecke gehen? | Elementarwellen, neue Front
+Jeder Punkt einer Wellenfront ist der Anfang einer kreisförmigen Elementarwelle. Alle zusammen bilden die neue Front. An einem engen Spalt bleibt nur ein Stück übrig, darum läuft die Welle dahinter rund weiter.
+? Eine Welle trifft auf eine glatte Wand. Wohin läuft sie? | Reflexion, Einfallswinkel, Ausfallswinkel
+Sie wird reflektiert. Einfallswinkel und Ausfallswinkel sind gleich groß, beide zum Lot gemessen. An einem festen Ende wird dabei aus einem Berg ein Tal.
+## Stehende Wellen und Polarisation | wave-standing-pol
+? Warum bleiben manche Punkte der Saite immer in Ruhe? | hin und zurück, Knoten, auslöschen
+Die Welle wird am Ende reflektiert und trifft sich selbst. An den Knoten löschen sich Hinweg und Rückweg immer aus. Dazwischen liegen die Bäuche, Knoten haben den Abstand $\frac{\lambda}{2}$.
+? Was ist anders als bei einer laufenden Welle? | keine Energie, verschiedene Amplitude
+Sie trägt insgesamt keine Energie weiter. Jeder Punkt hat seine eigene feste Amplitude, und zwischen zwei Knoten schwingen alle im gleichen Takt.
+? Welche Wellen passen, wenn ein Ende lose ist? | Bauch, Viertel Wellenlänge
+Am festen Ende ist ein Knoten, am losen ein Bauch. Es passen also nur ungerade Viertel der Wellenlänge hinein.
+= L = (2n - 1) \cdot \frac{\lambda}{4} | zwei feste Enden: $L = n \cdot \frac{\lambda}{2}$
+? Warum klingt dieselbe Note auf Gitarre und Flöte verschieden? | Oberschwingungen, Klangfarbe
+Beide schwingen gleichzeitig in der Grundschwingung und in Oberschwingungen. Der Grundton ist gleich, die Mischung ist verschieden. Das hört man als Klangfarbe.
+? Dreh den Filter unten auf 90°. Warum wird es dunkel? | quer, Polarisation, senkrecht
+Der erste Filter lässt nur eine Schwingungsrichtung durch, der zweite nur den Anteil in seiner Richtung. Bei 90° bleibt nichts übrig. Das geht nur bei Transversalwellen.
+= I = I_0 \cdot (\cos(\alpha))^2 | Gesetz von Malus
+?? Eine 65 cm lange Saite klingt mit 110 Hz. Wie schnell läuft die Welle darauf? | Grundschwingung, doppelte Länge, 143 m/s
+In der Grundschwingung passt genau eine halbe Welle auf die Saite, $\lambda$ ist also 1,30 m.
+= c = \lambda \cdot f = 1{,}30\,\text{m} \cdot 110\,\text{Hz} = 143\,\frac{\text{m}}{\text{s}}
+# licht | Licht als Welle | Wellen | Q1
+## Doppelspalt und Gitter | wave-optics
+? Schieb die Spalte enger zusammen. Was machen die Streifen? | weiter auseinander
+Sie rücken auseinander. Bei kleinerem Abstand muss der Winkel größer sein, damit der Gangunterschied wieder eine ganze Wellenlänge ist.
+= d \cdot \sin(\alpha_k) = k \cdot \lambda | Maxima bei Doppelspalt und Gitter
+? Rotes und blaues Licht: Welche Streifen liegen weiter außen? | rot, größere Wellenlänge
+Die roten, denn ihre Wellenlänge ist größer. Weißes Licht gibt deshalb in der Mitte einen weißen Streifen und außen Spektren, violett innen, rot außen.
+?? Ein Gitter hat 500 Linien pro mm. Wo liegt rotes Laserlicht (633 nm)? | Abstand 2 Mikrometer, Winkel
+Der Abstand ist $d = \frac{1\,\text{mm}}{500} = 2$ µm. Beim Gitter sind die Winkel groß, darum darf man Sinus und Tangens nicht mehr gleichsetzen.
+= \sin(\alpha_1) = \frac{633\,\text{nm}}{2000\,\text{nm}} = 0{,}317 \Rightarrow \alpha_1 = 18{,}5^\circ
+? Wo ist es beim Einzelspalt dunkel? | Spaltbreite, ganze Wellenlänge, Minimum
+Hier ist es andersherum: Beträgt der Gangunterschied zwischen den Rändern eine ganze Wellenlänge, löscht sich alles paarweise aus.
+= b \cdot \sin(\alpha_k) = k \cdot \lambda | Minima, k = 1, 2, 3. b ist die Spaltbreite.
+? Warum sind die Streifen beim Doppelspalt verschieden hell? | Einzelspalt, Hülle
+Jeder der beiden Spalte ist selbst ein Einzelspalt. Sein breites Muster liegt als Hülle über den feinen Streifen.
+## Interferometer | wave-michelson
+? Verschieb den Spiegel um ein Viertel der Wellenlänge. Was wird aus Hell? | dunkel, hin und zurück, halbe Wellenlänge
+Dunkel. Das Licht läuft den Weg hin und zurück, der Umweg ist also doppelt so groß: eine halbe Wellenlänge.
+= \Delta s = 2 \cdot \Delta x
+? Wie ist das Interferometer aufgebaut? | Strahlteiler, zwei Arme, Spiegel
+Ein halbdurchlässiger Spiegel teilt das Licht auf zwei Arme. Am Ende jedes Arms steht ein Spiegel. Zurück am Teiler überlagern sich beide Teile und laufen zum Schirm.
+? Wie genau kann man damit messen? | Bruchteil der Wellenlänge
+Auf Bruchteile einer Wellenlänge. 100 Ringe mit rotem Laser (633 nm) sind nur 32 µm Spiegelweg. Mit kilometerlangen Armen misst man so Gravitationswellen.
+? Warum nimmt man einen Laser und keine Glühlampe? | kohärent, lange Wellenzüge
+Interferenz gibt es nur, solange beide Teile vom selben Wellenzug stammen. Bei einer Lampe sind die Wellenzüge sehr kurz, beim Laser lang. Diese Länge heißt Kohärenzlänge.
+? Wie hängt das mit der Relativitätstheorie zusammen? | Äther, Lichtgeschwindigkeit, kein Unterschied
+Man suchte damit den Äther, ein Medium für Licht. Die Bewegung der Erde hätte das Muster verschieben müssen, das passierte nicht. Mit gleicher Lichtgeschwindigkeit für alle ist das sofort klar.
+?? Der Spiegel fährt 31,6 µm, dabei zählst du 100 Wechsel von hell zu hell. Welche Wellenlänge hat das Licht? | doppelter Weg, 632 nm
+Fährt der Spiegel ein Stück, wird der Lichtweg um das Doppelte länger. Es ist rotes Laserlicht.
+= \lambda = \frac{2 \cdot \Delta s}{N} = \frac{63{,}2\,\mu\text{m}}{100} = 632\,\text{nm}
+## Elektromagnetische Wellen | app-em-wave-3d
+? Schau dir die Welle an. Wie stehen E, B und die Richtung der Welle zueinander? | senkrecht, gleichzeitig
+Alle drei stehen senkrecht aufeinander. E und B sind weit weg vom Sender in Phase, sie sind also gleichzeitig am größten und gleichzeitig null.
+? Wie erzeugt man so eine Welle? | beschleunigte Ladung, Dipol, Antenne
+Mit Ladungen, die beschleunigt werden. In einer Antenne schwingen Elektronen hin und her. Man kann sich diesen Dipol als Schwingkreis vorstellen, den man zu einem Stab aufgebogen hat.
+?? Wie lang ist eine passende Antenne für 100 MHz? | halbe Wellenlänge, 1,5 Meter
+Am besten schwingt ein Stab von einer halben Wellenlänge, wie eine stehende Welle. Hier ist $\lambda = 3$ m, also 1,5 m.
+= L = \frac{\lambda}{2}, \quad \lambda = \frac{c}{f}
+? Woher wusste Maxwell, dass Licht eine solche Welle ist? | Lichtgeschwindigkeit, Konstanten
+Aus seinen Gleichungen kam das Tempo heraus, und es war genau die Lichtgeschwindigkeit.
+= c = \frac{1}{\sqrt{\varepsilon_0 \cdot \mu_0}} = 3{,}0 \cdot 10^8\,\frac{\text{m}}{\text{s}}
+? Was unterscheidet WLAN, Licht und Röntgen? | Wellenlänge, Frequenz
+Nur die Wellenlänge und damit die Frequenz. WLAN mit 2,4 GHz hat 12,5 cm, sichtbares Licht 380 bis 780 nm, Röntgen weniger als etwa 10 nm.
+# quanten | Quanten | Quanten | Q1 | Photonen und Materiewellen
+## Photoeffekt | q-photo | wavelengthNm=680
+? Rotes Licht, kein Strom. Mach es heller. Kommen jetzt Elektronen? | nein, Frequenz, Energie pro Photon
+Nein. Ein einzelnes Photon hat zu wenig Energie, und mehr Photonen ändern daran nichts. Erst eine kleinere Wellenlänge, also eine höhere Frequenz, hilft.
+= E = h \cdot f = \frac{h \cdot c}{\lambda} | $h = 6{,}63 \cdot 10^{-34}$ Js
+? Was bewirkt helleres Licht dann? | mehr Photonen, mehr Elektronen
+Mehr Photonen pro Sekunde und damit mehr Elektronen, also einen größeren Strom. Die einzelnen Elektronen werden nicht schneller.
+? Licht mit 400 nm trifft auf ein Metall mit $W_A = 2{,}0$ eV. Wie viel Energie bleibt? | 3,1 minus 2,0
+Das Photon bringt $\frac{1240\,\text{eV nm}}{400\,\text{nm}} = 3{,}1$ eV. Davon geht die Austrittsarbeit von 2,0 eV für das Herauslösen weg. Übrig sind höchstens 1,1 eV.
+= E_{kin} = h \cdot f - W_A
+? Wie misst man damit h? | Gerade, Steigung, Grenzfrequenz
+Man misst die Energie für mehrere Frequenzen und zeichnet sie auf. Es ist eine Gerade mit der Steigung h, bei jedem Metall gleich. Wo sie die f-Achse schneidet, liegt die Grenzfrequenz.
+= f_G = \frac{W_A}{h}
+? Hat ein Photon auch einen Impuls? | ja, h durch Lambda
+Ja, obwohl es keine Masse hat. Diese Formel gilt auch für Elektronen, und genau darum geht es im nächsten Teil.
+= p = \frac{h}{\lambda}
+## Teilchen sind auch Wellen | q-bragg
+? Erhöhe die Spannung. Werden die Ringe größer oder kleiner? | kleiner, schneller, kürzere Wellenlänge
+Kleiner. Die Elektronen sind schneller, haben mehr Impuls und dadurch eine kleinere Wellenlänge. Kleinere Wellenlänge heißt kleinere Winkel.
+= \lambda = \frac{h}{p} = \frac{h}{m \cdot v} | De Broglie, rechts nur für v viel kleiner als c
+? Warum nimmt man Graphit und keinen Doppelspalt? | Abstand, Atome, kleine Wellenlänge
+Bei 5000 V ist die Wellenlänge nur etwa 17 pm, kleiner als ein Atom. Als Gitter taugen da nur die Atomebenen in einem Kristall.
+? Warum sieht man Ringe und keine einzelnen Punkte? | viele Kristalle, alle Richtungen
+Das Graphit besteht aus vielen winzigen Kristallen in allen Richtungen. Einige liegen immer passend zur Bragg-Bedingung. Weil sie rundherum verteilt sind, entsteht ein Kegel, auf dem Schirm also ein Ring.
+= 2 \cdot d \cdot \sin(\theta) = k \cdot \lambda | Abgelenkt wird der Strahl um $2\theta$.
+? Warum merkst du bei einem Fußball nichts von seiner Wellenlänge? | winzig, großer Impuls
+Sein Impuls ist riesig. Mit 0,43 kg und 20 m/s sind es rund $8 \cdot 10^{-35}$ m. Kein Spalt der Welt ist so klein.
+? Wozu nutzt man das? | Elektronenmikroskop, Auflösung
+Im Elektronenmikroskop. Je kleiner die Wellenlänge, desto feinere Details kann man trennen, viel feiner als mit Licht.
+?? Ein Elektron wird mit 5 kV beschleunigt. Wie groß ist seine Wellenlänge? | Impuls, 17 pm
+Zuerst den Impuls aus der Energie bestimmen, dann $\lambda = \frac{h}{p}$.
+= \lambda = \frac{h}{\sqrt{2 \cdot m \cdot e \cdot U}} = 17\,\text{pm} | kleiner als ein Atom
+## Wahrscheinlichkeit | q-doubleslit + q-machzehnder
+? Die Photonen kommen einzeln. Woher kommt dann das Streifenmuster? | jedes Photon, beide Wege, Wahrscheinlichkeit
+Jedes Photon wird durch eine Wellenfunktion beschrieben, die durch beide Spalte geht und mit sich selbst interferiert. Sie legt fest, wo ein Treffer wahrscheinlich ist. Erst viele Treffer zeigen das Muster.
+? Was sagt die Wellenfunktion ψ genau aus? | Quadrat, Wahrscheinlichkeit
+Ihr Betragsquadrat ist die Wahrscheinlichkeitsdichte für einen Treffer an diesem Ort. Wo ein einzelnes Photon landet, ist wirklich Zufall und nicht bloß Unwissen.
+= P \sim |\psi|^2
+? Zwei Strahlteiler, gleich lange Wege. Warum klickt immer derselbe Detektor? | Interferenz, auslöschen, zweiter Strahlteiler
+Am zweiten Strahlteiler überlagern sich beide Wege. In die eine Richtung verstärken sie sich, in die andere löschen sie sich aus. Nimmt man ihn weg, klickt jeder Detektor in der Hälfte der Fälle.
+? Kann man den Weg messen und trotzdem Interferenz sehen? | nein, Komplementarität
+Nein. Sobald man den Weg vollständig kennt, ist das Muster weg. Das heißt Komplementarität. Ein Photon ist weder Welle noch Teilchen, sondern ein Quantenobjekt.
+? Warum fächert ein Strahl auf, wenn man den Spalt enger macht? | Unbestimmtheit, Ort genauer, Impuls ungenauer
+Man legt den Ort genauer fest, also wird der Impuls quer dazu unbestimmter. Beides zugleich beliebig genau geht grundsätzlich nicht. Das ist Heisenbergs Unschärferelation.
+= \Delta x \cdot \Delta p \geq \frac{h}{4\pi}
+? Was sagt die Kopenhagener Deutung? | vor der Messung, Wahrscheinlichkeit, Messung legt fest
+Vor der Messung hat ein Quantenobjekt keinen bestimmten Ort. Die Wellenfunktion gibt nur Wahrscheinlichkeiten an, erst die Messung legt einen Wert fest. So sahen es Bohr und Heisenberg.
+# atomhuelle | Kern und Hülle | Atome | Q2 | Atomhülle
+## Wie ein Atom aufgebaut ist | nuc-rutherford
+? Ziel genauer auf den Kern. Wie ändert sich die Ablenkung? | größer, zurück, näher
+Sie wird größer. Je näher das Alphateilchen am Kern vorbeikommt, desto stärker stößt er es ab. Bei einem Volltreffer fliegt es zurück.
+? Warum passt das nicht zum alten Modell, in dem die Ladung überall verteilt ist? | verteilt, zu schwach
+Verteilt über das ganze Atom wäre das Feld viel zu schwach, um schnelle Alphateilchen umzulenken. Die positive Ladung muss auf engstem Raum sitzen.
+? Wie groß ist der Kern im Vergleich zum Atom? | winzig, Kirsche, Stadion
+Das Atom hat etwa $10^{-10}$ m Durchmesser, der Kern rund $10^{-14}$ m. Wäre das Atom ein Fußballstadion, wäre der Kern so groß wie eine Kirsche. Trotzdem steckt fast die ganze Masse in ihm.
+? Was sagen Z, N und A? | Protonen, Neutronen, Nukleonen, Isotope
+Z ist die Zahl der Protonen und bestimmt das Element. N ist die Zahl der Neutronen. Isotope haben gleiches Z, aber verschiedenes N.
+= A = Z + N
+? Was konnte dieses Modell nicht erklären? | strahlen, abstürzen, Linien
+Kreisende Elektronen werden ständig beschleunigt. Sie müssten strahlen, Energie verlieren und in den Kern stürzen. Atome sind aber stabil und senden nur ganz bestimmte Farben aus.
+? Wie stellte man sich Atome vorher und nachher vor? | Dalton, Thomson, Rutherford, Bohr
+Dalton: kleine, unteilbare Kugeln. Thomson: eine positive Masse, in der Elektronen stecken wie Rosinen im Kuchen. Rutherford: ein winziger Kern und eine fast leere Hülle. Bohr: Elektronen auf festen Energiestufen.
+## Linien und Energiestufen | nuc-bohr + nuc-spectroscopy
+? Sprung von 3 nach 2 oder von 2 nach 1: Welches Photon hat mehr Energie? | 2 nach 1, größerer Abstand
+Das von 2 nach 1. Die Stufen liegen oben immer enger zusammen. Von 3 nach 2 sind es 1,89 eV (rot, 656 nm), von 2 nach 1 schon 10,2 eV (ultraviolett, 122 nm).
+= E_n = -13{,}6\,\text{eV} \cdot \frac{1}{n^2} | Wasserstoff
+? Warum sind die Energien negativ? | gebunden, frei, null
+Null heißt: Das Elektron ist gerade frei. Im Atom hat es weniger, man muss also Energie hineinstecken, um es zu lösen. Aus dem Grundzustand sind das 13,6 eV, die Ionisierungsenergie.
+? Wann schluckt ein Atom ein Photon? | genau passende Energie
+Nur wenn seine Energie genau zu einem Abstand zwischen zwei Stufen passt. Erst ab der Ionisierungsenergie ist jede Energie erlaubt, der Rest wird zu Bewegung.
+= h \cdot f = E_m - E_n | m ist die obere Stufe.
+? Welche Sprünge kannst du sehen? | auf Stufe 2, Balmer
+Nur Sprünge auf Stufe 2, das ist die Balmer-Serie, und auch davon nur die ersten Linien. Sprünge auf Stufe 1 sind ultraviolett (Lyman), auf Stufe 3 infrarot (Paschen).
+? Was stimmt am Bohrschen Modell, und was nicht? | Stufen, keine Bahnen
+Die Energiestufen stimmen für Wasserstoff sehr gut. Feste Kreisbahnen gibt es aber nicht, und bei Atomen mit mehreren Elektronen versagt es. Besser ist das Quantenmodell im nächsten Kapitel.
+?? Im Wasserstoff springt ein Elektron von 3 nach 2. Welche Farbe hat das Licht? | 1,89 eV, 656 nm, rot
+= \Delta E = 13{,}6\,\text{eV} \cdot \left(\frac{1}{4} - \frac{1}{9}\right) = 1{,}89\,\text{eV} | 656 nm, rot
+## Franck-Hertz-Versuch | nuc-franck-hertz
+? Dreh die Spannung langsam hoch. Warum fällt der Strom plötzlich ab? | Energie abgeben, Gegenspannung, 4,9
+Bei 4,9 eV können die Elektronen ein Quecksilberatom anregen. Danach sind sie so langsam, dass sie gegen die Gegenspannung nicht mehr ankommen.
+? Warum verlieren sie vorher fast keine Energie? | elastisch, schweres Atom
+Vorher sind die Stöße elastisch. Ein Quecksilberatom ist über 300 000-mal schwerer als ein Elektron. Das Elektron prallt ab wie ein Ball von einer Wand und behält sein Tempo.
+? Wozu braucht man die kleine Gegenspannung? | langsame aussortieren
+Sie sortiert die langsamen Elektronen aus. Ohne sie kämen auch die an, die gerade ihre Energie abgegeben haben, und man sähe keinen Einbruch.
+? Warum misst man den Abstand der Maxima und nicht das erste Maximum? | verschoben, Differenz
+Im echten Gerät ist die ganze Kurve etwas verschoben, weil die Elektroden aus verschiedenen Metallen sind. Der Abstand bleibt davon unberührt. Er ist die Anregungsenergie: 4,9 eV bei Quecksilber, rund 19 eV bei Neon.
+= \Delta E = e \cdot \Delta U
+? Was beweist der Versuch? | Stufen auch bei Stößen
+Atome nehmen auch bei Stößen nur bestimmte Energien auf, nicht nur bei Licht. Die Energiestufen sind also eine Eigenschaft des Atoms.
+?? Welches Licht strahlt das Quecksilber danach ab? | 253 nm, ultraviolett, unsichtbar
+Ultraviolettes. Das Atom gibt die 4,9 eV als ein einziges Photon wieder ab.
+= \lambda = \frac{h \cdot c}{\Delta E} = \frac{1240\,\text{eV nm}}{4{,}9\,\text{eV}} = 253\,\text{nm}
+# quantenatom | Quantenmodell und Röntgen | Atome | Q2
+## Potentialtopf | nuc-well
+? Mach den Topf halb so breit. Was passiert mit der Energie? | vierfach, Quadrat
+Sie wird viermal so groß. Eine kürzere Welle hat mehr Impuls, und die Energie wächst mit dem Quadrat des Impulses.
+= E_n = \frac{h^2}{8 \cdot m \cdot L^2} \cdot n^2 | Bei 1 nm Breite ist $E_1 = 0{,}38$ eV.
+? Warum kann das Elektron nicht einfach ruhig liegen? | Unbestimmtheit, Nullpunktsenergie
+Es ist eingesperrt, sein Ort ist also ziemlich genau bekannt. Dann muss sein Impuls unbestimmt sein und kann nicht genau null sein. Die kleinste Energie $E_1$ heißt Nullpunktsenergie.
+? Wo findest du das Elektron bei n = 2 am häufigsten? | zwei Stellen, Mitte null
+An zwei Stellen, links und rechts. Genau in der Mitte ist $|\psi|^2$ null, dort findet man es nie. Das ist wie der Knoten einer stehenden Welle.
+? Was haben Farbstoffe damit zu tun? | lange Moleküle, Länge, Farbe
+In langen Molekülen können sich manche Elektronen über die ganze Kette bewegen, fast wie im Topf. Je länger die Kette, desto kleiner die Abstände der Stufen, und desto weiter rückt die geschluckte Farbe ins Rote.
+? Wie kommt man vom Topf zum echten Atom? | drei Richtungen, Orbitale, Pauli
+Mit dem Potential des Kerns in drei Richtungen. Statt einer Zahl n braucht man vier Quantenzahlen, und statt Bahnen gibt es Orbitale. Nach Pauli hat jedes Elektron eine eigene Kombination. So entstehen die Schalen und das Periodensystem.
+= Z_n = 2 \cdot n^2 | so viele Elektronen passen in Schale n
+?? Der Topf ist 1 nm breit. Wie groß ist die kleinste Energie? | n gleich 1, 0,38 eV
+= E_1 = \frac{h^2}{8 \cdot m \cdot L^2} = 0{,}38\,\text{eV} | Für n = 2 ist es viermal so viel.
+## Röntgenstrahlung | q-xray
+? Erhöhe die Spannung. Was ändert sich am Spektrum, und was bleibt? | Grenze kürzer, Spitzen bleiben
+Die Kurve beginnt bei kürzeren Wellenlängen, und es kommt insgesamt mehr Strahlung. Das ist die Bremsstrahlung: Elektronen werden im Metall abgebremst. Die scharfen Spitzen bleiben an ihrer Stelle. Sie gehören zum Metall und heißen charakteristische Strahlung.
+= \lambda_{min} = \frac{h \cdot c}{e \cdot U_B} | Bei 35 kV: 35 pm
+? Warum nennt man das den umgekehrten Photoeffekt? | Elektron, Photon, umgekehrt
+Beim Photoeffekt gibt ein Photon seine Energie an ein Elektron ab. Hier gibt ein Elektron seine Energie an ein Photon ab, an der Grenze sogar die ganze.
+? Was bedeuten $K_\alpha$ und $K_\beta$? | auf die K-Schale, von L, von M
+Es fehlt ein Elektron in der innersten Schale, der K-Schale. Kommt der Ersatz aus der L-Schale, ist es $K_\alpha$, aus der M-Schale $K_\beta$. Für $K_\alpha$ gilt das Gesetz von Moseley.
+= \Delta E = 13{,}6\,\text{eV} \cdot (Z - 1)^2 \cdot \frac{3}{4} | Kupfer (Z = 29): 8,0 keV
+? Warum tauchen die Spitzen erst ab einer bestimmten Spannung auf? | herausschlagen, Bindungsenergie
+Das Elektron muss erst genug Energie haben, um eines aus der K-Schale herauszuschlagen. Bei Kupfer sind das 9 keV.
+? Warum sieht man auf dem Bild die Knochen? | Calcium, mehr Absorption, Schatten
+Knochen enthalten viel Calcium. Schwere Atome schlucken Röntgenstrahlung viel stärker als die leichten im Gewebe. Man sieht also einen Schatten.
+# radioaktiv | Radioaktivität | Atome | Q2 | Atomkern
+## Strahlungsarten | nuc-radiation
+? Schalte die Abschirmung durch. Was kommt noch durch? | Papier, Aluminium, Blei
+Alpha stoppt schon Papier, Beta ein paar Millimeter Aluminium. Gamma wird nur schwächer, auch in Blei.
+? Woraus bestehen die drei Strahlungen? | Heliumkern, Elektron, Photon
+Alpha sind Heliumkerne, Beta-minus schnelle Elektronen aus dem Kern, Gamma energiereiche Photonen. Bei Alpha verliert der Kern zwei Protonen und zwei Neutronen, bei Gamma nur Energie.
+= {}^{A}_{Z}X \rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}He | Alphazerfall
+? Was macht ein Magnetfeld mit ihnen? | entgegengesetzt, Gamma nicht
+Alpha und Beta werden in entgegengesetzte Richtungen abgelenkt, Beta viel stärker, weil Elektronen so leicht sind. Gamma hat keine Ladung und fliegt geradeaus.
+? Wie schützt du dich? | Abstand, Abschirmung, Zeit
+Abstand halten, abschirmen, kurz bleiben. Bei einer kleinen Quelle bringt doppelter Abstand schon ein Viertel der Strahlung. In Material nimmt Gammastrahlung exponentiell ab.
+= I(d) = I_0 \cdot e^{-\mu \cdot d}
+? Warum ist Alpha außen harmlos, aber eingeatmet gefährlich? | Haut, ionisiert stark
+Die oberste Hautschicht hält sie auf. In der Lunge gibt sie ihre ganze Energie auf winzigem Raum an lebende Zellen ab. Darum zählt sie bei der Äquivalentdosis 20-mal so stark wie Gamma. Die Einheit ist Sievert.
+= H = w_R \cdot D | D ist Energie pro Masse, in Gray.
+## Strahlung messen | nuc-radiation
+? Wie funktioniert ein Zählrohr? | Gas, ionisiert, Lawine, Stromstoß
+In einem Rohr mit Gas liegt zwischen Draht und Wand eine hohe Spannung. Strahlung schlägt Elektronen aus den Atomen. Die werden beschleunigt und lösen eine Lawine aus: ein kurzer Stromstoß, ein Klick. Es heißt Geiger-Müller-Zählrohr.
+?? Ohne Quelle klickt es 20-mal pro Minute, mit Quelle 140-mal. Was misst du? | Nullrate, abziehen, 120
+Die Nullrate kommt aus der Umgebung, die zieht man ab. Von der Quelle stammen 120 pro Minute, also 2 pro Sekunde.
+? Zählt das Rohr alle Zerfälle? | nur ein Teil, Totzeit
+Nein, nur was hineinfliegt und dort etwas auslöst. Nach jedem Klick ist es außerdem kurz blind, das ist die Totzeit. Die Zählrate ist also kleiner als die Aktivität.
+? Wie macht man die Bahnen sichtbar? | Nebelkammer, Tröpfchen
+In einer Nebelkammer bilden sich entlang der Bahn feine Tröpfchen. Alpha zieht kurze, dicke Spuren, Beta lange, dünne.
+?? 1 cm Blei schluckt die Hälfte einer Gammastrahlung. Wie viel braucht man für 99 %? | Halbwertsdicke, sieben Schichten
+Jeder Zentimeter lässt die Hälfte durch. Nach 7 cm ist weniger als ein Hundertstel übrig.
+= \frac{I}{I_0} = \left(\frac{1}{2}\right)^{7} = \frac{1}{128} | 1 cm ist hier die Halbwertsdicke.
+? Was macht Strahlung mit dem Körper? | ionisiert, Zellen, Erbgut, Dosis
+Sie ionisiert Moleküle in den Zellen, auch im Erbgut. Vieles repariert der Körper selbst. Bei hoher Dosis sterben Zellen ab, bei kleiner steigt nur das Krebsrisiko etwas. Normal sind etwa 2 mSv im Jahr aus der Umgebung.
+## Zerfallsgesetz | nuc-decay
+? Welcher Kern zerfällt als Nächster? | Zufall, unmöglich
+Das kann niemand sagen, es ist Zufall. Kerne altern nicht: Auch ein uralter Kern zerfällt in der nächsten Sekunde mit derselben Wahrscheinlichkeit.
+? Was ist nach drei Halbwertszeiten noch da? | ein Achtel, immer die Hälfte
+Ein Achtel. Es halbiert sich jedes Mal der Rest: ein Halb, ein Viertel, ein Achtel. Ganz null wird die Kurve nie.
+= N(t) = N_0 \cdot e^{-\lambda \cdot t}, \quad T_H = \frac{\ln(2)}{\lambda}
+? Was ist Aktivität? | Zerfälle pro Sekunde, Becquerel
+Die Zahl der Zerfälle pro Sekunde, gemessen in Becquerel. Bei gleich vielen Kernen strahlt der Stoff mit der kürzeren Halbwertszeit stärker, ist dafür aber schneller weg.
+= A = \lambda \cdot N
+?? In einem Holzstück ist noch ein Viertel des C-14. Wie alt ist es? | zwei Halbwertszeiten, 11460
+Ein Viertel heißt zwei Halbwertszeiten, also $2 \cdot 5730 = 11\,460$ Jahre. Solange der Baum lebt, nimmt er neues C-14 auf. Erst danach läuft die Uhr.
+? Wie liest du die Halbwertszeit aus einer Messreihe ab? | Nullrate abziehen, Logarithmus, Gerade
+Zuerst die Nullrate abziehen, denn es strahlt immer etwas aus der Umgebung. Dann den Logarithmus auftragen: Das gibt eine Gerade mit der Steigung $-\lambda$.
+?? Iod-131 hat 8 Tage Halbwertszeit. Wie viel ist nach 30 Tagen noch da? | 30 durch 8, 7 Prozent
+Das sind 3,75 Halbwertszeiten.
+= \frac{N}{N_0} = \left(\frac{1}{2}\right)^{\frac{30}{8}} = 0{,}074 | gut 7 %
+? Uran-238 wird nicht sofort zu Blei. Was passiert dazwischen? | Zerfallsreihe, Alpha, Beta, stabil
+Der neue Kern ist selbst radioaktiv und zerfällt weiter, bis ein stabiler übrig ist. Das heißt Zerfallsreihe. Bis Blei-206 sind es 8 Alpha- und 6 Betazerfälle.
+## Betazerfall und Quarks | nuc-standard-model
+? Woher kommt das Elektron, wenn im Kern gar keins ist? | Neutron, Proton, entsteht
+Es entsteht erst beim Zerfall. Ein Neutron wandelt sich in ein Proton um, dabei kommen ein Elektron und ein Antineutrino heraus. Die Ordnungszahl steigt um eins.
+= n \rightarrow p + e^- + \overline{\nu}_e
+? Woraus bestehen Proton und Neutron? | up, down, Drittel
+Aus drei Quarks: Das Proton aus uud, das Neutron aus udd. Das u hat die Ladung $+\frac{2}{3}e$, das d hat $-\frac{1}{3}e$. Rechne nach: Es kommt 1 und 0 heraus.
+? Was muss bei jeder Reaktion gleich bleiben? | Ladung, Energie, Leptonenzahl, Baryonenzahl
+Energie, Impuls und Ladung, dazu die Zahl der Baryonen und der Leptonen. Antiteilchen zählen minus eins. Darum entsteht zum Elektron ein Antineutrino und kein Neutrino.
+? Was ist beim Beta-plus-Zerfall anders? | Proton wird Neutron, Positron
+Ein Proton wird zu einem Neutron, es entstehen ein Positron und ein Neutrino. Das geht nur im Kern, denn das Neutron ist schwerer als das Proton. Ein freies Proton zerfällt nicht.
+= p \rightarrow n + e^+ + \nu_e
+? Welche vier Grundkräfte gibt es, und wer überträgt sie? | stark, schwach, elektromagnetisch, Gravitation
+Die starke Kraft (Gluonen) hält Quarks zusammen, die elektromagnetische (Photonen) wirkt auf Ladungen, die schwache (W- und Z-Teilchen) macht den Betazerfall. Für die Gravitation ist kein Teilchen nachgewiesen.
+# kernenergie | Kernenergie | Atome | Q2
+## Kernspaltung | nuc-fission
+? Zieh die Steuerstäbe heraus. Was passiert? | mehr Neutronen, Kettenreaktion wächst
+Es werden weniger Neutronen geschluckt, jede Spaltung löst mehr als eine neue aus, und die Leistung steigt. Im normalen Betrieb folgt im Mittel genau eine. Das heißt kritisch und ist der gewünschte Zustand.
+? Warum ist ein Kern leichter als seine Einzelteile zusammen? | Massendefekt, Bindungsenergie
+Beim Zusammenbauen wird Bindungsenergie frei, und Energie hat Masse. Der Unterschied heißt Massendefekt.
+= E_B = \Delta m \cdot c^2 | 1 u entspricht 931,5 MeV.
+? Woher kommt die Energie bei der Spaltung? | Bindungsenergie pro Nukleon, fester gebunden
+Bei Uran ist jedes Nukleon mit etwa 7,6 MeV gebunden, in den Bruchstücken mit etwa 8,5 MeV. Bei rund 235 Nukleonen macht das etwa 200 MeV pro Spaltung.
+? Warum muss man die Neutronen bremsen? | langsame spalten besser, Moderator
+Langsame Neutronen spalten Uran-235 viel leichter als schnelle. Als Moderator dient meistens Wasser. Seine Wasserstoffkerne sind fast so schwer wie Neutronen und nehmen beim Stoß viel Energie ab.
+? Wie viel steckt in 1 kg Uran-235? | Kohle, Tonnen
+Vollständig gespalten rund $8 \cdot 10^{13}$ J. Dafür müsste man etwa 2800 Tonnen Steinkohle verbrennen. Die Bruchstücke strahlen aber noch lange, manche Stoffe im Abfall Hunderttausende Jahre.
+?? Wie viel Energie steckt im Massendefekt von Helium-4? | 0,0304 u, 28,3 MeV
+Zwei Protonen und zwei Neutronen sind einzeln um 0,0304 u schwerer als der fertige Kern.
+= E = \Delta m \cdot c^2 = 0{,}0304 \cdot 931{,}5\,\text{MeV} = 28{,}3\,\text{MeV} | 7,1 MeV pro Nukleon
+## Kernfusion | nuc-fusion
+? Erhöhe die Temperatur. Warum klappt es erst bei Millionen Grad? | Abstoßung, schnell, Tunneleffekt
+Beide Kerne sind positiv und stoßen sich ab. Nur schnelle kommen nah genug, damit die starke Kraft sie packt. Den letzten Rest schaffen sie durch den Tunneleffekt.
+? Welche Reaktion will man im Kraftwerk nutzen? | Deuterium, Tritium, Helium, Neutron
+Deuterium und Tritium, denn das klappt bei der niedrigsten Temperatur. Von den 17,6 MeV bekommt das Neutron 14,1 MeV und der Heliumkern 3,5 MeV.
+= {}^{2}_{1}H + {}^{3}_{1}H \rightarrow {}^{4}_{2}He + n + 17{,}6\,\text{MeV}
+? Liefert ein Kilogramm bei Fusion oder bei Spaltung mehr? | Fusion, pro Nukleon
+Bei Fusion. Pro Nukleon sind es $\frac{17{,}6}{5} = 3{,}5$ MeV, bei der Spaltung nur etwa 0,85 MeV. Das ist rund viermal so viel.
+? Warum reichen der Sonne 15 Millionen Grad, einem Reaktor aber nicht? | Druck, Dichte, größer
+In der Sonne ist der Druck riesig, und sie hat Zeit: Pro Kubikmeter fusioniert dort nur wenig. Ein Reaktor ist klein und das Gas dünn, darum braucht er rund 150 Millionen Grad.
+? Wie hält man etwas so Heißes fest? | Magnetfeld, Plasma
+Mit Magnetfeldern. Bei dieser Temperatur ist das Gas ein Plasma aus Ladungen. Sie laufen auf Schraubenlinien um die Feldlinien und berühren die Wand kaum. Das kennst du vom Fadenstrahlrohr.
+? Warum ist bei Eisen Schluss? | Maximum, Bindungsenergie
+Kerne um Eisen und Nickel sind am festesten gebunden. Für schwerere müsste man Energie hineinstecken. Darum endet dort die Fusion in Sternen.
+# funktionen | Funktionen | Mathe | EF | Funktionen
+## Potenzfunktionen | m-potenz
+? Was macht der Exponent mit der Kurve? Probier ihn aus. | gerade, ungerade, negativ
+Gerader Exponent: beide Enden zeigen in dieselbe Richtung. Ungerader Exponent: Die Enden zeigen in verschiedene Richtungen. Negativer Exponent: Die Kurve hat bei 0 eine Lücke und nähert sich außen der x-Achse.
+? Wie weist du Symmetrie nach? | minus x einsetzen, gleich, umgekehrt
+Setz −x ein. Kommt dasselbe heraus, ist die Kurve symmetrisch zur y-Achse. Kommt genau das Gegenteil heraus, ist sie symmetrisch zum Ursprung.
+= f(-x) = f(x) | symmetrisch zur y-Achse
+= f(-x) = -f(x) | symmetrisch zum Ursprung
+? Was bedeutet ein negativer Exponent? | Kehrwert, durch null geht nicht
+Er bedeutet Kehrwert. Darum darf x nicht 0 sein.
+= x^{-n} = \frac{1}{x^n}
+? Woran siehst du bei einer Summe von Potenzen, wohin die Enden laufen? | größter Exponent, Vorzeichen
+Weit außen zählt nur der Summand mit dem größten Exponenten. Bei $f(x) = -x^3 + 5 \cdot x^2$ ist das $-x^3$: links geht es nach oben, rechts nach unten.
+?? Ist $f(x) = x^4 - 3 \cdot x^2$ symmetrisch? | nur gerade Exponenten, y-Achse
+Ja, zur y-Achse. Es kommen nur gerade Exponenten vor, das Minus fällt beim Einsetzen weg.
+= f(-x) = (-x)^4 - 3 \cdot (-x)^2 = x^4 - 3 \cdot x^2 = f(x)
+## Nullstellen | m-nullstellen
+? Was ist eine Nullstelle? | f(x) gleich null, x-Achse
+Eine Stelle x, an der f(x) = 0 ist. Dort trifft die Kurve die x-Achse.
+? Wann ist ein Produkt null? | ein Faktor reicht
+Wenn mindestens ein Faktor null ist. Darum ist die Form mit Klammern so praktisch: Du liest die Nullstellen einfach ab.
+= f(x) = a \cdot (x - x_1) \cdot (x - x_2) \cdot (x - x_3)
+? Schieb zwei Nullstellen übereinander. Was passiert? | doppelt, berühren, Vorzeichen
+Die Kurve berührt die Achse nur noch und dreht um. Das ist eine doppelte Nullstelle, der Faktor steht dann im Quadrat.
+? Jeder Summand enthält ein x. Was machst du? | ausklammern, erst x, dann Klammer
+x ausklammern. Dann ist entweder x = 0 oder die Klammer ist null.
+? Wie löst du eine quadratische Gleichung? | erst durch a teilen, pq-Formel
+Erst so umformen, dass vor $x^2$ eine 1 steht und rechts 0. Dann die pq-Formel. Steht unter der Wurzel etwas Negatives, gibt es keine Lösung.
+= x^2 + p \cdot x + q = 0 \Rightarrow x_{1/2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
+?? Wo hat $f(x) = x^3 - 2 \cdot x^2 - 8 \cdot x$ Nullstellen? | ausklammern, pq-Formel, drei Stück
+Erst x ausklammern, dann die Klammer mit der pq-Formel lösen. Die Nullstellen sind 0, 4 und −2.
+= x \cdot (x^2 - 2x - 8) = 0, \quad x_{2/3} = 1 \pm \sqrt{1 + 8} = 1 \pm 3
+## Verschieben und strecken | m-verschieben
+? Was macht das d hinten? | nach oben, nach unten
+Es verschiebt die ganze Kurve nach oben, bei negativem d nach unten.
+= g(x) = f(x) + d
+? Warum schiebt $(x - 3)^2$ nach rechts und nicht nach links? | später, x muss größer sein
+Der Scheitel liegt dort, wo die Klammer null wird, also bei x = 3. Jeder Wert kommt erst 3 später dran.
+= g(x) = f(x - c) | c größer null: nach rechts
+? Was macht der Faktor a vorne? | strecken, stauchen, spiegeln
+Er streckt in y-Richtung. Bei a zwischen 0 und 1 wird die Kurve flacher, bei negativem a wird sie an der x-Achse gespiegelt.
+? Was macht ein Faktor b direkt am x? | schneller, Periode
+Alles passiert b-mal so schnell, die Kurve wird schmaler. Beim Sinus wird die Periode kürzer.
+= f(x) = a \cdot \sin(b \cdot (x - c)) + d, \quad T = \frac{2\pi}{b}
+? Was bedeuten a und d bei einer Sinuskurve? | Ausschlag, Mittellage
+a ist die Amplitude, also der größte Ausschlag. d ist die Höhe der Mittellinie. Beides liest du aus dem höchsten und dem tiefsten Wert ab.
+= a = \frac{max - min}{2}, \quad d = \frac{max + min}{2}
+?? Das Wasser steht höchstens 7 m und mindestens 3 m hoch, alle 12 h wieder. Wie lautet die Funktion? | Amplitude 2, Mitte 5, b
+Die Mitte ist 5 m, der Ausschlag 2 m. Hier startet die Zeit bei mittlerem, steigendem Wasser.
+= f(t) = 2 \cdot \sin\left(\frac{2\pi}{12} \cdot t\right) + 5
+# ableitung | Ableitung | Mathe | EF | Ableitung
+## Von der Sekante zur Tangente | m-sekante
+? Wie schnell ändert sich etwas im Durchschnitt? | Differenz, Differenz, Sekante
+Unterschied der Werte durch Unterschied der Stellen. Das ist die mittlere Änderungsrate, im Bild die Steigung der Sekante.
+= m = \frac{f(x_0 + h) - f(x_0)}{h}
+? Zieh h immer kleiner. Was passiert mit der Geraden? | zweiter Punkt rückt heran, Tangente
+Der zweite Punkt rückt an den ersten heran. Aus der Sekante wird die Tangente, die die Kurve nur noch dort berührt.
+? Was ist die Ableitung an einer Stelle? | Grenzwert, momentan, Steigung
+Der Grenzwert der Sekantensteigungen, wenn h gegen 0 geht. Das ist die lokale Änderungsrate, also die Steigung genau in diesem Moment.
+= f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}
+? Warum darfst du nicht einfach h = 0 einsetzen? | durch null teilen
+Dann stünde dort 0 durch 0. Du musst erst kürzen und dann h gegen 0 gehen lassen.
+?? Leite $f(x) = x^2$ mit dem Grenzwert her. | binomische Formel, kürzen, 2x
+Ausmultiplizieren, $x^2$ fällt weg, h kürzen. Übrig bleibt 2x + h, und h geht gegen 0.
+= \frac{(x+h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h \to 2x
+? Was bedeutet f' in einer Sachaufgabe? | Einheit, pro
+Wie schnell sich die Größe gerade ändert. Die Einheit ist die von f geteilt durch die von x, zum Beispiel Liter pro Minute.
+## Graphisch ableiten und Regeln | m-ableiten
+? Zieh den Punkt. Was zeichnet die untere Kurve? | Steigung, Höhe
+Die Steigung der oberen. Ist f steil, liegt f' weit weg von der x-Achse.
+? Wo hat f' eine Nullstelle? | waagerecht, Hochpunkt, Tiefpunkt
+Dort, wo f waagerecht ist, also an Hoch-, Tief- und Sattelpunkten.
+? Wie leitest du eine Potenz ab? | Exponent nach vorn, eins weniger
+Der Exponent kommt als Faktor nach vorn und wird um 1 kleiner. Das gilt auch für negative Exponenten.
+= f(x) = x^n \Rightarrow f'(x) = n \cdot x^{n-1}
+? Was passiert mit Summen, Faktoren und Zahlen ohne x? | einzeln, bleiben stehen, fallen weg
+Summanden leitest du einzeln ab. Ein Faktor bleibt stehen. Eine Zahl ohne x fällt weg, denn sie ändert nichts an der Steigung.
+= (a \cdot f(x) + g(x))' = a \cdot f'(x) + g'(x)
+? Wie stellst du eine Tangente auf? | Punkt, Steigung, einsetzen
+Die Steigung ist $f'(x_0)$, der Punkt ist $(x_0|f(x_0))$. Die Normale steht senkrecht dazu.
+= t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)
+= m_n = -\frac{1}{f'(x_0)} | Normale
+?? Bestimme die Tangente an $f(x) = x^3 - 2x$ bei x = 2. | f(2) = 4, f'(2) = 10
+Der Punkt ist (2|4). Die Ableitung $3x^2 - 2$ ist dort 10.
+= t(x) = 10 \cdot (x - 2) + 4 = 10x - 16
+# untersuchung | Kurvenuntersuchung | Mathe | EF | Kurvenuntersuchung
+## Hoch- und Tiefpunkte | m-extrema
+? Wann steigt f und wann fällt f? | Vorzeichen von f'
+Ist f' positiv, steigt f. Ist f' negativ, fällt f. Das nennt man Monotonie.
+? Wo suchst du nach Hoch- und Tiefpunkten? | f' gleich null, notwendig
+Dort, wo f' null ist. Das ist die notwendige Bedingung: Mitten auf der Kurve gibt es ohne waagerechte Tangente keinen Extrempunkt.
+= f'(x_E) = 0
+? Warum reicht das allein nicht? | Sattelpunkt, x³
+Die Kurve kann waagerecht werden und trotzdem weiter steigen, wie $x^3$ bei 0. Das ist ein Sattelpunkt. Stell den Regler a auf 0.
+? Wie prüfst du, was es ist? | Vorzeichenwechsel, zweite Ableitung
+Mit dem Vorzeichenwechsel von f': von plus nach minus ist ein Hochpunkt, von minus nach plus ein Tiefpunkt. Oder mit der zweiten Ableitung.
+= f''(x_E) < 0 \Rightarrow \text{Hochpunkt}, \quad f''(x_E) > 0 \Rightarrow \text{Tiefpunkt}
+* Ist $f''(x_E) = 0$, sagt das gar nichts. Dann hilft nur der Vorzeichenwechsel.
+? Wann ist ein Rand wichtig? | Intervall, global
+Wenn nur ein bestimmter Bereich gefragt ist. Der größte Wert kann auch am Rand liegen, also immer die Randwerte mit ausrechnen.
+?? Finde die Extrempunkte von $f(x) = x^3 - 3x$. | ±1, einsetzen, H und T
+Aus $3x^2 - 3 = 0$ folgt x = 1 oder x = −1. Mit f''(x) = 6x: bei −1 ist ein Hochpunkt, bei 1 ein Tiefpunkt.
+= H(-1 \mid 2), \quad T(1 \mid -2)
+## Krümmung und Wendepunkte | m-wendepunkt
+? Wie fährst du auf der Kurve, links herum oder rechts herum? | Lenkrad, f''
+Stell dir vor, du fährst von links nach rechts darauf. Ist f'' positiv, lenkst du nach links. Ist f'' negativ, lenkst du nach rechts.
+? Was ist ein Wendepunkt? | Krümmung wechselt, Lenkrad gerade
+Dort wechselt die Krümmung, das Lenkrad steht für einen Moment gerade. Die Steigung ist dort am größten oder am kleinsten.
+? Wie findest du ihn? | f'' gleich null, f''' ungleich null
+Notwendig ist f''(x) = 0. Sicher ist es, wenn f'' dort das Vorzeichen wechselt oder f''' nicht null ist.
+= f''(x_W) = 0 \quad \text{und} \quad f'''(x_W) \neq 0
+? Was ist ein Sattelpunkt? | Wendepunkt, waagerecht
+Ein Wendepunkt mit waagerechter Tangente: f' und f'' sind beide null.
+? Was heißt ein Wendepunkt in einer Sachaufgabe? | stärkste Zunahme, Wende
+Dort ändert sich die Größe am schnellsten. Zählt f alle, die schon Grippe hatten, ist es der Tag mit den meisten neuen Kranken. Danach geht es langsamer weiter.
+?? Finde den Wendepunkt von $f(x) = x^3 - 6x^2 + 5$. | 6x minus 12, x gleich 2
+f''(x) = 6x − 12 ist null bei x = 2, und f''' = 6 ist nicht null. Der Punkt ist W(2|−11), die Steigung dort ist −12.
+# vektoren | Vektoren und Geraden | Mathe | EF | Vektoren
+## Punkte und Vektoren | m-vektor
+? Was ist der Unterschied zwischen einem Punkt und einem Vektor? | Ort, Verschiebung
+Ein Punkt ist ein Ort. Ein Vektor ist eine Verschiebung: so weit nach vorn, so weit nach rechts, so weit nach oben. Er hat keinen festen Startpunkt.
+? Wie kommst du von A nach B? | Spitze minus Fuß
+Koordinaten von B minus Koordinaten von A.
+= \vec{AB} = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \\ b_3 - a_3 \end{pmatrix}
+? Wie lang ist ein Vektor? | Pythagoras, Wurzel
+Zweimal Pythagoras: erst in der Grundebene, dann nach oben. Der Abstand zweier Punkte ist die Länge des Vektors zwischen ihnen.
+= |\vec{v}| = \sqrt{v_1^2 + v_2^2 + v_3^2}
+? Wann zeigen zwei Vektoren in dieselbe Richtung? | Vielfaches, kollinear
+Wenn einer ein Vielfaches des anderen ist. Sie heißen kollinear. Ist der Faktor negativ, zeigen sie genau entgegengesetzt.
+= \vec{v} = r \cdot \vec{u}
+? Wo liegt die Mitte zwischen A und B? | Mittelwert
+In jeder Koordinate der Mittelwert.
+= M\left(\frac{a_1 + b_1}{2} \mid \frac{a_2 + b_2}{2} \mid \frac{a_3 + b_3}{2}\right)
+?? A(1|2|0) und B(3|5|6): Wie weit sind sie auseinander? | Vektor (2|3|6), 7
+= |\vec{AB}| = \sqrt{2^2 + 3^2 + 6^2} = \sqrt{49} = 7
+## Geraden | m-gerade
+? Wie beschreibst du eine Gerade im Raum? | Startpunkt, Richtung, Parameter
+Geh zu einem Punkt der Geraden und dann beliebig oft in die Richtung. Der erste Vektor heißt Stützvektor, der zweite Richtungsvektor.
+= g: \vec{x} = \vec{a} + r \cdot \vec{u}
+? Was bedeutet r? | Schritte, jeder Punkt eine Zahl
+Wie viele Schritte du gehst. Zu jeder Zahl r gehört genau ein Punkt. Bei r = 0 stehst du auf A, bei negativem r gehst du zurück.
+? Wie stellst du die Gerade durch A und B auf? | AB als Richtung
+A als Start, der Vektor von A nach B als Richtung. Bei r = 1 bist du bei B, zwischen 0 und 1 auf der Strecke.
+= g: \vec{x} = \vec{a} + r \cdot (\vec{b} - \vec{a})
+? Wie prüfst du, ob ein Punkt auf der Geraden liegt? | gleiches r, drei Zeilen
+Einsetzen und jede Zeile nach r auflösen. Nur wenn überall dasselbe r herauskommt, liegt er darauf.
+? Ein Flugzeug fliegt pro Minute um $\vec{u}$ weiter. Wie schnell ist es? | Länge, pro Minute
+So schnell, wie der Vektor lang ist. Bei Bewegungen ist der Parameter die Zeit.
+= v = |\vec{u}| \text{ pro Minute}
+?? Liegt P(1|6|7) auf der Geraden durch A(4|0|1) mit der Richtung (−1|2|2)? | r gleich 3, überall
+Ja. Aus 4 − r = 1, 2r = 6 und 1 + 2r = 7 folgt jedes Mal r = 3.
+## Lage zweier Geraden | m-lage
+? Wie können zwei Geraden im Raum liegen? | vier Fälle
+Sie sind identisch, parallel, schneiden sich oder sind windschief. Windschief gibt es nur im Raum: nicht parallel und trotzdem kein Treffpunkt.
+? Was prüfst du zuerst? | Richtungen, Vielfache
+Ob die Richtungsvektoren Vielfache voneinander sind. Wenn ja, sind die Geraden parallel oder identisch.
+? Die Richtungen sind Vielfache. Wie geht es weiter? | Punkt einsetzen
+Setz den Startpunkt der einen in die andere ein. Liegt er darauf, sind sie identisch. Sonst sind sie echt parallel.
+? Die Richtungen sind keine Vielfachen. Und jetzt? | gleichsetzen, drei Gleichungen, Probe
+Gleichsetzen. Das sind drei Gleichungen für r und s. Zwei davon löst du, mit der dritten machst du die Probe.
+= \vec{a} + r \cdot \vec{u} = \vec{b} + s \cdot \vec{v}
+* Passt die dritte Gleichung, schneiden sie sich. Passt sie nicht, sind sie windschief.
+?? Schneiden sich die Geraden aus dem Bild? | r = 2, s = 2, S(1|3|3)
+g startet bei (3|1|1) mit (−1|1|1), h bei (3|5|1) mit (−1|−1|1). Zeile 1 ergibt r = s, Zeile 2 dann 1 + r = 5 − r, also r = 2. Zeile 3 passt: 3 = 3. Der Punkt ist S(1|3|3).
+# optimieren | Funktionen anwenden | Mathe | Q1 | Funktionen anwenden
+## Extremwertaufgaben | m-zaun
+? 20 m Zaun, eine Seite ist die Wand. Wann ist die Fläche am größten? Probier es. | x gleich 5, doppelt so breit
+Bei x = 5 m. Die Wiese ist dann 10 m breit und 50 m² groß.
+? Welche Funktion brauchst du? | Zielfunktion, was soll groß werden
+Eine Formel für das, was möglichst groß oder klein werden soll. Das ist die Zielfunktion. Meist hat sie zuerst zwei Unbekannte.
+= A = x \cdot y
+? Wie wirst du eine Unbekannte los? | Nebenbedingung, umstellen, einsetzen
+Mit der Nebenbedingung. Hier ist der Zaun 20 m lang. Umstellen und einsetzen, dann hängt A nur noch von x ab.
+= 2x + y = 20 \Rightarrow A(x) = x \cdot (20 - 2x)
+? Und dann? | ableiten, null, prüfen, Ränder
+A'(x) = 0 lösen, mit A'' prüfen und die Ränder vergleichen. Zum Schluss die Frage in einem Satz beantworten.
+= A'(x) = 20 - 4x = 0 \Rightarrow x = 5, \quad A''(x) = -4 < 0
+? Welche x sind überhaupt erlaubt? | Definitionsbereich, keine negativen Längen
+Nur solche, bei denen alle Längen positiv sind. Hier liegt x zwischen 0 und 10.
+?? Aus einem Quadrat Pappe (12 cm) wird eine offene Schachtel, an jeder Ecke fällt ein Quadrat mit der Seite x weg. Wann passt am meisten hinein? | 12 minus 2x, x gleich 2, 128
+= V(x) = x \cdot (12 - 2x)^2, \quad V'(x) = 12 \cdot (x - 2) \cdot (x - 6)
+Bei x = 6 bleibt kein Boden übrig, also ist x = 2 cm richtig. Dann passen 128 cm³ hinein.
+## Steckbriefe | m-steckbrief
+? Zieh H und T. Warum gibt es nur eine passende Kurve dritten Grades? | vier Unbekannte, vier Bedingungen
+Sie hat vier Zahlen: a, b, c und d. Zwei Extrempunkte liefern genau vier Bedingungen.
+= f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d
+? Wie übersetzt du einen Hochpunkt bei (−1|3)? | Punkt und Steigung, zwei Gleichungen
+In zwei Gleichungen: eine für den Punkt, eine für die waagerechte Tangente.
+= f(-1) = 3, \quad f'(-1) = 0
+? Wie übersetzt du einen Wendepunkt? | f'' gleich null
+Auch in zwei: Der Punkt liegt auf der Kurve, und die zweite Ableitung ist dort null.
+= f(x_W) = y_W, \quad f''(x_W) = 0
+? Was bringt dir Symmetrie? | nur gerade, nur ungerade, weniger Unbekannte
+Symmetrisch zur y-Achse: nur gerade Exponenten. Symmetrisch zum Ursprung: nur ungerade. Damit fällt die Hälfte der Unbekannten weg.
+? Wie löst du die Gleichungen? | Gauß, Stufenform, rückwärts
+Mit dem Gauß-Verfahren: Zeilen so voneinander abziehen, dass unten nur noch eine Unbekannte steht. Dann von unten nach oben einsetzen.
+?? Eine Kurve dritten Grades ist punktsymmetrisch und hat den Tiefpunkt (1|−2). Wie heißt sie? | a und c, zwei Gleichungen
+Punktsymmetrisch heißt $f(x) = a \cdot x^3 + c \cdot x$. Aus a + c = −2 und 3a + c = 0 folgt a = 1 und c = −3.
+= f(x) = x^3 - 3x
+## Funktionsscharen | m-schar
+? Was ist das k in $f_k(x) = x^2 - k \cdot x$? | Parameter, viele Funktionen
+Ein Parameter. Für jede Zahl k bekommst du eine eigene Kurve, alle zusammen sind die Schar. Beim Rechnen behandelst du k wie eine Zahl.
+? Wo liegt der Tiefpunkt, abhängig von k? | ableiten, nach x auflösen
+= f_k'(x) = 2x - k = 0 \Rightarrow x = \frac{k}{2}, \quad T_k\left(\frac{k}{2} \mid -\frac{k^2}{4}\right)
+? Auf welcher Kurve liegen alle Tiefpunkte? | Ortskurve, k ersetzen
+Stell x nach k um und setz es in y ein. Das ist die Ortskurve.
+= k = 2x \Rightarrow y = -\frac{(2x)^2}{4} = -x^2
+? Welcher Punkt liegt auf allen Kurven? | gemeinsamer Punkt, k fällt weg
+Der Ursprung. Setz zwei verschiedene k gleich: Es bleibt nur x = 0 übrig, weil dort das k wegfällt.
+?? Für welches k liegt der Tiefpunkt bei y = −9? | k² gleich 36, zwei Lösungen
+= -\frac{k^2}{4} = -9 \Rightarrow k = 6 \text{ oder } k = -6
+# efunktion | e-Funktion | Mathe | Q1 | e-Funktion
+## Exponentialfunktion | m-efunktion
+? Was unterscheidet $2^x$ von $x^2$? | x im Exponenten, mal statt plus
+Bei $2^x$ steht x im Exponenten. Jeder Schritt nach rechts malt die Funktion mit 2 mal. Das wächst am Ende schneller als jede Potenz.
+? Durch welchen Punkt gehen alle Kurven $a^x$? | hoch null, eins
+Durch (0|1), denn jede positive Zahl hoch 0 ist 1. Die x-Achse berühren sie nie.
+? Stell a so ein, dass die Steigung bei 0 genau 1 ist. Welche Zahl ist das? | 2,718, Eulersche Zahl
+Es ist e, die Eulersche Zahl.
+= e \approx 2{,}718
+? Was ist an $e^x$ so besonders? | eigene Ableitung
+Sie ist ihre eigene Ableitung: An jeder Stelle ist die Steigung so groß wie der Wert.
+= f(x) = e^x \Rightarrow f'(x) = e^x
+? Wie schreibst du $a^x$ mit der Basis e? | ln(a), Exponent
+Jede Basis ist eine Potenz von e. Darum reicht in der Oberstufe eine einzige Exponentialfunktion.
+= a^x = e^{\ln(a) \cdot x}
+?? Wie viel wächst $f(x) = 3 \cdot 2^x$ von x = 0 bis x = 5? | mal 32, von 3 auf 96
+Der Wert steigt von 3 auf 96. Jeder Schritt verdoppelt, also insgesamt mal $2^5 = 32$.
+## Ableitungsregeln | m-kette
+? Was ist eine Verkettung? | innen, außen, Funktion in Funktion
+Eine Funktion steckt in einer anderen. Bei $e^{3x}$ ist außen die e-Funktion, innen 3x.
+? Wie leitest du sie ab? | außen mal innen, Kettenregel
+Äußere Ableitung mal innere Ableitung. Das Innere bleibt dabei stehen.
+= (u(v(x)))' = u'(v(x)) \cdot v'(x)
+? Was heißt das für $e^{k \cdot x}$? Verstell k. | k kommt nach vorn
+Der Faktor k kommt nach vorn. Bei k = 2 ist die Kurve überall doppelt so steil wie hoch.
+= f(x) = e^{k \cdot x} \Rightarrow f'(x) = k \cdot e^{k \cdot x}
+? Wie leitest du ein Produkt ab? | u'v plus uv'
+Erst der eine Faktor, dann der andere, und beides addieren.
+= (u \cdot v)' = u' \cdot v + u \cdot v'
+? Was wird aus Sinus und Kosinus? | im Kreis, Minus
+Der Reihe nach: sin, cos, −sin, −cos und wieder sin.
+= \sin(x)' = \cos(x), \quad \cos(x)' = -\sin(x)
+?? Leite $f(x) = x \cdot e^{-2x}$ ab. Wo ist der Hochpunkt? | Produkt und Kette, x gleich 0,5
+= f'(x) = 1 \cdot e^{-2x} + x \cdot (-2) \cdot e^{-2x} = (1 - 2x) \cdot e^{-2x}
+Die e-Funktion wird nie 0, also entscheidet die Klammer: x = 0,5.
+## Wachstum und Zerfall | m-wachstum
+? Woran erkennst du exponentielles Wachstum? | gleicher Faktor, gleiche Zeit
+In gleichen Zeiten kommt immer derselbe Faktor dazu, nicht dieselbe Menge.
+= f(t) = f(0) \cdot e^{k \cdot t} | k kleiner 0: Zerfall
+? Wovon hängt ab, wie schnell es wächst? | vom Bestand, proportional
+Vom Bestand selbst. Doppelt so viele Bakterien bekommen doppelt so viele Nachkommen.
+= f'(t) = k \cdot f(t)
+? Nach welcher Zeit verdoppelt es sich? | ln 2 durch k
+Es dauert immer gleich lang, egal wo du startest. Beim Zerfall ist es die Halbwertszeit.
+= T = \frac{\ln(2)}{|k|}
+? Warum kann es nicht ewig so weitergehen? Stell auf begrenzt. | Platz, Futter, Schranke
+Irgendwann fehlt Platz oder Futter. Beim begrenzten Wachstum gibt es eine Schranke S, und der Abstand zu ihr schrumpft exponentiell.
+= f(t) = S - (S - f(0)) \cdot e^{-k \cdot t}
+?? 200 Bakterien, nach 3 h sind es 1600. Wie heißt die Funktion? | Faktor 8, k gleich 0,693
+Der Faktor in 3 h ist 8, also verdoppeln sie sich jede Stunde.
+= 8 = e^{3k} \Rightarrow k = \frac{\ln(8)}{3} = 0{,}693, \quad f(t) = 200 \cdot e^{0{,}693 \cdot t}
+## Logarithmus | m-umkehr
+? Welche Frage beantwortet ln(x)? | e hoch was
+„e hoch wie viel ergibt x?“ Darum ist ln(e) = 1 und ln(1) = 0.
+= y = e^x \Leftrightarrow x = \ln(y)
+? Wie entsteht die Kurve von ln aus der von $e^x$? | spiegeln, vertauschen
+Durch Spiegeln an der Geraden y = x, denn x und y tauschen die Rollen. ln(x) gibt es nur für x größer als 0.
+? Wie löst du $e^{2x} = 5$? | ln auf beiden Seiten
+Auf beiden Seiten ln nehmen. Dann ist das x aus dem Exponenten heraus.
+= 2x = \ln(5) \Rightarrow x = \frac{\ln(5)}{2} = 0{,}805
+? Wann hat eine Funktion eine Umkehrfunktion? | jedes y nur einmal, monoton
+Wenn jeder y-Wert nur einmal vorkommt, also zum Beispiel, wenn sie nur steigt. Darum ist die Wurzel nur die Umkehrung von $x^2$ für x ab 0.
+? Wie steil ist ln(x)? | Kehrwert
+Beim Spiegeln wird die Steigung zum Kehrwert.
+= f(x) = \ln(x) \Rightarrow f'(x) = \frac{1}{x}
+? Welche Rechenregeln brauchst du? | mal wird plus, Exponent nach vorn
+= \ln(a \cdot b) = \ln(a) + \ln(b), \quad \ln(a^r) = r \cdot \ln(a)
+# integral | Integral | Mathe | Q1 | Integral
+## Vom Rechteck zum Integral | m-summe
+? Wie viel Wasser ist in der Wanne, wenn der Zufluss ständig wechselt? | kleine Zeiten, Fläche, Produktsumme
+Teil die Zeit in kleine Stücke, in denen sich fast nichts ändert, und rechne jedes Mal Zufluss mal Zeit. Im Bild sind das schmale Rechtecke unter der Kurve.
+? Nimm mehr Rechtecke. Was passiert mit Unter- und Obersumme? | nähern sich, gleicher Grenzwert
+Beide nähern sich derselben Zahl. Dieser Grenzwert ist das Integral.
+= \int_{a}^{b} f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i) \cdot \Delta x
+? Was bedeutet das Integral in einer Sachaufgabe? | Rate wird Bestand, Einheit
+Aus einer Änderungsrate wird die gesamte Änderung. Liter pro Minute mal Minuten ergibt Liter.
+? Zählt eine Fläche unter der x-Achse auch? | negativ, Bilanz
+Ja, aber negativ. Das Integral ist eine Bilanz: Zufluss minus Abfluss.
+? Wie bekommst du den Bestand am Ende? | Anfang plus Integral
+Der Anfangswert kommt noch dazu.
+= F(b) = F(a) + \int_{a}^{b} f(t)\,dt
+?? In 10 min steigt der Zufluss gleichmäßig von 0 auf 6 Liter pro Minute. Wie viel kommt zusammen? | Dreieck, 30 Liter
+Die Fläche ist ein Dreieck.
+= \int_{0}^{10} 0{,}6 \cdot t\,dt = \frac{1}{2} \cdot 10 \cdot 6 = 30 \text{ Liter}
+## Hauptsatz | m-hauptsatz
+? Zieh x nach rechts. Wann wächst die untere Kurve, wann fällt sie? | f positiv, f negativ
+Ist f positiv, kommt Fläche dazu. Ist f negativ, geht etwas weg. Die Nullstelle dazwischen ist der Hochpunkt von F.
+? Was ist eine Stammfunktion? | rückwärts ableiten, plus c
+Eine Funktion F, deren Ableitung f ist. Ableiten und Integrieren heben sich also auf. Hinten darf jede Zahl c stehen, sie fällt beim Ableiten weg.
+= F'(x) = f(x)
+? Wie berechnest du damit ein Integral? | obere minus untere Grenze
+Stammfunktion an der oberen Grenze minus Stammfunktion an der unteren. Das ist der Hauptsatz.
+= \int_{a}^{b} f(x)\,dx = F(b) - F(a)
+? Wie findest du eine Stammfunktion? | Exponent plus eins, teilen
+Exponent um 1 größer, dann dadurch teilen. Zur Probe ableiten.
+= f(x) = x^n \Rightarrow F(x) = \frac{x^{n+1}}{n+1} | für n ungleich −1
+= f(x) = e^{k \cdot x} \Rightarrow F(x) = \frac{1}{k} \cdot e^{k \cdot x}
+? Und bei $\frac{1}{x}$? | ln, Betrag
+Dort klappt die Potenzregel nicht, denn man müsste durch 0 teilen.
+= f(x) = \frac{1}{x} \Rightarrow F(x) = \ln(|x|)
+?? Berechne $\int_{1}^{3} (x^2 + 1)\,dx$. | Stammfunktion, 12 minus 4 Drittel
+= \left[\frac{x^3}{3} + x\right]_{1}^{3} = (9 + 3) - \left(\frac{1}{3} + 1\right) = \frac{32}{3}
+## Flächen berechnen | m-zwischen
+? Wie groß ist die Fläche zwischen f und der x-Achse? | Nullstellen, einzeln, Betrag
+Erst die Nullstellen suchen, dann jedes Stück einzeln integrieren und die Beträge addieren. Sonst heben sich oben und unten auf.
+? Wie groß ist die Fläche zwischen zwei Kurven? | obere minus untere
+Integriere die Differenz, obere minus untere Kurve. Ob ein Stück unter der x-Achse liegt, ist dabei egal.
+= A = \int_{a}^{b} (f(x) - g(x))\,dx
+? Woher kommen die Grenzen? | gleichsetzen, Schnittstellen
+Aus den Schnittstellen: f(x) = g(x) lösen. Schneiden sie sich öfter, brauchst du mehrere Integrale.
+? Wie groß ist der mittlere Wert einer Funktion? | Fläche durch Breite
+Die Fläche, verteilt auf ein Rechteck mit derselben Breite.
+= \frac{1}{b - a} \cdot \int_{a}^{b} f(x)\,dx
+?? $f(x) = 4 - x^2$ und $g(x) = x + 2$: Wie groß ist die Fläche dazwischen? | −2 und 1, 4,5
+Aus $4 - x^2 = x + 2$ folgt x = −2 und x = 1.
+= A = \int_{-2}^{1} (2 - x - x^2)\,dx = \left[2x - \frac{x^2}{2} - \frac{x^3}{3}\right]_{-2}^{1} = 4{,}5
+## Körper und Flächen ohne Ende | m-rotation + m-unendlich
+? Die Kurve dreht sich um die x-Achse. Welche Form hat ein dünner Schnitt? | Kreis, Radius f(x)
+Ein Kreis mit dem Radius f(x). Seine Fläche ist $\pi \cdot f(x)^2$.
+? Wie kommst du von den Scheiben zum Volumen? | aufsummieren, Integral
+Alle dünnen Scheiben zusammenzählen, also integrieren.
+= V = \pi \cdot \int_{a}^{b} f(x)^2\,dx
+? Kann eine Fläche unendlich lang und trotzdem endlich groß sein? | Grenzwert, 1 durch x²
+Ja, wenn die Kurve schnell genug kleiner wird. Du rechnest bis zu einer Grenze b und lässt b dann immer größer werden.
+= \int_{1}^{b} \frac{1}{x^2}\,dx = 1 - \frac{1}{b} \to 1
+? Klappt das auch bei $\frac{1}{x}$? | ln(b), kein Grenzwert
+Nein. Die Fläche ist ln(b), und das wächst immer weiter, wenn auch sehr langsam.
+?? $f(x) = \sqrt{x}$ dreht sich von 0 bis 4 um die x-Achse. Wie groß ist das Volumen? | Wurzel fällt weg, 8 Pi
+= V = \pi \cdot \int_{0}^{4} x\,dx = \pi \cdot \frac{4^2}{2} = 8\pi \approx 25{,}1
+# ebenen | Winkel und Ebenen | Mathe | Q1 | Winkel und Ebenen
+## Skalarprodukt | m-skalar
+? Wie multiplizierst du zwei Vektoren? | Zeile mal Zeile, addieren, eine Zahl
+Zeile mal Zeile, dann alles addieren. Heraus kommt eine Zahl, kein Vektor.
+= \vec{a} \cdot \vec{b} = a_1 \cdot b_1 + a_2 \cdot b_2 + a_3 \cdot b_3
+? Dreh b. Wann ist das Skalarprodukt null? | rechter Winkel, senkrecht
+Genau dann, wenn die Vektoren senkrecht aufeinander stehen. Bei spitzem Winkel ist es positiv, bei stumpfem negativ.
+= \vec{a} \cdot \vec{b} = 0 \Leftrightarrow \vec{a} \perp \vec{b}
+? Wie berechnest du den Winkel? | Kosinus, durch beide Längen
+Skalarprodukt durch das Produkt der Längen, dann den Kosinus umkehren.
+= \cos(\alpha) = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}
+? Wie groß ist der Winkel zwischen zwei Geraden? | Richtungsvektoren, höchstens 90 Grad
+Der zwischen ihren Richtungsvektoren. Es zählt der kleinere, darum nimmst du oben den Betrag.
+? Was sagt dir das Skalarprodukt über ein Dreieck? | rechter Winkel, an der Ecke
+Ob an einer Ecke ein rechter Winkel ist. Nimm die beiden Vektoren, die von dieser Ecke ausgehen.
+?? Welcher Winkel liegt zwischen (1|2|2) und (2|1|2)? | 8 durch 9, 27,3 Grad
+= \cos(\alpha) = \frac{2 + 2 + 4}{3 \cdot 3} = \frac{8}{9} \Rightarrow \alpha \approx 27{,}3^\circ
+## Ebenen | m-ebene
+? Wie viele Punkte brauchst du für eine Ebene? | drei, nicht auf einer Linie
+Drei, die nicht auf einer Geraden liegen. Ein Startpunkt und zwei Richtungen ergeben die Parameterform.
+= E: \vec{x} = \vec{a} + r \cdot \vec{u} + s \cdot \vec{v}
+? Was ist ein Normalenvektor? | senkrecht, auf allen Richtungen
+Ein Vektor, der senkrecht auf der Ebene steht. Er ist senkrecht zu beiden Richtungsvektoren.
+= \vec{n} \cdot \vec{u} = 0 \quad \text{und} \quad \vec{n} \cdot \vec{v} = 0
+? Wie kommt man von ihm zur Koordinatenform? | Zahlen vor den x, Punkt einsetzen
+Seine Koordinaten stehen vor den x. Die rechte Seite bekommst du, indem du einen Punkt der Ebene einsetzt.
+= E: n_1 \cdot x_1 + n_2 \cdot x_2 + n_3 \cdot x_3 = d
+? Was ist die Normalenform? | Vektor in der Ebene, senkrecht
+Von einem Punkt A der Ebene zu jedem anderen Punkt geht es senkrecht zu $\vec{n}$.
+= (\vec{x} - \vec{a}) \cdot \vec{n} = 0
+? Wie zeichnest du eine Ebene? | Achsen, zwei Koordinaten null
+Mit den Schnittpunkten der Achsen. Setz zwei Koordinaten 0 und rechne die dritte aus.
+?? Eine Ebene schneidet die Achsen bei 4, 5 und 3. Wie heißt ihre Gleichung? | Kehrwerte, mal 60
+Durch jeden Achsenabschnitt teilen, dann mit 60 malnehmen.
+= \frac{x_1}{4} + \frac{x_2}{5} + \frac{x_3}{3} = 1 \Rightarrow 15x_1 + 12x_2 + 20x_3 = 60
+## Gerade und Ebene | m-durchstoss
+? Wie findest du den Punkt, an dem eine Gerade die Ebene trifft? | einsetzen, r, zurück
+Setz die Koordinaten der Geraden in die Ebene ein, rechne r aus und setz es wieder in die Gerade ein.
+? Was heißt es, wenn dabei r wegfällt? | parallel, darin
+Die Gerade ist parallel zur Ebene. Ist die Gleichung trotzdem wahr, liegt sie sogar ganz darin.
+= \vec{n} \cdot \vec{u} = 0
+? Welchen Winkel hat sie zur Ebene? | Sinus, Normalenvektor
+Der Kosinus gäbe den Winkel zum Normalenvektor. Zur Ebene ist es der Rest bis 90°, darum der Sinus.
+= \sin(\alpha) = \frac{|\vec{n} \cdot \vec{u}|}{|\vec{n}| \cdot |\vec{u}|}
+? Wie liegen zwei Ebenen zueinander? | Normalenvektoren, Schnittgerade
+Sind die Normalenvektoren Vielfache, sind sie parallel oder gleich. Sonst schneiden sie sich in einer Geraden. Der Winkel dazwischen ist der zwischen den Normalenvektoren.
+= \cos(\alpha) = \frac{|\vec{n_1} \cdot \vec{n_2}|}{|\vec{n_1}| \cdot |\vec{n_2}|}
+?? Wo trifft die Gerade durch (0|1|4) mit der Richtung (1|1|−2) die Ebene $x_1 + x_2 + 2x_3 = 6$? | einsetzen, r gleich 1,5
+Eingesetzt: r + (1 + r) + 2 · (4 − 2r) = 6. Das ergibt 9 − 2r = 6, also r = 1,5.
+= S(1{,}5 \mid 2{,}5 \mid 1)
+## Abstände | m-abstand
+? Was ist der Abstand eines Punktes von einer Ebene? | kürzester Weg, senkrecht
+Die Länge des kürzesten Weges. Der geht immer senkrecht zur Ebene, also in Richtung des Normalenvektors.
+? Wie findest du ihn mit einer Hilfsgeraden? | Lot, Fußpunkt, Länge
+Gerade durch P in Richtung $\vec{n}$ aufstellen, mit der Ebene schneiden. Das ist der Lotfußpunkt F. Der Abstand ist die Länge von P nach F.
+= g: \vec{x} = \vec{p} + r \cdot \vec{n}
+? Geht es auch in einem Schritt? | einsetzen, durch die Länge
+Ja, mit der Formel von Hesse: Punkt einsetzen, durch die Länge von $\vec{n}$ teilen.
+= d = \frac{|n_1 \cdot p_1 + n_2 \cdot p_2 + n_3 \cdot p_3 - d_E|}{|\vec{n}|} | $d_E$ ist die rechte Seite der Ebene.
+? Wie spiegelst du einen Punkt an der Ebene? | doppelter Weg
+Geh von P zum Lotfußpunkt und noch einmal genauso weit.
+= \vec{p'} = \vec{p} + 2 \cdot \vec{PF}
+? Und der Abstand eines Punktes von einer Geraden? | senkrecht zur Richtung, Skalarprodukt
+Such den Punkt F auf der Geraden, bei dem der Weg von P senkrecht zur Richtung steht.
+= \vec{PF} \cdot \vec{u} = 0
+?? P(2|4|5) und $x_1 + x_2 + 2x_3 = 6$: Wie groß ist der Abstand? | 10 durch Wurzel 6, 4,08
+= d = \frac{|2 + 4 + 10 - 6|}{\sqrt{1 + 1 + 4}} = \frac{10}{\sqrt{6}} \approx 4{,}08
+# wahrscheinlich | Wahrscheinlichkeit | Mathe | Q2 | Wahrscheinlichkeit
+## Bäume und Bedingungen | m-baum
+? Wie rechnest du in einem Baumdiagramm? | Pfad mal, Pfade plus
+Entlang eines Pfades wird multipliziert. Verschiedene Pfade werden addiert. An jeder Gabelung ergeben die Äste zusammen 1.
+? Was bedeutet $P_A(B)$? | Bedingung, A ist schon passiert
+Die Wahrscheinlichkeit für B, wenn du schon weißt, dass A eingetreten ist. Sie steht am zweiten Ast.
+= P_A(B) = \frac{P(A \cap B)}{P(A)}
+? Der Test ist positiv. Bist du krank? Stell auf wenige Kranke. | falscher Alarm, viele Gesunde
+Oft nicht. Gibt es viel mehr Gesunde als Kranke, kommen die meisten positiven Tests von falschem Alarm. Das ist der Satz von Bayes.
+= P_{pos}(K) = \frac{P(K) \cdot P_K(pos)}{P(pos)}
+? Wann sind zwei Ereignisse unabhängig? | ändert nichts, Produkt
+Wenn das eine nichts am anderen ändert.
+= P(A \cap B) = P(A) \cdot P(B)
+? Wozu dient die Vierfeldertafel? | Schnittmengen, Ränder, addieren
+Sie zeigt alle vier Kombinationen. In der Mitte stehen die Schnittmengen, am Rand die Summen. Damit drehst du den Baum um.
+?? 1 % sind krank. Der Test erkennt 95 % davon und schlägt bei 5 % der Gesunden falsch an. Du bist positiv. Wie wahrscheinlich bist du krank? | 0,95 % von 5,9 %, 16 Prozent
+= \frac{0{,}01 \cdot 0{,}95}{0{,}01 \cdot 0{,}95 + 0{,}99 \cdot 0{,}05} = \frac{0{,}0095}{0{,}059} \approx 16\,\%
+## Erwartungswert und Streuung | m-erwartung
+? Was ist eine Zufallsgröße? | jedem Ergebnis eine Zahl
+Sie ordnet jedem Ergebnis eine Zahl zu, zum Beispiel den Gewinn. Alle Wahrscheinlichkeiten zusammen ergeben 1.
+? Womit rechnest du auf lange Sicht? | Wert mal Wahrscheinlichkeit, Schwerpunkt
+Mit dem Erwartungswert: jeder Wert mal seine Wahrscheinlichkeit. Im Bild ist es der Punkt, an dem die Balken im Gleichgewicht sind.
+= \mu = E(X) = \sum_{i} x_i \cdot P(X = x_i)
+? Wann ist ein Spiel fair? Stell es ein. | Erwartungswert null
+Wenn der erwartete Gewinn 0 ist, also der Einsatz genau der mittleren Auszahlung entspricht. Hier sind das 1,60 €.
+? Was misst die Standardabweichung? | wie weit daneben, Wurzel
+Wie stark die Werte um µ streuen. Die Varianz ist die mittlere quadratische Abweichung, σ ist die Wurzel daraus.
+= \sigma = \sqrt{\sum_{i} (x_i - \mu)^2 \cdot P(X = x_i)}
+?? 2 € Einsatz, zu 20 % kommen 5 € zurück, zu 30 % 2 €. Wie viel gewinnst du im Mittel? | Auszahlung minus Einsatz, −40 Cent
+= \mu = 0{,}2 \cdot 5 + 0{,}3 \cdot 2 - 2 = -0{,}40 | in Euro pro Spiel
+# binomial | Binomialverteilung | Mathe | Q2 | Binomialverteilung
+## Bernoulli-Ketten | m-binomial
+? Was ist ein Bernoulli-Versuch? | nur zwei Ausgänge, Treffer
+Ein Versuch mit nur zwei Ausgängen: Treffer oder Niete. Wiederholst du ihn n-mal mit immer gleicher Chance p, ist das eine Bernoulli-Kette.
+? Wie viele Wege führen zu genau k Treffern? | Binomialkoeffizient, n über k
+So viele, wie du k Plätze aus n auswählen kannst.
+= \binom{n}{k} = \frac{n!}{k! \cdot (n - k)!}
+? Wie wahrscheinlich sind genau k Treffer? | Anzahl der Wege, mal Pfad
+Anzahl der Wege mal Wahrscheinlichkeit eines Weges.
+= P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}
+? Wie rechnest du „mindestens“? | Gegenteil, 1 minus
+Mit dem Gegenteil. „Mindestens k“ heißt: nicht höchstens k − 1.
+= P(X \geq k) = 1 - P(X \leq k - 1)
+? Wo liegt die Mitte und wie breit ist die Verteilung? | n mal p, Wurzel
+= \mu = n \cdot p, \quad \sigma = \sqrt{n \cdot p \cdot (1 - p)}
+?? Wie oft musst du würfeln, damit zu 90 % mindestens eine Sechs kommt? | keine Sechs, ln, 13-mal
+Gegenteil: Keine Sechs darf höchstens 10 % haben. Aufrunden auf 13 Würfe.
+= \left(\frac{5}{6}\right)^n \leq 0{,}1 \Rightarrow n \geq \frac{\ln(0{,}1)}{\ln\left(\frac{5}{6}\right)} = 12{,}6
+## Sigma-Regeln | m-sigma
+? Wie viele Treffer sind normal? | Umgebung um µ, Vielfache von σ
+Die meisten Werte liegen nah an µ. Wie nah, misst man in σ. Das gilt gut, wenn σ größer als 3 ist.
+? Welche drei Regeln brauchst du? | 68, 95, 99,7
+= P(\mu - \sigma \leq X \leq \mu + \sigma) \approx 68{,}3\,\%
+= P(\mu - 2\sigma \leq X \leq \mu + 2\sigma) \approx 95{,}4\,\%
+= P(\mu - 3\sigma \leq X \leq \mu + 3\sigma) \approx 99{,}7\,\%
+? Und wenn du genau 95 % willst? | 1,96
+Dann nimmst du 1,96σ. Für 90 % sind es 1,64σ, für 99 % sind es 2,58σ.
+? Was ist ein Prognoseintervall? | p bekannt, Bereich für Treffer
+Du kennst p und sagst voraus, wo die Trefferzahl zu 95 % liegt. Fällt sie heraus, ist sie auffällig.
+= [\mu - 1{,}96 \cdot \sigma; \mu + 1{,}96 \cdot \sigma]
+? Werden Anteile genauer, wenn n wächst? | Wurzel aus n, vierfach
+Ja, aber langsam. Für die halbe Breite brauchst du viermal so viele Versuche.
+?? Du wirfst eine Münze 100-mal. Zwischen welchen Zahlen liegt „Kopf“ zu etwa 95 %? | 50, σ gleich 5, 41 bis 59
+= \mu = 50, \quad \sigma = \sqrt{100 \cdot 0{,}5 \cdot 0{,}5} = 5, \quad 50 \pm 9{,}8
+Also zwischen 41 und 59.
+## Hypothesen testen | m-testen
+? Was ist die Nullhypothese? | Vermutung, die du widerlegen willst
+Eine Vermutung über p, zum Beispiel „die Münze ist fair“. Du gibst sie nur auf, wenn das Ergebnis dazu kaum passt.
+? Ab wann verwirfst du sie? | Ablehnungsbereich, Signifikanzniveau
+Ab einer Zahl K, die nur mit höchstens 5 % Wahrscheinlichkeit erreicht wird, wenn die Hypothese stimmt. Diese 5 % sind das Signifikanzniveau.
+= P(X \geq K) \leq \alpha
+? Was ist ein Fehler 1. Art? | falscher Alarm, wahr und trotzdem verworfen
+Die Hypothese stimmt, aber du verwirfst sie, weil der Zufall gemein war.
+? Was ist ein Fehler 2. Art? | übersehen, falsch und trotzdem behalten
+Die Hypothese ist falsch, aber du merkst es nicht. Wie groß er ist, hängt vom wahren p ab. Verschieb es.
+? Kannst du beide Fehler klein machen? | Grenze verschieben, mehr Versuche
+Nicht durch Verschieben von K, dann wächst der andere. Nur mit mehr Versuchen werden beide kleiner.
+? In welche Richtung testest du? | größer, kleiner, beide
+Das sagt die Gegenvermutung. „Mehr als“ heißt rechtsseitig, „weniger als“ linksseitig, „anders als“ beidseitig mit 2,5 % auf jeder Seite.
+?? 50 Würfe, Verdacht auf zu viel Kopf. Ab wann verwirfst du „fair“ bei 5 %? | ab 32, 3,2 Prozent
+P(X ≥ 31) sind noch 5,9 %, P(X ≥ 32) nur 3,2 %. Also ab 32-mal Kopf.
+# normal | Normalverteilung | Mathe | Q2 | Normalverteilung
+## Glockenkurve | m-normal
+? Was ist anders als bei der Binomialverteilung? | stetig, jeder Wert, Fläche
+Die Werte sind nicht mehr gezählt, sondern gemessen, zum Beispiel Körpergrößen. Es gibt beliebig viele Zwischenwerte.
+? Wo steht hier die Wahrscheinlichkeit? | Fläche unter der Kurve, Integral
+In der Fläche unter der Kurve. Ein einzelner genauer Wert hat die Wahrscheinlichkeit 0. Die ganze Fläche ist 1.
+= P(a \leq X \leq b) = \int_{a}^{b} \varphi(x)\,dx
+? Was machen µ und σ mit der Glocke? | Mitte, Breite, Wendepunkte
+µ ist die Mitte. σ ist die Breite: Die Wendepunkte liegen genau bei µ − σ und µ + σ. Je breiter, desto flacher.
+= \varphi(x) = \frac{1}{\sigma \cdot \sqrt{2\pi}} \cdot e^{-\frac{(x - \mu)^2}{2 \cdot \sigma^2}}
+? Was darfst du durch die Glocke ersetzen? | Binomialverteilung, σ größer als 3
+Eine Binomialverteilung mit gleichem µ und σ, wenn σ größer als 3 ist. Darum gelten die Sigma-Regeln.
+?? µ = 100 und σ = 15: Wie viele liegen über 130? | zwei Sigma, 2,3 Prozent
+130 liegt 2σ über der Mitte. Innerhalb von 2σ liegen 95,4 %, außerhalb 4,6 %. Oben ist davon die Hälfte: 2,3 %.
+## Vom Anteil zur Wahrheit | m-konfidenz
+? Du kennst p nicht. Was sagt dir eine Umfrage? | Stichprobe, geschätzt, Spielraum
+Der Anteil h in der Stichprobe ist nur ein Schätzwert für das echte p. Eine andere Stichprobe ergibt ein anderes h.
+? Was ist ein Konfidenzintervall? | alle p, die passen
+Alle p, die zu deinem h noch passen. Je größer die Stichprobe, desto schmaler.
+= h - 1{,}96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}} \leq p \leq h + 1{,}96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}}
+? Was bedeuten die 95 %? Sieh dir die 20 Stichproben an. | Verfahren, nicht das einzelne
+Machst du das sehr oft, enthalten etwa 95 % der Intervalle das wahre p. Ob dein eigenes dabei ist, weißt du nicht.
+? Wie viele musst du fragen? | Breite vorgeben, umstellen, 0,5
+Gib vor, wie breit das Intervall höchstens sein darf, und stell nach n um. Weißt du nichts über p, nimm 0,5, dann bist du sicher.
+= n \geq \left(\frac{2 \cdot 1{,}96}{\text{Breite}}\right)^2 \cdot 0{,}25
+?? 400 von 1000 Befragten sind dafür. Wo liegt p? | h gleich 0,4, plus minus 3 Prozent
+= 0{,}4 \pm 1{,}96 \cdot \sqrt{\frac{0{,}4 \cdot 0{,}6}{1000}} = 0{,}4 \pm 0{,}030
+Also zwischen 37 % und 43 %.

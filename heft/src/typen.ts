@@ -1,0 +1,156 @@
+import type { Farben } from './tinte';
+
+/** Maße in Papierpunkten: Auf einem iPad mit 132 pt pro Zoll ist ein Kästchen 5 mm und das Blatt echtes A4. */
+export const KARO = 26;
+export const BREITE = 1092;
+export const HOEHE = 1544;
+export const RAND = 10 * KARO;
+
+export const FAECHER = ['Mechanik', 'Elektrizität', 'Wellen', 'Quanten', 'Atome', 'Mathe'] as const;
+export type Fach = (typeof FAECHER)[number];
+export type Werkzeug = 'stift' | 'bleistift' | 'marker' | 'radierer' | 'lasso';
+
+export interface Strich {
+  t: 's';
+  mit: Exclude<Werkzeug, 'radierer' | 'lasso'>;
+  /** x, y, Druck hintereinander */
+  p: number[];
+  /** Ohne echten Stiftdruck wird die Strichdicke aus dem Tempo geschätzt. */
+  ohneDruck?: boolean;
+  /** Dicker oder feiner als normal. */
+  dicke?: number;
+  /** Schon beruhigt, wird genau so gezeichnet, wie die Punkte liegen. */
+  glatt?: boolean;
+  /** Beim Prüfen nachgetragen, steht in der Korrekturfarbe da. */
+  korrektur?: boolean;
+}
+export interface Formel {
+  t: 'f';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  tex: string;
+}
+export interface Versuch {
+  t: 'v';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  id: string;
+  params: Record<string, number | string | boolean>;
+  /** Der eingefrorene Moment als Bild, für helles und dunkles Papier. Leer heißt: beim Zeigen neu zeichnen. */
+  bild: string;
+  bildDunkel?: string;
+  /** Nur eine Zeichnung ohne Beschriftung, sie läuft nicht und verrät nichts. */
+  stumm?: boolean;
+  /** So viele Sekunden lief der Versuch bis zu diesem Moment. */
+  zeit?: number;
+}
+export interface Foto {
+  t: 'b';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  bild: string;
+  /** Schrift auf weißem Papier: Sie steht wie Tinte auf dem Heftpapier, nicht als weißer Kasten. */
+  zettel?: boolean;
+}
+export type Ding = Strich | Formel | Versuch | Foto;
+export type Kasten = Formel | Versuch | Foto;
+
+/** Vorgedrucktes in Handschrift auf Übungsblättern. */
+export interface Druck {
+  /** Erst zeigen, wenn aufgedeckt ist: Merkwörter im Rand verschwinden, je sicherer man wird. */
+  spaeter?: boolean;
+  /** Die Zeichnung des Versuchs. Läuft er gerade selbst auf dem Blatt, wird sie weggelassen. */
+  versuch?: boolean;
+  /** Gehört zu dieser Frage und erscheint erst, wenn sie an der Reihe ist. */
+  frage?: number;
+  male: (c: CanvasRenderingContext2D, f: Farben) => void;
+}
+/** Was der Bogen auf einem Übungsblatt wissen muss. Fehlt der Plan, sucht er die Fragen im Rand. */
+export interface Plan {
+  stops: number[];
+  ende: number;
+  /** Hier rastet er beim Ziehen ein: unter jeder Zeile der Lösung. */
+  raster: number[];
+  /** Liegt auf dem Bogen selbst, zum Beispiel die Zeichnung ohne Beschriftung. */
+  drauf?: (c: CanvasRenderingContext2D) => void;
+  /** Stichworte zu jeder Frage, als Tipp und zum Vergleichen. */
+  tipps?: string[][];
+  /** Erst ab hier gibt es einen Rand, darüber liegt der Versuch über die ganze Breite. */
+  randAb?: number;
+}
+
+export interface Aufgabe {
+  text: string;
+  loesung: Array<{ label: string; latex: string }>;
+}
+
+export interface Seite {
+  id: string;
+  fach: Fach;
+  art: 'mitschrift' | 'aufgabe';
+  titel: string;
+  erstellt: number;
+  geaendert: number;
+  dinge: Ding[];
+  /** Doppelte Messpunkte aus der ersten Fassung sind schon entfernt. */
+  heil?: boolean;
+  /** Höhe des Kopfs mit Titel und Aufgabentext, immer ganze Kästchen. Er wird nie zugedeckt. */
+  kopf: number;
+  aufgabe?: Aufgabe;
+  /** Fragen, die ein Lernzettel in den Rand gestellt hat. Die Antworten daneben sind die eigenen. */
+  rand?: Array<{ y: number; text: string }>;
+  /** Kennung des Lernzettels, den man hier aus dem Kopf aufschreibt. */
+  zu?: string;
+  /** Ein eigener Lernzettel, geschrieben oder importiert. */
+  eigen?: boolean;
+  /** Aus dem Kopf entstanden und noch nicht geprüft. */
+  pruefen?: boolean;
+  /** Gemeinsame Kennung aller Seiten einer Mitschrift. Sie werden zusammen durchgeblättert, ausgegeben und geprüft. */
+  stapel?: string;
+  urteile?: Urteil[];
+  /** Nur auf fertigen Übungsblättern, wird nie gespeichert. */
+  druck?: Druck[];
+  plan?: Plan;
+  /** Wiederholen: Stufe 0 bis 3 und der Tag, an dem die Seite wieder dran ist. */
+  stufe: number;
+  faellig: string;
+  /** Was die Schrifterkennung gelesen hat, nur zum Suchen. */
+  text?: string;
+  /** Zu diesem Stand der Seite gehört der erkannte Text. */
+  gelesen?: number;
+  gewusst?: [number, number];
+  geuebt?: number;
+  geloescht?: number;
+}
+
+/** Ein angefangenes Blatt: bei welcher Frage man war und was man schon geschrieben hat. */
+export interface Halb {
+  id: string;
+  nr: number;
+  gewusst: number;
+  /** Was zu jeder Frage auf dem Bogen stand, gemessen ab der Oberkante der Frage. */
+  jeFrage: Strich[][];
+  zeit: number;
+}
+
+/** Wie gut ein Übungsblatt sitzt. */
+/** So steht eine Frage des Lernzettels auf der eigenen Seite. */
+export type Urteil = 'stimmt' | 'falsch' | 'fehlt';
+export interface Fehler {
+  frage: string;
+  art: Exclude<Urteil, 'stimmt'>;
+  /** An so vielen Tagen saß es seitdem, zuletzt an diesem. */
+  gut: number;
+  tag?: string;
+}
+export interface Stand extends Pick<Seite, 'stufe' | 'faellig' | 'gewusst' | 'geuebt'> {
+  id: string;
+  /** Nur auf dem Fehlerzettel: was noch nicht sitzt. */
+  fehler?: Fehler[];
+}

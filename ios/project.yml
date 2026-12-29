@@ -1,0 +1,58 @@
+# Aus dieser Datei baut XcodeGen das Xcode-Projekt: npm run ipad
+name: Bogen
+options:
+  bundleIdPrefix: de.physiklab
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    DEVELOPMENT_LANGUAGE: de
+targets:
+  Bogen:
+    type: application
+    platform: iOS
+    sources:
+      - path: Bogen
+        excludes: [Info.plist]
+      # Das fertig gebaute Heft kommt als ganzer Ordner mit in die App
+      - path: ../heft/dist
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.physiklab.bogen
+        TARGETED_DEVICE_FAMILY: "2"
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+    info:
+      path: Bogen/Info.plist
+      properties:
+        CFBundleDisplayName: Bogen
+        CFBundleDevelopmentRegion: de
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.education
+        UILaunchScreen:
+          UIColorName: Tisch
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # Die Seiten sind in der Dateien-App sichtbar
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        # Es wird nichts verschlüsselt außer dem, was das System selbst macht
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Damit du Arbeitsblätter und Tafelbilder fotografieren und ins Heft kleben kannst.

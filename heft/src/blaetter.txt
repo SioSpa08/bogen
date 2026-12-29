@@ -1,0 +1,977 @@
+# Übungsblätter. Eine Zeile = ein Gedanke. Rechts vom ersten | steht die Lösung, die unter dem Bogen liegt.
+# @ Versuch | H Titel (herleiten) | h Frage | - Merkwort im Rand | Lösung | Bemerkung   ;   ! Frage (erklären) | Satz | Satz …
+@found-uniform-motion
+! Zwei Autos: Woran siehst du im t-s-Diagramm, wer schneller ist und wo sie sich treffen? | Die Steigung ist die Geschwindigkeit: steiler heißt schneller. | Treffen: Dort schneiden sich die Geraden. | $s_1 = v_1 \cdot t$ und $s_2 = s_0 + v_2 \cdot t$ gleichsetzen.
+H Treffpunkt zweier Autos
+h Auto 2 hat den Vorsprung $s_0$, Auto 1 ist schneller. Wann holt es auf?
+- Beide Wege | s_1 = v_1 \cdot t, \quad s_2 = s_0 + v_2 \cdot t
+- Treffen heißt? | v_1 \cdot t = s_0 + v_2 \cdot t
+- Nach t | t = \frac{s_0}{v_1 - v_2} | Es zählt nur der Unterschied der Geschwindigkeiten.
+@ef-track
+H Beschleunigung auf der Luftkissenbahn
+h Ein Gewicht $m_H$ zieht über eine Rolle den Schlitten $m$. Keine Reibung. Wie groß ist $a$?
+- Wer zieht? | F = m_H \cdot g
+- Wer wird bewegt? | m_{ges} = m + m_H | Das Gewicht bewegt sich mit.
+- Newton 2 | m_H \cdot g = (m + m_H) \cdot a
+- Nach a | a = \frac{m_H}{m + m_H} \cdot g
+! Warum wird a nie größer als g, auch wenn das Gewicht riesig ist? | Das Gewicht muss sich selbst mit beschleunigen. | Ist $m_H$ sehr groß, ist $\frac{m_H}{m + m_H}$ fast 1. | Dann fällt es einfach frei, und zwar mit g.
+@ef-fall
+H Fallzeit und Endgeschwindigkeit
+h Eine Kugel fällt aus der Höhe h, ohne Luft. Finde t und v am Boden.
+- Weg-Zeit-Gesetz | h = \frac{1}{2} \cdot g \cdot t^2
+- Fallzeit | t = \sqrt{\frac{2 \cdot h}{g}}
+- Geschwindigkeit | v = g \cdot t = \sqrt{2 \cdot g \cdot h}
+- Was fehlt? | \text{die Masse } m | Ohne Luft fallen alle Körper gleich schnell.
+! Warum fällt eine Feder langsamer als eine Kugel, im Vakuum aber nicht? | In Luft bremst der Luftwiderstand. | Die Feder ist leicht und hat viel Fläche, also zählt die Bremskraft viel. | Im Vakuum wirkt nur die Gewichtskraft. In $m \cdot a = m \cdot g$ kürzt sich m.
+@ef-throw
+H Wurfparabel beim waagerechten Wurf
+h Ein Ball fliegt mit $v_0$ waagerecht aus der Höhe $h$ los. Finde die Bahn $y(x)$.
+- Zur Seite | x = v_0 \cdot t | gleichförmig
+- Nach unten | y = h - \frac{1}{2} \cdot g \cdot t^2 | freier Fall
+- Zeit loswerden | t = \frac{x}{v_0}
+- Einsetzen | y = h - \frac{g}{2 \cdot v_0^2} \cdot x^2 | Eine Parabel, nach unten offen.
+H Wurfweite
+h Derselbe Ball. Wie weit kommt er?
+- Am Boden gilt | y = 0
+- Fallzeit | t = \sqrt{\frac{2 \cdot h}{g}}
+- In x | x_{max} = v_0 \cdot \sqrt{\frac{2 \cdot h}{g}}
+! Zwei Kugeln starten gleich hoch: Eine fällt, eine wird waagerecht geworfen. Welche ist zuerst unten? | Beide gleichzeitig. | Die Bewegungen zur Seite und nach unten stören sich nicht. | Nach unten ist es für beide derselbe freie Fall.
+@found-forces-3d
+H Resultierende Kraft
+h Zwei Kräfte $F_1$ und $F_2$ stehen senkrecht aufeinander. Finde Betrag und Richtung.
+- Wie addieren? | \vec{F}_{res} = \vec{F}_1 + \vec{F}_2 | Pfeil an Pfeil, Kräfteparallelogramm.
+- Betrag | F_{res} = \sqrt{F_1^2 + F_2^2} | Pythagoras
+- Richtung | \tan(\alpha) = \frac{F_2}{F_1}
+! Wann ist ein Körper im Gleichgewicht, obwohl drei Kräfte an ihm ziehen? | Die Resultierende ist null. | Pfeil an Pfeil gezeichnet ergibt ein geschlossenes Dreieck. | Dann bleibt er in Ruhe oder bewegt sich gleichförmig weiter.
+@ef-incline
+H Beschleunigung am Hang
+h Ein Klotz rutscht einen Hang mit Winkel $\alpha$ hinunter, Reibungszahl $\mu$. Finde $a$.
+- Hang hinunter | F_H = m \cdot g \cdot \sin(\alpha)
+- Auf den Hang | F_N = m \cdot g \cdot \cos(\alpha)
+- Reibung | F_R = \mu \cdot F_N = \mu \cdot m \cdot g \cdot \cos(\alpha)
+- Newton 2 | m \cdot a = F_H - F_R
+- Nach a | a = g \cdot (\sin(\alpha) - \mu \cdot \cos(\alpha)) | Die Masse kürzt sich weg.
+H Grenzwinkel
+h Ab welchem Winkel rutscht der Klotz von allein los? Haftreibungszahl $\mu_H$.
+- Gerade noch Ruhe | F_H = F_{Haft}
+- Einsetzen | m \cdot g \cdot \sin(\alpha) = \mu_H \cdot m \cdot g \cdot \cos(\alpha)
+- Teilen | \tan(\alpha) = \mu_H | So misst man Haftreibung mit einem Brett.
+! Warum rutscht ein schwerer Klotz nicht schneller als ein leichter? | Die Hangabtriebskraft wächst mit m, die Reibung auch. | Aber auch die Trägheit wächst mit m. | In $m \cdot a = \dots$ kürzt sich die Masse.
+@found-hooke
+H Zwei Federn hintereinander
+h Zwei gleiche Federn mit Härte $D$ hängen aneinander. Wie hart ist das Ganze?
+- Kraft in jeder Feder | F | In beiden dieselbe.
+- Verlängerung je Feder | s = \frac{F}{D}
+- Zusammen | s_{ges} = 2 \cdot \frac{F}{D}
+- Ersatzhärte | D_{ges} = \frac{F}{s_{ges}} = \frac{D}{2} | Halb so hart.
+H Energie in der Feder
+h Leite die Spannenergie aus dem F-s-Diagramm her.
+- Kraft | F = D \cdot s | Ursprungsgerade
+- Arbeit im Diagramm? | \text{Fläche unter der Geraden}
+- Dreieck | E = \frac{1}{2} \cdot s \cdot F = \frac{1}{2} \cdot D \cdot s^2
+@found-energy-skate
+H Tempo unten in der Halfpipe
+h Start in Ruhe auf der Höhe h, ohne Reibung. Wie schnell bist du unten?
+- Oben | E = m \cdot g \cdot h
+- Unten | E = \frac{1}{2} \cdot m \cdot v^2
+- Gleichsetzen | m \cdot g \cdot h = \frac{1}{2} \cdot m \cdot v^2
+- Nach v | v = \sqrt{2 \cdot g \cdot h} | Die Form der Bahn ist egal.
+! Mit Reibung kommt der Skater nicht mehr so hoch. Ist Energie verschwunden? | Nein, Energie bleibt immer erhalten. | Ein Teil wird durch Reibung zu Wärme. | $E_{Lage} + E_{Bewegung} + E_{Wärme}$ bleibt gleich.
+@ef-collision
+H Unelastischer Stoß
+h Wagen 1 fährt auf den ruhenden Wagen 2, beide bleiben zusammen. Finde die gemeinsame Geschwindigkeit u.
+- Was bleibt erhalten? | p_{vorher} = p_{nachher} | Der Impuls, nicht die Bewegungsenergie.
+- Aufschreiben | m_1 \cdot v_1 = (m_1 + m_2) \cdot u
+- Nach u | u = \frac{m_1}{m_1 + m_2} \cdot v_1
+! Was bleibt beim elastischen und was beim unelastischen Stoß erhalten? | Der Impuls bleibt bei beiden erhalten. | Die Bewegungsenergie bleibt nur beim elastischen Stoß erhalten. | Beim unelastischen wird ein Teil zu Verformung und Wärme.
+@ef-looping
+H Mindesthöhe für den Looping
+h Aus welcher Höhe h muss der Wagen starten, damit er im Looping mit Radius R oben nicht herunterfällt?
+- Oben gerade noch | m \cdot g = \frac{m \cdot v^2}{R} | Die Gewichtskraft reicht genau als Zentripetalkraft.
+- Tempo oben | v^2 = g \cdot R
+- Energie | m \cdot g \cdot h = m \cdot g \cdot 2R + \frac{1}{2} \cdot m \cdot v^2
+- Einsetzen | h = 2R + \frac{1}{2} \cdot R = 2{,}5 \cdot R
+! Welche Kraft hält dich in der Kurve? Gibt es eine Fliehkraft? | Es braucht eine Kraft zur Mitte hin: die Zentripetalkraft. | Sie ist keine eigene Kraft, sondern hier Schiene plus Gewicht. | Die Fliehkraft spürt nur, wer mitfährt. Von außen ist es Trägheit.
+@ef-circle-kepler
+H Drittes Keplersches Gesetz
+h Ein Planet kreist um die Sonne. Zeige, dass $\frac{T^2}{r^3}$ für alle Planeten gleich ist.
+- Was hält ihn? | G \cdot \frac{M \cdot m}{r^2} = \frac{m \cdot v^2}{r}
+- Tempo auf dem Kreis | v = \frac{2\pi \cdot r}{T}
+- Einsetzen | G \cdot \frac{M}{r^2} = \frac{4\pi^2 \cdot r}{T^2}
+- Umstellen | \frac{T^2}{r^3} = \frac{4\pi^2}{G \cdot M} | Rechts steht nur die Sonnenmasse.
+H Masse der Sonne
+h Du kennst nur Abstand r und Umlaufzeit T der Erde. Bestimme M.
+- Kraft gleich Kraft | G \cdot \frac{M \cdot m}{r^2} = m \cdot \frac{4\pi^2}{T^2} \cdot r
+- Nach M | M = \frac{4\pi^2 \cdot r^3}{G \cdot T^2} | Die Erdmasse kürzt sich weg.
+! Wann ist ein Planet am schnellsten und warum? | Ganz nah an der Sonne. | Die Linie Sonne-Planet überstreicht in gleicher Zeit gleiche Flächen (Kepler 2). | Näher heißt kürzere Linie, also muss er schneller sein.
+@ef-cavendish
+H Masse der Erde
+h Cavendish hat G gemessen. Wie bekommst du damit die Masse der Erde?
+- Gewicht am Boden | F = m \cdot g
+- Dasselbe mit G | F = G \cdot \frac{M \cdot m}{R^2}
+- Gleichsetzen | M = \frac{g \cdot R^2}{G} | Rund $6 \cdot 10^{24}$ kg.
+! Warum war die Messung von G so schwierig? | Die Anziehung zwischen zwei Bleikugeln ist winzig. | Man braucht einen dünnen Draht, der sich schon bei kleinster Kraft verdreht. | Ein Lichtzeiger macht die Drehung sichtbar.
+@ef-lightclock
+H Zeitdilatation mit der Lichtuhr
+h Eine Lichtuhr der Höhe $L$ fliegt mit $v$ vorbei. Wie lange dauert ein Tick für dich?
+- In der Uhr | L = c \cdot \Delta t_0
+- Von außen gesehen | \text{Weg } c \cdot \Delta t \text{ ist schräg} | c ist für alle gleich.
+- Pythagoras | (c \cdot \Delta t)^2 = (v \cdot \Delta t)^2 + (c \cdot \Delta t_0)^2
+- Nach dt | \Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}} | Bewegte Uhren gehen langsamer.
+! Myonen leben nur 2 µs und erreichen trotzdem den Boden. Wie kann das sein? | Ohne Relativität kämen sie nur etwa 660 m weit. | Für uns läuft ihre Uhr langsamer, sie leben also länger. | Für das Myon ist die Strecke zum Boden kürzer. Beides passt zusammen.
+@em-coulomb
+H Feldstärke einer Punktladung
+h Leite aus dem Coulomb-Gesetz das elektrische Feld einer Ladung $Q$ her.
+- Kraft auf Probeladung q | F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q \cdot q}{r^2}
+- Was ist E? | E = \frac{F}{q} | Kraft pro Ladung
+- Einsetzen | E = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q}{r^2} | Doppelt so weit weg: ein Viertel.
+! Was sagt ein Feldlinienbild, und was darf darin nie passieren? | Die Pfeile zeigen, wohin eine positive Ladung gedrückt wird. | Dichte Linien heißen starkes Feld. | Feldlinien schneiden sich nie, denn die Kraft hat nur eine Richtung.
+@em-capacitor
+H Kapazität des Plattenkondensators
+h Platten mit Fläche $A$, Abstand $d$. Leite $C$ her.
+- Feld zwischen den Platten | E = \frac{U}{d}
+- Ladung macht Feld | \frac{Q}{A} = \varepsilon_0 \cdot E
+- Einsetzen | Q = \varepsilon_0 \cdot \frac{A}{d} \cdot U
+- C ist Ladung pro Volt | C = \frac{Q}{U} = \varepsilon_0 \cdot \frac{A}{d} | Mit Isolator kommt $\varepsilon_r$ dazu.
+H Energie im Kondensator
+h Leite die Energie aus dem Q-U-Diagramm her.
+- Zusammenhang | Q = C \cdot U | Ursprungsgerade
+- Energie im Diagramm? | \text{Fläche unter der Geraden}
+- Dreieck | E = \frac{1}{2} \cdot Q \cdot U = \frac{1}{2} \cdot C \cdot U^2
+! Du ziehst die Platten auseinander. Was passiert mit U, wenn die Quelle ab ist? | Die Ladung Q kann nicht weg, sie bleibt gleich. | C wird kleiner, also wird $U = \frac{Q}{C}$ größer. | Die Energie steigt auch. Sie kommt von deiner Arbeit beim Ziehen.
+@em-rc-rl
+H Entladen eines Kondensators
+h Ein Kondensator $C$ entlädt sich über $R$. Leite $U(t)$ her.
+- Maschenregel | U_C + R \cdot I = 0
+- Strom ist Ladung pro Zeit | I = \dot{Q} = C \cdot \dot{U}
+- Gleichung | \dot{U} = -\frac{1}{R \cdot C} \cdot U | Die Änderung ist proportional zum Wert.
+- Lösung | U(t) = U_0 \cdot e^{-\frac{t}{R \cdot C}}
+H Halbwertszeit beim Entladen
+h Nach welcher Zeit ist die Spannung halb so groß?
+- Bedingung | \frac{U_0}{2} = U_0 \cdot e^{-\frac{t}{R \cdot C}}
+- Logarithmus | \ln\left(\frac{1}{2}\right) = -\frac{t}{R \cdot C}
+- Nach t | t_H = \ln(2) \cdot R \cdot C
+! Warum fließt beim Aufladen am Anfang der meiste Strom? | Am Anfang ist der Kondensator leer, an ihm liegt keine Spannung. | Die ganze Spannung liegt am Widerstand: $I_0 = \frac{U_0}{R}$. | Je voller er ist, desto weniger bleibt für den Widerstand.
+@em-millikan
+H Ladung eines Öltröpfchens
+h Ein Tröpfchen schwebt zwischen zwei Platten. Bestimme seine Ladung $q$.
+- Schweben heißt? | F_{el} = F_G
+- Einsetzen | q \cdot \frac{U}{d} = m \cdot g
+- Nach q | q = \frac{m \cdot g \cdot d}{U}
+- Woher kommt m? | m = \rho \cdot \frac{4}{3}\pi \cdot r^3 | r bekommt man aus der Sinkgeschwindigkeit.
+! Was hat Millikan entdeckt? | Alle gemessenen Ladungen sind Vielfache derselben kleinsten Ladung. | Das ist die Elementarladung $e = 1{,}6 \cdot 10^{-19}$ C. | Ladung kommt also nur in Portionen vor.
+@found-magnet
+! Wie sieht das Magnetfeld eines Stabmagneten und eines geraden Leiters aus? | Beim Stabmagneten gehen die Linien außen von Nord nach Süd. | Um einen Leiter liegen sie als Kreise. | Rechte Faust: Daumen in Stromrichtung, Finger zeigen B.
+! Warum kannst du Nord- und Südpol nicht trennen? | Zersägst du einen Magneten, entstehen zwei neue mit je zwei Polen. | Magnetfeldlinien haben keinen Anfang und kein Ende. | Innen laufen sie von Süd nach Nord zurück.
+@em-leiterschaukel
+H Von der Kraft auf den Leiter zur Lorentzkraft
+h Leite aus $F = I \cdot l \cdot B$ die Kraft auf ein einzelnes Elektron her.
+- Strom als Ladung | I = \frac{N \cdot e}{t}
+- Weg der Elektronen | l = v \cdot t
+- Einsetzen | F = \frac{N \cdot e}{t} \cdot v \cdot t \cdot B = N \cdot e \cdot v \cdot B
+- Für ein Elektron | F_L = e \cdot v \cdot B
+! In welche Richtung schlägt die Schaukel aus, und wie drehst du das um? | Drei-Finger-Regel der rechten Hand: Daumen Strom (von plus nach minus), Zeigefinger Feld, Mittelfinger Kraft. | Umdrehen: Strom umpolen oder Magnet umdrehen. | Dreht man beides um, bleibt die Richtung gleich.
+@em-braun
+H Bahn im Querfeld
+h Ein Elektron fliegt mit $v_0$ zwischen zwei Platten (Spannung $U_y$, Abstand $d$). Finde $y(x)$.
+- Zur Seite | x = v_0 \cdot t
+- Kraft quer dazu | F = e \cdot \frac{U_y}{d} \Rightarrow a = \frac{e \cdot U_y}{m \cdot d}
+- Ablenkung | y = \frac{1}{2} \cdot a \cdot t^2 = \frac{e \cdot U_y}{2 \cdot m \cdot d \cdot v_0^2} \cdot x^2
+- Mit $U_B$ | v_0^2 = \frac{2 \cdot e \cdot U_B}{m}
+- Ergebnis | y = \frac{U_y}{4 \cdot d \cdot U_B} \cdot x^2 | e und m sind weg.
+H Tempo nach dem Beschleunigen
+h Ein Elektron durchläuft die Spannung $U_B$. Wie schnell ist es?
+- Energie aus dem Feld | E = e \cdot U_B
+- wird zu | e \cdot U_B = \frac{1}{2} \cdot m \cdot v^2
+- Nach v | v = \sqrt{\frac{2 \cdot e \cdot U_B}{m}}
+! Was hat die Bahn im Kondensator mit dem waagerechten Wurf gemeinsam? | Längs bleibt das Tempo gleich. | Quer wirkt eine konstante Kraft, dort wird gleichmäßig beschleunigt. | Deshalb entsteht in beiden Fällen eine Parabel.
+@em-fadenstrahl
+H Radius der Kreisbahn
+h Ein Elektron fliegt mit $v$ senkrecht zu einem Magnetfeld $B$. Finde den Radius.
+- Welche Kraft? | F_L = e \cdot v \cdot B
+- Wofür ist sie da? | F_Z = \frac{m \cdot v^2}{r} | Sie zeigt immer zur Mitte.
+- Gleichsetzen | e \cdot v \cdot B = \frac{m \cdot v^2}{r}
+- Nach r | r = \frac{m \cdot v}{e \cdot B}
+H Spezifische Ladung des Elektrons
+h Du misst $U_B$, $B$ und $r$. Bestimme $\frac{e}{m}$.
+- Tempo aus $U_B$ | v = \sqrt{\frac{2 \cdot e \cdot U_B}{m}}
+- Kreisbahn | v = \frac{e \cdot B \cdot r}{m}
+- Quadrieren, gleichsetzen | \frac{2 \cdot e \cdot U_B}{m} = \frac{e^2 \cdot B^2 \cdot r^2}{m^2}
+- Nach e durch m | \frac{e}{m} = \frac{2 \cdot U_B}{B^2 \cdot r^2}
+H Wien-Filter
+h Elektrisches und magnetisches Feld stehen gekreuzt. Welche Teilchen fliegen geradeaus?
+- Zwei Kräfte | F_{el} = q \cdot E, \quad F_L = q \cdot v \cdot B
+- Geradeaus heißt | q \cdot E = q \cdot v \cdot B
+- Nach v | v = \frac{E}{B} | Ladung und Masse sind egal.
+! Warum wird ein Elektron im Magnetfeld nicht schneller? | Die Lorentzkraft steht immer senkrecht auf der Bewegung. | Sie ändert nur die Richtung und verrichtet keine Arbeit. | Darum bleibt v gleich, und die Bahn ist ein Kreis.
+@em-hall-coil
+H Hall-Spannung
+h Durch ein Plättchen (Breite $b$, Dicke $d$) fließt $I$, senkrecht dazu $B$. Leite $U_H$ her.
+- Gleichgewicht im Leiter | e \cdot \frac{U_H}{b} = e \cdot v \cdot B
+- Also | U_H = v \cdot b \cdot B
+- Strom | I = n \cdot e \cdot v \cdot b \cdot d
+- Einsetzen | U_H = \frac{1}{n \cdot e} \cdot \frac{I \cdot B}{d}
+! Wie misst eine Hall-Sonde ein Magnetfeld? | Die Lorentzkraft drückt Elektronen auf eine Seite. | Dort entsteht ein Überschuss, zwischen den Seiten misst man $U_H$. | $U_H$ ist proportional zu B, also kann man B direkt ablesen.
+@em-mass-spec
+H Masse aus dem Radius
+h Ein Ion $q$ kommt durch einen Wien-Filter und fliegt dann im Feld $B_2$ einen Halbkreis mit Radius $r$. Finde $m$.
+- Tempo nach dem Filter | v = \frac{E}{B_1}
+- Kreisbahn | r = \frac{m \cdot v}{q \cdot B_2}
+- Nach m | m = \frac{q \cdot B_2 \cdot r}{v}
+- Einsetzen | m = \frac{q \cdot B_1 \cdot B_2 \cdot r}{E}
+! Warum braucht das Massenspektrometer einen Geschwindigkeitsfilter? | Der Radius hängt von m und von v ab. | Nur wenn alle gleich schnell sind, liegt ein Unterschied im Radius an der Masse. | Schwerere Isotope fliegen dann den größeren Bogen.
+@em-cyclotron
+H Umlaufzeit im Zyklotron
+h Zeige, dass die Umlaufzeit nicht vom Radius abhängt.
+- Kreisbahn | r = \frac{m \cdot v}{q \cdot B}
+- Ein Umlauf | T = \frac{2\pi \cdot r}{v}
+- Einsetzen | T = \frac{2\pi \cdot m}{q \cdot B} | r und v sind weg, die Wechselspannung passt immer.
+! Wo wird das Teilchen schneller, und wo liegt die Grenze? | Nur im Spalt, dort beschleunigt das elektrische Feld. | In den Hälften hält das Magnetfeld es nur auf dem Halbkreis. | Nahe c wird das Teilchen träger, T wird größer, und der Takt passt nicht mehr.
+@em-induction
+H Induktionsspannung durch Bewegung
+h Eine Leiterschleife der Breite $b$ wird mit $v$ aus einem Feld $B$ gezogen. Leite $U$ her.
+- Fluss | \Phi = B \cdot A = B \cdot b \cdot s
+- Was ändert sich? | \frac{\Delta A}{\Delta t} = b \cdot v
+- Induktionsgesetz | U = -\frac{\Delta \Phi}{\Delta t}
+- Ergebnis | |U| = B \cdot b \cdot v
+H Wechselspannung im Generator
+h Eine Spule (N, A) dreht sich mit $\omega$ im Feld $B$. Leite $U(t)$ her.
+- Fluss | \Phi(t) = B \cdot A \cdot \cos(\omega \cdot t)
+- Induktionsgesetz | U = -N \cdot \dot{\Phi}
+- Ableiten | U(t) = N \cdot B \cdot A \cdot \omega \cdot \sin(\omega \cdot t)
+- Höchstwert | U_0 = N \cdot B \cdot A \cdot \omega
+! Welche zwei Wege gibt es, eine Spannung zu induzieren? | Der magnetische Fluss $\Phi = B \cdot A$ muss sich ändern. | Weg 1: B wird stärker oder schwächer. | Weg 2: Die Fläche im Feld ändert sich, zum Beispiel durch Drehen.
+@em-thomson-ring
+! Warum springt der Ring beim Einschalten hoch? | Der Strom in der Spule steigt, also ändert sich der Fluss im Ring. | Im Ring wird eine Spannung induziert, ein Strom fließt. | Nach Lenz wirkt sein Feld der Ursache entgegen: Die Felder stoßen sich ab.
+! Warum bleibt ein aufgeschnittener Ring liegen, und was ändert Kühlen? | Im geschlitzten Ring gibt es Spannung, aber keinen Kreisstrom. | Ohne Strom kein Gegenfeld, also keine Kraft. | Kaltes Metall leitet besser: mehr Strom, höherer Sprung.
+@em-transformer
+H Spannungen am Transformator
+h Zwei Spulen ($N_1$, $N_2$) auf demselben Eisenkern. Leite das Spannungsverhältnis her.
+- Gemeinsam ist | \dot{\Phi} | Durch beide Spulen geht derselbe Fluss.
+- Spule 1 | U_1 = -N_1 \cdot \dot{\Phi}
+- Spule 2 | U_2 = -N_2 \cdot \dot{\Phi}
+- Teilen | \frac{U_1}{U_2} = \frac{N_1}{N_2}
+! Warum funktioniert ein Transformator nicht mit Gleichspannung? | Gleichstrom macht ein Magnetfeld, das sich nicht ändert. | Ohne Änderung des Flusses keine Induktion. | Nur beim Ein- und Ausschalten gibt es kurz eine Spannung.
+@cap-powergrid
+H Verlust in der Leitung
+h Ein Kraftwerk schickt die Leistung $P$ durch eine Leitung mit Widerstand $R$. Warum hilft Hochspannung?
+- Strom in der Leitung | I = \frac{P}{U}
+- Verlust als Wärme | P_V = R \cdot I^2
+- Einsetzen | P_V = R \cdot \frac{P^2}{U^2} | Zehnfache Spannung: nur ein Hundertstel Verlust.
+! Beschreibe den Weg vom Kraftwerk zur Steckdose. | Ein Transformator setzt die Spannung für die lange Leitung hoch. | Wenig Strom heißt wenig Wärme in den Kabeln. | Vor der Stadt und in der Straße setzen Trafos sie wieder herunter auf 230 V.
+@wave-pendulum
+H Schwingungsdauer des Federpendels
+h Eine Masse $m$ hängt an einer Feder mit Härte $D$. Leite $T$ her.
+- Rückstellkraft | F = -D \cdot s
+- Newton 2 | m \cdot \ddot{s} = -D \cdot s
+- Ansatz | s(t) = s_0 \cdot \sin(\omega \cdot t)
+- Einsetzen | m \cdot \omega^2 = D \Rightarrow \omega = \sqrt{\frac{D}{m}}
+- T aus Omega | T = \frac{2\pi}{\omega} = 2\pi \cdot \sqrt{\frac{m}{D}}
+! Wovon hängt T beim Fadenpendel ab und wovon nicht? | Von der Länge l und vom Ortsfaktor g: $T = 2\pi \cdot \sqrt{\frac{l}{g}}$. | Nicht von der Masse. | Bei kleinen Winkeln auch nicht von der Auslenkung.
+@wave-pohl
+! Was ist Resonanz, und warum kann sie gefährlich sein? | Man regt ein System fast genau mit seiner Eigenfrequenz an. | Dann kommt bei jeder Schwingung im richtigen Moment Energie dazu. | Ist die Dämpfung klein, wird die Amplitude riesig, etwa bei Brücken.
+! Wie erkennst du an der Resonanzkurve starke und schwache Dämpfung? | Schwache Dämpfung: hohe, schmale Spitze. | Starke Dämpfung: flacher, breiter Buckel. | Die Spitze liegt fast bei der Eigenfrequenz.
+@wave-oscillator
+H Frequenz des Schwingkreises
+h Ein geladener Kondensator $C$ wird mit einer Spule $L$ verbunden. Leite $f$ her.
+- Maschenregel | \frac{Q}{C} + L \cdot \ddot{Q} = 0
+- Umstellen | \ddot{Q} = -\frac{1}{L \cdot C} \cdot Q | Gleiche Form wie beim Federpendel.
+- Kreisfrequenz | \omega = \frac{1}{\sqrt{L \cdot C}}
+- Frequenz | f = \frac{1}{2\pi \cdot \sqrt{L \cdot C}}
+! Vergleiche den Schwingkreis mit einem Federpendel. | Ladung Q entspricht der Auslenkung, Strom I der Geschwindigkeit. | Energie wandert zwischen elektrischem Feld (C) und Magnetfeld (L). | Der Widerstand dämpft wie Reibung.
+@found-wave-basics
+H Wellengleichung
+h Eine Welle läuft mit $c$ nach rechts. Links schwingt sie mit $s_0 \cdot \sin(\omega t)$. Finde $s(x, t)$.
+- Verzögerung bei x | \Delta t = \frac{x}{c}
+- Dort schwingt es später | s(x,t) = s_0 \cdot \sin(\omega \cdot (t - \frac{x}{c}))
+- Mit T und Lambda | s(x,t) = s_0 \cdot \sin\left(2\pi \cdot \left(\frac{t}{T} - \frac{x}{\lambda}\right)\right)
+H Wellengeschwindigkeit
+h Finde den Zusammenhang von $c$, $\lambda$ und $f$.
+- In der Zeit T | \text{läuft die Welle genau } \lambda \text{ weiter}
+- Tempo ist Weg durch Zeit | c = \frac{\lambda}{T} = \lambda \cdot f
+! Was bewegt sich bei einer Welle, und was nicht? | Energie wandert weiter, Materie nicht. | Jedes Teilchen schwingt nur um seinen Platz. | Quer zur Ausbreitung: Transversalwelle. Längs dazu: Longitudinalwelle, zum Beispiel Schall.
+@wave-ripple
+! Erkläre Beugung an einem schmalen Spalt mit Huygens. | Jeder Punkt einer Wellenfront sendet neue Kreiswellen aus. | Durch einen schmalen Spalt kommt nur eine davon. | Dahinter läuft sie als Kreis in alle Richtungen weiter.
+H Verstärkung und Auslöschung
+h Zwei Quellen schwingen im Gleichtakt. Wann ist es an einem Punkt laut, wann still?
+- Was zählt? | \Delta s = |s_2 - s_1| | der Gangunterschied
+- Verstärkung | \Delta s = k \cdot \lambda, \quad k = 0, 1, 2, \dots
+- Auslöschung | \Delta s = \left(k + \frac{1}{2}\right) \cdot \lambda | Berg trifft Tal.
+@wave-standing-pol
+H Eigenfrequenzen einer Saite
+h Eine Saite der Länge $L$ ist an beiden Enden fest. Welche Frequenzen passen?
+- An den Enden | \text{Knoten}
+- Passende Wellen | L = n \cdot \frac{\lambda}{2}
+- Wellenlänge | \lambda_n = \frac{2 \cdot L}{n}
+- Frequenz | f_n = \frac{c}{\lambda_n} = n \cdot \frac{c}{2 \cdot L}
+! Woran erkennt man, dass Licht eine Transversalwelle ist? | Zwei gekreuzte Polfilter lassen kein Licht durch. | Das geht nur, wenn etwas quer zur Richtung schwingt. | Schall ist longitudinal und lässt sich nicht polarisieren.
+@wave-optics
+H Maxima beim Doppelspalt
+h Licht fällt auf zwei Spalte mit Abstand $d$. Unter welchen Winkeln ist es hell?
+- Gangunterschied | \Delta s = d \cdot \sin(\alpha) | rechtwinkliges Dreieck am Spalt
+- Hell, wenn | \Delta s = k \cdot \lambda
+- Zusammen | \sin(\alpha_k) = \frac{k \cdot \lambda}{d}
+H Wellenlänge messen
+h Schirm im Abstand $a$, Abstand $x$ vom hellsten Streifen zum ersten daneben. Bestimme $\lambda$.
+- Am Schirm | \tan(\alpha) = \frac{x}{a}
+- Kleiner Winkel | \sin(\alpha) \approx \tan(\alpha)
+- Einsetzen | \frac{\lambda}{d} = \frac{x}{a}
+- Nach Lambda | \lambda = \frac{x \cdot d}{a}
+! Warum macht ein Gitter schärfere Linien als ein Doppelspalt? | Beim Gitter überlagern sich sehr viele Wellen. | Stimmt der Winkel nur ein bisschen nicht, löschen sie sich zusammen aus. | Übrig bleiben schmale, helle Maxima.
+@wave-michelson
+H Wellenlänge aus Ringen
+h Du verschiebst einen Spiegel um $\Delta x$ und zählst $N$ neue Ringe. Finde $\lambda$.
+- Umweg des Lichts | \Delta s = 2 \cdot \Delta x | hin und zurück
+- Ein neuer Ring pro | \lambda
+- Zusammen | 2 \cdot \Delta x = N \cdot \lambda
+- Nach Lambda | \lambda = \frac{2 \cdot \Delta x}{N}
+! Was hat das Michelson-Experiment über den Äther gezeigt? | Man wollte den Ätherwind durch die Bewegung der Erde messen. | Beim Drehen verschob sich das Muster nicht. | Also braucht Licht kein Medium, und c ist überall gleich.
+@app-em-wave-3d
+! Wie kann sich eine elektromagnetische Welle ohne Medium ausbreiten? | Ein sich änderndes B-Feld erzeugt ein elektrisches Wirbelfeld. | Ein sich änderndes E-Feld erzeugt ein magnetisches Wirbelfeld. | So erzeugen sie sich gegenseitig und laufen mit c davon.
+! Ordne das elektromagnetische Spektrum nach steigender Frequenz. | Radio, Mikrowellen, Infrarot, sichtbares Licht. | Dann Ultraviolett, Röntgen, Gamma. | Höhere Frequenz heißt kürzere Wellenlänge und mehr Energie pro Photon.
+@q-photo
+H Gegenspannung beim Photoeffekt
+h Licht der Frequenz $f$ trifft auf ein Metall mit Austrittsarbeit $W_A$. Leite die Gegenspannung $U_G$ her.
+- Ein Photon bringt | E = h \cdot f
+- Rauslösen kostet | W_A
+- Rest ist Bewegung | E_{kin} = h \cdot f - W_A
+- Abbremsen | e \cdot U_G = h \cdot f - W_A
+- Nach $U_G$ | U_G = \frac{h}{e} \cdot f - \frac{W_A}{e} | Die Steigung ist $\frac{h}{e}$ für jedes Metall.
+! Warum widerspricht der Photoeffekt dem Wellenmodell? | Unter der Grenzfrequenz kommt kein Elektron, egal wie hell das Licht ist. | Helleres Licht löst mehr, aber nicht schnellere Elektronen aus. | Die Elektronen kommen sofort. Das passt nur, wenn Licht aus Portionen besteht.
+@q-doubleslit
+H De-Broglie-Wellenlänge
+h Elektronen werden mit $U_B$ beschleunigt. Welche Wellenlänge haben sie?
+- Teilchen als Welle | \lambda = \frac{h}{p}
+- Impuls aus der Energie | e \cdot U_B = \frac{p^2}{2 \cdot m}
+- Nach p | p = \sqrt{2 \cdot m \cdot e \cdot U_B}
+- Einsetzen | \lambda = \frac{h}{\sqrt{2 \cdot m \cdot e \cdot U_B}}
+! Einzelne Photonen treffen auf den Doppelspalt. Was siehst du, und was bedeutet es? | Jedes Photon macht genau einen Punkt, wo genau ist Zufall. | Nach vielen Photonen entsteht trotzdem das Streifenmuster. | Die Wellenfunktion gibt die Wahrscheinlichkeit an: $|\psi|^2$.
+! Was passiert, wenn man misst, durch welchen Spalt das Photon geht? | Das Streifenmuster verschwindet. | Es bleiben nur zwei Streifen hinter den Spalten. | Weg-Information und Interferenz schließen sich aus (Komplementarität).
+@q-bragg
+H Bragg-Bedingung
+h Strahlung trifft im Winkel $\theta$ auf Netzebenen mit Abstand $d$. Wann gibt es einen Reflex?
+- Zwei Strahlen vergleichen | \text{der untere läuft weiter}
+- Umweg pro Seite | d \cdot \sin(\theta)
+- Zusammen | \Delta s = 2 \cdot d \cdot \sin(\theta)
+- Hell, wenn | 2 \cdot d \cdot \sin(\theta) = k \cdot \lambda
+! Warum sind die Ringe in der Elektronenbeugungsröhre ein Beweis für Wellen? | Teilchen würden nur einen Fleck machen. | Ringe entstehen durch Interferenz an den Graphit-Ebenen. | Mehr Spannung macht die Ringe kleiner, so wie $\lambda = \frac{h}{p}$ es vorhersagt.
+@q-machzehnder
+! Was zeigt das Delayed-Choice-Experiment? | Man entscheidet erst nach dem ersten Strahlteiler, ob man den Weg oder Interferenz misst. | Trotzdem passt das Ergebnis immer zur späten Entscheidung. | Das Photon hatte also vorher keinen festen Weg.
+! Was sagt die Unbestimmtheitsrelation, und was sagt sie nicht? | Ort und Impuls sind nie gleichzeitig beliebig genau festgelegt: $\Delta x \cdot \Delta p \geq \frac{h}{4\pi}$. | Das liegt nicht an schlechten Messgeräten. | Es ist eine Eigenschaft der Natur.
+@nuc-rutherford
+H Kleinster Abstand zum Kern
+h Ein Alphateilchen mit $E_{kin}$ fliegt genau auf einen Kern (Ladung $Z$) zu. Wie nah kommt es?
+- Am Umkehrpunkt | E_{kin} = E_{pot} | Alle Energie steckt im Feld.
+- Potentielle Energie | E_{pot} = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{2e \cdot Z \cdot e}{d}
+- Nach d | d = \frac{2 \cdot Z \cdot e^2}{4\pi \cdot \varepsilon_0 \cdot E_{kin}}
+! Was folgte Rutherford aus seinem Versuch? | Fast alle Alphateilchen fliegen gerade durch: Das Atom ist fast leer. | Wenige werden stark abgelenkt oder prallen zurück. | Also steckt die positive Ladung und fast die ganze Masse in einem winzigen Kern.
+@nuc-spectroscopy
+! Warum senden Gase nur bestimmte Farben aus? | Elektronen im Atom haben nur bestimmte Energien. | Beim Sprung nach unten wird die Differenz als Photon frei: $\Delta E = h \cdot f$. | Jedes Element hat eigene Stufen, also eigene Linien.
+! Wie entstehen die dunklen Linien im Sonnenspektrum? | Die heiße Oberfläche der Sonne sendet alle Farben aus. | Das kühlere Gas darüber schluckt genau die Farben, die zu seinen Atomen passen. | An diesen Fraunhofer-Linien erkennt man die Elemente.
+@nuc-bohr
+H Wellenlänge einer Wasserstofflinie
+h Ein Elektron springt von Stufe $m$ auf Stufe $n$. Berechne $\lambda$.
+- Energie einer Stufe | E_n = -13{,}6\,\text{eV} \cdot \frac{1}{n^2}
+- Differenz | \Delta E = 13{,}6\,\text{eV} \cdot \left(\frac{1}{n^2} - \frac{1}{m^2}\right)
+- Photon | \Delta E = \frac{h \cdot c}{\lambda}
+- Nach Lambda | \lambda = \frac{h \cdot c}{\Delta E} | Von 3 nach 2: 656 nm, rot.
+! Was ist ein Orbital, und warum ist es keine Bahn? | Es zeigt, wo man das Elektron mit welcher Wahrscheinlichkeit findet. | Eine feste Bahn hätte Ort und Impuls genau, das geht nicht. | Ein kreisendes Elektron würde außerdem ständig Energie abstrahlen.
+@nuc-franck-hertz
+! Erkläre die Kurve im Franck-Hertz-Versuch. | Bis 4,9 V stoßen die Elektronen nur elastisch, der Strom steigt. | Bei 4,9 eV geben sie ihre Energie an Quecksilberatome ab und schaffen die Gegenspannung nicht mehr. | Bei 9,8 V passiert es zweimal, und so weiter.
+H Licht aus dem Franck-Hertz-Rohr
+h Quecksilber nimmt 4,9 eV auf. Welches Licht gibt es danach ab?
+- Energie zurück als Photon | \Delta E = \frac{h \cdot c}{\lambda}
+- Nach Lambda | \lambda = \frac{h \cdot c}{\Delta E}
+- Zahlen | \lambda = \frac{1240\,\text{eV} \cdot \text{nm}}{4{,}9\,\text{eV}} = 253\,\text{nm} | Ultraviolett, unsichtbar.
+@nuc-well
+H Energie im Potentialtopf
+h Ein Elektron ist in einem Topf der Breite $L$ eingesperrt. Leite $E_n$ her.
+- An den Wänden | \psi = 0 | wie eine eingespannte Saite
+- Passende Wellen | \lambda_n = \frac{2 \cdot L}{n}
+- Impuls | p_n = \frac{h}{\lambda_n} = \frac{n \cdot h}{2 \cdot L}
+- Energie | E_n = \frac{p_n^2}{2 \cdot m} = \frac{h^2}{8 \cdot m \cdot L^2} \cdot n^2
+! Wo stimmt das Topfmodell für echte Atome nicht? | Die Wände sind im Atom nicht senkrecht, sondern das Potential geht wie $\frac{1}{r}$. | Im Topf wächst der Abstand der Stufen, im Atom wird er kleiner. | Atome sind außerdem dreidimensional.
+@q-xray
+H Kurzwellige Grenze
+h Elektronen treffen mit der Spannung $U_B$ auf die Anode. Was ist die kleinste Wellenlänge?
+- Energie eines Elektrons | E = e \cdot U_B
+- Im besten Fall | h \cdot f_{max} = e \cdot U_B | Alles geht in ein einziges Photon.
+- Mit $c = \lambda \cdot f$ | \lambda_{min} = \frac{h \cdot c}{e \cdot U_B}
+! Wie entstehen Bremsstrahlung und die scharfen Spitzen? | Bremsstrahlung: Elektronen werden im Feld der Kerne abgebremst, jede Energie ist möglich. | Spitzen: Ein Elektron schlägt eines aus der innersten Schale heraus. | Ein äußeres rückt nach und sendet ein Photon mit fester Energie, typisch für das Metall.
+@nuc-radiation
+! Vergleiche Alpha-, Beta- und Gammastrahlung. | Alpha: Heliumkern, ionisiert stark, Papier reicht. | Beta: schnelles Elektron, ein paar Millimeter Aluminium. | Gamma: Photon, wird von Blei nur geschwächt, ein Magnetfeld lenkt es nicht ab.
+! Wie funktioniert ein Geiger-Müller-Zählrohr? | Ein Rohr mit Gas, in der Mitte ein Draht mit hoher Spannung. | Strahlung schlägt Elektronen aus Gasatomen, zum Draht hin werden es immer mehr. | Diese Lawine ist ein kurzer Stromstoß: ein Knacken.
+H Halbwertsdicke
+h Gammastrahlung wird mit $I = I_0 \cdot e^{-\mu \cdot d}$ schwächer. Bei welcher Dicke ist noch die Hälfte da?
+- Bedingung | \frac{1}{2} = e^{-\mu \cdot d}
+- Logarithmus | \ln\left(\frac{1}{2}\right) = -\mu \cdot d
+- Nach d | d_H = \frac{\ln(2)}{\mu}
+@nuc-decay
+H Zerfallsgesetz
+h Pro Sekunde zerfällt immer derselbe Anteil $\lambda$ der Kerne. Leite $N(t)$ her.
+- Aktivität | A = -\dot{N} = \lambda \cdot N
+- Funktion, die sich selbst ableitet | N(t) = N_0 \cdot e^{-\lambda \cdot t}
+- Halbwertszeit | \frac{N_0}{2} = N_0 \cdot e^{-\lambda \cdot T_H}
+- Nach T | T_H = \frac{\ln(2)}{\lambda}
+H Alter mit C-14
+h In einem Knochen ist noch der Anteil $\frac{N}{N_0}$ an C-14 übrig. Wie alt ist er?
+- Zerfallsgesetz | \frac{N}{N_0} = e^{-\lambda \cdot t}
+- Logarithmus | \ln\left(\frac{N}{N_0}\right) = -\lambda \cdot t
+- Mit Halbwertszeit | t = -\frac{T_H}{\ln(2)} \cdot \ln\left(\frac{N}{N_0}\right) | $T_H = 5730$ Jahre
+! Kann man vorhersagen, wann ein bestimmter Kern zerfällt? | Nein, das ist reiner Zufall. | Vorhersagen kann man nur, wie viele von vielen Kernen zerfallen. | Je mehr Kerne, desto genauer passt die Kurve.
+@nuc-standard-model
+! Was passiert beim Beta-Minus-Zerfall in den Quarks? | Ein d-Quark wird zu einem u-Quark, aus dem Neutron wird ein Proton. | Dabei entsteht ein W-Teilchen der schwachen Wechselwirkung. | Es zerfällt in ein Elektron und ein Antineutrino.
+! Warum hat Pauli das Neutrino vorgeschlagen? | Betaelektronen haben ganz verschiedene Energien. | Bei nur zwei Teilchen müsste die Energie immer gleich sein. | Ein drittes, unsichtbares Teilchen nimmt den Rest mit.
+@nuc-fission
+H Energie aus dem Massendefekt
+h Bei einer Spaltung sind die Bruchstücke zusammen um $\Delta m$ leichter. Wie viel Energie wird frei?
+- Massendefekt | \Delta m = m_{vorher} - m_{nachher}
+- Einstein | E = \Delta m \cdot c^2
+- Für 1 u | E = 931{,}5\,\text{MeV} | Eine Uranspaltung bringt etwa 200 MeV.
+! Wie wird eine Kettenreaktion geregelt? | Jede Spaltung setzt zwei bis drei Neutronen frei. | Wasser bremst sie, denn langsame Neutronen spalten besser. | Steuerstäbe schlucken Neutronen, bis im Mittel genau eine neue Spaltung folgt.
+! Warum liefern Spaltung und Fusion beide Energie? | Entscheidend ist die Bindungsenergie pro Nukleon. | Sie ist bei Eisen am größten. | Leichte Kerne gewinnen beim Verschmelzen, schwere beim Spalten.
+@nuc-fusion
+H Energie der Fusion
+h Deuterium und Tritium werden zu Helium und einem Neutron. Berechne die Energie.
+- Vorher | m_D + m_T = 2{,}01410\,\text{u} + 3{,}01605\,\text{u} = 5{,}03015\,\text{u}
+- Nachher | m_{He} + m_n = 4{,}00260\,\text{u} + 1{,}00866\,\text{u} = 5{,}01126\,\text{u}
+- Differenz | \Delta m = 0{,}01889\,\text{u}
+- Energie | E = 0{,}01889 \cdot 931{,}5\,\text{MeV} = 17{,}6\,\text{MeV}
+! Warum braucht Fusion Millionen Grad? | Beide Kerne sind positiv und stoßen sich ab. | Erst ganz nah zieht die starke Wechselwirkung sie zusammen. | Heiß heißt schnell: Nur schnelle Kerne kommen nah genug.
+@m-potenz
+H Symmetrie nachweisen
+h Zeige, dass $f(x) = x^3 - 4x$ symmetrisch zum Ursprung ist.
+- Minus x einsetzen | f(-x) = (-x)^3 - 4 \cdot (-x)
+- Vorzeichen | f(-x) = -x^3 + 4x
+- Minus ausklammern | f(-x) = -(x^3 - 4x) = -f(x) | Also symmetrisch zum Ursprung.
+! Warum hat $x^{-2}$ bei 0 keinen Wert, und was passiert daneben? | Es bedeutet $\frac{1}{x^2}$, und durch 0 darf man nicht teilen. | Nah bei 0 ist der Nenner winzig, also wird der Wert riesig. | Auf beiden Seiten geht es nach oben, weil $x^2$ nie negativ ist.
+@m-nullstellen
+H Ausklammern
+h Finde alle Nullstellen von $f(x) = x^3 - 5x^2 + 6x$.
+- x ausklammern | x \cdot (x^2 - 5x + 6) = 0
+- Die erste | x_1 = 0
+- pq-Formel | x_{2/3} = \frac{5}{2} \pm \sqrt{\frac{25}{4} - 6} = \frac{5}{2} \pm \frac{1}{2}
+- Die anderen | x_2 = 3, \quad x_3 = 2
+H Ersetzen
+h Löse $x^4 - 5x^2 + 4 = 0$. Es kommen nur gerade Exponenten vor.
+- z für x² | z^2 - 5z + 4 = 0
+- pq-Formel | z_{1/2} = \frac{5}{2} \pm \frac{3}{2}
+- Also | z_1 = 4, \quad z_2 = 1
+- Zurück zu x | x = 2, \quad x = -2, \quad x = 1, \quad x = -1
+! Kann eine Funktion dritten Grades gar keine Nullstelle haben? | Nein. Ihre Enden zeigen in verschiedene Richtungen. | Sie muss die x-Achse also mindestens einmal überqueren. | Mehr als drei Nullstellen gehen auch nicht.
+@m-verschieben
+H Riesenrad
+h Unten sind es 2 m, oben 42 m, eine Runde dauert 8 min. Du steigst unten ein. Finde die Höhe h(t).
+- Ausschlag | a = \frac{42 - 2}{2} = 20
+- Mitte | d = \frac{42 + 2}{2} = 22
+- Periode | b = \frac{2\pi}{8} = \frac{\pi}{4}
+- Start unten | c = 2 | Der Sinus startet in der Mitte, das ist eine Viertelrunde später.
+- Funktion | h(t) = 20 \cdot \sin\left(\frac{\pi}{4} \cdot (t - 2)\right) + 22
+! Warum verschiebt $(x + 2)^2$ die Parabel nach links? | Der Scheitel liegt dort, wo die Klammer 0 ist. | Das ist bei x = −2, also links. | Jeder Wert wird 2 Schritte früher erreicht.
+@m-sekante
+H Ableitung mit dem Grenzwert
+h Leite $f(x) = 3x^2$ her, ohne die Potenzregel zu benutzen.
+- Sekante | m = \frac{3 \cdot (x + h)^2 - 3x^2}{h}
+- Ausmultiplizieren | m = \frac{6xh + 3h^2}{h}
+- h kürzen | m = 6x + 3h
+- h gegen 0 | f'(x) = 6x
+! Durchschnittstempo oder Tacho: Was gehört zur Sekante, was zur Tangente? | Das Durchschnittstempo ist die ganze Strecke durch die ganze Zeit, also die Sekante. | Der Tacho zeigt das Tempo in diesem Moment, also die Tangente. | Macht man die Zeit immer kürzer, wird aus dem einen das andere.
+@m-ableiten
+H Tangente und Normale
+h Bestimme beide an $f(x) = x^2 - 4x + 5$ bei x = 3.
+- Punkt | f(3) = 9 - 12 + 5 = 2
+- Ableitung | f'(x) = 2x - 4 \Rightarrow f'(3) = 2
+- Tangente | t(x) = 2 \cdot (x - 3) + 2 = 2x - 4
+- Steigung der Normalen | m_n = -\frac{1}{2}
+- Normale | n(x) = -\frac{1}{2} \cdot (x - 3) + 2 = -\frac{1}{2} \cdot x + \frac{7}{2}
+H Ableiten mit Kehrwert
+h Leite $f(x) = 2x^3 - \frac{3}{x} + 7$ ab.
+- Als Potenz | f(x) = 2x^3 - 3x^{-1} + 7
+- Einzeln ableiten | f'(x) = 6x^2 + 3x^{-2}
+- Als Bruch | f'(x) = 6x^2 + \frac{3}{x^2}
+! Du siehst nur die Kurve von f'. Wo hat f einen Hochpunkt? | Dort, wo f' die x-Achse von oben nach unten schneidet. | Vorher ist f' positiv, also steigt f. | Danach ist f' negativ, also fällt f.
+@m-extrema
+H Extrempunkte finden
+h Untersuche $f(x) = x^3 - 6x^2 + 9x$.
+- Ableiten | f'(x) = 3x^2 - 12x + 9, \quad f''(x) = 6x - 12
+- Null setzen | x^2 - 4x + 3 = 0 \Rightarrow x_1 = 1, \quad x_2 = 3
+- Bei 1 prüfen | f''(1) = -6 < 0 \Rightarrow H(1 \mid 4)
+- Bei 3 prüfen | f''(3) = 6 > 0 \Rightarrow T(3 \mid 0)
+! Warum reicht f'(x) = 0 nicht für einen Extrempunkt? | Es heißt nur, dass die Tangente waagerecht ist. | Bei $x^3$ ist das bei 0 so, aber die Kurve steigt davor und danach. | Erst ein Vorzeichenwechsel von f' macht daraus einen Hoch- oder Tiefpunkt.
+@m-wendepunkt
+H Wendetangente
+h Finde den Wendepunkt von $f(x) = x^3 - 3x^2 + 4$ und die Tangente dort.
+- Zweimal ableiten | f'(x) = 3x^2 - 6x, \quad f''(x) = 6x - 6
+- Null setzen | 6x - 6 = 0 \Rightarrow x = 1
+- Prüfen | f'''(x) = 6 \neq 0
+- Punkt und Steigung | W(1 \mid 2), \quad f'(1) = -3
+- Tangente | t(x) = -3 \cdot (x - 1) + 2 = -3x + 5
+! f zählt die Einwohner einer Stadt. Was bedeutet f' > 0 und f'' < 0? | f' > 0: Die Stadt wächst noch. | f'' < 0: Der Zuwachs wird aber jedes Jahr kleiner. | Die Kurve steigt und macht dabei eine Rechtskurve.
+@m-vektor
+H Parallelogramm ergänzen
+h A(1|0|2), B(4|1|3) und C(6|5|4) sind drei Ecken von ABCD. Finde D.
+- Idee | \vec{AD} = \vec{BC}
+- Vektor | \vec{BC} = \begin{pmatrix} 2 \\ 4 \\ 1 \end{pmatrix}
+- Von A aus | D(1 + 2 \mid 0 + 4 \mid 2 + 1) = D(3 \mid 4 \mid 3)
+- Probe | \vec{AB} = \vec{DC} = \begin{pmatrix} 3 \\ 1 \\ 1 \end{pmatrix}
+! Was ist der Unterschied zwischen dem Punkt (2|1|3) und dem Vektor mit denselben Zahlen? | Der Punkt ist ein fester Ort. | Der Vektor ist eine Verschiebung und darf überall starten. | Startet er im Ursprung, endet er genau in dem Punkt. Dann heißt er Ortsvektor.
+@m-gerade
+H Liegt der Punkt darauf?
+h Liegt P(8|4|9) auf der Geraden durch A(2|1|0) und B(4|2|3)?
+- Richtung | \vec{AB} = \begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}
+- Drei Zeilen | 2 + 2r = 8, \quad 1 + r = 4, \quad 3r = 9
+- Jedes Mal | r = 3 | Ja, P liegt darauf.
+H Flugzeug
+h Es startet bei A(0|10|1) und fliegt pro Minute um (4|3|0) weiter, alles in km.
+- Nach t Minuten | \vec{x} = \begin{pmatrix} 0 \\ 10 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}
+- Nach 6 min | P(24 \mid 28 \mid 1)
+- Tempo | v = \sqrt{4^2 + 3^2} = 5 | 5 km pro Minute, also 300 km/h.
+! Warum hat dieselbe Gerade viele verschiedene Gleichungen? | Als Start taugt jeder Punkt der Geraden. | Als Richtung taugt jedes Vielfache des Richtungsvektors. | Nur r gehört dann jeweils zu einem anderen Punkt.
+@m-lage
+H Schnittpunkt berechnen
+h g startet bei (1|0|2) mit (1|2|1), h bei (4|0|1) mit (−1|1|1).
+- Gleichsetzen | 1 + r = 4 - s, \quad 2r = s, \quad 2 + r = 1 + s
+- Einsetzen | 1 + r = 4 - 2r \Rightarrow r = 1, \quad s = 2
+- Probe | 2 + 1 = 1 + 2 | Die dritte Zeile passt.
+- Punkt | S(2 \mid 2 \mid 3)
+! Zwei Flugbahnen schneiden sich. Stoßen die Flugzeuge zusammen? | Nur, wenn beide zur selben Zeit dort sind. | Ist der Parameter die Zeit, müssen r und s gleich groß sein. | Sonst kreuzen sich nur die Wege, nacheinander.
+@m-zaun
+H Die sparsamste Dose
+h Eine Dose fasst 1000 cm³. Für welchen Radius braucht sie am wenigsten Blech?
+- Blech | O = 2\pi \cdot r^2 + 2\pi \cdot r \cdot h
+- Bedingung | \pi \cdot r^2 \cdot h = 1000 \Rightarrow h = \frac{1000}{\pi \cdot r^2}
+- Nur noch r | O(r) = 2\pi \cdot r^2 + \frac{2000}{r}
+- Ableiten | O'(r) = 4\pi \cdot r - \frac{2000}{r^2} = 0
+- Radius | r = \sqrt[3]{\frac{500}{\pi}} \approx 5{,}42 | Dann ist h = 10,84 cm, genau doppelt so groß.
+! Warum musst du bei Extremwertaufgaben die Ränder prüfen? | Die Ableitung findet nur waagerechte Stellen. | Der größte Wert kann auch am Rand des erlaubten Bereichs liegen. | Dort muss die Tangente nicht waagerecht sein.
+@m-steckbrief
+H Steckbrief einer Parabel
+h Sie geht durch (0|1) und hat den Hochpunkt (2|5).
+- Ansatz | f(x) = a \cdot x^2 + b \cdot x + c
+- Bedingungen | f(0) = 1, \quad f(2) = 5, \quad f'(2) = 0
+- Gleichungen | c = 1, \quad 4a + 2b + 1 = 5, \quad 4a + b = 0
+- Lösen | b = -4a \Rightarrow a = -1, \quad b = 4
+- Ergebnis | f(x) = -x^2 + 4x + 1
+H Gauß-Verfahren
+h Löse: x + y + z = 6, 2x − y + z = 3, x + 2y − z = 2.
+- Zeile 2 minus 2 · Zeile 1 | -3y - z = -9
+- Zeile 3 minus Zeile 1 | y - 2z = -4
+- y weg | -7z = -21 \Rightarrow z = 3
+- Rückwärts | y = 2z - 4 = 2, \quad x = 6 - y - z = 1
+! Zwei Straßenstücke sollen glatt verbunden werden. Welche Bedingungen brauchst du? | Gleicher Punkt: Es gibt keine Lücke. | Gleiche erste Ableitung: Es gibt keinen Knick. | Gleiche zweite Ableitung: Du musst das Lenkrad nicht ruckartig drehen.
+@m-schar
+H Ortskurve der Hochpunkte
+h Finde sie für $f_k(x) = -x^2 + 2k \cdot x$.
+- Ableiten | f_k'(x) = -2x + 2k = 0 \Rightarrow x = k
+- Prüfen | f_k''(x) = -2 < 0
+- Hochpunkt | y = -k^2 + 2k^2 = k^2 \Rightarrow H_k(k \mid k^2)
+- k ersetzen | k = x \Rightarrow y = x^2
+! Wie rechnest du mit einem Parameter k? | Wie mit einer festen Zahl, die du noch nicht kennst. | Beim Ableiten nach x fällt ein einzelnes k weg, ein Faktor k bleibt stehen. | Teilst du durch k, musst du k = 0 extra ansehen.
+@m-efunktion
+H Das x aus dem Exponenten holen
+h Löse $5 \cdot 2^x = 60$.
+- Durch 5 teilen | 2^x = 12
+- ln auf beiden Seiten | x \cdot \ln(2) = \ln(12)
+- Nach x | x = \frac{\ln(12)}{\ln(2)} \approx 3{,}58
+! Warum nimmt man als Basis fast immer e? | Weil $e^x$ seine eigene Ableitung ist. | Bei jeder anderen Basis kommt der Faktor ln(a) dazu. | Verloren geht nichts, denn $a^x$ ist dasselbe wie $e^{\ln(a) \cdot x}$.
+@m-kette
+H Produktregel mit e
+h Finde die Extremstellen von $f(x) = x^2 \cdot e^{-x}$.
+- Faktoren | u = x^2, \quad v = e^{-x}
+- Ableitungen | u' = 2x, \quad v' = -e^{-x}
+- Produktregel | f'(x) = 2x \cdot e^{-x} - x^2 \cdot e^{-x}
+- Ausklammern | f'(x) = x \cdot (2 - x) \cdot e^{-x}
+- Null setzen | x_1 = 0, \quad x_2 = 2 | Bei 0 liegt ein Tiefpunkt, bei 2 ein Hochpunkt.
+H Kettenregel
+h Leite $f(x) = (3x + 1)^4$ ab.
+- Außen und innen | u(v) = v^4, \quad v(x) = 3x + 1
+- Ableitungen | u'(v) = 4v^3, \quad v'(x) = 3
+- Multiplizieren | f'(x) = 4 \cdot (3x + 1)^3 \cdot 3 = 12 \cdot (3x + 1)^3
+! Warum hilft dir bei $(x - 3) \cdot e^{2x} = 0$ die e-Funktion? | Sie wird nie 0, denn sie ist immer positiv. | Ein Produkt ist nur 0, wenn ein Faktor 0 ist. | Also muss die Klammer 0 sein: x = 3.
+@m-wachstum
+H Kaffee kühlt ab
+h Er ist 90 °C heiß, der Raum 20 °C warm. Nach 10 min sind es 55 °C. Wann sind es 30 °C?
+- Ansatz | f(t) = 20 + 70 \cdot e^{-k \cdot t}
+- Nach 10 min | 35 = 70 \cdot e^{-10k}
+- Nach k | k = \frac{\ln(2)}{10} \approx 0{,}0693
+- 30 °C | 10 = 70 \cdot e^{-k \cdot t}
+- Zeit | t = \frac{\ln(7)}{k} \approx 28 | Gut 28 Minuten.
+! Was ist der Unterschied zwischen linearem und exponentiellem Wachstum? | Linear: In gleichen Zeiten kommt immer dieselbe Menge dazu. | Exponentiell: In gleichen Zeiten wird immer mit demselben Faktor malgenommen. | Auf Dauer gewinnt exponentielles Wachstum immer.
+@m-umkehr
+H Ableitung von ln
+h Leite sie her. Du weißt nur, dass $e^x$ seine eigene Ableitung ist.
+- Umkehrung | e^{\ln(x)} = x
+- Beide Seiten ableiten | e^{\ln(x)} \cdot (\ln(x))' = 1 | links mit der Kettenregel
+- Vereinfachen | x \cdot (\ln(x))' = 1
+- Ergebnis | (\ln(x))' = \frac{1}{x}
+! Warum gibt es ln(−2) nicht? | ln(−2) fragt: e hoch wie viel ergibt −2? | $e^x$ ist aber immer positiv. | Also gibt es keine Antwort. ln(x) gibt es nur für x > 0.
+@m-summe
+H Unter- und Obersumme
+h Rechne für $f(x) = x^2$ von 0 bis 2 mit vier Rechtecken.
+- Breite | \Delta x = \frac{2}{4} = 0{,}5
+- Untersumme | U = 0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75
+- Obersumme | O = 0{,}5 \cdot (0{,}25 + 1 + 2{,}25 + 4) = 3{,}75
+- Genau | \int_{0}^{2} x^2\,dx = \frac{8}{3} \approx 2{,}67 | Liegt dazwischen.
+! Eine Kurve zeigt den Zufluss eines Beckens. Was sagen dir Fläche und Integral? | Fläche über der Achse: So viel Wasser kommt dazu. | Fläche unter der Achse: So viel läuft ab. | Das Integral ist der Unterschied, also die Änderung insgesamt.
+@m-hauptsatz
+H Den Hauptsatz anwenden
+h Berechne $\int_{0}^{2} (3x^2 - 4x + 1)\,dx$.
+- Stammfunktion | F(x) = x^3 - 2x^2 + x
+- Obere Grenze | F(2) = 8 - 8 + 2 = 2
+- Untere Grenze | F(0) = 0
+- Ergebnis | F(2) - F(0) = 2
+! Warum ist die Ableitung der Fläche genau die Funktion? | Geh ein winziges Stück h weiter: Es kommt ein schmaler Streifen dazu. | Er ist fast ein Rechteck mit der Höhe f(x) und der Breite h. | Teilst du den Zuwachs durch h, bleibt f(x) übrig. Also F' = f.
+@m-zwischen
+H Obere minus untere Kurve
+h Berechne sie für $f(x) = 2x$ und $g(x) = x^2$.
+- Schnittstellen | x^2 = 2x \Rightarrow x_1 = 0, \quad x_2 = 2
+- Oben minus unten | A = \int_{0}^{2} (2x - x^2)\,dx
+- Stammfunktion | A = \left[x^2 - \frac{x^3}{3}\right]_{0}^{2}
+- Einsetzen | A = 4 - \frac{8}{3} = \frac{4}{3}
+H Fläche mit der x-Achse
+h Wie groß ist sie bei $f(x) = x^3 - 4x$ insgesamt?
+- Nullstellen | x_1 = -2, \quad x_2 = 0, \quad x_3 = 2
+- Stammfunktion | F(x) = \frac{x^4}{4} - 2x^2
+- Links | \int_{-2}^{0} f(x)\,dx = 0 - (4 - 8) = 4
+- Rechts | \int_{0}^{2} f(x)\,dx = (4 - 8) - 0 = -4
+- Fläche | A = |4| + |-4| = 8 | Das Integral über alles wäre 0.
+! Beide Kurven liegen unter der x-Achse. Stimmt „obere minus untere“ trotzdem? | Ja. Der Abstand der Kurven hängt nicht von der Achse ab. | Verschiebst du beide gleich weit nach oben, fällt die Verschiebung beim Abziehen weg. | Du musst nur wissen, welche oben liegt.
+@m-rotation
+H Volumen eines Kegels
+h Leite die Formel her. Die Gerade $f(x) = \frac{r}{h} \cdot x$ dreht sich von 0 bis h.
+- Ansatz | V = \pi \cdot \int_{0}^{h} \left(\frac{r}{h} \cdot x\right)^2\,dx
+- Vor das Integral | V = \pi \cdot \frac{r^2}{h^2} \cdot \int_{0}^{h} x^2\,dx
+- Integrieren | V = \pi \cdot \frac{r^2}{h^2} \cdot \frac{h^3}{3}
+- Kürzen | V = \frac{1}{3} \cdot \pi \cdot r^2 \cdot h
+! Warum steht im Integral f(x)² und nicht f(x)? | Ein Schnitt durch den Körper ist ein Kreis. | Sein Radius ist f(x), seine Fläche also $\pi \cdot f(x)^2$. | Man zählt Kreisflächen zusammen, nicht Höhen.
+@m-unendlich
+H Fläche ohne Ende
+h Wie groß ist die Fläche unter $e^{-2x}$ ab x = 0?
+- Bis b | \int_{0}^{b} e^{-2x}\,dx = \left[-\frac{1}{2} \cdot e^{-2x}\right]_{0}^{b}
+- Einsetzen | = \frac{1}{2} - \frac{1}{2} \cdot e^{-2b}
+- b wird riesig | e^{-2b} \to 0
+- Ergebnis | A = \frac{1}{2}
+! Unter $\frac{1}{x^2}$ ist die Fläche endlich, unter $\frac{1}{x}$ nicht. Wie kann das sein? | Beide Kurven nähern sich der Achse, aber verschieden schnell. | Bei $\frac{1}{x^2}$ bleibt die Summe immer unter 1. | Bei $\frac{1}{x}$ ist sie ln(b), und das wächst über jede Zahl hinaus.
+@m-skalar
+H Rechtwinkliges Dreieck
+h A(1|1|0), B(3|2|2) und C(2|3|−2). Zeige den rechten Winkel und berechne die Fläche.
+- Von A aus | \vec{AB} = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}, \quad \vec{AC} = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}
+- Skalarprodukt | 2 \cdot 1 + 1 \cdot 2 + 2 \cdot (-2) = 0 | Rechter Winkel bei A.
+- Längen | |\vec{AB}| = 3, \quad |\vec{AC}| = 3
+- Fläche | A = \frac{1}{2} \cdot 3 \cdot 3 = 4{,}5
+! Was hat das Skalarprodukt mit der Arbeit in der Physik zu tun? | Arbeit ist Kraft mal Weg, aber nur mit dem Teil der Kraft in Wegrichtung. | Genau das rechnet das Skalarprodukt aus: $W = \vec{F} \cdot \vec{s}$. | Steht die Kraft senkrecht zum Weg, ist beides null.
+@m-ebene
+H Von drei Punkten zur Gleichung
+h E geht durch (1|0|2) und hat die Richtungen (1|1|0) und (0|1|1).
+- Senkrecht zu beiden | n_1 + n_2 = 0, \quad n_2 + n_3 = 0
+- Eine Zahl wählen | n_1 = 1 \Rightarrow n_2 = -1, \quad n_3 = 1
+- Gleichung | x_1 - x_2 + x_3 = d
+- Punkt einsetzen | d = 1 - 0 + 2 = 3
+- Ergebnis | E: x_1 - x_2 + x_3 = 3
+! In einer Ebenengleichung fehlt $x_3$. Wie liegt die Ebene? | $x_3$ darf dann jeden Wert haben. | Du kannst also beliebig hoch und runter und bleibst in der Ebene. | Sie ist parallel zur $x_3$-Achse, steht also senkrecht wie eine Wand.
+@m-durchstoss
+H Schnittpunkt
+h Die Gerade startet bei (1|1|5) mit (1|2|1). Wo trifft sie $2x_1 + x_2 - x_3 = 4$?
+- Einsetzen | 2 \cdot (1 + r) + (1 + 2r) - (5 + r) = 4
+- Zusammenfassen | 3r - 2 = 4 \Rightarrow r = 2
+- Punkt | S(3 \mid 5 \mid 7)
+- Probe | 6 + 5 - 7 = 4
+H Schnittwinkel
+h Dieselbe Gerade und dieselbe Ebene. Wie groß ist der Winkel?
+- Skalarprodukt | \vec{n} \cdot \vec{u} = 2 + 2 - 1 = 3
+- Längen | |\vec{n}| = \sqrt{6}, \quad |\vec{u}| = \sqrt{6}
+- Sinus | \sin(\alpha) = \frac{3}{6} = \frac{1}{2}
+- Winkel | \alpha = 30^\circ
+! Warum nimmst du bei Gerade und Ebene den Sinus statt des Kosinus? | Der Kosinus liefert den Winkel zwischen Gerade und Normalenvektor. | Der Normalenvektor steht senkrecht auf der Ebene. | Zur Ebene fehlt also der Rest bis 90°, und das macht der Sinus.
+@m-abstand
+H Lotfußpunkt
+h P(4|1|5) und E: $2x_1 + x_2 + 2x_3 = 10$. Wie groß ist der Abstand?
+- Lot durch P | \vec{x} = \begin{pmatrix} 4 \\ 1 \\ 5 \end{pmatrix} + r \cdot \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}
+- Einsetzen | 19 + 9r = 10 \Rightarrow r = -1
+- Fußpunkt | F(2 \mid 0 \mid 3)
+- Abstand | d = |r| \cdot |\vec{n}| = 1 \cdot 3 = 3
+! Warum ist der senkrechte Weg zur Ebene der kürzeste? | Geh von P schräg zu einem anderen Punkt der Ebene. | Dieser Weg ist die längste Seite in einem rechtwinkligen Dreieck. | Nach Pythagoras ist er immer länger als das Lot.
+@m-baum
+H Ziehen ohne Zurücklegen
+h 3 rote und 2 blaue Kugeln, du ziehst zwei. Wie wahrscheinlich haben sie dieselbe Farbe?
+- Zweimal rot | \frac{3}{5} \cdot \frac{2}{4} = \frac{6}{20}
+- Zweimal blau | \frac{2}{5} \cdot \frac{1}{4} = \frac{2}{20}
+- Zusammen | P = \frac{8}{20} = 40\,\%
+H Unabhängig oder nicht
+h P(A) = 0,4, P(B) = 0,5 und P(A ∩ B) = 0,3. Prüfe es und berechne $P_A(B)$.
+- Produkt | P(A) \cdot P(B) = 0{,}2
+- Vergleich | 0{,}2 \neq 0{,}3 | Also nicht unabhängig.
+- Bedingt | P_A(B) = \frac{0{,}3}{0{,}4} = 75\,\%
+! Ein Test erkennt 95 % der Kranken. Warum bist du bei „positiv“ trotzdem meist gesund? | Die 95 % gelten nur, wenn du schon krank bist. | Ist die Krankheit selten, werden vor allem Gesunde getestet. | Auch wenige falsche Alarme sind dann mehr als alle echten Treffer.
+@m-erwartung
+H Glücksrad durchrechnen
+h Ein Glücksrad zahlt zu 10 % 10 €, zu 30 % 2 €, sonst nichts. X ist die Auszahlung.
+- Erwartungswert | \mu = 0{,}1 \cdot 10 + 0{,}3 \cdot 2 = 1{,}60 | Der faire Einsatz ist 1,60 €.
+- Varianz | V = 0{,}1 \cdot 8{,}4^2 + 0{,}3 \cdot 0{,}4^2 + 0{,}6 \cdot 1{,}6^2 = 8{,}64
+- Streuung | \sigma = \sqrt{8{,}64} \approx 2{,}94
+! Zwei Spiele haben denselben Erwartungswert, aber verschiedene σ. Was heißt das für dich? | Auf lange Sicht gewinnst du bei beiden gleich viel. | Bei großem σ schwankt es stark: selten viel, oft nichts. | Bei kleinem σ liegt jedes Spiel nah am Mittel.
+@m-binomial
+H Raten im Test
+h 5 Fragen mit je 5 Antworten, du rätst nur. X zählt die richtigen.
+- Modell | n = 5, \quad p = 0{,}2
+- Genau zwei | P(X = 2) = \binom{5}{2} \cdot 0{,}2^2 \cdot 0{,}8^3 \approx 20{,}5\,\%
+- Keine richtig | P(X = 0) = 0{,}8^5 \approx 32{,}8\,\%
+- Mindestens eine | P(X \geq 1) = 1 - 0{,}8^5 \approx 67{,}2\,\%
+! Du ziehst Karten ohne Zurücklegen. Ist das eine Bernoulli-Kette? | Nein, nach jedem Zug ändert sich die Chance. | Bei einer Bernoulli-Kette muss p immer gleich bleiben. | Aus einer sehr großen Menge gezogen ist der Fehler aber winzig.
+@m-sigma
+H Ist der Würfel gezinkt?
+h Bei 600 Würfen kommen 125 Sechsen. Ist das noch normal?
+- Mitte | \mu = 600 \cdot \frac{1}{6} = 100
+- Streuung | \sigma = \sqrt{600 \cdot \frac{1}{6} \cdot \frac{5}{6}} \approx 9{,}13
+- 95-%-Bereich | 100 \pm 1{,}96 \cdot 9{,}13 \approx 100 \pm 17{,}9
+- Vergleich | 125 > 117{,}9 | Auffällig, ein Beweis ist es aber nicht.
+! Warum nennt man bei Umfragen die Zahl der Befragten? | Die Streuung des Anteils schrumpft mit der Wurzel aus n. | Viermal so viele Leute halbieren die Unsicherheit. | Bei 100 Befragten sind 10 Prozentpunkte Abweichung noch Zufall, bei 10 000 nicht mehr.
+@m-testen
+H Rechtsseitiger Test
+h Jemand sagt, die Münze zeige zu oft Kopf. Du wirfst 20-mal, α = 5 %. Ab wann glaubst du es?
+- Hypothese | p \leq 0{,}5 | Die willst du widerlegen.
+- Ab 14 | P(X \geq 14) \approx 5{,}8\,\% | zu viel
+- Ab 15 | P(X \geq 15) \approx 2{,}1\,\% | passt
+- Regel | X \geq 15 \Rightarrow \text{verwerfen}
+! Du verwirfst die Hypothese nicht. Ist sie damit bewiesen? | Nein. Das Ergebnis passt nur noch zu ihr. | Es passt auch zu vielen anderen Werten von p. | Vielleicht hast du nur zu wenig gemessen: Das wäre ein Fehler 2. Art.
+@m-normal
+H Abfüllanlage
+h Die Flaschen enthalten im Mittel 500 ml, σ ist 4 ml. Wie viele haben weniger als 492 ml?
+- Abstand in σ | \frac{492 - 500}{4} = -2
+- Innerhalb von 2σ | P \approx 95{,}4\,\%
+- Außerhalb | 100\,\% - 95{,}4\,\% = 4{,}6\,\%
+- Nur unten | P(X < 492) \approx 2{,}3\,\%
+! Warum ist die Wahrscheinlichkeit, genau 180 cm groß zu sein, gleich null? | Genau heißt hier: auf unendlich viele Stellen. | Die Fläche über einem einzigen Punkt hat keine Breite. | Sinnvoll ist nur ein Bereich, zum Beispiel 179,5 bis 180,5 cm.
+@m-konfidenz
+H Wie viele fragen?
+h Das 95-%-Intervall soll höchstens 0,04 breit sein. Über p weißt du nichts.
+- Breite | 2 \cdot 1{,}96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}} \leq 0{,}04
+- Schlimmster Fall | h = 0{,}5 \Rightarrow h \cdot (1 - h) = 0{,}25
+- Nach n | n \geq \left(\frac{3{,}92}{0{,}04}\right)^2 \cdot 0{,}25
+- Ergebnis | n \geq 2401
+! Prognoseintervall oder Konfidenzintervall: Was ist der Unterschied? | Prognose: Du kennst p und sagst die Trefferzahl voraus. | Konfidenz: Du kennst die Trefferzahl und schätzt p. | Das eine schließt vom Ganzen auf die Stichprobe, das andere umgekehrt.
+# Beschriften: Die Zeichnung ohne Text liegt auf dem Bogen, die fertige darunter.
+@ef-throw
+? Benenne die Geschwindigkeiten und die gestrichelte Bahn.
+@ef-incline
+? Benenne alle Kräfte am Klotz und den Winkel.
+@found-energy-skate
+? Welche Energie zeigt welcher Balken?
+@ef-looping
+? Benenne die Kräfte und trage die nötige Starthöhe ein.
+@ef-cavendish
+? Benenne die Kugeln, die Kraft und die Skala.
+@em-capacitor
+? Benenne alle Teile. Was steckt zwischen den Platten?
+@em-millikan
+? Benenne die Kräfte auf das Tröpfchen. Schwebt, steigt oder sinkt es?
+@em-leiterschaukel
+? Benenne die Pole, das Feld und die Kräfte.
+@em-braun
+? Benenne die Spannungen und die Teile der Röhre.
+@em-fadenstrahl
+? Benenne die Pfeile und den Radius.
+@em-hall-coil
+? Benenne Kräfte, Strom und Bewegung der Elektronen.
+@em-mass-spec
+? Benenne Quelle, Filter und Magnetfeld. Welche Spur ist das schwerere Ion?
+@em-cyclotron
+? Trage die Pole ein und was man an den Werten abliest.
+@em-induction
+? Benenne Pole, Feld und Fläche. Welche Kurve ist die Spannung?
+@em-transformer
+? Trage ein, wo Eingang und Ausgang sind und was sich mit den Windungen ändert.
+@found-wave-basics
+? Trage Wellenlänge und Ausbreitung ein. Wie bewegt sich ein Teilchen?
+@wave-oscillator
+? Benenne die Bauteile und die beiden Energien.
+@wave-standing-pol
+? Markiere Knoten und Bäuche. Was steht unten im Lichtweg?
+@wave-michelson
+? Benenne Spiegel, Teiler und Schirm.
+@wave-optics
+? Benenne alles vom Laser bis zum Schirm.
+@q-photo
+? Benenne die Energien in den Balken und die Spannung.
+@q-bragg
+? Benenne die Teile der Röhre und die Ringe.
+@nuc-rutherford
+? Benenne Kern, Geschoss und Stoßparameter.
+@nuc-spectroscopy
+? Benenne die Teile des Aufbaus. Zu welchem Gas gehören die Linien?
+@nuc-bohr
+? Beschrifte die Stufen und den Übergang.
+@nuc-franck-hertz
+? Benenne die Teile der Röhre und die Achsen.
+@q-xray
+? Benenne Röhre und Spektrum. Was bedeutet der linke Rand der Kurve?
+@nuc-radiation
+? Welche Strahlung nimmt welchen Weg? Benenne auch den Aufbau.
+@nuc-decay
+? Beschrifte die Achsen und die Halbwertszeiten.
+@nuc-fission
+? Benenne die Teile des Reaktors.
+@nuc-standard-model
+? Welche Quarks sind das und was fliegt weg?
+# Formeln aus dem Kopf: & Titel | Fach, dann Name | Formel
+& Bewegung | Mechanik
+= Gleichförmige Bewegung | s = v \cdot t
+= Weg beim Beschleunigen | s = \frac{1}{2} \cdot a \cdot t^2
+= Tempo nach der Zeit t | v = a \cdot t
+= Tempo ohne Zeit | v^2 = 2 \cdot a \cdot s
+= Fallzeit aus der Höhe h | t = \sqrt{\frac{2 \cdot h}{g}}
+= Wurfparabel, waagerecht | y = h - \frac{g}{2 \cdot v_0^2} \cdot x^2
+& Kräfte | Mechanik
+= Zweites Newtonsches Gesetz | F = m \cdot a
+= Gewichtskraft | F_G = m \cdot g
+= Hangabtriebskraft | F_H = m \cdot g \cdot \sin(\alpha)
+= Normalkraft am Hang | F_N = m \cdot g \cdot \cos(\alpha)
+= Reibungskraft | F_R = \mu \cdot F_N
+= Hookesches Gesetz | F = D \cdot s
+= Drittes Newtonsches Gesetz | F_{AB} = -F_{BA}
+& Energie und Impuls | Mechanik
+= Lageenergie | E = m \cdot g \cdot h
+= Bewegungsenergie | E = \frac{1}{2} \cdot m \cdot v^2
+= Spannenergie | E = \frac{1}{2} \cdot D \cdot s^2
+= Arbeit | W = F \cdot s \cdot \cos(\alpha)
+= Leistung | P = \frac{W}{t}
+= Impuls | p = m \cdot v
+= Unelastischer Stoß | u = \frac{m_1 \cdot v_1 + m_2 \cdot v_2}{m_1 + m_2}
+& Kreis und Gravitation | Mechanik
+= Bahngeschwindigkeit | v = \frac{2\pi \cdot r}{T} = \omega \cdot r
+= Zentripetalkraft | F_Z = \frac{m \cdot v^2}{r} = m \cdot \omega^2 \cdot r
+= Gravitationsgesetz | F = G \cdot \frac{m_1 \cdot m_2}{r^2}
+= Drittes Keplersches Gesetz | \frac{T_1^2}{T_2^2} = \frac{a_1^3}{a_2^3}
+= Ortsfaktor | g = G \cdot \frac{M}{R^2}
+= Zeitdilatation | \Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}}
+= Längenkontraktion | l = l_0 \cdot \sqrt{1 - \frac{v^2}{c^2}}
+& Elektrisches Feld | Elektrizität
+= Coulomb-Kraft | F = \frac{1}{4\pi \cdot \varepsilon_0} \cdot \frac{Q_1 \cdot Q_2}{r^2}
+= Feldstärke | E = \frac{F}{q}
+= Feld im Plattenkondensator | E = \frac{U}{d}
+= Kapazität | C = \frac{Q}{U}
+= Plattenkondensator | C = \varepsilon_0 \cdot \varepsilon_r \cdot \frac{A}{d}
+= Energie im Kondensator | E = \frac{1}{2} \cdot C \cdot U^2
+= Beschleunigung durch Spannung | e \cdot U = \frac{1}{2} \cdot m \cdot v^2
+= Entladen | U(t) = U_0 \cdot e^{-\frac{t}{R \cdot C}}
+& Magnetfeld und Teilchen | Elektrizität
+= Kraft auf einen Leiter | F = I \cdot l \cdot B
+= Lorentzkraft | F_L = q \cdot v \cdot B
+= Radius der Kreisbahn | r = \frac{m \cdot v}{q \cdot B}
+= Spezifische Ladung | \frac{e}{m} = \frac{2 \cdot U_B}{B^2 \cdot r^2}
+= Geschwindigkeitsfilter | v = \frac{E}{B}
+= Feld in einer langen Spule | B = \mu_0 \cdot \mu_r \cdot \frac{N}{l} \cdot I
+= Hall-Spannung | U_H = R_H \cdot \frac{I \cdot B}{d}
+& Induktion | Elektrizität
+= Magnetischer Fluss | \Phi = B \cdot A \cdot \cos(\alpha)
+= Induktionsgesetz | U = -N \cdot \dot{\Phi}
+= Generator | U(t) = N \cdot B \cdot A \cdot \omega \cdot \sin(\omega \cdot t)
+= Selbstinduktion | U = -L \cdot \dot{I}
+= Energie in der Spule | E = \frac{1}{2} \cdot L \cdot I^2
+= Transformator | \frac{U_1}{U_2} = \frac{N_1}{N_2}
+= Leitungsverlust | P_V = R \cdot I^2
+& Schwingungen | Wellen
+= Frequenz und Periode | f = \frac{1}{T}, \quad \omega = 2\pi \cdot f
+= Harmonische Schwingung | s(t) = s_0 \cdot \sin(\omega \cdot t)
+= Federpendel | T = 2\pi \cdot \sqrt{\frac{m}{D}}
+= Fadenpendel | T = 2\pi \cdot \sqrt{\frac{l}{g}}
+= Schwingkreis | T = 2\pi \cdot \sqrt{L \cdot C}
+& Wellen und Interferenz | Wellen
+= Wellengeschwindigkeit | c = \lambda \cdot f
+= Wellengleichung | s(x,t) = s_0 \cdot \sin\left(2\pi \cdot \left(\frac{t}{T} - \frac{x}{\lambda}\right)\right)
+= Verstärkung | \Delta s = k \cdot \lambda
+= Auslöschung | \Delta s = \left(k + \frac{1}{2}\right) \cdot \lambda
+= Maxima am Gitter | \sin(\alpha_k) = \frac{k \cdot \lambda}{d}
+= Minima am Einzelspalt | \sin(\alpha_k) = \frac{k \cdot \lambda}{b}
+= Stehende Welle, zwei feste Enden | \lambda_n = \frac{2 \cdot L}{n}
+& Photonen und Materiewellen | Quanten
+= Energie eines Photons | E = h \cdot f
+= Impuls eines Photons | p = \frac{h}{\lambda}
+= Photoeffekt | E_{kin} = h \cdot f - W_A
+= Grenzfrequenz | f_G = \frac{W_A}{h}
+= De-Broglie-Wellenlänge | \lambda = \frac{h}{m \cdot v}
+= Bragg-Bedingung | 2 \cdot d \cdot \sin(\theta) = k \cdot \lambda
+= Unbestimmtheit | \Delta x \cdot \Delta p \geq \frac{h}{4\pi}
+& Atomhülle | Atome
+= Energiestufen im Wasserstoff | E_n = -13{,}6\,\text{eV} \cdot \frac{1}{n^2}
+= Photon beim Übergang | h \cdot f = E_m - E_n
+= Potentialtopf | E_n = \frac{h^2}{8 \cdot m \cdot L^2} \cdot n^2
+= Grenze des Röntgenspektrums | \lambda_{min} = \frac{h \cdot c}{e \cdot U_B}
+= Moseley für die K-alpha-Linie | f = \frac{3}{4} \cdot f_R \cdot (Z - 1)^2
+& Atomkern | Atome
+= Zerfallsgesetz | N(t) = N_0 \cdot e^{-\lambda \cdot t}
+= Halbwertszeit | T_H = \frac{\ln(2)}{\lambda}
+= Aktivität | A = \lambda \cdot N
+= Absorption von Gammastrahlung | I = I_0 \cdot e^{-\mu \cdot d}
+= Energie aus Masse | E = \Delta m \cdot c^2
+= Abstandsgesetz | I = \frac{P}{4\pi \cdot r^2}
+& Funktionen | Mathe
+= pq-Formel | x_{1/2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
+= Symmetrisch zur y-Achse | f(-x) = f(x)
+= Symmetrisch zum Ursprung | f(-x) = -f(x)
+= Negativer Exponent | x^{-n} = \frac{1}{x^n}
+= Wurzel als Potenz | \sqrt{x} = x^{\frac{1}{2}}
+= Periode beim Sinus | T = \frac{2\pi}{b}
+& Ableitung | Mathe
+= Mittlere Änderungsrate | \frac{f(b) - f(a)}{b - a}
+= Ableitung als Grenzwert | f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+= Potenzregel | (x^n)' = n \cdot x^{n-1}
+= Tangente | t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)
+= Steigung der Normalen | m_n = -\frac{1}{f'(x_0)}
+& Kurvenuntersuchung | Mathe
+= Extremstelle, notwendig | f'(x) = 0
+= Hochpunkt | f'(x) = 0, \quad f''(x) < 0
+= Tiefpunkt | f'(x) = 0, \quad f''(x) > 0
+= Wendepunkt | f''(x) = 0, \quad f'''(x) \neq 0
+= Sattelpunkt | f'(x) = 0, \quad f''(x) = 0, \quad f'''(x) \neq 0
+& Vektoren | Mathe
+= Von A nach B | \vec{AB} = \vec{b} - \vec{a}
+= Länge | |\vec{v}| = \sqrt{v_1^2 + v_2^2 + v_3^2}
+= Mitte von A und B | \vec{m} = \frac{1}{2} \cdot (\vec{a} + \vec{b})
+= Gerade | \vec{x} = \vec{a} + r \cdot \vec{u}
+& Funktionen anwenden | Mathe
+= Funktion dritten Grades | f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d
+= Hochpunkt bei (p|q) | f(p) = q, \quad f'(p) = 0
+= Wendepunkt bei (p|q) | f(p) = q, \quad f''(p) = 0
+= Übergang ohne Knick | f(x_0) = g(x_0), \quad f'(x_0) = g'(x_0)
+& e-Funktion | Mathe
+= Ableitung von e hoch kx | (e^{k \cdot x})' = k \cdot e^{k \cdot x}
+= Produktregel | (u \cdot v)' = u' \cdot v + u \cdot v'
+= Kettenregel | (u(v(x)))' = u'(v(x)) \cdot v'(x)
+= Ableitung von ln | (\ln(x))' = \frac{1}{x}
+= Andere Basis | a^x = e^{\ln(a) \cdot x}
+= Verdopplungszeit | T = \frac{\ln(2)}{k}
+= Begrenztes Wachstum | f(t) = S - (S - f(0)) \cdot e^{-k \cdot t}
+& Integral | Mathe
+= Hauptsatz | \int_{a}^{b} f(x)\,dx = F(b) - F(a)
+= Stammfunktion einer Potenz | F(x) = \frac{x^{n+1}}{n+1}
+= Stammfunktion von e hoch kx | F(x) = \frac{1}{k} \cdot e^{k \cdot x}
+= Stammfunktion von 1 durch x | F(x) = \ln(|x|)
+= Fläche zwischen zwei Kurven | A = \int_{a}^{b} (f(x) - g(x))\,dx
+= Mittelwert | \frac{1}{b - a} \cdot \int_{a}^{b} f(x)\,dx
+= Rotationskörper | V = \pi \cdot \int_{a}^{b} f(x)^2\,dx
+& Winkel und Ebenen | Mathe
+= Skalarprodukt | \vec{a} \cdot \vec{b} = a_1 \cdot b_1 + a_2 \cdot b_2 + a_3 \cdot b_3
+= Winkel zwischen Vektoren | \cos(\alpha) = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}
+= Ebene, Parameterform | \vec{x} = \vec{a} + r \cdot \vec{u} + s \cdot \vec{v}
+= Ebene, Normalenform | (\vec{x} - \vec{a}) \cdot \vec{n} = 0
+= Winkel Gerade und Ebene | \sin(\alpha) = \frac{|\vec{n} \cdot \vec{u}|}{|\vec{n}| \cdot |\vec{u}|}
+= Abstand Punkt und Ebene | d = \frac{|(\vec{p} - \vec{a}) \cdot \vec{n}|}{|\vec{n}|}
+& Wahrscheinlichkeit | Mathe
+= Bedingte Wahrscheinlichkeit | P_A(B) = \frac{P(A \cap B)}{P(A)}
+= Unabhängig | P(A \cap B) = P(A) \cdot P(B)
+= Gegenteil | P(\overline{A}) = 1 - P(A)
+= Erwartungswert | \mu = \sum_{i} x_i \cdot P(X = x_i)
+= Standardabweichung | \sigma = \sqrt{\sum_{i} (x_i - \mu)^2 \cdot P(X = x_i)}
+& Binomialverteilung | Mathe
+= Genau k Treffer | P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}
+= n über k | \binom{n}{k} = \frac{n!}{k! \cdot (n - k)!}
+= Erwartungswert | \mu = n \cdot p
+= Standardabweichung | \sigma = \sqrt{n \cdot p \cdot (1 - p)}
+= Mindestens k Treffer | P(X \geq k) = 1 - P(X \leq k - 1)
+= 95-%-Bereich | \mu \pm 1{,}96 \cdot \sigma
+& Normalverteilung | Mathe
+= Glockenkurve | \varphi(x) = \frac{1}{\sigma \cdot \sqrt{2\pi}} \cdot e^{-\frac{(x - \mu)^2}{2 \cdot \sigma^2}}
+= Wahrscheinlichkeit | P(a \leq X \leq b) = \int_{a}^{b} \varphi(x)\,dx
+= 95-%-Intervall für p | h \pm 1{,}96 \cdot \sqrt{\frac{h \cdot (1 - h)}{n}}
+= Nötige Stichprobe | n \geq \left(\frac{2 \cdot 1{,}96}{\text{Breite}}\right)^2 \cdot 0{,}25
