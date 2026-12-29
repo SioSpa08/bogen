@@ -49,6 +49,10 @@ Damit läuft das Heft unter `localhost:5176`. `npm run ipad` öffnet die App fü
 
 Geschrieben in TypeScript ohne Framework. Die Handschrift liest ein kleines eigenes Netz auf dem Gerät, trainiert mit den gezeichneten Formen in `heft/training`. Die Versuche rechnen mit derselben Physik wie das [Physik Lab](https://github.com/SioSpa08/physik-lab).
 
+## Wer dahintersteckt
+
+[SioSpa08](https://github.com/SioSpa08) hatte die Idee, hat Bogen in VS Code und JetBrains angefangen und entscheidet, was hineinkommt. Gebaut wurde es zusammen mit [Claude](https://claude.com/claude-code).
+
 ## Lizenz
 
 Den Quelltext darfst du lesen, verändern und weitergeben, solange niemand damit Geld verdient: [PolyForm Noncommercial 1.0.0](LICENSE.md). Schriften, Icons und Bibliotheken behalten ihre eigenen Lizenzen, sie stehen in der App unter „Über Bogen“.

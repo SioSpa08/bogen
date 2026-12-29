@@ -135,13 +135,13 @@ await Promise.all([
   // Ohne Bilder steht überall eine Beschreibung
   (async () => {
     const p = await oeffne('/bogen/', { vorher: (q) => q.route(/bilder\/.*\.webp/, (r) => r.abort()) });
-    await p.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 400) {
-        scrollTo(0, y);
-        await new Promise((ok) => setTimeout(ok, 40));
-      }
-    });
-    await p.waitForFunction(() => !document.querySelector('main img'), undefined, { timeout: 4000 }).catch(() => erwarte(false, 'Ohne Bilder bleiben Lücken'));
+    // Bilder laden erst, wenn sie in die Nähe kommen. Also zu jedem hin, bis keins mehr da ist
+    const weg = () => {
+      const b = document.querySelector('main img');
+      b?.scrollIntoView();
+      return !b;
+    };
+    await p.waitForFunction(weg, undefined, { timeout: 15000, polling: 60 }).catch(() => erwarte(false, 'Ohne Bilder bleiben Lücken'));
     erwarte((await p.locator('main .platzhalter').count()) >= 5, 'Ohne Bilder fehlen Platzhalter');
   })(),
   // Bilder laden beim Rollen wirklich

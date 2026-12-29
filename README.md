@@ -49,6 +49,10 @@ That starts the notebook at `localhost:5176`. `npm run ipad` opens the iPad and 
 
 Written in TypeScript without a framework. A small network of our own reads the handwriting on the device, trained on the drawn shapes in `heft/training`. The experiments share their physics with [Physik Lab](https://github.com/SioSpa08/physik-lab).
 
+## Who made it
+
+[SioSpa08](https://github.com/SioSpa08) had the idea, started Bogen in VS Code and JetBrains, and decides what goes in. It was built together with [Claude](https://claude.com/claude-code).
+
 ## License
 
 You may read, learn from, change and share the source, as long as nobody makes money with it: [PolyForm Noncommercial 1.0.0](LICENSE.md). Fonts, icons and libraries keep their own licenses, listed in the app under “About Bogen”.
