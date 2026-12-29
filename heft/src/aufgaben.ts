@@ -2,7 +2,7 @@ import type { DomainId } from '../../src/physics/curriculum/catalogTypes';
 import { type FormulaTriangle, solveTriangle, TRIANGLES, type TriangleQuantity } from '../../src/physics/curriculum/triangles';
 import { formatUnitLatex } from '../../src/physics/siUnits';
 import { generateAbiTask } from '../../src/physics/trainer/abiGenerator';
-import type { Aufgabe, Fach } from './typen';
+import { type Aufgabe, type Fach, FAECHER, type SeitenFach } from './typen';
 
 /** Nur Aufgaben zu dem, was auf den Lernzetteln steht: Kennungen der Formeldreiecke und Titel der Klausuraufgaben. */
 export const THEMEN: Record<Fach, { leicht: string[]; bereiche: DomainId[]; schwer: string[] }> = {
@@ -11,6 +11,7 @@ export const THEMEN: Record<Fach, { leicht: string[]; bereiche: DomainId[]; schw
   Wellen: { leicht: ['clf', 'tnt'], bereiche: ['if2'], schwer: ['Eigenfrequenz eines LC-Schwingkreises', 'Beugungswinkel 1. Ordnung am Gitter'] },
   Quanten: { leicht: ['ehf', 'hlp'], bereiche: ['if3'], schwer: ['Gegenspannung U_g an einer Cäsium-Kathode'] },
   Atome: { leicht: [], bereiche: ['if4'], schwer: ['Emissionswellenlänge im Wasserstoffatom', 'Energieniveau im 1D-Potentialtopf', 'Restanteil radioaktiver Mutterkerne'] },
+  Wärme: { leicht: [], bereiche: [], schwer: [] },
   Mathe: { leicht: [], bereiche: [], schwer: [] },
 };
 
@@ -75,8 +76,10 @@ export function grundaufgabe(t: FormulaTriangle, zufall: () => number = Math.ran
 const mische = <T>(a: readonly T[]): T[] => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
 
 /** Drei leichte und drei Klausuraufgaben zum Fach, jedes Mal mit neuen Zahlen. */
-export function vorschlaege(fach: Fach): Vorschlag[] {
-  const { leicht, bereiche, schwer } = THEMEN[fach] ?? THEMEN.Mathe;
+export function vorschlaege(gebiet: SeitenFach): Vorschlag[] {
+  // Ein Heft weiß nur „Physik“. Dann kommt jedes Mal ein anderes Thema dran
+  const fach = gebiet === 'Physik' || gebiet === 'Frei' ? mische(FAECHER.filter((f) => f !== 'Mathe' && THEMEN[f].bereiche.length))[0] : gebiet;
+  const { leicht, bereiche, schwer } = THEMEN[fach];
   if (!bereiche.length) return [];
   const klausur = new Map<string, Vorschlag>();
   for (let i = 0; i < 40 && klausur.size < Math.min(3, schwer.length); i++) {

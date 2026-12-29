@@ -1,29 +1,41 @@
 import { EINTRAG } from './abitur';
 import { gibText, wissenText } from './ausgabe';
 import { ARTEN, nameVon, UEBUNG } from './blaetter';
-import { hand, icon, knopf, mach, ueberschrift } from './dom';
-import { unterseite, verweis } from './heft';
-import { type Ansicht, app, bereichVon, gehe, lage, lege, zeigeBereich } from './lage';
+import { icon, knopf, mach, ueberschrift } from './dom';
+import { felder, unterseite, verweis } from './heft';
+import { type Ansicht, app, gehe, lage, merkeBereich } from './lage';
 import { fehlerVon } from './fehler';
-import { adresse, blaetterZu, fehlerId, KAPITEL, KAPITEL_NACH, kopfId, type Teil } from './lernen';
+import { klausurenIn, klausurZu } from './klausuren';
+import { adresse, blaetterZu, brauchtVorher, fehlerId, KAPITEL, KAPITEL_NACH, kopfId, rechenId, type Teil } from './lernen';
 import { naechstesIn } from './planen';
 import { staffle } from './regung';
-import { zeigeMini } from './start';
+import { zeigeMini } from './lernecke';
 
 /** Ein Kapitel von oben nach unten: erst der Lernzettel, dann seine Übungen, dann der nächste Teil. */
 export async function kapitel(id: string): Promise<Ansicht> {
   const k = KAPITEL_NACH.get(id);
   if (!k) {
-    gehe('#/');
+    gehe('#/lernen');
     return {};
   }
-  zeigeBereich(bereichVon(k.fach));
+  merkeBereich(k.fach);
   const raus = knopf('nur-icon still', '', 'upload-simple', () => void gibText(wissenText(k), k.name));
   raus.setAttribute('aria-label', 'Kapitel als Text ausgeben');
-  const { seite, haupt } = unterseite(k.name, '#/', 'Start', [raus]);
+  const { seite, haupt } = unterseite(k.name, '#/lernen', 'Lernecke', [raus]);
   haupt.classList.add('kapitel');
+  const vorher = brauchtVorher(k);
+  if (vorher.length) {
+    const z = mach('nav', 'vorher');
+    z.setAttribute('aria-label', 'Dafür brauchst du');
+    z.append(mach('span', '', 'Dafür brauchst du'));
+    for (const q of vorher) {
+      const a = mach('a', '', q.name);
+      a.href = `#/kapitel/${q.id}`;
+      z.append(a);
+    }
+    haupt.append(z);
+  }
   const dran = naechstesIn(k);
-  const { aufgabenZu } = await import('./passend');
   const breit = window.innerWidth > 1000 ? Math.min(1120, window.innerWidth) * 0.62 - 90 : (window.innerWidth - 48) * 0.6 - 46;
   for (const [i, t] of k.teile.entries()) {
     const teil = mach('section', 'teil');
@@ -47,51 +59,42 @@ export async function kapitel(id: string): Promise<Ansicht> {
     kopf.append(ueberschrift('h2', t.titel, 28, breit - 90));
     const blaetter = blaetterZu(t);
     if (dran && [t.id, ...blaetter, kopfId(t), fehlerId(t)].includes(dran)) kopf.append(knopf('bernstein', lage.staende.size ? 'Weiter' : 'Lernen', 'arrow-right', () => gehe(adresse(dran))));
-    const liste = mach('div', 'treffer weg');
-    const stufe = (name: string, zeilen: HTMLElement[]): void => {
-      if (!zeilen.length) return;
-      const g = mach('div', 'weg-stufe');
-      g.setAttribute('role', 'group');
-      g.setAttribute('aria-label', name);
-      const z = mach('div');
-      z.append(...zeilen);
-      g.append(mach('span', 'weg-name', name), z);
-      liste.append(g);
-    };
-    const zeile = (q: string, name: string, art = ''): HTMLElement => {
-      const z = verweis(adresse(q), name, [q], breit - 210, art);
+    // Vier Schritte, mehr nicht: verstehen, üben, wie in der Klausur, aus dem Kopf
+    const liste = mach('div', 'gruppe weg');
+    const zeile = (q: string, wie: string, art = ''): HTMLElement => {
+      const z = verweis(adresse(q), wie, [q], breit - 120, art);
       if (q === dran) z.classList.add('jetzt');
       return z;
     };
-    stufe('Verstehen', [zeile(t.id, 'Lernzettel')]);
-    stufe('Üben', [
+    const stapel = mach('details', 'blattstapel');
+    const deckblatt = mach('summary', 'blattzeile');
+    deckblatt.append(felder(blaetter), mach('span', 'name', 'Arbeitsblätter'), icon('caret-right'));
+    stapel.append(
+      deckblatt,
       ...blaetter.map((b) => zeile(b, nameVon(UEBUNG.get(b)!), ARTEN[UEBUNG.get(b)!.art])),
-      ...neueVersuche(t).flatMap((v) => aufgabenZu(v, k.fach)).map((a) => {
-        const z = mach('button', 'blattzeile');
-        z.append(icon('function'), hand(a.titel, 21, breit - 210), mach('span', 'art', 'Rechnen'));
-        z.onclick = () => void lege(k.fach, 'aufgabe', a.titel, { aufgabe: { text: a.text, loesung: a.loesung } });
-        return z;
-      }),
-    ]);
+    );
+    // Liegt das Nächste in diesem Stapel, ist er schon offen
+    stapel.open = Boolean(dran && blaetter.includes(dran));
     const fehler = fehlerVon(t).length;
-    stufe('Können', [zeile(kopfId(t), 'Aus dem Kopf'), ...(fehler ? [zeile(fehlerId(t), 'Meine Fehler', `${fehler} offen`)] : [])]);
+    liste.append(zeile(t.id, 'Lernzettel'), ...(blaetter.length ? [stapel] : []), zeile(kopfId(t), 'Aus dem Kopf'), ...(fehler ? [zeile(fehlerId(t), 'Meine Fehler', `${fehler} offen`)] : []));
     rechts.append(kopf, liste);
     teil.append(links, rechts);
     haupt.append(teil);
   }
   const ende = mach('div', 'kapitel-ende');
-  if (k.formeln) {
-    const liste = mach('div', 'treffer');
-    const z = verweis(adresse(k.formeln), 'Formeln aus dem Kopf', [k.formeln], breit);
-    if (k.formeln === dran) z.classList.add('jetzt');
+  const schluss = [...(k.formeln ? [[k.formeln, 'Formeln aus dem Kopf', ''] as const] : []), [rechenId(k), 'Rechnen', 'Arbeitsblatt'] as const, ...klausurenIn(k.id).map((q) => [q, klausurZu(q)!.titel, 'Klausuraufgabe'] as const)];
+  const liste = mach('div', 'gruppe');
+  for (const [q, wie, art] of schluss) {
+    const z = verweis(adresse(q), wie, [q], breit, art);
+    if (q === dran) z.classList.add('jetzt');
     liste.append(z);
-    ende.append(liste);
   }
+  ende.append(liste);
   const n = KAPITEL[KAPITEL.indexOf(k) + 1];
   if (n) {
     const w = mach('a', 'kapitel-weiter');
     w.href = `#/kapitel/${n.id}`;
-    w.append(hand(n.name, 23), icon('arrow-right'));
+    w.append(mach('span', '', n.name), icon('arrow-right'));
     ende.append(w);
   }
   haupt.append(ende);

@@ -6,8 +6,31 @@ export const BREITE = 1092;
 export const HOEHE = 1544;
 export const RAND = 10 * KARO;
 
-export const FAECHER = ['Mechanik', 'Elektrizität', 'Wellen', 'Quanten', 'Atome', 'Mathe'] as const;
+export const FAECHER = ['Mechanik', 'Elektrizität', 'Wellen', 'Quanten', 'Atome', 'Wärme', 'Mathe'] as const;
 export type Fach = (typeof FAECHER)[number];
+/** Eine eigene Seite gehört zu einem Heft. Ohne genaueres Thema steht hier nur das Gebiet. */
+export type SeitenFach = Fach | 'Physik' | 'Frei';
+/** Wozu ein Heft gehört. Danach richtet sich, welches Lab es dazu gibt. Leer heißt: einfach zum Schreiben. */
+export const GEBIETE = ['Physik', 'Mathe', ''] as const;
+export type Gebiet = (typeof GEBIETE)[number];
+export const gebietVon = (f: string): Gebiet => (f === 'Mathe' ? 'Mathe' : f === 'Frei' || !f ? '' : 'Physik');
+interface Behaelter {
+  id: string;
+  name: string;
+  fach: Gebiet;
+  erstellt: number;
+  geaendert: number;
+  geloescht?: number;
+}
+export interface Heft extends Behaelter {
+  art: 'heft';
+  /** Welcher der vier Umschläge. */
+  farbe: number;
+  ordner?: string;
+}
+export interface Ordner extends Behaelter {
+  art: 'ordner';
+}
 export type Werkzeug = 'stift' | 'bleistift' | 'marker' | 'radierer' | 'lasso';
 
 export interface Strich {
@@ -92,7 +115,9 @@ export interface Aufgabe {
 
 export interface Seite {
   id: string;
-  fach: Fach;
+  fach: SeitenFach;
+  /** Kennung des Hefts, in dem die Seite liegt. */
+  heft?: string;
   art: 'mitschrift' | 'aufgabe';
   titel: string;
   erstellt: number;
@@ -105,6 +130,8 @@ export interface Seite {
   aufgabe?: Aufgabe;
   /** Fragen, die ein Lernzettel in den Rand gestellt hat. Die Antworten daneben sind die eigenen. */
   rand?: Array<{ y: number; text: string }>;
+  /** Die Klausuraufgabe, an der man hier schreibt. Aus der Saat entstehen immer dieselben Zahlen. `punkte`: selbst vergeben, eine Zahl je Zeile im Erwartungsbogen. */
+  klausur?: { id: string; saat: number; /** Rechenblatt: die Aufgaben mit ihren gewürfelten Zahlen. */ blatt?: Aufgabe[]; punkte?: Array<number | null>; fertig?: [erreicht: number, von: number] };
   /** Kennung des Lernzettels, den man hier aus dem Kopf aufschreibt. */
   zu?: string;
   /** Ein eigener Lernzettel, geschrieben oder importiert. */

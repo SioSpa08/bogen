@@ -81,6 +81,17 @@ export const VERSUCHE: Record<Fach, Eintrag[]> = {
     nuc-standard-model | Betazerfall und Quarks | reaction!invalid
     nuc-fission | Kernspaltung | controlRods moderator nuclide
     nuc-fusion | Kernfusion | tempMK`),
+  Wärme: liste('Q1', `
+    found-heat-conduction | Wärmeleitung | material tHotC tColdC
+    th-car-brake | Bremsen macht warm | driveMode v0Kmh@driveMode=emergency pedalPct@driveMode=accelBrake massKg discMassKg@driveMode=emergency
+    th-phase-diagram | Wasser und CO₂ | substance tempC pressBar
+    th-heat-transfer | Haus dämmen | wallType wallCm insulCm tInC tOutC thermalBridge
+    th-ideal-gas | Gas im Zylinder | tempK volFrac molN
+    th-pv-process | Zustandsänderungen | process v2L@process!isochor heatRatio@process=isochor
+    th-heat-pump | Wärmepumpe | tColdC tHotC wElKw qualityFrac
+    th-entropy | Entropie | nParticles gateOpen demonActive
+    th-blackbody | Glühende Körper | tempK showClassical
+    th-greenhouse | Treibhauseffekt | co2Ppm albedo solarWm2`),
   Mathe: MATHE.map(({ id, name, stufe, params }) => ({ id, name, stufe, regler: params.map((p) => p.key) })),
 };
 export const ALLE_VERSUCHE: readonly Eintrag[] = Object.values(VERSUCHE).flat();

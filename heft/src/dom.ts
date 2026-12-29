@@ -55,7 +55,11 @@ export function hand(roh: string, groesse: number, breite = 1e5, eigen = false):
   else e.append(eigen ? handSvg(text, { groesse, breite }) : inVorlage(() => handSvg(text, { groesse, breite })));
   return e;
 }
+/** Ein Name in Listen: normale Schrift, nur Formeln darin sind gezeichnet. */
+export const name = (text: string, groesse = 19, breite?: number): HTMLElement => (text.includes('$') ? hand(text, groesse, breite) : mach('span', 'name', text));
 export function ueberschrift(stufe: 'h1' | 'h2' | 'h3', text: string, groesse: number, breite?: number): HTMLElement {
+  // Bedienung steht in der normalen Schrift. Nur Formeln im Namen brauchen die gezeichnete
+  if (!text.includes('$')) return mach(stufe, '', text);
   const h = mach(stufe);
   h.append(hand(text, groesse, breite));
   return h;

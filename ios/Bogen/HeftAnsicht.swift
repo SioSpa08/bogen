@@ -9,6 +9,7 @@ struct HeftAnsicht: UIViewControllerRepresentable {
 /// Zeigt das Heft und reicht durch, was nur das iPad kann: Dateien, Teilen, Apple Pencil und fühlbares Einrasten.
 final class HeftSteuerung: UIViewController {
     private let ablage = Ablage()
+    private let leitung = Leitung()
     private var heft: WKWebView!
     private lazy var tick = UISelectionFeedbackGenerator()
     private lazy var hinweis = UINotificationFeedbackGenerator()
@@ -39,10 +40,27 @@ final class HeftSteuerung: UIViewController {
         heft.isInspectable = true
         #endif
         view.addSubview(heft)
+        leitung.melde = { [weak self] was, wert in
+            self?.heft.callAsyncJavaScript("window.bogenAbgleich?.(was, wert)", arguments: ["was": was, "wert": wert], in: nil, in: .page)
+        }
         heft.addInteraction(UIPencilInteraction(delegate: self))
+        NotificationCenter.default.addObserver(forName: .bogenMenue, object: nil, queue: .main) { [weak self] n in
+            MainActor.assumeIsolated { _ = self?.heft.callAsyncJavaScript("window.bogenMenue?.(was)", arguments: ["was": n.object as? String ?? ""], in: nil, in: .page) }
+        }
         heft.load(URLRequest(url: Webordner.start))
         Leser.waermeVor()
     }
+
+    #if targetEnvironment(macCatalyst)
+    /// Auf dem Mac reicht das Heft bis unter die Knöpfe des Fensters.
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard let fenster = view.window?.windowScene else { return }
+        fenster.sizeRestrictions?.minimumSize = CGSize(width: 900, height: 640)
+        fenster.titlebar?.titleVisibility = .hidden
+        fenster.titlebar?.toolbar = nil
+    }
+    #endif
 
     /// Nichts soll nach Browser aussehen: Verweise lassen sich nicht wegziehen, die Oberfläche nicht als Ganzes vergrößern.
     private func alsApp(_ heft: WKWebView) {
@@ -111,6 +129,17 @@ extension HeftSteuerung: WKScriptMessageHandlerWithReply {
         case "hole": ablage.hole(ort, id) { melde($0) { $0 } }
         case "leg": ablage.leg(ort, id, d["text"] as? String ?? "") { melde($0) { _ in nil } }
         case "weg": ablage.weg(ort, id) { melde($0) { _ in nil } }
+        case "abgleich": antworte(leitung.beginne() ?? NSNull(), nil)
+        case "partner": antworte(leitung.partner.map { ["id": $0.id, "name": $0.name] } ?? NSNull(), nil)
+        case "sende": leitung.sende(d["text"] as? String ?? "") { antworte(NSNull(), $0 ? nil : "Getrennt") }
+        case "koppeln", "zahl-stimmt", "koppeln-aus", "trenne":
+            switch tun {
+            case "koppeln": leitung.koppeln()
+            case "zahl-stimmt": leitung.zahlStimmt()
+            case "koppeln-aus": leitung.koppelnAus()
+            default: leitung.trenne()
+            }
+            antworte(NSNull(), nil)
         case "spuere":
             spuere(d["was"] as? String ?? "tick")
             antworte(NSNull(), nil)
@@ -155,8 +184,8 @@ extension HeftSteuerung: WKNavigationDelegate, WKUIDelegate {
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage text: String, initiatedByFrame rahmen: WKFrameInfo, completionHandler fertig: @escaping (Bool) -> Void) {
         let frage = UIAlertController(title: nil, message: text, preferredStyle: .alert)
-        frage.addAction(UIAlertAction(title: "Abbrechen", style: .cancel) { _ in fertig(false) })
-        frage.addAction(UIAlertAction(title: "Löschen", style: .destructive) { _ in fertig(true) })
+        frage.addAction(UIAlertAction(title: String(localized: "Abbrechen"), style: .cancel) { _ in fertig(false) })
+        frage.addAction(UIAlertAction(title: String(localized: "Löschen"), style: .destructive) { _ in fertig(true) })
         present(frage, animated: true)
     }
 }

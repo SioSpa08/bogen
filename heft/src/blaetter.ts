@@ -34,8 +34,10 @@ export interface Thema {
 
 export const kennung = (t: string): string => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
 
+/** Zahl und Einheit bleiben in einer Zeile. */
+const EINHEITEN = /(\d) (?=(?:°C|%|[mckµnMG]?[mgsJWVALNCT]|kWh|km\/h|m\/s|K|bar|[mc]m²|Hz|MeV|eV)(?![A-Za-zäöüß²]))/g;
 /** „A(1|2|0)“ in der Datei heißt „A(1 | 2 | 0)“ auf dem Blatt. Mit Abstand würde es dort eine neue Spalte anfangen, und umbrechen darf es dazwischen auch nicht. */
-export const punkte = (t: string): string => t.replace(/([\d}a-z])\|(?=[−\d-]|[pq]\))/g, '$1\u00a0|\u00a0');
+export const punkte = (t: string): string => t.replace(/([\d}a-z])\|(?=[−\d-]|[pq]\))/g, '$1\u00a0|\u00a0').replace(EINHEITEN, '$1\u00a0');
 
 /** Liest `blaetter.txt`. Die Bedeutung der Zeichen steht dort in den ersten Zeilen. */
 export function lies(roh: string, andere = roh): Map<string, Uebung[]> {

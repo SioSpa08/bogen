@@ -1,4 +1,4 @@
-import { huelle, rufe } from './huelle';
+import { android, huelle, rufe } from './huelle';
 import { bereite, maleSeite } from './malen';
 import { BREITE, HOEHE, type Seite } from './typen';
 
@@ -59,13 +59,14 @@ async function alsJpeg(s: Seite): Promise<{ jpeg: Uint8Array; w: number; h: numb
 
 /** Öffnet auf dem iPad „Teilen“, sonst wird die Datei geladen. */
 export async function gibAus(datei: Blob, name: string): Promise<void> {
-  if (huelle) {
+  if (huelle || android) {
     const daten = await new Promise<string>((ok) => {
       const l = new FileReader();
       l.onload = () => ok(String(l.result).split(',')[1]);
       l.readAsDataURL(datei);
     });
-    await rufe('teile', { name, daten }).catch(() => undefined);
+    if (android) android.gibAus(name, datei.type, daten);
+    else await rufe('teile', { name, daten }).catch(() => undefined);
     return;
   }
   const f = new File([datei], name, { type: datei.type });

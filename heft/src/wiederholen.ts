@@ -33,7 +33,7 @@ export const istBeschrieben = (s: Seite): boolean => s.dinge.some((d) => d.t !==
 /** Seiten, die dran sind; die am längsten wartende zuerst. */
 export function dran(seiten: Seite[], heute = new Date()): Seite[] {
   const tag = tagIn(0, heute);
-  return seiten.filter((s) => !s.geloescht && !s.zu && !s.pruefen && istBeschrieben(s) && s.faellig <= tag).sort((a, b) => a.faellig.localeCompare(b.faellig) || a.geaendert - b.geaendert);
+  return seiten.filter((s) => !s.geloescht && !s.zu && !s.klausur && !s.pruefen && istBeschrieben(s) && s.faellig <= tag).sort((a, b) => a.faellig.localeCompare(b.faellig) || a.geaendert - b.geaendert);
 }
 
 /** Übungsblätter, die dran sind, das älteste zuerst. */

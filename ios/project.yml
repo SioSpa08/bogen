@@ -7,7 +7,7 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.0"
+    MARKETING_VERSION: "0.9"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
@@ -29,7 +29,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "2"
         SUPPORTS_MACCATALYST: YES
         DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_APPICON_NAME: Bogen
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
         CODE_SIGN_STYLE: Automatic
         ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -55,4 +55,7 @@ targets:
         LSSupportsOpeningDocumentsInPlace: true
         # Es wird nichts verschlüsselt außer dem, was das System selbst macht
         ITSAppUsesNonExemptEncryption: false
+        # Nur für den Abgleich, und erst wenn man selbst koppelt
+        NSLocalNetworkUsageDescription: Damit deine Geräte im selben WLAN ihre Seiten abgleichen können. Ins Internet geht nichts.
+        NSBonjourServices: [_bogen._tcp, _bogen-neu._tcp]
         NSCameraUsageDescription: Damit du Arbeitsblätter und Tafelbilder fotografieren und ins Heft kleben kannst.

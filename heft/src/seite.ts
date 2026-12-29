@@ -4,10 +4,11 @@ import { Bogen } from './bogen';
 import { icon, knopf, mach, melde } from './dom';
 import { kannLesen, lies } from './erkennen';
 import { holeFoto } from './foto';
+import { Aufgabenblatt, blattZu, standId } from './klausur';
 import { gibTipp, kopfTeilVon, schliesseAb, Vergleich } from './kopf';
 import { fehlerVon } from './fehler';
 import type { Labor } from './labor';
-import { type Ansicht, app, bereichVon, farben, gehe, lage, lege, merkeFach, nacht, speicherFehler, zeigeBereich } from './lage';
+import { type Ansicht, app, bereichVon, farben, gehe, fachVon, lage, lege, legeInsRegal, merkeHeft, nacht, speicherFehler, zeigeBereich } from './lage';
 import { Luecken, luecken } from './luecken';
 import { spuere } from './huelle';
 import { dateiName, gibAus, seitenAlsPdf } from './pdf';
@@ -17,7 +18,8 @@ import { adresse, fehlerId, kapitelVon, kopfId, TEIL, type Teil } from './lernen
 import { alleSeiten, entferne, holeSeite, neueId, sichere } from './speicher';
 import { geordnet, ohneNummer } from './stapel';
 import { stiftWahl } from './stifte';
-import { BREITE, FAECHER, type Fach, type Seite, type Werkzeug } from './typen';
+import { BREITE, gebietVon, type Seite, type Werkzeug } from './typen';
+import { verschiebe } from './regal';
 import { danach, zeigeErgebnis } from './ueben';
 import { dran, hatFragen, istBeschrieben, nachUeben, tagIn, titelVon } from './wiederholen';
 
@@ -176,6 +178,8 @@ export function zoombar(flaeche: HTMLElement, blatt: Blatt, platz: () => number,
   return () => passe();
 }
 
+const BERUEHRT = ['pointerdown', 'pointerup', 'pointercancel', 'keydown'] as const;
+
 export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> {
   const s = await holeSeite(id);
   if (!s) {
@@ -199,27 +203,37 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   /** Rechts neben dem Papier: der Lernzettel, die Auswahl oder die eigene Vorlage. */
   let daneben: HTMLElement | null = null;
   let stempel: HTMLElement | null = null;
+  /** Neben der Seite liegt das Aufgabenblatt einer Klausuraufgabe. */
+  let aufgabe: Aufgabenblatt | null = null;
+  if (s.klausur && !blattZu(s.klausur)) s.klausur = undefined;
+  const imTest = (): boolean => Boolean(s.klausur && !s.klausur.fertig && !s.geloescht);
 
-  const blatt = new Blatt(s, { farben, werkzeug: () => lage.werkzeug, geaendert: () => frisch(), fehler: speicherFehler });
+  const blatt = new Blatt(s, {
+    farben,
+    werkzeug: () => lage.werkzeug,
+    geaendert: () => frisch(),
+    fehler: speicherFehler,
+    // Vom anderen Gerät liegt schon eine neuere Fassung da
+    veraltet: () => Boolean(offen.ersetzt),
+  });
+  let beruehrt = 0;
+  let drauf = false;
+  const offen: NonNullable<typeof lage.offen> = { id, ruht: () => !drauf && !bogen && !deckel && !labor && !aufgabe && !blatt.beschaeftigt && document.activeElement?.tagName !== 'INPUT' && performance.now() - beruehrt > 3000 };
+  const beruehre = (e: Event): void => {
+    drauf = e.type === 'pointerdown';
+    beruehrt = performance.now();
+  };
   blatt.el.dataset.haupt = `#/seite/${id}`;
 
   const links = mach('div', 'leiste-links');
   const heim = ausKopf && kapitelVon(ausKopf.id);
-  const zurueck = knopf('still', heim ? heim.name : 'Start', 'caret-left', () => gehe(heim ? `#/kapitel/${heim.id}` : '#/'));
-  zurueck.setAttribute('aria-label', `Zurück zu ${heim ? heim.name : 'Start'}`);
-  const fach = mach('select', 'fachwahl');
-  fach.setAttribute('aria-label', 'Fach');
-  for (const f of new Set([...FAECHER, s.fach])) fach.append(new Option(f, f));
-  fach.value = s.fach;
-  fach.onchange = () => {
-    s.fach = fach.value as Fach;
-    merkeFach(s.fach);
-    blatt.merke();
-    blatt.male();
-    labor?.liste();
-    zeigeTeil();
-  };
-  links.append(zurueck, ...(ausKopf ? [] : [fach]));
+  const heft = lage.hefte.get(s.heft ?? '');
+  const [heimName, heimZiel] = heim ? [heim.name, `#/kapitel/${heim.id}`] : s.geloescht || !heft ? ['Papierkorb', '#/papierkorb'] : [heft.name, `#/heft/${heft.id}`];
+  if (heft && !heim && !s.geloescht) merkeHeft(heft.id);
+  const zurueck = knopf('still', heimName, 'caret-left', () => gehe(heimZiel));
+  zurueck.setAttribute('aria-label', `Zurück zu ${heimName}`);
+  zurueck.dataset.zurueck = '';
+  links.append(zurueck);
 
   const pfeil = (name: string, bild: string, tu: () => void): HTMLButtonElement => {
     const b = mach('button', 'werkzeug');
@@ -237,7 +251,9 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   const labKnopf = knopf('', 'Physik Lab', 'atom', () => void (labor ? laborZu() : laborAuf()));
   labKnopf.setAttribute('aria-label', 'Physik Lab');
   const decken = knopf('bernstein', '', null, () => {
-    if (daneben) void danebenZu();
+    if (aufgabe && imTest()) aufgabe.werteAus(!aufgabe.wertetAus);
+    else if (daneben) void danebenZu();
+    else if (s.klausur && !s.geloescht) void zeigeAufgabe();
     else if (ausKopf) void vergleiche(ausKopf);
     else if (s.pruefen) void pruefe();
     else if (bogen || deckel) beende();
@@ -245,12 +261,15 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   });
   /** Der eine wichtige Knopf: Er heißt immer nach dem, was als Nächstes dran ist. */
   const zeigeDecken = (): void => {
-    if (daneben) beschrifte(decken, 'pencil-line', 'Weiterschreiben');
+    if (aufgabe && imTest() && !aufgabe.wertetAus) beschrifte(decken, 'check', 'Auswerten');
+    else if (daneben) beschrifte(decken, 'pencil-line', 'Weiterschreiben');
+    else if (s.klausur && !s.geloescht) beschrifte(decken, 'exam', 'Aufgabe');
     else if (ausKopf) beschrifte(decken, 'cards', 'Vergleichen');
     else if (s.pruefen) beschrifte(decken, 'exam', 'Prüfen');
     else if (bogen || deckel) beschrifte(decken, 'eye', 'Aufhören');
     else beschrifte(decken, 'eye-slash', 'Zudecken');
-    decken.classList.toggle('bernstein', !daneben);
+    decken.classList.toggle('bernstein', !daneben || Boolean(aufgabe && imTest() && !aufgabe.wertetAus));
+    decken.hidden = !istBeschrieben(s) && !(s.klausur && !aufgabe);
   };
   const tipp = knopf('', 'Tipp', 'lightbulb-filament', () => {
     tipp.disabled = true;
@@ -291,16 +310,18 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   if (s.geloescht) {
     eintrag('Zurückholen', 'arrow-counter-clockwise', () => {
       s.geloescht = undefined;
-      void blatt.sichere().then(() => gehe('#/'));
+      // Lag das ganze Heft im Papierkorb, kommt es mit zurück
+      if (heft?.geloescht) legeInsRegal({ ...heft, geloescht: undefined, geaendert: Date.now() });
+      void blatt.sichere().then(() => gehe(heft ? `#/heft/${heft.id}` : '#/'));
     });
-    menue.append(haltKnopf('Endgültig löschen', 'trash', () => void blatt.schliesse().then(() => entferne(s.id)).then(() => gehe('#/seiten/Papierkorb'))));
+    menue.append(haltKnopf('Endgültig löschen', 'trash', () => void blatt.schliesse().then(() => entferne(s.id)).then(() => gehe('#/papierkorb'))));
   } else {
     eintrag('Schrift verfeinern', 'signature', () => {
       blatt.verfeinere();
       melde('Deine Schrift ist verfeinert.', { text: 'Rückgängig', tu: () => blatt.zurueck() });
     });
     eintrag('Foto einfügen', 'image', () => void holeFoto().then((f) => f && blatt.dazu(f), () => melde('Dieses Bild lässt sich nicht öffnen.')));
-    if (!ausKopf) {
+    if (!ausKopf && !s.klausur) {
       const pruefen = mach('button');
       const zeig = (): void => pruefen.replaceChildren(icon('exam'), mach('span', '', s.pruefen ? 'Nicht prüfen' : 'Aus dem Kopf prüfen'));
       zeig();
@@ -324,15 +345,28 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       const neu = { ...structuredClone(s), id: neueId(), titel: s.titel && `${s.titel} (Kopie)`.slice(0, 60), erstellt: jetzt, geaendert: jetzt, stufe: 0, faellig: tagIn(1), geuebt: undefined, gewusst: undefined, stapel: undefined };
       void sichere(neu).then(() => gehe(`#/seite/${neu.id}`), speicherFehler);
     });
+    if (!ausKopf)
+      eintrag('In anderes Heft', 'notebook', () =>
+        verschiebe(s, (h) => {
+          s.heft = h.id;
+          // Innerhalb der Physik bleibt das genaue Thema stehen
+          if (gebietVon(s.fach) !== h.fach) s.fach = fachVon(h);
+          blatt.merke();
+          void blatt.sichere().then(() => {
+            gehe(location.hash);
+            melde(`Liegt jetzt in „${h.name}“.`);
+          });
+        })
+      );
     eintrag('Seite löschen', 'trash', () => {
       s.geloescht = Date.now();
       void blatt.sichere().then(() => {
-        gehe('#/');
+        gehe(heft ? `#/heft/${heft.id}` : '#/');
         melde('Liegt 30 Tage im Papierkorb.', {
           text: 'Zurückholen',
           tu: () => {
             s.geloescht = undefined;
-            void sichere(s).then(() => gehe('#/'));
+            void sichere(s).then(() => gehe(heft ? `#/heft/${heft.id}` : '#/'));
           },
         });
       });
@@ -366,9 +400,9 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
     const weiter = knopf('still', 'Neue Seite', 'plus', () => {
       const m = /^(.*?)(?: \((\d+)\))?$/.exec(s.titel)!;
       const titel = m[1] ? `${m[1]} (${Number(m[2] ?? 1) + 1})` : '';
-      if (ausKopf || s.geloescht) return void lege(s.fach, s.art, titel);
+      if (ausKopf || s.geloescht) return void lege(s.fach, s.art, titel, { heft: s.heft });
       s.stapel ??= neueId();
-      void blatt.sichere().then(() => lege(s.fach, s.art, titel, { stapel: s.stapel, eigen: s.pruefen }));
+      void blatt.sichere().then(() => lege(s.fach, s.art, titel, { stapel: s.stapel, eigen: s.pruefen, heft: s.heft, klausur: s.klausur }));
     });
     weiter.setAttribute('aria-label', 'Weiter auf neuer Seite');
     unten.append(weiter);
@@ -386,11 +420,12 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   const frisch = (): void => {
     undo.disabled = !blatt.kannZurueck;
     redo.disabled = !blatt.kannVor;
-    decken.hidden = !istBeschrieben(s);
+    decken.hidden = !istBeschrieben(s) && !(s.klausur && !aufgabe);
   };
   const zeigeTeil = (): void => {
     zeigeBereich(bereichVon(s.fach));
-    labKnopf.hidden = Boolean(ausKopf);
+    // Ein Heft ohne Fach ist zum Schreiben da
+    labKnopf.hidden = Boolean(ausKopf) || imTest() || s.fach === 'Frei';
     const name = s.fach === 'Mathe' ? 'Mathe Lab' : 'Physik Lab';
     labKnopf.querySelector('span')!.textContent = name;
     labKnopf.setAttribute('aria-label', name);
@@ -411,7 +446,7 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
         if (q.t === 'v') await laborZu();
         await blatt.dazu(q);
       },
-      neueAufgabe: (a) => void lege(s.fach, 'aufgabe', a.titel, { aufgabe: { text: a.text, loesung: a.loesung } }),
+      neueAufgabe: (a) => void lege(s.fach, 'aufgabe', a.titel, { aufgabe: { text: a.text, loesung: a.loesung }, heft: s.heft }),
       zu: () => void laborZu(),
     });
     labKnopf.setAttribute('aria-pressed', 'true');
@@ -462,12 +497,41 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   const danebenZu = async (): Promise<void> => {
     const alt = daneben;
     daneben = null;
+    aufgabe = null;
     blatt.korrektur = false;
     zeigeDecken();
     if (alt) await gleiteAus(alt);
     return passe();
   };
   /** Das passende Blatt findet das Heft meist selbst. Nur wenn es unklar ist, fragt es nach. */
+  const neuesAufgabenblatt = (): Aufgabenblatt => {
+    const a = new Aufgabenblatt({
+      seite: s,
+      merke: () => blatt.merke(),
+      gewechselt: () => {
+        // Was man beim Auswerten dazuschreibt, steht wie bei einer Korrektur in Rot
+        blatt.korrektur = a.wertetAus;
+        zeigeDecken();
+      },
+      zu: () => void danebenZu(),
+      fertig: (stand) => {
+        blatt.merke();
+        blatt.korrektur = false;
+        zeigeTeil();
+        zeigeDecken();
+        stemple(true);
+        const [n, von] = s.klausur!.fertig!;
+        const weiter = danach(standId(s.klausur!.id), true);
+        if (!weg) zeigeErgebnis(mitte, stand, { wort: `${n} von ${von} Punkten`, nochmal: () => gehe(`#/klausur/${s.klausur!.id}`), weiter: weiter ? () => gehe(adresse(weiter)) : null });
+      },
+    });
+    return a;
+  };
+  const zeigeAufgabe = async (): Promise<void> => {
+    aufgabe = neuesAufgabenblatt();
+    await danebenAuf(aufgabe.el);
+    blatt.korrektur = imTest() && Boolean(aufgabe?.wertetAus);
+  };
   const pruefe = async (): Promise<void> => {
     const t = (s.zu && TEIL.get(s.zu)) || eindeutig(await vorschlaege(s, false));
     if (!weg) await (t ? vergleiche(t) : waehleVorlage());
@@ -566,6 +630,8 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
     if (document.hidden) blatt.waehle([]);
   };
   document.addEventListener('visibilitychange', verdeckt);
+  for (const w of BERUEHRT) document.addEventListener(w, beruehre, { capture: true, passive: true });
+  lage.offen = offen;
   document.addEventListener('pointerdown', zu);
   document.addEventListener('keydown', taste);
   window.addEventListener('resize', groesse);
@@ -574,6 +640,14 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   zeigeTeil();
   zeigeDecken();
   document.title = titelVon(s);
+  if (imTest()) {
+    // Das Aufgabenblatt liegt gleich da
+    aufgabe = neuesAufgabenblatt();
+    daneben = aufgabe.el;
+    blatt.korrektur = aufgabe.wertetAus;
+    mitte.append(daneben);
+    zeigeDecken();
+  }
   app.replaceChildren(rahmen);
   await passe();
   stemple();
@@ -610,7 +684,10 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       document.removeEventListener('pointerdown', zu);
       document.removeEventListener('keydown', taste);
       document.removeEventListener('visibilitychange', verdeckt);
+      for (const w of BERUEHRT) document.removeEventListener(w, beruehre, { capture: true });
+      if (lage.offen === offen) lage.offen = undefined;
       window.removeEventListener('resize', groesse);
+      if (offen.ersetzt) return;
       // Nur angesehen und nichts geschrieben: Dann bleibt auch kein leeres Blatt im Heft
       if ((s.zu || (s.eigen && !s.titel)) && !istBeschrieben(s)) return blatt.schliesse().then(() => entferne(s.id));
       const gesichert = blatt.schliesse();

@@ -438,6 +438,108 @@ h Deuterium und Tritium werden zu Helium und einem Neutron. Berechne die Energie
 - Differenz | \Delta m = 0{,}01889\,\text{u}
 - Energie | E = 0{,}01889 \cdot 931{,}5\,\text{MeV} = 17{,}6\,\text{MeV}
 ! Warum braucht Fusion Millionen Grad? | Beide Kerne sind positiv und stoßen sich ab. | Erst ganz nah zieht die starke Wechselwirkung sie zusammen. | Heiß heißt schnell: Nur schnelle Kerne kommen nah genug.
+@found-heat-conduction
+H Wärmestrom durch einen Stab
+h Ein Stab ist l lang und hat den Querschnitt A. An den Enden ist es $T_1$ und $T_2$ warm. Wie viel Wärme fließt je Sekunde?
+- Je größer der Unterschied | P \sim (T_1 - T_2)
+- Je dicker und je kürzer | P \sim \frac{A}{l}
+- Zusammen | P = \lambda \cdot A \cdot \frac{T_1 - T_2}{l} | $\lambda$ sagt, wie gut der Stoff leitet.
+! Warum fühlt sich ein Metalllöffel kälter an als ein Holzlöffel daneben? | Beide haben dieselbe Temperatur. | Metall leitet Wärme schneller aus der Hand weg. | Die Haut spürt den Wärmestrom, nicht die Temperatur.
+@th-car-brake
+H Wie heiß wird die Bremse?
+h Ein Auto mit der Masse m bremst aus dem Tempo v bis zum Stehen. Alle Energie geht in die Scheiben mit der Masse $m_S$. Finde $\Delta T$.
+- Energie vorher | E = \frac{1}{2} \cdot m \cdot v^2
+- Wärme in den Scheiben | Q = c \cdot m_S \cdot \Delta T
+- Gleichsetzen | \frac{1}{2} \cdot m \cdot v^2 = c \cdot m_S \cdot \Delta T
+- Nach Delta T | \Delta T = \frac{m \cdot v^2}{2 \cdot c \cdot m_S} | Doppeltes Tempo, vierfache Erwärmung.
+H Mischungstemperatur
+h Heißes Wasser ($m_1$, $T_1$) kommt zu kaltem ($m_2$, $T_2$). Welche Temperatur T stellt sich ein?
+- Abgegeben | Q = c \cdot m_1 \cdot (T_1 - T)
+- Aufgenommen | Q = c \cdot m_2 \cdot (T - T_2)
+- Gleichsetzen, c kürzen | m_1 \cdot (T_1 - T) = m_2 \cdot (T - T_2)
+- Nach T | T = \frac{m_1 \cdot T_1 + m_2 \cdot T_2}{m_1 + m_2} | Das gewichtete Mittel.
+! Was ist der Unterschied zwischen Wärme und Temperatur? | Temperatur sagt, wie heftig sich die Teilchen bewegen. | Wärme ist Energie, die von heiß nach kalt fließt. | Ein See hat viel Energie, ist aber nicht heiß.
+@th-phase-diagram
+H Vom Eis zum Dampf
+h Eis mit der Masse m und 0 °C soll ganz zu Dampf mit 100 °C werden. Welche Energie braucht man?
+- Schmelzen | Q_1 = m \cdot q_S
+- Erwärmen auf 100 °C | Q_2 = m \cdot c \cdot 100\,K
+- Verdampfen | Q_3 = m \cdot q_V
+- Alles zusammen | Q = m \cdot (q_S + c \cdot 100\,K + q_V) | $q_V$ ist bei Wasser der größte Teil.
+! Warum bleibt die Temperatur beim Schmelzen gleich, obwohl man heizt? | Die Energie löst die Teilchen aus ihren festen Plätzen. | Schneller werden sie dabei nicht. | Erst wenn alles flüssig ist, steigt die Temperatur weiter.
+! Warum kocht Wasser auf einem hohen Berg früher? | Dort drückt weniger Luft auf das Wasser. | Die Teilchen entweichen leichter, also schon bei kleinerer Temperatur. | Nudeln brauchen dort länger, denn das Wasser ist kälter.
+@th-heat-transfer
+H U-Wert einer gedämmten Wand
+h Eine Wand ($d_1$, $\lambda_1$) bekommt eine Dämmung ($d_2$, $\lambda_2$). Finde den U-Wert und den Wärmestrom.
+- Widerstand einer Schicht | R = \frac{d}{\lambda}
+- In Reihe | R_{ges} = R_i + \frac{d_1}{\lambda_1} + \frac{d_2}{\lambda_2} + R_a | $R_i$ und $R_a$ gehören zur Luft innen und außen.
+- U-Wert | U = \frac{1}{R_{ges}}
+- Wärmestrom | P = U \cdot A \cdot (T_i - T_a)
+! Auf welche drei Arten geht im Haus Wärme verloren? | Leitung: durch die Wand von Teilchen zu Teilchen. | Strömung: Warme Luft zieht durch Fenster und Ritzen. | Strahlung: Jede warme Fläche sendet Infrarot aus.
+@th-ideal-gas
+H Druck bei einer anderen Temperatur
+h Ein Gas ist in einer festen Flasche eingeschlossen. Aus $T_1$ wird $T_2$. Wie ändert sich der Druck?
+- Vorher | p_1 \cdot V = n \cdot R \cdot T_1
+- Nachher | p_2 \cdot V = n \cdot R \cdot T_2
+- Teilen | \frac{p_2}{p_1} = \frac{T_2}{T_1}
+- Nach dem Druck | p_2 = p_1 \cdot \frac{T_2}{T_1} | T immer in Kelvin.
+H Tempo der Teilchen
+h Leite aus $\frac{1}{2} \cdot m \cdot v^2 = \frac{3}{2} \cdot k_B \cdot T$ das mittlere Tempo her.
+- Mal 2, durch m | v^2 = \frac{3 \cdot k_B \cdot T}{m}
+- Wurzel | v = \sqrt{\frac{3 \cdot k_B \cdot T}{m}}
+- Mit einem Mol | v = \sqrt{\frac{3 \cdot R \cdot T}{M}} | M ist die Masse von einem Mol in kg.
+! Erkläre mit Teilchen, warum der Druck steigt, wenn man ein Gas zusammendrückt. | Die Teilchen sind gleich schnell wie vorher. | Sie haben weniger Weg bis zur Wand und treffen sie öfter. | Bei halbem Volumen doppelt so oft: doppelter Druck.
+@th-pv-process
+H Arbeit bei gleichem Druck
+h Ein Gas schiebt bei gleichem Druck p einen Kolben mit der Fläche A um $\Delta s$ hinaus. Welche Arbeit gibt es ab?
+- Kraft auf den Kolben | F = p \cdot A
+- Arbeit | F \cdot \Delta s = p \cdot A \cdot \Delta s
+- Volumen | A \cdot \Delta s = \Delta V
+- Mit Vorzeichen | W = -p \cdot \Delta V | Das Gas gibt Energie ab, also ist W negativ.
+H Isotherme Ausdehnung
+h Ein ideales Gas dehnt sich bei gleicher Temperatur von $V_1$ auf $V_2$ aus. Wie viel Wärme nimmt es auf?
+- Druck | p(V) = \frac{n \cdot R \cdot T}{V}
+- Fläche unter der Kurve | \int_{V_1}^{V_2} \frac{n \cdot R \cdot T}{V} \, dV = n \cdot R \cdot T \cdot \ln\left(\frac{V_2}{V_1}\right)
+- Erster Hauptsatz | \Delta U = 0 \Rightarrow Q = -W
+- Wärme | Q = n \cdot R \cdot T \cdot \ln\left(\frac{V_2}{V_1}\right)
+! Warum wird eine Luftpumpe beim Pumpen heiß? | Du drückst die Luft schnell zusammen, Wärme kann kaum hinaus. | Deine Arbeit steckt danach als innere Energie in der Luft. | Die Teilchen werden schneller, die Luft wird heiß.
+@th-heat-pump
+H Größte Leistungszahl
+h Leite aus der Entropie die beste mögliche Leistungszahl einer Wärmepumpe her.
+- Energie | W = Q_{warm} - Q_{kalt}
+- Entropie bleibt gleich | \frac{Q_{warm}}{T_{warm}} = \frac{Q_{kalt}}{T_{kalt}} | Nur bei der idealen Maschine, sonst nimmt sie zu.
+- Leistungszahl | \varepsilon = \frac{Q_{warm}}{Q_{warm} - Q_{kalt}}
+- Einsetzen | \varepsilon_{max} = \frac{T_{warm}}{T_{warm} - T_{kalt}}
+! Warum passt eine Fußbodenheizung gut zur Wärmepumpe? | Der Boden ist eine große Fläche, ihm reichen etwa 35 °C. | Der Temperaturunterschied zu draußen bleibt klein. | Der Verdichter muss weniger arbeiten.
+! Warum kann kein Motor alle Wärme in Arbeit verwandeln? | Die Wärme bringt Entropie mit, und die muss wieder hinaus. | Das geht nur mit Abwärme an etwas Kälteres. | Höchstens $\eta = 1 - \frac{T_{kalt}}{T_{warm}}$ wird zu Arbeit.
+@th-entropy
+H Alle auf einer Seite
+h In einem Kasten sind N Teilchen. Wie wahrscheinlich sind alle gerade in der linken Hälfte?
+- Ein Teilchen | p = \frac{1}{2}
+- N Teilchen | p = \left(\frac{1}{2}\right)^N
+- Zehn Teilchen | p = \frac{1}{1024} \approx 0{,}001
+- Hundert Teilchen | p \approx 8 \cdot 10^{-31} | So lange kann niemand warten.
+H Warum Wärme von heiß nach kalt fließt
+h Die Wärme Q geht von $T_{warm}$ nach $T_{kalt}$. Zeige, dass die Entropie zunimmt.
+- Der heiße Körper verliert | \Delta S_1 = -\frac{Q}{T_{warm}}
+- Der kalte gewinnt | \Delta S_2 = \frac{Q}{T_{kalt}}
+- Zusammen | \Delta S = \frac{Q}{T_{kalt}} - \frac{Q}{T_{warm}} > 0 | Weil $T_{kalt}$ kleiner ist.
+! Ein Zimmer wird beim Aufräumen ordentlicher. Verstößt das gegen den zweiten Hauptsatz? | Nein, das Zimmer ist nicht abgeschlossen. | Beim Aufräumen gibst du Wärme an die Umgebung ab. | Die Entropie steigt dort stärker, als sie im Zimmer sinkt.
+@th-blackbody
+H Temperatur eines Sterns
+h Ein Stern strahlt bei der Wellenlänge $\lambda_{max}$ am stärksten. Wie heiß ist er, und wie stark strahlt jeder Quadratmeter?
+- Verschiebungsgesetz | \lambda_{max} \cdot T = b
+- Temperatur | T = \frac{b}{\lambda_{max}} | $b = 2{,}9 \cdot 10^{-3}\,m \cdot K$
+- Leistung je Fläche | \frac{P}{A} = \sigma \cdot T^4
+! Warum leuchten blaue Sterne heller als rote, wenn beide gleich groß sind? | Blau heißt kürzere Wellenlänge, also heißer. | Die Leistung wächst mit $T^4$. | Doppelt so heiß heißt 16-mal so viel Leistung.
+@th-greenhouse
+H Die Erde ohne Luft
+h Auf die Erde treffen $S_0 = 1361\,\frac{W}{m^2}$, der Anteil $\alpha = 0{,}3$ wird zurückgeworfen. Welche Temperatur stellt sich ohne Luft ein?
+- Aufnahme | P_{rein} = (1 - \alpha) \cdot S_0 \cdot \pi \cdot r^2 | Von der Sonne aus ist die Erde eine Scheibe.
+- Abgabe | P_{raus} = \sigma \cdot 4\pi \cdot r^2 \cdot T^4 | Abstrahlen kann die ganze Kugel.
+- Gleichgewicht | (1 - \alpha) \cdot S_0 = 4 \cdot \sigma \cdot T^4
+- Nach T | T = \left(\frac{(1 - \alpha) \cdot S_0}{4 \cdot \sigma}\right)^{\frac{1}{4}} = 255\,K | Das sind etwa −19 °C.
+! Wie funktioniert der Treibhauseffekt? | Sonnenlicht kommt durch die Luft und wärmt den Boden. | Der Boden strahlt Infrarot ab. | Wasserdampf und CO₂ verschlucken es und strahlen einen Teil zurück nach unten.
 @m-potenz
 H Symmetrie nachweisen
 h Zeige, dass $f(x) = x^3 - 4x$ symmetrisch zum Ursprung ist.
@@ -813,6 +915,14 @@ h Das 95-%-Intervall soll höchstens 0,04 breit sein. Über p weißt du nichts.
 ? Benenne die Teile des Reaktors.
 @nuc-standard-model
 ? Welche Quarks sind das und was fliegt weg?
+@th-phase-diagram
+? Beschrifte die drei Bereiche und den Punkt, an dem sich die Linien treffen.
+@th-pv-process
+? Beschrifte die Achsen. Was bedeutet die Fläche unter der Kurve?
+@th-heat-pump
+? Benenne die vier Teile. Wo nimmt das Kältemittel Wärme auf, wo gibt es sie ab?
+@th-greenhouse
+? Beschrifte die Strahlung, die hereinkommt, hinausgeht und zurückkommt.
 # Formeln aus dem Kopf: & Titel | Fach, dann Name | Formel
 & Bewegung | Mechanik
 = Gleichförmige Bewegung | s = v \cdot t
@@ -905,6 +1015,20 @@ h Das 95-%-Intervall soll höchstens 0,04 breit sein. Über p weißt du nichts.
 = Absorption von Gammastrahlung | I = I_0 \cdot e^{-\mu \cdot d}
 = Energie aus Masse | E = \Delta m \cdot c^2
 = Abstandsgesetz | I = \frac{P}{4\pi \cdot r^2}
+& Temperatur und Wärme | Wärme
+= Celsius in Kelvin | T = \vartheta + 273{,}15
+= Wärme zum Erwärmen | Q = c \cdot m \cdot \Delta T
+= Wärme zum Schmelzen oder Verdampfen | Q = m \cdot q
+= Wärmestrom durch einen Stab | P = \lambda \cdot A \cdot \frac{\Delta T}{l}
+= Wärmestrom durch eine Wand | P = U \cdot A \cdot \Delta T
+& Gase und Hauptsätze | Wärme
+= Ideales Gas | p \cdot V = n \cdot R \cdot T
+= Erster Hauptsatz | \Delta U = Q + W
+= Arbeit bei gleichem Druck | W = -p \cdot \Delta V
+= Bester Wirkungsgrad | \eta_{max} = 1 - \frac{T_{kalt}}{T_{warm}}
+= Beste Leistungszahl | \varepsilon_{max} = \frac{T_{warm}}{T_{warm} - T_{kalt}}
+= Entropie aus Wärme | \Delta S = \frac{Q}{T}
+= Strahlungsleistung | P = \sigma \cdot A \cdot T^4
 & Funktionen | Mathe
 = pq-Formel | x_{1/2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
 = Symmetrisch zur y-Achse | f(-x) = f(x)

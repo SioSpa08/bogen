@@ -1,5 +1,5 @@
 import { EINTRAG } from './abitur';
-import { hand, icon, knopf, mach } from './dom';
+import { hand, icon, knopf, mach, name as schrift } from './dom';
 import { glatt, liesAlles } from './erkennen';
 import { fehlerVon } from './fehler';
 import { kern } from './formelleser';
@@ -81,7 +81,7 @@ export function baueWahl(h: WahlWunsch): HTMLElement {
   let seiten: Seite[] = [];
   const zeile = (name: string, neben: string, tu: () => void): HTMLElement => {
     const b = mach('button', 'zeile vorlage');
-    b.append(hand(name, 21, breite - 30), mach('span', 'neben', neben));
+    b.append(schrift(name, 19, breite - 30), mach('span', 'neben', neben));
     b.onclick = tu;
     return b;
   };
@@ -125,6 +125,8 @@ export function baueSelbst(daneben: Seite | undefined, fertig: () => void, zu: (
 
 /** Oben rechts auf einem eigenen Lernzettel: erst „noch prüfen“, danach, was dabei herauskam. */
 export function stempelText(s: Seite): [string, string] | null {
+  // Wie unter einer Klausur: die Punkte in Rot
+  if (s.klausur?.fertig && !s.geloescht) return [s.klausur.fertig.join(' / '), 'Punkte'];
   if (s.geloescht || !s.eigen) return null;
   if (s.pruefen) return ['Aus dem Kopf', 'noch prüfen'];
   if (!s.geuebt) return null;
@@ -135,7 +137,7 @@ export function stempelText(s: Seite): [string, string] | null {
 export function baueStempel(s: Seite, tu: () => void): HTMLElement | null {
   const text = stempelText(s);
   if (!text) return null;
-  const b = mach('button', `stempel ${s.pruefen ? 'offen' : 'fertig'}`);
+  const b = mach('button', `stempel ${s.pruefen ? 'offen' : 'fertig'}${s.klausur ? ' punkte' : ''}`);
   b.setAttribute('aria-label', text.filter(Boolean).join(', '));
   b.append(...text.filter(Boolean).map((z, i) => hand(z, i ? 19 : 23)));
   b.onclick = tu;

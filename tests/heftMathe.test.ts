@@ -1,9 +1,11 @@
+import katex from 'katex';
 import { describe, expect, it } from 'vitest';
 import { UEBUNG } from '../heft/src/blaetter';
 import { fehlende, setzeFormel } from '../heft/src/formelschrift';
 import { KAPITEL } from '../heft/src/lernen';
 import { binom, binomBis, kritisch, kubisch, MATHE, phi } from '../heft/src/mathe';
 import { MATHE_AUFGABEN, matheAufgabe } from '../heft/src/matheaufgaben';
+import { PHYSIK_AUFGABEN, physikAufgabe } from '../heft/src/physikaufgaben';
 import { komma } from '../heft/src/satz';
 
 /** Eigener kleiner Rechner für LaTeX, unabhängig von dem in der App. NaN heißt: Das ist keine reine Zahl. */
@@ -143,7 +145,7 @@ describe('Mathe: jede Rechnung stimmt', () => {
     expect(geprueft).toBeGreaterThan(15);
   });
   it('und die Zahlen im Text der Lernzettel', () => {
-    const text = JSON.stringify(KAPITEL.filter((k) => k.fach === 'Mathe'));
+    const text = JSON.stringify(KAPITEL.filter((k) => k.fach === 'Mathe')).replace(/\u00a0/g, ' ');
     const ab31 = (k: number): number => 100 * (1 - binomBis(50, 0.5, k - 1));
     const hier: Array<[string, number, number]> = [
       ['P(X ≥ 31) sind noch 5,9 %', ab31(31), 5.9],
@@ -261,5 +263,45 @@ describe('Mathe: jede Rechnung stimmt', () => {
     expect(binomBis(1000, 0.3, 300)).toBeCloseTo(0.5153, 3);
     for (const x of [-3, -1, 0, 0.5, 1.96, 4]) expect(phi(x)).toBeCloseTo(0.5 + integral((u) => Math.exp(-u * u / 2) / Math.sqrt(2 * Math.PI), 0, x), 9);
     expect([kritisch(50, 0.5, 0.05), kritisch(20, 0.5, 0.05)]).toEqual([32, 15]);
+  });
+});
+
+/** Aus den Zahlen im Text wird jede Aufgabe noch einmal auf einem eigenen Weg gerechnet und mit dem Ergebnis verglichen. */
+const NACH: Record<string, (q: number[], text: string) => number[]> = {
+  'ef-looping': ([r]) => [Math.sqrt(9.81 * r), 2.5 * r],
+  'ef-cavendish': ([a, b, r]) => [(6.674e-11 * a * b * 1e4) / r ** 2],
+  'ef-circle-kepler': ([h, R]) => [7.905 * Math.sqrt(R / (R + h)), 1.4066 * ((R + h) / R) ** 1.5],
+  'em-mass-spec': ([, u, v, B]) => [1.03643e-8 * u * v * 1e3 * (100 / B)],
+  'em-cyclotron': ([B, r]) => [15.2447 * B, 47.89 * (B * r * 0.01) ** 2],
+  'em-induction': ([N, A, t, , B]) => [(N * A * B * 1e-7) / (t * 1e-3)],
+  'em-thomson-ring': ([L, I, t]) => [(L * I) / (t / 1e3)],
+  'em-transformer': ([U, a, b, P]) => [(U * b) / a, (P * a) / (U * b), P / U],
+  'cap-powergrid': ([R, P, U]) => [(1e3 * P) / U, R * (P / U) ** 2 * 1e3, 4 * R * (P / U) ** 2 * 1e3],
+  'nuc-fission': ([, m]) => [m * 22803],
+  'nuc-fusion': (q) => [931.494 * q.at(-1)!],
+  'found-heat-conduction': ([A, d, T]) => [(1e3 * A * T) / d],
+  'th-car-brake': ([m, v, s]) => [(m * v * v) / 25.92 / (450 * s)],
+  'th-phase-diagram': ([m, , T]) => [0.334 * m + 0.00419 * m * T],
+  'th-heat-transfer': ([A, U, i, a]) => [U * A * (i - a), U * A * (i - a) * 0.024],
+  'th-ideal-gas': ([V, p, T]) => [(p * V) / (0.0831446 * (T + 273)), p * V],
+  'th-pv-process': ([Q, p, V]) => [100 * p * V, Q - 100 * p * V],
+  'th-heat-pump': ([Q, w, k, g]) => [(w + 273) / (w - k), (Q * (w - k) * 100) / ((w + 273) * g)],
+  'th-entropy': ([Q, w, k]) => [Q * (1 / k - 1 / w)],
+  'th-blackbody': ([l]) => [2.898e6 / l, 5.670374e-14 * (2.898e6 / l) ** 4],
+  'th-greenhouse': ([S, a]) => [278.6 * ((S * (1 - a / 100)) / 1366) ** 0.25],
+};
+describe('Physikaufgaben mit wechselnden Zahlen', () => {
+  it.each(PHYSIK_AUFGABEN)('%s stimmt', (id) => {
+    for (let k = 1; k <= 40; k++) {
+      const [a] = physikAufgabe(id, zufall(k * 7919));
+      expect(a.text).not.toMatch(/NaN|undefined/);
+      const q = [...a.text.replace(/\$[^$]*\$/g, '').replace(/(Helium|Uran|Neon|Kohlenstoff)-\d+/g, id === 'em-mass-spec' ? '0' : '').matchAll(/−?\d+(?:,\d+)?/g)].map((m) => Number(m[0].replace(',', '.').replace('−', '-')));
+      const zahlen = a.loesung.flatMap((l) => {
+        katex.renderToString(l.latex, { throwOnError: true, strict: false });
+        // Jede Zahl hinter einem Gleichheitszeichen, auch mit Zehnerpotenz
+        return [...l.latex.replace(/= 10\^/g, '= 1 \\cdot 10^').matchAll(/= (-?[\d{},]+)(?: \\cdot 10\^\{(-?\d+)\})?/g)].map((m) => Number(m[1].replace('{,}', '.').replace(/[{}]/g, '')) * 10 ** Number(m[2] ?? 0));
+      });
+      for (const soll of NACH[id](q, a.text)) expect(Math.min(...zahlen.map((z) => Math.abs(Math.abs(z) - Math.abs(soll)) / Math.abs(soll))), `${a.text} → ${soll} in ${zahlen}`).toBeLessThan(0.006);
+    }
   });
 });

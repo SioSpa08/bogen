@@ -21,6 +21,8 @@ export interface BlattWunsch {
   fehler: () => void;
   /** Vorgefertigtes Übungsblatt: kein Titelfeld, nichts wird gesichert. */
   fertig?: boolean;
+  /** Inzwischen gibt es eine neuere Fassung, diese hier wird nicht mehr gesichert. */
+  veraltet?: () => boolean;
 }
 type Kiste = [number, number, number, number];
 
@@ -607,6 +609,11 @@ export class Blatt {
     this.fenster.zeig(this.neuDa);
   }
 
+  /** Ein Versuch läuft oder etwas ist ausgewählt. */
+  get beschaeftigt(): boolean {
+    return Boolean(this.fenster || this.wahl.length);
+  }
+
   /** Der laufende Versuch wird wieder zur Zeichnung auf dem Papier. */
   private friereEin(): void {
     const { fenster, wahl } = this;
@@ -648,7 +655,7 @@ export class Blatt {
    * und auch beim plötzlichen Schließen ist der letzte Strich schon unterwegs.
    */
   sichere(): Promise<unknown> {
-    if (!this.h.fertig) this.laeuft = Promise.all([this.laeuft, sichere(this.seite).catch(() => this.h.fehler())]).then(() => undefined);
+    if (!this.h.fertig && !this.h.veraltet?.()) this.laeuft = Promise.all([this.laeuft, sichere(this.seite).catch(() => this.h.fehler())]).then(() => undefined);
     return this.laeuft;
   }
 

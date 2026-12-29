@@ -1,0 +1,330 @@
+// Exam tasks. Every line has its sister in klausuren.txt. Numbers use a point.
+// # id | chapter | title | minutes     . text     T table     B experiment     D x | y diagram
+// a 6 | question     k check result     + points kind | expected     kind: R calculate, E explain, A evaluate, Z draw
+
+# scooter | bewegung | Setting off and braking | 40
+. An e-scooter sets off from rest. Light gates measure the time $t$ it takes to cover a distance $s$.
+T Measurements while setting off
+a 6 | Use all the measurements to show that the distance is proportional to the square of the time.
++ 3 A | You calculate $\frac{s}{t^2}$ for every measurement: {q} (in $\frac{m}{s^2}$).
++ 2 A | Within measuring accuracy the quotients are equal, so $s \sim t^2$.
++ 1 A | The mean is {k} $\frac{m}{s^2}$.
+a 4 | Use this to find the acceleration.
+k $a = {a}\,\frac{m}{s^2}$
++ 2 R | From $s = \frac{1}{2} \cdot a \cdot t^2$ it follows that $a$ is twice the quotient $\frac{s}{t^2}$.
++ 2 R | $a = 2 \cdot {k}\,\frac{m}{s^2} = {a}\,\frac{m}{s^2}$
+a 4 | Calculate after what time and what distance the scooter reaches {vk} km/h.
++ 1 R | ${vk}\,\frac{km}{h} = {v}\,\frac{m}{s}$
++ 1 R | $t = \frac{v}{a} = {t}\,s$
++ 2 R | $s = \frac{v^2}{2 \cdot a} = {s}\,m$
+a 6 | At {vk} km/h a child steps onto the path {d} m ahead of the scooter. The rider reacts after 1.0 s and then brakes at ${b}\,\frac{m}{s^2}$. Check whether the scooter stops in time.
++ 2 R | Reaction distance: $s_1 = v \cdot t = {s1}\,m$
++ 2 R | Braking distance: $s_2 = \frac{v^2}{2 \cdot a} = {s2}\,m$
++ 2 R | Stopping distance {sa} m, compared with {d} m: {urteil}
+a 4 | Explain why the braking distance becomes four times as long at twice the speed, but the reaction distance only doubles.
++ 2 E | While reacting, the speed stays the same. From $s = v \cdot t$: twice the speed, twice the distance.
++ 2 E | While braking you travel faster and also need longer to stop. Together this gives $s = \frac{v^2}{2 \cdot a}$, so four times the distance.
+a 4 | Sketch the v-t graph from setting off to stopping and explain what the area under it means.
++ 2 Z | First a rising straight line, then a horizontal part while reacting, then a steeper falling line down to zero.
++ 2 E | The area under the line is the distance travelled.
+
+# rutsche | kraefte | The parcel chute | 45
+. In a warehouse, parcels slide down a chute. Beforehand, on a level surface of the same material, the force $F$ needed to pull parcels of mass $m$ at constant speed is measured.
+T Pulling force at constant speed
+a 6 | Use all the measurements to show that the pulling force is proportional to the mass.
++ 3 A | You calculate $\frac{F}{m}$ for every measurement: {q} (in $\frac{N}{kg}$).
++ 2 A | Within measuring accuracy the quotients are equal, so $F \sim m$.
++ 1 A | The mean is {k} $\frac{N}{kg}$.
+a 4 | Explain why the pulling force equals the friction force here, and find the coefficient of kinetic friction.
+k $\mu = {mu}$
++ 2 E | The speed is constant. Then all forces balance, so the pulling force is exactly as large as the friction force.
++ 2 R | From $F = \mu \cdot m \cdot g$ it follows that $\mu = \frac{{k}}{9.81} = {mu}$.
+a 4 | Draw a parcel on the chute with all the forces acting while it slides down.
++ 2 Z | Weight straight down, normal force perpendicular to the chute.
++ 1 Z | Friction force up along the chute.
++ 1 Z | The downhill force is drawn as a part of the weight, not as an extra force.
+a 7 | Derive a formula for the acceleration on the chute and calculate it for the angle ${al}^\circ$.
++ 2 R | $F_H = m \cdot g \cdot \sin\alpha$ and $F_N = m \cdot g \cdot \cos\alpha$
++ 2 R | $m \cdot a = F_H - \mu \cdot F_N$
++ 1 R | The mass cancels: $a = g \cdot (\sin\alpha - \mu \cdot \cos\alpha)$
++ 2 R | $a = {a}\,\frac{m}{s^2}$
+a 4 | Find the smallest angle at which a parcel still keeps sliding by itself.
++ 2 R | Limiting case $a = 0$, so $\tan\alpha = \mu$
++ 2 R | $\alpha = {am}^\circ$
+a 4 | A member of staff says: “Heavy parcels reach the bottom faster than light ones.” Assess this statement.
++ 2 E | The mass does not appear in the formula for $a$. Heavy and light parcels accelerate equally.
++ 2 E | This holds as long as the coefficient of friction is the same and air hardly slows them down. For large, light parcels the statement can be true.
+
+# standlicht | kondensator | The standing light on a bicycle | 50
+. A standing light stays on when the bicycle stops. The energy comes from a capacitor. For a test it is discharged through a resistor of {R} $\Omega$ and the voltage $U$ is measured every 30 s.
+T Voltage across the capacitor
+a 3 | Sketch a circuit diagram with which this measurement can be made.
++ 1 Z | Capacitor and resistor form a closed circuit.
++ 1 Z | The voltmeter is connected in parallel with the capacitor.
++ 1 Z | A changeover switch first connects the capacitor to a source for charging.
+a 6 | Use all the measurements to show that the voltage falls exponentially.
++ 3 A | You divide each value by the one before: {q}.
++ 2 A | The time steps are equal, and within measuring accuracy the factor is always the same.
++ 1 A | The mean is {qm}. So every 30 s the same fraction is left, which is exponential decay.
+a 5 | Find the equation $U(t) = U_0 \cdot e^{-k \cdot t}$.
+k $U(t) = {U0}\,V \cdot e^{-{ks} \cdot t}$ with $t$ in seconds
++ 1 R | $U_0 = {U0}\,V$ is in the table at $t = 0$.
++ 2 R | Start with: $e^{-k \cdot 30\,s} = {qm}$
++ 2 R | $k = -\frac{\ln {qm}}{30\,s} = {ks}\,\frac{1}{s}$
+a 4 | Find the capacitance of the capacitor.
++ 2 R | For discharging, $k = \frac{1}{R \cdot C}$.
++ 2 R | $C = \frac{1}{R \cdot k} = {C}\,F$
+a 4 | The light is bright enough as long as the voltage is above 2.0 V. Calculate how long it stays on.
++ 2 R | Start with: $2.0\,V = {U0}\,V \cdot e^{-k \cdot t}$
++ 2 R | $t = \frac{1}{k} \cdot \ln\frac{{U0}}{2.0} = {t}\,s$
+a 4 | Explain why the current keeps getting smaller while discharging.
++ 2 E | Charge flows away. Because $U = \frac{Q}{C}$, the voltage across the capacitor falls too.
++ 2 E | A smaller voltage drives less current through the same resistor, $I = \frac{U}{R}$. So the charge flows away more and more slowly.
+a 5 | The light should stay on for at least 4 minutes. Assess whether a capacitor twice as large is enough, and name another way.
++ 2 R | Doubling $C$ halves $k$, so the time doubles to {t2} s.
++ 1 R | Compared with 240 s: {urteil}
++ 2 E | A larger resistance, that is a more efficient light, helps just as much. Only the product $R \cdot C$ counts.
+
+# elektronen | magnetfeld | Weighing electrons | 50
+. Electrons are accelerated by the voltage $U$ and then enter a magnetic field of $B = {B}\,mT$ at right angles. There they move in a circle of radius $r$.
+T Radius of the circular path
+a 4 | Explain why the electrons move in a circle without getting faster.
++ 2 E | The Lorentz force is always perpendicular to the velocity. It changes the direction but not the speed.
++ 2 E | So its size stays the same, it acts as the centripetal force and always points to the centre.
+a 3 | In the drawing the electrons fly to the right and are deflected upwards. State the direction of the magnetic field and give a reason.
++ 1 E | Electrons are negatively charged, so you use the left hand (or the right hand and reverse the result).
++ 2 E | The magnetic field points out of the drawing, towards you.
+a 6 | Derive: $\frac{e}{m} = \frac{2 \cdot U}{B^2 \cdot r^2}$
++ 2 R | Accelerating: $e \cdot U = \frac{1}{2} \cdot m \cdot v^2$
++ 2 R | Circular path: $e \cdot v \cdot B = \frac{m \cdot v^2}{r}$, so $v = \frac{e \cdot B \cdot r}{m}$
++ 2 R | Substitute and solve for $\frac{e}{m}$.
+a 7 | Use all the measurements to show that $U$ is proportional to $r^2$, and use this to find $\frac{e}{m}$.
+k $\frac{e}{m} = {em} \cdot 10^{11}\,\frac{C}{kg}$
++ 3 A | You calculate $\frac{U}{r^2}$ for every measurement: {q} (in $10^4\,\frac{V}{m^2}$).
++ 1 A | Within measuring accuracy the quotients are equal, so $U \sim r^2$.
++ 3 R | $\frac{e}{m} = \frac{2}{B^2} \cdot {k} \cdot 10^4\,\frac{V}{m^2} = {em} \cdot 10^{11}\,\frac{C}{kg}$
+a 3 | The accepted value is $1.76 \cdot 10^{11}\,\frac{C}{kg}$. Calculate the deviation in per cent and name a possible cause.
++ 1 R | The deviation is {p} %.
++ 2 E | For example, the radius can only be read off roughly. It is squared, so a small error counts twice.
+a 4 | Describe and explain the path if the electrons enter the magnetic field at an angle.
++ 2 E | The part of the velocity parallel to the field stays the same, because no force acts in that direction.
++ 2 E | The perpendicular part gives a circle. Together this makes a helix.
+
+# windrad | induktion | Electricity from a small wind turbine | 45
+. In a small wind turbine, a coil with $N = {N}$ turns and the area $A = {A}\,cm^2$ rotates between two magnets. The peak voltage $\hat{U}$ is measured at different frequencies $f$.
+T Peak voltage
+a 4 | Explain why a voltage is induced in the rotating coil.
++ 2 E | As the coil turns, the area perpendicular to the field keeps changing. So the magnetic flux through the coil changes.
++ 2 E | By the law of induction there is a voltage as long as the flux changes.
+a 6 | Use all the measurements to show that the peak voltage is proportional to the frequency.
++ 3 A | You calculate $\frac{\hat{U}}{f}$ for every measurement: {q} (in V s).
++ 2 A | Within measuring accuracy the quotients are equal, so $\hat{U} \sim f$.
++ 1 A | The mean is {k} V s.
+a 6 | Starting from $\Phi(t) = B \cdot A \cdot \cos(2\pi \cdot f \cdot t)$, derive the formula $\hat{U} = 2\pi \cdot f \cdot N \cdot B \cdot A$.
++ 2 R | Law of induction: $U(t) = -N \cdot \Phi'(t)$
++ 3 R | Differentiate with the chain rule: $U(t) = N \cdot B \cdot A \cdot 2\pi \cdot f \cdot \sin(2\pi \cdot f \cdot t)$
++ 1 R | The sine is at most 1, which gives $\hat{U}$.
+a 4 | Find the strength of the magnetic field.
+k $B = {B}\,mT$
++ 2 R | $B = \frac{\hat{U}}{f} \cdot \frac{1}{2\pi \cdot N \cdot A}$, with $A$ in $\mathrm{m^2}$
++ 2 R | $B = {B}\,mT$
+a 4 | When a lamp is connected, the turbine becomes harder to turn. Explain this.
++ 2 E | Now a current flows, and a force acts on the current-carrying coil in the magnetic field.
++ 2 E | By Lenz's law it acts against the rotation. Otherwise the energy for the lamp would come from nothing.
+a 4 | {Uz} V should be reached at 15 Hz. Name two ways to do this and work one of them out.
++ 2 E | Two of these: more turns, stronger magnets, larger area.
++ 2 R | For example $N = \frac{\hat{U}}{2\pi \cdot f \cdot B \cdot A}$, which is at least {N2} turns.
+
+# waage | schwingungen | Weighing without weight | 45
+. On a space station you weigh yourself by sitting on a seat that oscillates on a spring. To calibrate it, the period $T$ is measured for known masses $m$ (the seat is already included).
+T Period
+a 4 | Explain why an ordinary scale shows nothing on the space station, but this seat works.
++ 2 E | Station, scale and person fall around the Earth together. Nobody presses on the scale, so it shows zero.
++ 2 E | The period depends on how inert the mass is. That is the same everywhere, even without weight.
+a 6 | Use all the measurements to show that $T^2$ is proportional to the mass.
++ 3 A | You calculate $\frac{T^2}{m}$ for every measurement: {q} (in $\frac{s^2}{kg}$).
++ 2 A | Within measuring accuracy the quotients are equal, so $T^2 \sim m$.
++ 1 A | The mean is {k} $\frac{s^2}{kg}$.
+a 4 | Find the spring constant.
+k $D = {D}\,\frac{N}{m}$
++ 2 R | From $T = 2\pi \cdot \sqrt{\frac{m}{D}}$ it follows that $\frac{T^2}{m} = \frac{4\pi^2}{D}$.
++ 2 R | $D = \frac{4\pi^2}{{k}\,\frac{s^2}{kg}} = {D}\,\frac{N}{m}$
+a 4 | For an astronaut, $T = {Ta}\,s$ is measured. Find her mass including the seat.
++ 2 R | $m = \frac{T^2 \cdot D}{4\pi^2}$, or $T^2$ divided by the mean from above
++ 2 R | $m = {ma}\,kg$
+a 5 | She is displaced by {s} cm and released. Calculate her greatest speed and state where it occurs.
++ 2 R | $v_{max} = \hat{s} \cdot \frac{2\pi}{T}$
++ 2 R | $v_{max} = {v}\,\frac{m}{s}$
++ 1 E | It occurs when passing through the equilibrium position.
+a 4 | Someone wants to use a simple pendulum as a clock on board. Assess the idea.
++ 2 E | A simple pendulum needs weight to pull it back. Without noticeable weight there is no restoring force.
++ 2 E | It does not swing. In $T = 2\pi \cdot \sqrt{\frac{l}{g}}$, $T$ would become infinitely large as $g$ gets smaller and smaller.
+
+# lichtsensor | quanten | The light sensor | 45
+. A photocell is used as a light sensor. It is lit with light of frequency $f$, and an opposing voltage is increased until no current flows. Possible metals are: caesium (work function 2.1 eV), sodium (2.4 eV) and zinc (4.3 eV).
+T Opposing voltage at which the current just reaches zero
+a 4 | Explain what the measured opposing voltage tells us about the electrons.
++ 2 E | At this voltage even the fastest electrons just fail to reach the other side.
++ 2 E | All their kinetic energy has then gone into the electric field: $E_{kin} = e \cdot U$.
+a 7 | Plot $E_{kin}$ in eV against $f$ and use the graph to find the Planck constant.
+k $h = {h} \cdot 10^{-15}\,eV\,s$
++ 3 Z | Axes labelled, all points correct, a line of best fit instead of a zigzag.
++ 2 A | A large gradient triangle on the line, not between two data points.
++ 2 R | The gradient is $h = {h} \cdot 10^{-15}\,eV\,s = {hj} \cdot 10^{-34}\,J\,s$.
+a 4 | Find the work function and so the metal.
++ 2 R | $W = h \cdot f - E_{kin} = {W}\,eV$, or read off at the axis intercept
++ 2 A | The best match is {mat}.
+a 4 | Check by calculation whether the sensor responds to red light of 650 nm.
++ 2 R | $E = \frac{h \cdot c}{\lambda} = 1.9\,eV$
++ 2 R | That is less than the work function. No electrons are released, the sensor does not respond.
+a 4 | The light becomes twice as bright, the colour stays the same. Explain what changes and what does not.
++ 2 E | Twice as many photons arrive and release twice as many electrons. The current increases.
++ 2 E | But each photon has the same energy as before. The opposing voltage stays the same.
+a 4 | Give reasons why this result cannot be explained with light as a pure wave.
++ 2 E | A brighter wave has more energy. Then the electrons should get faster too, and every colour should be enough at some point.
++ 2 E | The opposite is observed: below a certain frequency nothing happens at all, above it something happens at once.
+
+# technetium | radioaktiv | Technetium in hospital | 45
+. For an examination of the thyroid gland, a small amount of technetium is injected. It emits gamma radiation. Beforehand the activity $A$ of a sample is measured in the lab every 2 h.
+T Activity of the sample
+a 6 | Use all the measurements to show that the activity falls exponentially.
++ 3 A | You divide each value by the one before: {q}.
++ 2 A | The time steps are equal, and within measuring accuracy the factor is always the same.
++ 1 A | The mean is {qm}.
+a 5 | Find the decay constant and the half-life.
+k $T_{1/2} = {T}\,h$
++ 3 R | $\lambda = -\frac{\ln {qm}}{2\,h} = {l}\,\frac{1}{h}$
++ 2 R | $T_{1/2} = \frac{\ln 2}{\lambda} = {T}\,h$
+a 4 | The sample is made at 7:00 and injected at {uhr}:00. Calculate the activity at that time.
++ 2 R | $A(t) = A_0 \cdot e^{-\lambda \cdot t}$ with $t = {dt}\,h$
++ 2 R | $A = {A1}\,MBq$
+a 4 | Calculate how many technetium nuclei were in the sample at the start.
++ 2 R | $A_0 = \lambda \cdot N_0$, with $\lambda = {ls} \cdot 10^{-5}\,\frac{1}{s}$
++ 2 R | $N_0 = \frac{A_0}{\lambda} = {N} \cdot 10^{13}$
+a 4 | Explain why gamma radiation is used for such images and not alpha radiation.
++ 2 E | Gamma radiation passes through the body to the outside, where it can be measured.
++ 2 E | Alpha radiation is stopped in tissue after a fraction of a millimetre. Nothing is seen outside, and inside it does great damage.
+a 4 | A patient asks whether she will still be radiating the next day. Assess this with a calculation.
++ 2 R | After 24 h about four half-lives have passed, around 6 % is left.
++ 2 E | The body also excretes some of it, so in reality it is even less. It never becomes exactly zero, but very small very quickly.
+
+# wasserkocher | waerme | The electric kettle | 45
+. An electric kettle draws {P} W and heats {m} kg of water. The temperature $T$ is read every 30 s.
+T Temperature of the water
+a 5 | Use all the measurements to show that the temperature rises evenly.
++ 3 A | You calculate by how much the temperature rises in each 30 s: {q} (in K).
++ 2 A | Within measuring accuracy the steps are equal, on average {k} K per 30 s.
+a 4 | Calculate how much heat the water takes in within 30 s. Water needs 4190 J per kilogram and kelvin.
+k $Q = {Q}\,kJ$
++ 2 R | $Q = c \cdot m \cdot \Delta T$
++ 2 R | $Q = 4190 \cdot {m} \cdot {k}\,J = {Q}\,kJ$
+a 4 | Find the efficiency of the kettle.
++ 2 R | In 30 s the mains supplies $E = P \cdot t = {E}\,kJ$.
++ 2 R | $\eta = \frac{Q}{E} = {eta}$, so around {pz} %.
+a 3 | Name two reasons why not all the energy ends up in the water.
++ 2 E | The kettle itself gets warm too.
++ 1 E | Hot water gives off heat to the air, and some of it evaporates.
+a 4 | Calculate how long it takes from the start until the water boils at 100 °C.
++ 2 R | {dT} K are missing.
++ 2 R | $t = \frac{{dT}}{{k}} \cdot 30\,s = {t}\,s$
+a 4 | The kettle does not switch off. Calculate how much water boils away in 5 minutes if {pz} % of the energy still ends up in the water. 1 kg needs 2257 kJ.
++ 2 R | $Q = {eta} \cdot {P}\,W \cdot 300\,s = {Q5}\,kJ$
++ 2 R | $m = \frac{Q}{q} = {mv}\,kg$
+a 4 | Use particles to explain why the temperature does not rise any further while boiling.
++ 2 E | The energy separates the particles from each other, they leave the liquid completely.
++ 2 E | On average they do not get faster, so the temperature stays the same.
+
+# taucher | gase | Air under water | 45
+. A balloon filled with air is pulled down in a lake. The water has the same temperature everywhere. For each pressure $p$ the volume $V$ of the balloon is measured.
+T Pressure and volume
+a 4 | Explain why the pressure increases with depth, and calculate it for {d} m. At the surface it is 1.0 bar.
++ 2 E | Every area carries the water above it. The deeper, the more water.
++ 2 R | $p = p_0 + \rho \cdot g \cdot h = {p}\,bar$
+a 6 | Use all the measurements to show that pressure and volume are inversely proportional.
++ 3 A | You calculate $p \cdot V$ for every measurement: {q} (in bar times litres).
++ 2 A | Within measuring accuracy the products are equal, so $V \sim \frac{1}{p}$.
++ 1 A | The mean is {k}.
+a 4 | Use particles to explain why the balloon gets smaller but is not simply squashed flat.
++ 2 E | In less space the particles in the balloon hit its skin more often, so the pressure inside rises.
++ 2 E | It only shrinks until the air inside pushes as hard as the water outside.
+a 5 | A diver has a bottle of 12 L at 200 bar. At 50 bar she has to be back up. She breathes {a} L every minute. Calculate how long the air lasts at a depth of {d} m.
+k About {t} minutes
++ 2 R | She can use $12\,L \cdot 150\,bar$, which is 1800 bar times litres.
++ 3 R | Down there she needs ${a} \cdot {p}$ per minute, which is {b} bar times litres. That lasts {t} minutes.
+a 4 | The full bottle lies in the sun and warms up from 10 °C to {T} °C. Calculate the pressure.
++ 2 R | At the same volume, $\frac{p_2}{p_1} = \frac{T_2}{T_1}$ with the temperature in kelvin.
++ 2 R | $p_2 = 200\,bar \cdot \frac{{TK}}{283} = {p2}\,bar$
+a 4 | Someone holds their breath while surfacing from a depth of 10 m. Assess this.
++ 2 R | At 10 m there are around 2 bar, at the top 1 bar. The air in the lungs wants to expand to twice its volume.
++ 2 E | The lungs can tear, which is life-threatening. You have to breathe out while surfacing.
+
+# achterbahn | untersuchung | A piece of roller coaster | 45
+. For $0 \le x \le 8$, a piece of roller coaster runs like the graph of $f(x) = {fx}$. One unit is 5 m.
+a 5 | Find the maximum and minimum point of the track by calculation.
+k The extrema are at $x = 2$ and $x = 6$.
++ 1 R | $f'(x) = {f1}$
++ 2 R | $f'(x) = 0$ gives $x = 2$ and $x = 6$.
++ 2 R | Maximum $(2 \mid {h})$, minimum $(6 \mid {ti})$, each justified by the change of sign or by $f''$.
+a 4 | Find the steepest point between these two and the angle the track makes with the horizontal there.
++ 2 R | $f''(x) = 0$ gives the point of inflection $x = 4$.
++ 2 R | $f'(4) = {m}$, so the angle is $\arctan({mb}) = {w}^\circ$.
+a 4 | At $x = 8$ a straight piece should follow without a kink. Find the equation of the line.
++ 2 R | Without a kink means the same gradient: $f'(8) = {m8}$, and $f(8) = {f8}$.
++ 2 R | $y = {m8} \cdot (x - 8) + {f8}$
+a 4 | Find the range between maximum and minimum in which the track falls more steeply than 45°.
++ 2 R | Start with: $f'(x) = -1$
++ 2 R | It is steeper than 45° for ${x1} < x < {x2}$.
+a 4 | Without calculating, give a reason why every cubic function has exactly one point of inflection.
++ 2 E | The second derivative is a linear function whose gradient is not zero.
++ 2 E | Such a line crosses the x-axis exactly once and changes sign there.
+a 4 | Sketch the track with the points you calculated.
++ 2 Z | The maximum and the minimum are in the right place.
++ 2 Z | Between them lies the point of inflection $(4 \mid {fw})$, where the curve is steepest.
+
+# becken | integral | The rainwater basin | 45
+. During a storm, water runs into a basin that already contains some water. The inflow rate is $f(t) = -{a} t^2 + {b} t$ for $0 \le t \le 8$ ($t$ in hours, $f(t)$ in cubic metres per hour).
+a 4 | Find the time at which most water flows in, and the rate at that time.
++ 2 R | $f'(t) = -{a2} t + {b} = 0$ gives $t = 4$.
++ 2 R | $f(4) = {max}$, so {max} cubic metres per hour.
+a 5 | Calculate how much water flows in during the 8 hours in total.
+k {V} cubic metres
++ 2 R | Start with: $\int_0^8 f(t)\,dt$
++ 2 R | Antiderivative: $F(t) = -{a3} t^3 + {b2} t^2$
++ 1 R | $F(8) - F(0) = {V}$
+a 3 | Calculate the mean inflow rate.
++ 1 R | Total amount divided by the time
++ 2 R | $\frac{{V}}{8} = {mi}$, so {mi} cubic metres per hour.
+a 5 | From the start, a pump removes {c} cubic metres per hour. Find the period in which the basin gets fuller.
++ 2 E | It gets fuller as long as more flows in than is pumped out, so for $f(t) > {c}$.
++ 3 R | $f(t) = {c}$ gives $t = 1$ and $t = 7$. The basin gets fuller between hour 1 and hour 7.
+a 6 | Calculate by how much the amount of water increases in this period.
++ 2 R | Start with: $\int_1^7 (f(t) - {c})\,dt$
++ 2 R | Antiderivative: $-{a3} t^3 + {b2} t^2 - {c} t$
++ 2 R | It increases by {Z} cubic metres.
+a 4 | Explain in this context what $\int_0^t f(x)\,dx$ means and why its derivative is $f(t)$ again.
++ 2 E | It is the amount of water that has flowed in up to the time $t$.
++ 2 E | How fast this amount is changing right now is exactly the inflow rate at the time $t$. That is what the fundamental theorem says.
+
+# samen | binomial | Will the seeds germinate? | 45
+. A packet says: “At least {pp} % of the seeds germinate.” $X$ is the number of seeds in a sample that germinate. First calculate with exactly {pp} %.
+a 3 | Name the assumptions under which $X$ has a binomial distribution.
++ 1 E | Each seed germinates or does not, there are no other possibilities.
++ 1 E | The probability is the same for all seeds.
++ 1 E | The seeds do not influence each other.
+a 5 | For 20 seeds, calculate the probability that exactly {k} germinate, and the probability that at least {k} germinate.
++ 2 R | $P(X = {k}) = {p1}$
++ 3 R | $P(X \ge {k}) = 1 - P(X \le {km}) = {p2}$
+a 4 | For 100 seeds, find the expected value and the standard deviation.
++ 2 R | $\mu = n \cdot p = {pp}$
++ 2 R | $\sigma = \sqrt{n \cdot p \cdot (1 - p)} = {sg}$
+a 6 | A garden centre tests 100 seeds and wants to doubt the claim on the packet only if the probability of being wrong about this is at most 5 %. Find the decision rule.
+k It doubts the claim if at most {g} seeds germinate.
++ 2 R | Null hypothesis: $p \ge {p}$. Only few germinated seeds speak against it, so the test is left-tailed.
++ 3 R | $P(X \le {g}) = {pg}$ is still below 0.05, $P(X \le {g1}) = {pg1}$ is already above it.
++ 1 R | It doubts the claim if at most {g} seeds germinate.
+a 4 | Describe what a type II error means here.
++ 2 E | In reality, fewer than {pp} % of the seeds germinate.
++ 2 E | But by chance enough of them germinate in the sample. The garden centre believes the packet although the claim is false.
+a 4 | Find how many seeds you have to sow at least so that with a probability of at least 99 % one or more do not germinate.
++ 2 R | Start with: $1 - {p}^n \ge 0.99$
++ 2 R | $n \ge \frac{\ln 0.01}{\ln {p}}$, so at least {n} seeds.

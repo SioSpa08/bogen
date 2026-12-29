@@ -1,4 +1,4 @@
-import { hand, knopf, mach } from './dom';
+import { knopf, mach } from './dom';
 import { KURVE, ruhig } from './regung';
 
 /** Ein Zettel, der beim ersten Mal zeigt, wofür etwas da ist. */
@@ -102,7 +102,7 @@ export function fuehre(ansicht: string, hinweise: readonly Hinweis[]): void {
     }
     const fuss = mach('div', 'hinweis-fuss');
     fuss.append(knopf('dunkel', offen.length ? 'Weiter' : 'Alles klar', null, weiter));
-    zettel.append(pfeil, hand(h.text, 22, 270), fuss);
+    zettel.append(pfeil, mach('p', '', h.text), fuss);
     document.body.append(zettel);
     stelle();
     if (!ruhig()) zettel.animate([{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }], { duration: 260, easing: KURVE });

@@ -438,6 +438,108 @@ h Deuterium and tritium turn into helium and a neutron. Calculate the energy.
 - Difference | \Delta m = 0.01889\,\text{u}
 - Energy | E = 0.01889 \cdot 931.5\,\text{MeV} = 17.6\,\text{MeV}
 ! Why does fusion need millions of degrees? | Both nuclei are positive and repel each other. | Only very close up does the strong interaction pull them together. | Hot means fast: only fast nuclei get close enough.
+@found-heat-conduction
+H Wärmestrom durch einen Stab
+h A rod has the length l and the cross-section A. Its ends are at $T_1$ and $T_2$. How much heat flows per second?
+- The larger the difference | P \sim (T_1 - T_2)
+- The thicker and the shorter | P \sim \frac{A}{l}
+- Together | P = \lambda \cdot A \cdot \frac{T_1 - T_2}{l} | $\lambda$ says how well the material conducts.
+! Why does a metal spoon feel colder than a wooden spoon next to it? | Both have the same temperature. | Metal carries heat away from your hand faster. | Skin feels the heat flow, not the temperature.
+@th-car-brake
+H Wie heiß wird die Bremse?
+h A car of mass m brakes from speed v to a stop. All the energy goes into the discs of mass $m_S$. Find $\Delta T$.
+- Energy before | E = \frac{1}{2} \cdot m \cdot v^2
+- Heat in the discs | Q = c \cdot m_S \cdot \Delta T
+- Set equal | \frac{1}{2} \cdot m \cdot v^2 = c \cdot m_S \cdot \Delta T
+- Solve for Delta T | \Delta T = \frac{m \cdot v^2}{2 \cdot c \cdot m_S} | Twice the speed, four times the heating.
+H Mischungstemperatur
+h Hot water ($m_1$, $T_1$) is added to cold water ($m_2$, $T_2$). What temperature T results?
+- Given off | Q = c \cdot m_1 \cdot (T_1 - T)
+- Taken in | Q = c \cdot m_2 \cdot (T - T_2)
+- Set equal, cancel c | m_1 \cdot (T_1 - T) = m_2 \cdot (T - T_2)
+- Solve for T | T = \frac{m_1 \cdot T_1 + m_2 \cdot T_2}{m_1 + m_2} | The weighted mean.
+! What is the difference between heat and temperature? | Temperature says how violently the particles move. | Heat is energy that flows from hot to cold. | A lake has a lot of energy but is not hot.
+@th-phase-diagram
+H Vom Eis zum Dampf
+h Ice of mass m at 0 °C is to become steam at 100 °C completely. How much energy does it take?
+- Melting | Q_1 = m \cdot q_S
+- Warming up to 100 °C | Q_2 = m \cdot c \cdot 100\,K
+- Boiling | Q_3 = m \cdot q_V
+- All together | Q = m \cdot (q_S + c \cdot 100\,K + q_V) | For water, $q_V$ is the largest part.
+! Why does the temperature stay the same while melting, although you are heating? | The energy frees the particles from their fixed places. | It does not make them faster. | Only when everything is liquid does the temperature rise again.
+! Why does water boil earlier on a high mountain? | There is less air pressing on the water. | The particles escape more easily, so already at a lower temperature. | Pasta takes longer there because the water is colder.
+@th-heat-transfer
+H U-Wert einer gedämmten Wand
+h A wall ($d_1$, $\lambda_1$) gets insulation ($d_2$, $\lambda_2$). Find the U-value and the heat flow.
+- Resistance of a layer | R = \frac{d}{\lambda}
+- In series | R_{tot} = R_i + \frac{d_1}{\lambda_1} + \frac{d_2}{\lambda_2} + R_a | $R_i$ and $R_a$ belong to the air inside and outside.
+- U-value | U = \frac{1}{R_{tot}}
+- Heat flow | P = U \cdot A \cdot (T_i - T_a)
+! In which three ways is heat lost from a house? | Conduction: through the wall from particle to particle. | Convection: warm air escapes through windows and gaps. | Radiation: every warm surface emits infrared.
+@th-ideal-gas
+H Druck bei einer anderen Temperatur
+h A gas is sealed in a rigid bottle. $T_1$ becomes $T_2$. How does the pressure change?
+- Before | p_1 \cdot V = n \cdot R \cdot T_1
+- After | p_2 \cdot V = n \cdot R \cdot T_2
+- Divide | \frac{p_2}{p_1} = \frac{T_2}{T_1}
+- Solve for the pressure | p_2 = p_1 \cdot \frac{T_2}{T_1} | T always in kelvin.
+H Tempo der Teilchen
+h Derive the average speed from $\frac{1}{2} \cdot m \cdot v^2 = \frac{3}{2} \cdot k_B \cdot T$.
+- Times 2, divided by m | v^2 = \frac{3 \cdot k_B \cdot T}{m}
+- Square root | v = \sqrt{\frac{3 \cdot k_B \cdot T}{m}}
+- With one mole | v = \sqrt{\frac{3 \cdot R \cdot T}{M}} | M is the mass of one mole in kg.
+! Explain with particles why the pressure rises when you compress a gas. | The particles are as fast as before. | They have a shorter way to the wall and hit it more often. | At half the volume twice as often: twice the pressure.
+@th-pv-process
+H Arbeit bei gleichem Druck
+h At constant pressure p a gas pushes out a piston of area A by $\Delta s$. How much work does it do?
+- Force on the piston | F = p \cdot A
+- Work | F \cdot \Delta s = p \cdot A \cdot \Delta s
+- Volume | A \cdot \Delta s = \Delta V
+- With the sign | W = -p \cdot \Delta V | The gas gives off energy, so W is negative.
+H Isotherme Ausdehnung
+h An ideal gas expands from $V_1$ to $V_2$ at constant temperature. How much heat does it take in?
+- Pressure | p(V) = \frac{n \cdot R \cdot T}{V}
+- Area under the curve | \int_{V_1}^{V_2} \frac{n \cdot R \cdot T}{V} \, dV = n \cdot R \cdot T \cdot \ln\left(\frac{V_2}{V_1}\right)
+- First law | \Delta U = 0 \Rightarrow Q = -W
+- Heat | Q = n \cdot R \cdot T \cdot \ln\left(\frac{V_2}{V_1}\right)
+! Why does a bicycle pump get hot while pumping? | You compress the air quickly, heat can hardly escape. | Afterwards your work is in the air as internal energy. | The particles get faster, the air gets hot.
+@th-heat-pump
+H Größte Leistungszahl
+h Use entropy to derive the best possible coefficient of performance of a heat pump.
+- Energy | W = Q_{hot} - Q_{cold}
+- Entropy stays the same | \frac{Q_{hot}}{T_{hot}} = \frac{Q_{cold}}{T_{cold}} | Only for the ideal machine, otherwise it increases.
+- Coefficient | \varepsilon = \frac{Q_{hot}}{Q_{hot} - Q_{cold}}
+- Substitute | \varepsilon_{max} = \frac{T_{hot}}{T_{hot} - T_{cold}}
+! Why does underfloor heating suit a heat pump well? | The floor is a large area, about 35 °C is enough for it. | The temperature difference to the outside stays small. | The compressor has less work to do.
+! Why can no engine turn all its heat into work? | Heat brings entropy with it, and that has to get out again. | This only works with waste heat given to something colder. | At most $\eta = 1 - \frac{T_{cold}}{T_{hot}}$ becomes work.
+@th-entropy
+H Alle auf einer Seite
+h There are N particles in a box. How likely is it that all of them are in the left half right now?
+- One particle | p = \frac{1}{2}
+- N particles | p = \left(\frac{1}{2}\right)^N
+- Ten particles | p = \frac{1}{1024} \approx 0.001
+- A hundred particles | p \approx 8 \cdot 10^{-31} | Nobody can wait that long.
+H Warum Wärme von heiß nach kalt fließt
+h The heat Q goes from $T_{hot}$ to $T_{cold}$. Show that the entropy increases.
+- The hot body loses | \Delta S_1 = -\frac{Q}{T_{hot}}
+- The cold one gains | \Delta S_2 = \frac{Q}{T_{cold}}
+- Together | \Delta S = \frac{Q}{T_{cold}} - \frac{Q}{T_{hot}} > 0 | Because $T_{cold}$ is smaller.
+! A room gets tidier when you clean up. Does that break the second law? | No, the room is not isolated. | While tidying up you give off heat to the surroundings. | The entropy rises more there than it drops in the room.
+@th-blackbody
+H Temperatur eines Sterns
+h A star radiates most strongly at the wavelength $\lambda_{max}$. How hot is it, and how strongly does each square metre radiate?
+- Displacement law | \lambda_{max} \cdot T = b
+- Temperature | T = \frac{b}{\lambda_{max}} | $b = 2.9 \cdot 10^{-3}\,m \cdot K$
+- Power per area | \frac{P}{A} = \sigma \cdot T^4
+! Why do blue stars shine brighter than red ones if both are the same size? | Blue means a shorter wavelength, so hotter. | The power grows with $T^4$. | Twice as hot means 16 times as much power.
+@th-greenhouse
+H Die Erde ohne Luft
+h The Earth receives $S_0 = 1361\,\frac{W}{m^2}$, and the fraction $\alpha = 0.3$ is reflected. What temperature results without air?
+- Taken in | P_{abs} = (1 - \alpha) \cdot S_0 \cdot \pi \cdot r^2 | Seen from the Sun, the Earth is a disc.
+- Given off | P_{rad} = \sigma \cdot 4\pi \cdot r^2 \cdot T^4 | The whole sphere can radiate.
+- Balance | (1 - \alpha) \cdot S_0 = 4 \cdot \sigma \cdot T^4
+- Solve for T | T = \left(\frac{(1 - \alpha) \cdot S_0}{4 \cdot \sigma}\right)^{\frac{1}{4}} = 255\,K | That is about −19 °C.
+! How does the greenhouse effect work? | Sunlight passes through the air and warms the ground. | The ground radiates infrared. | Water vapour and CO₂ absorb it and radiate part of it back down.
 @m-potenz
 H Symmetrie nachweisen
 h Show that $f(x) = x^3 - 4x$ is symmetric about the origin.
@@ -813,6 +915,14 @@ h The 95 % interval should be at most 0.04 wide. You know nothing about p.
 ? Label the parts of the reactor.
 @nuc-standard-model
 ? Which quarks are these, and what flies away?
+@th-phase-diagram
+? Label the three regions and the point where the lines meet.
+@th-pv-process
+? Label the axes. What does the area under the curve mean?
+@th-heat-pump
+? Name the four parts. Where does the refrigerant take in heat, where does it give it off?
+@th-greenhouse
+? Label the radiation that comes in, goes out and comes back.
 # Formeln aus dem Kopf: & Titel | Fach, dann Name | Formel
 & Bewegung | Mechanik
 = Uniform motion | s = v \cdot t
@@ -905,6 +1015,20 @@ h The 95 % interval should be at most 0.04 wide. You know nothing about p.
 = Absorption of gamma radiation | I = I_0 \cdot e^{-\mu \cdot d}
 = Energy from mass | E = \Delta m \cdot c^2
 = Distance law | I = \frac{P}{4\pi \cdot r^2}
+& Temperatur und Wärme | Wärme
+= Celsius to kelvin | T = \vartheta + 273.15
+= Heat for warming up | Q = c \cdot m \cdot \Delta T
+= Heat for melting or boiling | Q = m \cdot q
+= Heat flow through a rod | P = \lambda \cdot A \cdot \frac{\Delta T}{l}
+= Heat flow through a wall | P = U \cdot A \cdot \Delta T
+& Gase und Hauptsätze | Wärme
+= Ideal gas | p \cdot V = n \cdot R \cdot T
+= First law | \Delta U = Q + W
+= Work at constant pressure | W = -p \cdot \Delta V
+= Best efficiency | \eta_{max} = 1 - \frac{T_{cold}}{T_{hot}}
+= Best coefficient of performance | \varepsilon_{max} = \frac{T_{hot}}{T_{hot} - T_{cold}}
+= Entropy from heat | \Delta S = \frac{Q}{T}
+= Radiated power | P = \sigma \cdot A \cdot T^4
 & Funktionen | Mathe
 = pq formula | x_{1/2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
 = Symmetric about the y-axis | f(-x) = f(x)

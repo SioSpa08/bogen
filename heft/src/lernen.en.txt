@@ -777,6 +777,169 @@ The pressure in the Sun is enormous, and it has time: only little fuses there pe
 With magnetic fields. At this temperature the gas is a plasma of charges. They run on helices around the field lines and hardly touch the wall. You know this from the electron beam tube.
 ? Why does it end at iron? | maximum, binding energy
 Nuclei around iron and nickel are the most tightly bound. For heavier ones you would have to put energy in. That is why fusion in stars ends there.
+# waerme | Temperatur und Wärme | Wärme | EF | Temperatur und Wärme
+## Temperatur und Teilchen | found-heat-conduction
+? Make the heating block hotter. What changes about the particles? | faster, vibrate, kinetic energy
+They vibrate more strongly. The temperature tells you how much kinetic energy the particles have on average.
+? Why is there a lowest temperature? | absolute zero, kelvin
+At −273.15 °C the particles have as little energy as is possible at all. It cannot get colder. That is where the kelvin scale begins. One step is the same size on both scales.
+= T = \vartheta + 273.15 | T in kelvin, $\vartheta$ in degrees Celsius.
+? How does heat get through the rod? | bump, neighbours, electrons
+The particles bump into their neighbours and pass on energy. They themselves stay in their places. In metals, free electrons carry most of the energy, which is why metals conduct so well.
+? Try copper, iron and glass. What does the heat flow depend on? | material, cross-section, temperature difference, length
+On the material, the cross-section, the temperature difference and the length.
+= P = \lambda \cdot A \cdot \frac{\Delta T}{l} | P is the heat flow in watts, $\lambda$ the thermal conductivity.
+? Trap: In winter a metal railing is colder than a wooden one. Is that true? | the same, conducts better, heat flow
+No, both are equally cold. Metal just carries heat away from your hand faster. Skin feels the heat flow, not the temperature.
+?? A glass pane has 1 m² and is 4 mm thick. The two sides differ by 2 K. How much heat gets through? | lambda equals 1, 500 W
+Glass has $\lambda = 1\,\frac{W}{m \cdot K}$.
+= P = 1 \cdot 1 \cdot \frac{2}{0.004} = 500\,W
+## Wärme speichern | th-car-brake | driveMode=emergency, v0Kmh=110
+? The car brakes. Where does its kinetic energy go? | disc, heat, hot
+It becomes heat in the brake discs. It is not gone, it is now in the vibration of the particles.
+? What is the difference between heat and temperature? | energy, joule, flows
+Heat is energy that flows from hot to cold, measured in joules. The temperature only says how violently the particles move. A warm bathtub can give off much more heat than a glowing nail.
+? How much heat does it take to warm something up? | mass, temperature difference, substance
+Twice the mass needs twice as much, and so does twice the temperature difference. The rest depends on the substance.
+= Q = c \cdot m \cdot \Delta T | c is the specific heat capacity.
+? Why is water such a good store of heat? | 4190, iron 450
+A kilogram of water needs 4190 J for each kelvin, iron only 450 J. Water warms up slowly and cools down slowly. That is why winters by the sea are milder.
+? Trap: 1 kg of water at 20 °C and 1 kg of iron at 80 °C. Do they end up at 50 °C? | no, just under 26, given off equals taken in
+No, only just under 26 °C. The iron gives off as much heat as the water takes in. Its temperature changes much more in the process.
+= c_W \cdot m \cdot (T - 20) = c_E \cdot m \cdot (80 - T)
+?? A car of 1200 kg brakes from 108 km/h. The discs have a mass of 20 kg. How much hotter do they get? | 30 m/s, 540 kJ, 60 K
+= E = \frac{1}{2} \cdot 1200 \cdot 30^2 = 540\,000\,J
+= \Delta T = \frac{540\,000}{450 \cdot 20} = 60\,K | Without losses to the air.
+## Schmelzen und Verdampfen | th-phase-diagram
+? What does the temperature do while ice is melting? | stays the same, 0 degrees, lattice
+It stays at 0 °C until everything has melted. The heat frees the particles from their fixed places, but does not make them faster.
+= Q = m \cdot q | q is the specific latent heat of melting or of vaporisation.
+? Why does boiling take so much more energy than melting? | separate completely, 334, 2257
+When melting, the particles only leave their places. When boiling, they have to get away from each other completely. For 1 kg of water that is 334 kJ for melting and 2257 kJ for boiling.
+? Lower the pressure. What happens to the boiling point? | drops, Everest, pressure cooker
+It drops. If less air presses on the water, the particles escape more easily. On Mount Everest water boils at about 70 °C, in a pressure cooker only at about 120 °C.
+? What do the three lines in the diagram show? | equilibrium, two states, triple point
+On each line two states exist side by side. Where all three meet is the triple point: there you have ice, water and steam at once.
+? Switch to CO₂. Why does dry ice never get wet? | triple point, 5 bar, sublimation
+The triple point of CO₂ is at just over 5 bar. At normal pressure there is no liquid CO₂. The ice turns straight into gas, which is called sublimation.
+? Trap: Sweating cools you because sweat is cold. Is that true? | no, evaporate, takes heat away
+No, it is as warm as your skin. When it evaporates, the fastest particles escape and the slow ones stay behind. The heat for this comes from the skin.
+?? How much energy does it take to turn 0.5 kg of ice at 0 °C completely into steam? | melt, warm up, boil, 1500 kJ
+Three steps: melt, warm up to 100 °C, boil. Three quarters go into boiling.
+= Q = 167\,kJ + 210\,kJ + 1129\,kJ = 1506\,kJ
+## Dämmen und heizen | th-heat-transfer
+? In which three ways does heat leave a house? | conduction, convection, radiation
+By conduction in the wall, by convection with the warm air and by radiation. Only radiation needs no substance in between. That is how the Sun's heat reaches us.
+? Make the insulation thicker. What happens to the heat flow? | drops, less and less, U-value
+It gets smaller, but every extra centimetre helps less. The U-value says how well a wall insulates: the smaller, the better.
+= P = U \cdot A \cdot \Delta T | U in watts per square metre and kelvin.
+? How is the U-value made up? | layers, resistance, add up
+Each layer is a thermal resistance $\frac{d}{\lambda}$. As with resistors in series you add them all up, plus the air inside and outside.
+= \frac{1}{U} = R_i + \frac{d_1}{\lambda_1} + \frac{d_2}{\lambda_2} + R_a
+? Switch on the thermal bridge. What is bad about it? | more heat, cold spot, mould
+Much more heat is lost there, and the wall is colder on the inside. Water from the air settles on cold spots, and mould can grow.
+? Trap: A thick jacket warms you. Does a snowman melt faster in it? | no, traps air, insulates
+No, more slowly. The jacket makes no heat. It traps air, and still air conducts very badly. It keeps you warm and the snowman cold.
+?? A wall of 20 m² has U = 0.25. It is 20 °C inside and −5 °C outside. How much is lost per day? | 125 W, 3 kWh
+= P = 0.25 \cdot 20 \cdot 25 = 125\,W | Times 24 h, that is 3 kWh per day.
+# gase | Gase und Hauptsätze | Wärme | Q1 | Gase und Hauptsätze
+## Ideales Gas | th-ideal-gas
+? Push the piston in. Why does the pressure rise? | less space, more often, wall
+The particles have less space and hit the walls more often. Half the volume means twice the pressure if the temperature stays the same.
+? Make the gas hotter. Why does the pressure rise now? | more often, harder, kelvin
+The particles hit more often and harder each time. At a fixed volume the pressure grows exactly with the temperature in kelvin.
+= p \cdot V = n \cdot R \cdot T | n is the amount of substance in moles, $R = 8.31\,\frac{J}{mol \cdot K}$.
+? When does a gas behave ideally? | tiny, no forces, far from turning liquid
+When the particles are tiny compared with their distance and only feel each other when they collide. The air in a room fits very well. Just before turning liquid it no longer fits.
+? How fast are the particles? | only temperature, light ones faster, 500 m/s
+Their mean kinetic energy depends only on the temperature. So light particles are faster. Nitrogen reaches about 500 m/s at 20 °C.
+= \frac{1}{2} \cdot m \cdot \overline{v^2} = \frac{3}{2} \cdot k_B \cdot T
+? Trap: 20 °C becomes 40 °C. Does the pressure in the bottle double? | no, kelvin, 7 per cent
+No. What counts is the temperature in kelvin: 293 K becomes 313 K, which is only 7 % more.
+?? A tyre has a pressure of 3.0 bar at 10 °C. After the drive it is at 50 °C. And now? | same volume, 283 K, 3.4 bar
+The volume stays the same, so the pressure grows with T. This means the full pressure, not just the gauge pressure.
+= p_2 = p_1 \cdot \frac{T_2}{T_1} = 3.0 \cdot \frac{323}{283} = 3.4\,bar
+## Erster Hauptsatz | th-pv-process
+? In which two ways can a gas get energy? | heat, work, internal energy
+You can heat it or compress it. Afterwards both are in the motion of the particles as internal energy.
+= \Delta U = Q + W | What goes in is positive. What the gas gives off is negative.
+? What does the area under the curve mean? | work, piston
+When the gas pushes the piston out, it does work. The area under the curve in the p-V diagram is exactly this work.
+= W = -p \cdot \Delta V | At constant pressure.
+? Go through the four processes. What stays the same in each? | temperature, pressure, volume, no heat
+Isothermal: the temperature. Isobaric: the pressure. Isochoric: the volume. Adiabatic means that no heat goes in or out.
+? Why does the adiabatic curve fall more steeply than the isothermal one? | cools down, own energy
+Without heat from outside, the gas pays for the work with its own energy. It cools down, and the pressure drops even more.
+= p_1 \cdot V_1^{\kappa} = p_2 \cdot V_2^{\kappa} | For air, $\kappa = 1.4$.
+? Trap: Adding heat to a gas always makes it hotter. Is that true? | no, isothermal, all into work
+No. If it expands enough at the same time, everything leaves again as work. That is exactly what happens in an isothermal process: $\Delta U = 0$.
+?? A gas takes in 500 J of heat and expands by 2.0 L at 1.0 bar. How does its internal energy change? | minus 200 J, plus 300 J
+= W = -10^5 \cdot 0.002 = -200\,J
+= \Delta U = 500\,J - 200\,J = 300\,J
+## Wärmepumpe und Wirkungsgrad | th-heat-pump
+? How does a heat pump get heat out of cold air? | evaporate, compress, condense, expand
+The refrigerant is even colder than the air and evaporates, taking in heat. The compressor squeezes it and it gets hot. In the house it turns liquid and gives off the heat. In the valve it gets cold again.
+? What does the coefficient of performance say? | heat per electricity, 4, three from outside
+How much heat you get for 1 kWh of electricity. At 4 it is 4 kWh, 3 of them from outside.
+= \varepsilon = \frac{Q_{hot}}{W}
+? Turn up the heating. Why does the pump get worse? | temperature difference, Carnot
+The larger the temperature difference, the harder the compressor has to work. No machine does better than the Carnot value.
+= \varepsilon_{max} = \frac{T_{hot}}{T_{hot} - T_{cold}} | T in kelvin.
+? An engine runs the other way round. How good can it be at most? | waste heat, never 100 per cent
+Heat flows from hot to cold, and part of it becomes work. Even the best machine has to give off the rest.
+= \eta_{max} = 1 - \frac{T_{cold}}{T_{hot}}
+? Trap: A coefficient of 4 means 400 %. Is energy being created? | no, moved, already there
+No. Three quarters of the heat were already there outside. The pump only moves it into the house.
+?? A turbine gets steam at 550 °C, the cooling water is at 30 °C. How good can it be? | 823 K, 303 K, 63 per cent
+= \eta_{max} = 1 - \frac{303}{823} = 0.63 | Real power stations with such steam reach about 45 %.
+## Zweiter Hauptsatz | th-entropy
+? Open the gate. Why do the particles never sort themselves again? | probable, many possibilities
+It is not forbidden, just incredibly unlikely. There are far more possibilities for “mixed” than for “sorted”.
+? What is entropy? | number of possibilities, Boltzmann
+It says in how many ways the particles can be arranged without any visible difference from outside.
+= S = k_B \cdot \ln(\Omega) | $\Omega$ is the number of possibilities.
+? What does the second law say? | never decreases, isolated, hot to cold
+In an isolated system the entropy never decreases. That is why heat flows by itself only from hot to cold.
+? How do you calculate it? | heat divided by temperature
+The same heat counts for more at a low temperature. So the cold body gains more entropy than the hot one loses.
+= \Delta S = \frac{Q}{T} | If T stays the same.
+? Switch on the demon. Why does it not break the law? | measure, remember, delete
+It has to measure and remember everything. Deleting these notes creates at least as much entropy as it saved.
+? Trap: The fridge makes cold things even colder. Does it break the second law? | no, warm at the back, electricity
+No. Its waste heat raises the entropy in the kitchen more than it drops inside.
+?? 1000 J flow from 400 K to 300 K. How does the entropy change? | 3.33 minus 2.50, 0.83
+= \Delta S = \frac{1000\,J}{300\,K} - \frac{1000\,J}{400\,K} = 0.83\,\frac{J}{K}
+# strahlung | Strahlung und Klima | Wärme | Q1
+## Glühende Körper | th-blackbody
+? Make the body hotter. What happens to its colour? | shorter wavelength, red, white, bluish
+The maximum moves to shorter wavelengths. It glows red first, then white, then bluish. And it radiates much more strongly.
+= \lambda_{max} = \frac{b}{T} | $b = 2.9 \cdot 10^{-3}\,m \cdot K$
+? How much more strongly does it radiate at twice the temperature? | power of four, 16 times
+16 times as strongly, because the power grows with the fourth power.
+= P = \sigma \cdot A \cdot T^4 | $\sigma = 5.67 \cdot 10^{-8}\,\frac{W}{m^2 \cdot K^4}$
+? Switch on the classical curve. What did Planck change about it? | packets, quanta, 1900
+The old calculation predicted infinitely much UV radiation. It only fits if energy is given off in packets. That is how quantum physics began in 1900.
+= E = h \cdot f
+? Why does a thermal camera see people in the dark? | infrared, 10 micrometres
+We radiate too. Skin at 33 °C radiates most strongly at just under 10 µm, which is infrared. The eye sees none of it, but the camera does.
+? Trap: Black surfaces look dark, so they radiate little. Is that true? | no, absorb well, emit well
+No. Whatever absorbs radiation well also emits it well at the same temperature. Black radiates most strongly.
+?? The Sun radiates most strongly at 500 nm. How hot is its surface? | b divided by lambda, 5800 K
+= T = \frac{b}{\lambda_{max}} = \frac{2.9 \cdot 10^{-3}}{500 \cdot 10^{-9}} = 5800\,K
+## Treibhauseffekt | th-greenhouse
+? When does the Earth stay equally warm? | taking in equals giving off, a quarter, albedo
+When it radiates as much as it takes in from the Sun. The light only hits a disc but spreads over the whole sphere. That is why a quarter counts. The fraction $\alpha$ is reflected.
+= \frac{(1 - \alpha) \cdot S_0}{4} = \sigma \cdot T^4 | $S_0 = 1361\,\frac{W}{m^2}$
+? That gives −19 °C. Why is it 15 °C on average? | greenhouse gases, infrared, back
+Sunlight passes through the air, and the ground radiates infrared. Water vapour and CO₂ absorb part of it and radiate it downwards again too.
+? Turn up the CO₂. Why does it get warmer, but not infinitely warm? | balance, radiates more
+At first less goes out than comes in. The Earth gets warmer and so radiates more, until both are equal again.
+? What is a feedback? | amplifies, ice melts, darker
+An effect that acts back on its own cause. When ice melts, the Earth gets darker and takes in more light. That amplifies the warming.
+? Trap: Climate change comes from the hole in the ozone layer. Is that true? | no, UV, infrared
+No, these are two different things. Ozone keeps out UV radiation. CO₂ holds back infrared.
+?? The CO₂ in the air doubles. How much extra power stays here per square metre? | logarithm, 3.7
+= \Delta F = 5.35 \cdot \ln(2) = 3.7\,\frac{W}{m^2} | Every doubling adds the same amount.
 # funktionen | Funktionen | Mathe | EF | Funktionen
 ## Potenzfunktionen | m-potenz
 ? What does the exponent do to the curve? Try it out. | even, odd, negative

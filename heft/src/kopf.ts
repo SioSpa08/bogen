@@ -6,7 +6,7 @@ import { merkeFehler } from './fehler';
 import { formelSvg, handAbsatz } from './formelschrift';
 import { kern, merkliste } from './formelleser';
 import { schuettle, staffle, waehle } from './regung';
-import { type Ansicht, gehe, lage } from './lage';
+import { type Ansicht, gehe, heftFuer, lage } from './lage';
 import { kernfragen, kopfId, KOPF_BREITE, type Schritt, TEIL, type Teil } from './lernen';
 import { plane } from './planen';
 import { komma } from './satz';
@@ -27,7 +27,7 @@ export async function ausDemKopf(id: string): Promise<Ansicht> {
   }
   // Ein angefangenes Blatt geht weiter, sonst liegt ein frisches da
   const offen = (await alleSeiten()).find((s) => s.zu === id && !s.eigen && !s.geloescht && !s.geuebt);
-  const s = offen ?? neueSeite(t.fach, 'mitschrift', t.titel.replace(/\$/g, ''));
+  const s = offen ?? Object.assign(neueSeite(t.fach, 'mitschrift', t.titel.replace(/\$/g, '')), { heft: heftFuer(t.fach).id });
   if (!offen) {
     s.zu = id;
     const [w, h] = [KOPF_BREITE * KARO, KOPF_BREITE * 0.625 * KARO];

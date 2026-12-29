@@ -1,4 +1,4 @@
-import { bereich, bereichVon, lage, stufe } from './lage';
+import { bereich, bereichVon, lage } from './lage';
 import { fehlerTeil, gibtEs, KAPITEL, KAPITEL_NACH, type Kapitel, kapitelVon, wegDurch } from './lernen';
 import type { Seite, Stand } from './typen';
 import { dran, dranVon, istBeschrieben, nachUeben, tagIn } from './wiederholen';
@@ -51,9 +51,9 @@ export function naechstes(seiten: Seite[] = [], ohne?: string, teil = bereich())
     const id = neuIn(q, ohne);
     if (id) return { id };
   }
-  // Wer noch nichts gelernt hat, fängt in der eigenen Stufe an
+  // Wer noch nichts gelernt hat, fängt vorn an
   const hierher = (ohne && kapitelVon(ohne)) || zuletzt();
-  const start = Math.max(0, hierher && wege.includes(hierher) ? wege.indexOf(hierher) : wege.findIndex((q) => q.stufe === stufe()));
+  const start = Math.max(0, hierher && wege.includes(hierher) ? wege.indexOf(hierher) : 0);
   for (let i = 0; i < wege.length; i++) {
     const id = neuIn(wege[(start + i) % wege.length], ohne);
     if (id) return { id };

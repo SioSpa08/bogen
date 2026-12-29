@@ -172,8 +172,11 @@ describe('Sicherung', () => {
   it('nimmt Übungsstand und Schrift mit, alte Dateien ohne beides gehen weiter', () => {
     const staende = [{ id: 'x.h.y', stufe: 2, faellig: '2027-01-01' }];
     const proben = { a: [{ w: 3, zuege: [[0, 1, 2, 3]] }] };
-    expect(liesSicherung(pack({ staende, proben }))).toEqual({ seiten: [s], staende, proben });
-    expect(liesSicherung(pack({}))).toEqual({ seiten: [s], staende: [], proben: {} });
+    expect(liesSicherung(pack({ staende, proben }))).toEqual({ seiten: [s], staende, proben, hefte: [], ordner: [] });
+    expect(liesSicherung(pack({}))).toEqual({ seiten: [s], staende: [], proben: {}, hefte: [], ordner: [] });
+    const hefte = [{ id: 'heft-physik', art: 'heft', name: 'Physik', fach: 'Physik', farbe: 3, erstellt: 1, geaendert: 1 }];
+    const ordner = [{ id: 'ordner-a', art: 'ordner', name: 'Klasse 12', fach: '', erstellt: 1, geaendert: 1 }];
+    expect(liesSicherung(pack({ hefte, ordner }))).toMatchObject({ hefte, ordner });
   });
   it('lehnt Kaputtes und gefährliche Kennungen ab', () => {
     for (const mehr of [{ staende: [{ id: 'x' }] }, { proben: { a: [{ w: 'x' }] } }, { proben: { a: [{ w: 1, zuege: [['x']] }] } }, { seiten: [{ ...s, id: '../../boese' }] }]) expect(() => liesSicherung(pack(mehr))).toThrow();

@@ -1,6 +1,7 @@
 import type { ParamValues } from '../../src/physics/simulations/types';
 import { kennung, punkte, THEMA, THEMEN_ALLE, UEBUNG } from './blaetter';
 import EN from './lernen.en.txt?raw';
+import { klausurenIn, klausurZu } from './klausuren';
 import ROH from './lernen.txt?raw';
 import { schonUebersetzt, sprache } from './sprache';
 import type { Fach } from './typen';
@@ -60,6 +61,20 @@ export function liesLernen(roh: string): Kapitel[] {
 
 export const KAPITEL: readonly Kapitel[] = liesLernen(sprache() === 'en' ? EN : ROH);
 if (sprache() !== 'de') schonUebersetzt(KAPITEL.flatMap((k) => k.teile.flatMap((t) => t.schritte.flatMap((s) => [s.frage, ...s.stichworte, ...s.teile.flatMap((q) => [q.bemerkung, q.inhalt])]))));
+const IN_MATHE: Record<string, string> = { vektoren: 'Vektoren', ebenen: 'Vektoren', wahrscheinlich: 'Wahrscheinlichkeit', binomial: 'Wahrscheinlichkeit', normal: 'Wahrscheinlichkeit' };
+/** Das Thema, in dessen Reihe ein Kapitel steht. */
+export const themaVon = (k: Kapitel): string => (k.fach === 'Mathe' ? (IN_MATHE[k.id] ?? 'Analysis') : k.fach);
+/** Was man vorher können sollte, auch aus anderen Themen. */
+const BRAUCHT: Record<string, string[]> = {
+  kraefte: ['bewegung'], energie: ['kraefte'], gravitation: ['kraefte'], relativ: ['bewegung'],
+  efeld: ['kraefte', 'energie'], kondensator: ['efeld', 'efunktion'], magnetfeld: ['efeld'], teilchen: ['magnetfeld', 'gravitation'], induktion: ['magnetfeld', 'ableitung'],
+  schwingungen: ['kraefte', 'energie'], wellen: ['schwingungen'], licht: ['wellen'], quanten: ['licht', 'energie'],
+  atomhuelle: ['efeld', 'quanten'], quantenatom: ['atomhuelle'], radioaktiv: ['atomhuelle', 'efunktion'], kernenergie: ['radioaktiv', 'relativ'],
+  waerme: ['energie'], gase: ['waerme', 'efunktion'], strahlung: ['waerme'],
+  ableitung: ['funktionen'], untersuchung: ['ableitung'], optimieren: ['untersuchung'], efunktion: ['ableitung'], integral: ['ableitung'],
+  ebenen: ['vektoren'], binomial: ['wahrscheinlich'], normal: ['binomial', 'integral'],
+};
+export const brauchtVorher = (k: Kapitel): Kapitel[] => (BRAUCHT[k.id] ?? []).flatMap((id) => KAPITEL_NACH.get(id) ?? []);
 export const KAPITEL_NACH: ReadonlyMap<string, Kapitel> = new Map(KAPITEL.map((k) => [k.id, k]));
 export const TEIL: ReadonlyMap<string, Teil> = new Map(KAPITEL.flatMap((k) => k.teile.map((t) => [t.id, t] as const)));
 
@@ -83,9 +98,16 @@ export const fehlerTeil = (id: string): Teil | undefined => (id.endsWith(FEHLER)
 export const kopfTeil = (id: string): Teil | undefined => (id.endsWith(KOPF) ? TEIL.get(id.slice(0, -KOPF.length)) : undefined);
 /**
  * Der ganze Weg durch ein Kapitel: Lernzettel, seine Übungen, am Ende die Formeln. Aus dem Kopf kommt ein Thema erst,
- * wenn schon das nächste dazwischen lag. Mit etwas Abstand bleibt mehr hängen.
+ * wenn schon das nächste dazwischen lag. Mit etwas Abstand bleibt mehr hängen. Ganz am Ende steht eine Aufgabe wie in der Klausur.
  */
-export const wegDurch = (k: Kapitel): string[] => [...k.teile.flatMap((t, i) => [t.id, ...blaetterZu(t), ...(i ? [kopfId(k.teile[i - 1])] : [])]), kopfId(k.teile[k.teile.length - 1]), ...(k.formeln ? [k.formeln] : [])];
+export const wegDurch = (k: Kapitel): string[] => [...k.teile.flatMap((t, i) => [t.id, ...blaetterZu(t), ...(i ? [kopfId(k.teile[i - 1])] : [])]), kopfId(k.teile[k.teile.length - 1]), ...(k.formeln ? [k.formeln] : []), ...schluss(k)];
+/** Am Ende des Kapitels: rechnen mit immer neuen Zahlen, dann eine Aufgabe wie in der Klausur. */
+const schluss = (k: Kapitel): string[] => [rechenId(k), ...klausurenIn(k.id)];
+
+const RECHNEN = 'rechnen-';
+/** Das Arbeitsblatt mit Rechenaufgaben zu einem Kapitel. */
+export const rechenId = (k: Kapitel): string => RECHNEN + k.id;
+export const rechenKapitel = (id: string): Kapitel | undefined => (id.startsWith(RECHNEN) ? KAPITEL_NACH.get(id.slice(RECHNEN.length)) : undefined);
 
 const VON = new Map(KAPITEL.flatMap((k) => [...wegDurch(k), ...k.teile.map(fehlerId)].map((id) => [id, k] as const)));
 /** Zu welchem Kapitel gehört ein Lernzettel oder Übungsblatt? */
@@ -97,9 +119,12 @@ export const kapitelZuVersuch = (versuch: string): Kapitel | undefined => KAPITE
 export function nameZu(id: string): string {
   const t = TEIL.get(id) ?? kopfTeil(id) ?? fehlerTeil(id);
   if (t) return t.titel;
+  const k = klausurZu(id);
+  if (k) return k.titel;
+  if (rechenKapitel(id)) return 'Rechnen';
   const u = UEBUNG.get(id)!;
   return u.titel || u.frage;
 }
-export const adresse = (id: string): string => (fehlerTeil(id) ? `#/fehler/${fehlerTeil(id)!.id}` : kopfTeil(id) ? `#/kopf/${kopfTeil(id)!.id}` : TEIL.has(id) ? `#/lernen/${id}` : `#/blatt/${id}`);
+export const adresse = (id: string): string => (fehlerTeil(id) ? `#/fehler/${fehlerTeil(id)!.id}` : kopfTeil(id) ? `#/kopf/${kopfTeil(id)!.id}` : TEIL.has(id) ? `#/lernen/${id}` : klausurZu(id) || rechenKapitel(id) ? `#/klausur/${klausurZu(id)?.id ?? id}` : `#/blatt/${id}`);
 /** Nur für den Test: Versuche, die in keinem Kapitel vorkommen. */
 export const ohneKapitel = (): string[] => THEMEN_ALLE.filter((t) => t.versuch && !kapitelZuVersuch(t.id)).map((t) => t.id);

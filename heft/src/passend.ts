@@ -2,7 +2,9 @@ import { TRIANGLES } from '../../src/physics/curriculum/triangles';
 import { generateAbiTask } from '../../src/physics/trainer/abiGenerator';
 import { grundaufgabe, THEMEN, type Vorschlag } from './aufgaben';
 import { matheAufgabe } from './matheaufgaben';
-import type { Fach } from './typen';
+import { physikAufgabe } from './physikaufgaben';
+import type { Kapitel } from './lernen';
+import type { Aufgabe, Fach } from './typen';
 
 /** Welche Rechenaufgabe zu welchem Thema gehört: Kennung eines Formeldreiecks oder Titel einer Klausuraufgabe. */
 export const ZU: Record<string, string[]> = {
@@ -32,6 +34,8 @@ export const ZU: Record<string, string[]> = {
 /** Aufgaben zum Thema, jedes Mal mit neuen Zahlen. */
 export function aufgabenZu(thema: string, fach: Fach): Vorschlag[] {
   if (fach === 'Mathe') return matheAufgabe(thema);
+  const eigene = physikAufgabe(thema);
+  if (eigene.length) return eigene;
   return (ZU[thema] ?? []).flatMap((q): Vorschlag[] => {
     const t = TRIANGLES.find((d) => d.id === q);
     if (t) return [grundaufgabe(t)];
@@ -42,4 +46,14 @@ export function aufgabenZu(thema: string, fach: Fach): Vorschlag[] {
     }
     return [];
   });
+}
+
+/** Ein Arbeitsblatt für das ganze Kapitel: drei bis sechs Aufgaben, jede mit neuen Zahlen. Von zu wenigen gibt es mehrere Fassungen. */
+export function rechenblatt(k: Kapitel): Aufgabe[] {
+  const versuche = [...new Set(k.teile.flatMap((t) => t.versuche))];
+  const aus: Aufgabe[] = [];
+  for (let runde = 0; runde < 40 && aus.length < 4; runde++)
+    for (const a of versuche.flatMap((v) => aufgabenZu(v, k.fach))) if (aus.length < 6 && !aus.some((q) => q.text === a.text)) aus.push({ text: a.text, loesung: a.loesung });
+  // Grundlagen zuerst, dabei stehen Aufgaben zur selben Formel nebeneinander
+  return aus.sort((x, y) => x.loesung[0].latex.localeCompare(y.loesung[0].latex));
 }

@@ -1,21 +1,26 @@
-import { icon, knopf, mach, melde, ueberschrift } from './dom';
+import { icon, mach, melde } from './dom';
 import { vonVorn } from './einfuehrung';
 import { unterseite } from './heft';
-import { huelle, spuere } from './huelle';
+import { android, huelle, spuere } from './huelle';
 import { type Ansicht, app, gehe, lage } from './lage';
+import { alsApp, beiNetz, installiere, offlineBereit } from './netz';
 import { gibAus } from './pdf';
 import { arbeite, haltKnopf, ploppe } from './regung';
 import { dieSchrift, hatEigene, nutzeProben, nutzeSchrift, type Schriftart, STILE } from './schrift';
 import { fehlerText, gelernt, gibText, wissenText } from './ausgabe';
 import { schriftBeispiel } from './schriftprobe';
 import { merkeSprache, type Sprache, SPRACHEN, sprache } from './sprache';
-import { alleSachen, liesSicherung, loescheAlles, packe, spieleEin } from './speicher';
+import { beiVerbund, koppeln, trenne, verbund } from './verbund';
+import { alleSachen, liesSicherung, loescheAlles, packe, raeumeEin, spieleEin } from './speicher';
 
 declare const __VERSION__: string;
 
 /** Liest Übungsstand und eigene Schrift vom Gerät. */
 export async function ladeSachen(): Promise<void> {
-  const { proben, staende, halbe, klausur } = await alleSachen();
+  await raeumeEin();
+  const { proben, staende, halbe, klausur, hefte, ordner } = await alleSachen();
+  lage.hefte = new Map(hefte.map((h) => [h.id, h]));
+  lage.ordner = new Map(ordner.map((o) => [o.id, o]));
   lage.staende = new Map(staende.map((s) => [s.id, s]));
   lage.halbe = new Map(halbe.map((h) => [h.id, h]));
   lage.klausur = klausur;
@@ -24,51 +29,74 @@ export async function ladeSachen(): Promise<void> {
 
 export async function einstellungen(): Promise<Ansicht> {
   const { seite, haupt } = unterseite('Einstellungen', '#/', 'Start');
-  const teil = (titel: string, ...was: Node[]): HTMLElement => {
+  haupt.classList.add('einstellungen');
+  /** Ein Abschnitt: Überschrift und eine Gruppe von Zeilen. */
+  const gruppe = (titel: string, ...zeilen: Array<Node | string>): HTMLElement => {
     const t = mach('section', 'einstellung');
-    t.append(ueberschrift('h2', titel, 26), ...was);
+    const g = mach('div', 'gruppe');
+    g.append(...zeilen);
+    if (titel) t.append(mach('h2', '', titel));
+    t.append(g);
     return t;
   };
+  const zeile = (text: string, bild: string, tu: () => void): HTMLButtonElement => {
+    const b = mach('button', 'eintrag');
+    b.append(mach('span', '', text), icon(bild));
+    b.onclick = tu;
+    return b;
+  };
+  /** Eine Zeile, die sich aufklappt. */
+  const klappe = (titel: string, ...was: Node[]): HTMLDetailsElement => {
+    const d = mach('details', 'eintrag-klappe');
+    const kopf = mach('summary', 'eintrag');
+    kopf.append(mach('span', '', titel), icon('caret-right'));
+    const drin = mach('div', 'lesetext');
+    drin.append(...was);
+    d.append(kopf, drin);
+    return d;
+  };
+  /** Eine von mehreren Zeilen ist angehakt. */
+  const auswahl = (g: HTMLElement, name: string): HTMLElement => {
+    g.setAttribute('role', 'radiogroup');
+    g.setAttribute('aria-label', name);
+    return g;
+  };
+  const haken = (b: HTMLElement): void => {
+    for (const q of b.parentElement!.querySelectorAll('[role=radio]')) q.setAttribute('aria-checked', String(q === b));
+    ploppe(b.querySelector('.icon'));
+    spuere('tick');
+  };
 
-  const schriften = mach('div', 'schriften');
-  schriften.setAttribute('role', 'radiogroup');
-  schriften.setAttribute('aria-label', 'Schrift');
-  const zeigeSchriften = (): void =>
-    schriften.replaceChildren(
-      ...([...(hatEigene() ? (['eigene'] as const) : []), ...(Object.keys(STILE) as Array<keyof typeof STILE>)] as Schriftart[]).map((art) => {
-        const b = mach('button', 'schrift-zeile');
-        const name = art === 'eigene' ? 'Meine' : STILE[art].name;
-        b.setAttribute('role', 'radio');
-        b.setAttribute('aria-label', name);
-        b.setAttribute('aria-checked', String(dieSchrift() === art));
-        b.append(schriftBeispiel(art), mach('span', '', name), icon('check'));
-        b.onclick = () => {
-          nutzeSchrift(art);
-          for (const q of schriften.children) q.setAttribute('aria-checked', String(q === b));
-          ploppe(b.querySelector('.icon'));
-          spuere('tick');
-        };
-        return b;
-      })
-    );
-  zeigeSchriften();
-  const probe = mach('div', 'weitergabe');
-  probe.append(schriften, knopf('', hatEigene() ? 'Meine Buchstaben ändern' : 'Meine Schrift schreiben', 'pen-nib', () => gehe('#/schrift')));
+  const schriften = auswahl(mach('div'), 'Schrift');
+  schriften.append(
+    ...([...(hatEigene() ? (['eigene'] as const) : []), ...(Object.keys(STILE) as Array<keyof typeof STILE>)] as Schriftart[]).map((art) => {
+      const b = mach('button', 'eintrag schrift-zeile');
+      const name = art === 'eigene' ? 'Meine' : STILE[art].name;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-label', name);
+      b.setAttribute('aria-checked', String(dieSchrift() === art));
+      b.append(schriftBeispiel(art), mach('span', '', name), icon('check'));
+      b.onclick = () => {
+        nutzeSchrift(art);
+        haken(b);
+      };
+      return b;
+    })
+  );
 
-  const sprachen = mach('div', 'wahl sprachen');
-  sprachen.setAttribute('role', 'radiogroup');
-  sprachen.setAttribute('aria-label', 'Sprache');
+  const sprachen = auswahl(mach('div'), 'Sprache');
   for (const [s, name] of Object.entries(SPRACHEN) as Array<[Sprache, string]>) {
-    const b = mach('button', '', name);
+    const b = mach('button', 'eintrag wahl-zeile');
+    const wort = mach('span', '', name);
     // Jede Sprache steht in sich selbst da, sonst findet man nicht zurück
-    b.dataset.eigen = '';
+    wort.dataset.eigen = '';
     b.lang = s;
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', String(s === sprache()));
+    b.append(wort, icon('check'));
     b.onclick = async () => {
       if (s === sprache()) return;
-      for (const q of sprachen.children) q.setAttribute('aria-checked', String(q === b));
-      spuere('tick');
+      haken(b);
       merkeSprache(s);
       // Alle Texte werden neu gelesen. Weiches Ausblenden, damit nichts blitzt
       await app.animate({ opacity: [1, 0] }, { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => undefined);
@@ -86,40 +114,54 @@ export async function einstellungen(): Promise<Ansicht> {
     datei.value = '';
     if (d) void holeSicherung(d);
   };
-  const sicherung = mach('div', 'reihe');
-  sicherung.append(
-    knopf('', 'Alles sichern', 'upload-simple', () => {
-      void arbeite('Sicherung', packe, 'Sicherung ist fertig', 'Die Sicherung hat nicht geklappt').then((t) => {
-        if (t) void gibAus(new Blob([t], { type: 'application/json' }), `Bogen ${new Date().toLocaleDateString('de-DE')}.json`);
-      });
-    }),
-    knopf('', 'Sicherung laden', 'download-simple', () => datei.click()),
-    datei
-  );
+  const sichern = zeile('Alles sichern', 'upload-simple', () => {
+    void arbeite('Sicherung', packe, 'Sicherung ist fertig', 'Die Sicherung hat nicht geklappt').then((t) => {
+      if (t) void gibAus(new Blob([t], { type: 'application/json' }), `Bogen ${new Date().toLocaleDateString('de-DE')}.json`);
+    });
+  });
+  const wissen = zeile('Gelerntes als Text', 'upload-simple', () => {
+    const k = gelernt();
+    if (k.length) void gibText(k.map(wissenText).join('\n'), 'Bogen Wissen');
+    else melde('Du hast noch kein Kapitel angefangen.');
+  });
+  const fehler = zeile('Meine Fehler als Text', 'upload-simple', () => {
+    const t = fehlerText();
+    if (t) void gibText(t, 'Bogen Fehler');
+    else melde('Gerade sind keine Fehler offen.');
+  });
 
-  const weiter = mach('div', 'weitergabe');
-  const wissen = mach('div', 'reihe');
-  wissen.append(
-    knopf('', 'Gelerntes', 'upload-simple', () => {
-      const k = gelernt();
-      if (k.length) void gibText(k.map(wissenText).join('\n'), 'Bogen Wissen');
-      else melde('Du hast noch kein Kapitel angefangen.');
-    }),
-    knopf('', 'Meine Fehler', 'upload-simple', () => {
-      const t = fehlerText();
-      if (t) void gibText(t, 'Bogen Fehler');
-      else melde('Gerade sind keine Fehler offen.');
-    })
-  );
-  weiter.append(mach('p', 'lesetext', 'Auf dem Mac liest LearnHarness „Gelerntes“ unter „Extract files…“ ein. „Meine Fehler“ fügst du dort in ein Gespräch ein, dann fragt es dich ab. Den Text bekommt dabei das KI-Modell, das du dort eingestellt hast.'), wissen);
+  /** Das zweite Gerät. Im Browser gibt es den Abgleich nicht. */
+  const abgleich = mach('div');
+  const zeigeVerbund = (): void => {
+    const p = verbund.partner;
+    if (!p) {
+      abgleich.replaceChildren(zeile('Gerät koppeln', 'caret-right', koppeln));
+      return;
+    }
+    const z = mach('div', 'eintrag');
+    const wann = verbund.zuletzt ? new Date(verbund.zuletzt).toLocaleString(sprache(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : undefined;
+    const stand = mach('span', 'neben', verbund.laeuft ? 'Gleicht ab' : verbund.da ? 'Auf demselben Stand' : (wann ?? 'Nicht verbunden'));
+    z.append(mach('span', '', p.name), stand);
+    abgleich.replaceChildren(z, haltKnopf('Trennen', 'x', () => void trenne()));
+  };
+  zeigeVerbund();
+  const schluss = beiVerbund(zeigeVerbund);
 
-  const wo = huelle ? 'Alles liegt nur auf diesem iPad, auch in der Dateien-App unter „Bogen“.' : 'Alles liegt nur auf diesem Gerät, im Speicher des Browsers.';
-  const daten = mach('p', 'lesetext', `${wo} Es gibt kein Konto, keine Werbung und keine Auswertung. Bogen schickt nichts ins Internet und funktioniert ohne.`);
+  /** Nur im Browser: Läuft es ohne Internet, liegt es auf dem Home-Bildschirm? */
+  const browser = mach('div');
+  const zeigeNetz = (): void => {
+    const z = mach('div', 'eintrag');
+    z.append(mach('span', '', 'Ohne Internet'), offlineBereit() ? mach('span', 'neben', 'Bereit') : mach('span', 'neben', 'Noch nicht geladen'));
+    browser.replaceChildren(z, ...(alsApp() ? [] : [zeile('Auf den Home-Bildschirm legen', 'caret-right', () => void installiere())]));
+  };
+  zeigeNetz();
+  const netzAus = beiNetz(zeigeNetz);
 
-  const lizenzen = mach('details', 'lesetext');
-  const liste = mach('div', 'lizenzen');
-  lizenzen.append(mach('summary', '', 'Lizenzen'), liste);
+  const wo = huelle ? 'Alles liegt nur auf diesem Gerät, auch in der Dateien-App unter „Bogen“.' : `Alles liegt nur auf diesem Gerät, im Speicher ${android ? 'der App' : 'des Browsers'}.`;
+  const daten = klappe('Datenschutz', mach('p', '', `${wo} Es gibt kein Konto, keine Werbung und keine Auswertung. Bogen schickt nichts ins Internet und funktioniert ohne.`));
+  const lizenzen = klappe('Lizenzen');
   lizenzen.ontoggle = async () => {
+    const liste = lizenzen.querySelector('.lesetext')!;
     if (liste.childElementCount) return;
     const { LIZENZEN } = await import('./lizenzen');
     liste.replaceChildren(
@@ -130,11 +172,15 @@ export async function einstellungen(): Promise<Ansicht> {
       })
     );
   };
+  const version = mach('div', 'eintrag');
+  version.append(mach('span', '', 'Version'), mach('span', 'neben', __VERSION__));
 
   const weg = haltKnopf('Alles löschen', 'trash', () => {
     void arbeite(
       'Löschen',
       async () => {
+        // Sonst käme vom anderen Gerät gleich alles zurück
+        await trenne();
         await loescheAlles();
         await ladeSachen();
         gehe('#/');
@@ -143,14 +189,32 @@ export async function einstellungen(): Promise<Ansicht> {
       'Das Löschen hat nicht geklappt'
     );
   });
-  const nochmal = knopf('', 'Noch einmal zeigen', 'arrow-counter-clockwise', () => {
-    vonVorn();
-    gehe('#/');
-  });
-  haupt.append(teil('Sprache', sprachen), teil('Schrift', probe), teil('Einführung', nochmal), teil('Sicherung', sicherung), teil('LearnHarness', weiter), teil('Datenschutz', daten), teil('Über Bogen', mach('p', 'lesetext', `Version ${__VERSION__}`), lizenzen, weg));
+  haupt.append(
+    gruppe('Sprache', sprachen),
+    gruppe('Schrift', schriften, zeile(hatEigene() ? 'Meine Buchstaben ändern' : 'Meine Schrift schreiben', 'caret-right', () => gehe('#/schrift'))),
+    ...(huelle ? [gruppe('Abgleich mit einem zweiten Gerät', abgleich)] : android ? [] : [gruppe('Bogen als App', browser)]),
+    gruppe('Sicherung', sichern, zeile('Sicherung laden', 'download-simple', () => datei.click()), datei),
+    gruppe('Lernstoff ausgeben', wissen, fehler),
+    gruppe(
+      'Über Bogen',
+      version,
+      zeile('Einführung noch einmal zeigen', 'arrow-counter-clockwise', () => {
+        vonVorn();
+        gehe('#/');
+      }),
+      daten,
+      lizenzen
+    ),
+    gruppe('', weg)
+  );
   app.replaceChildren(seite);
   document.title = 'Einstellungen';
-  return {};
+  return {
+    raeumeAuf: () => {
+      schluss();
+      netzAus();
+    },
+  };
 }
 
 export async function holeSicherung(datei: File): Promise<void> {

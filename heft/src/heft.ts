@@ -1,10 +1,10 @@
-import { buendle, geordnet, ohneNummer } from './stapel';
-import { hand, icon, kaestchen, knopf, mach, melde, ueberschrift } from './dom';
+import { geordnet, ohneNummer } from './stapel';
+import { hand, icon, kaestchen, knopf, mach, melde, name as schrift, ueberschrift } from './dom';
 import { holeLernzettel } from './foto';
-import { type Ansicht, app, farben, gehe, lage, lege, letztesFach, merkeFach, speicherFehler } from './lage';
+import { fachVon, farben, gehe, lage, lege, speicherFehler } from './lage';
 import { bereite, vorschau } from './malen';
-import { alleSeiten, neueId, neueSeite, sichereAlle } from './speicher';
-import { BREITE, FAECHER, HOEHE, type Seite } from './typen';
+import { neueId, neueSeite, sichereAlle } from './speicher';
+import { BREITE, type Heft, HOEHE, type Seite } from './typen';
 import { istBeschrieben, tagIn, titelVon } from './wiederholen';
 
 /** Ansicht unterhalb der Startseite: oben zurück und der Name, darunter der Inhalt. */
@@ -13,6 +13,7 @@ export function unterseite(name: string, ziel: string, zurueck: string, rechts: 
   const kopf = mach('header', 'thema-kopf');
   const raus = knopf('still nur-icon', '', 'caret-left', () => gehe(ziel));
   raus.setAttribute('aria-label', `Zurück zu ${zurueck}`);
+  raus.dataset.zurueck = '';
   kopf.append(raus, ueberschrift('h1', name, 36));
   if (rechts.length) {
     const r = mach('div', 'kopf-rechts');
@@ -42,40 +43,6 @@ function bildVon(s: Seite, bilder: Array<() => void>, anteil: number): HTMLCanva
   return c;
 }
 
-/** Alle eigenen Seiten, auf Wunsch nur ein Fach oder der Papierkorb. */
-export async function heft(filter: string): Promise<Ansicht> {
-  const alle = await alleSeiten();
-  const da = alle.filter((s) => !s.geloescht);
-  const korb = alle.filter((s) => s.geloescht);
-  const { box, zu } = neueSeiteMenue(FAECHER.find((f) => f === filter) ?? letztesFach());
-  const { seite, haupt } = unterseite('Meine Seiten', '#/', 'Start', filter === 'Papierkorb' ? [] : [box]);
-  const nav = mach('nav', 'filter');
-  nav.setAttribute('aria-label', 'Fächer');
-  // Seiten aus Fächern, die es nicht mehr gibt, bleiben erreichbar
-  for (const f of ['Alle', ...new Set<string>([...FAECHER.filter((q) => da.some((s) => s.fach === q)), ...da.map((s) => s.fach)]), ...(korb.length ? ['Papierkorb'] : [])]) {
-    const a = mach('a', '', f);
-    a.href = f === 'Alle' ? '#/seiten' : `#/seiten/${encodeURIComponent(f)}`;
-    if (f === filter) a.setAttribute('aria-current', 'page');
-    nav.append(a);
-  }
-  const bilder: Array<() => void> = [];
-  const zeigt = filter === 'Papierkorb' ? korb : filter === 'Alle' ? da : da.filter((s) => s.fach === filter);
-  haupt.append(nav, zeigt.length ? filter === 'Papierkorb' ? gitter(zeigt, bilder) : gitter(buendle(zeigt), bilder, zeigt) : leer(filter === 'Papierkorb' ? 'Der Papierkorb ist leer.' : 'Noch ist alles weiß.'));
-  const breiter = (): void => {
-    for (const b of bilder) b();
-  };
-  document.addEventListener('pointerdown', zu);
-  window.addEventListener('resize', breiter);
-  app.replaceChildren(seite);
-  document.title = 'Meine Seiten';
-  breiter();
-  return {
-    raeumeAuf: () => {
-      document.removeEventListener('pointerdown', zu);
-      window.removeEventListener('resize', breiter);
-    },
-  };
-}
 /** Mit `alle` steht jede Mitschrift nur einmal da, egal wie viele Seiten sie hat. */
 export function gitter(seiten: Seite[], bilder: Array<() => void>, alle?: Seite[]): HTMLElement {
   const g = mach('div', 'gitter');
@@ -84,7 +51,7 @@ export function gitter(seiten: Seite[], bilder: Array<() => void>, alle?: Seite[
 }
 export function leer(text: string): HTMLElement {
   const l = mach('div', 'leerseite');
-  l.append(hand(text, 26));
+  l.append(mach('p', '', text));
   return l;
 }
 
@@ -95,7 +62,7 @@ export function verweis(ziel: string, name: string, ids: string[], breite = 640,
   const f = felder(ids);
   // Beim Öffnen wird das kleine Kästchen zum ganzen Blatt
   (f.firstElementChild as SVGElement | null)?.setAttribute('data-wachs', ziel);
-  a.append(f, hand(name, 21, breite));
+  a.append(f, schrift(name, 19, breite));
   if (art) a.append(mach('span', 'art', art));
   return a;
 }
@@ -111,8 +78,9 @@ export function felder(ids: string[]): HTMLElement {
   return f;
 }
 
-export function neueSeiteMenue(fach: (typeof FAECHER)[number]): { box: HTMLElement; zu: (e: Event) => void } {
+export function neueSeiteMenue(h: Heft): { box: HTMLElement; zu: (e: Event) => void } {
   const box = mach('div', 'neu');
+  const [fach, heft] = [fachVon(h), h.id];
   const menue = mach('div', 'menue arten');
   menue.hidden = true;
   const neu = knopf('', 'Neue Seite', 'plus', () => {
@@ -131,12 +99,12 @@ export function neueSeiteMenue(fach: (typeof FAECHER)[number]): { box: HTMLEleme
         blatt.append(c);
         if (art === 'lernzettel') blatt.append(mach('i', 'stempelchen'));
       }
-      b.append(blatt, hand(name, 19));
+      b.append(blatt, mach('span', '', name));
       b.onclick = () => {
         menue.hidden = true;
-        if (art === 'import') void importiere(fach);
-        else if (art === 'lernzettel') void lege(fach, 'mitschrift', '', { eigen: true });
-        else void lege(fach, art);
+        if (art === 'import') void importiere(h);
+        else if (art === 'lernzettel') void lege(fach, 'mitschrift', '', { eigen: true, heft });
+        else void lege(fach, art, '', { heft });
       };
       menue.append(b);
     }
@@ -154,7 +122,7 @@ export function neueSeiteMenue(fach: (typeof FAECHER)[number]): { box: HTMLEleme
 }
 
 /** Lernzettel von Papier oder als PDF. Jedes Blatt wird eine Seite, die auf das Prüfen wartet. */
-async function importiere(fach: (typeof FAECHER)[number]): Promise<void> {
+async function importiere(h: Heft): Promise<void> {
   // Erst nach der Auswahl läuft der Kringel, vorher ist das Fenster des Systems offen
   let wahl: Awaited<ReturnType<typeof holeLernzettel>> = null;
   try {
@@ -165,10 +133,9 @@ async function importiere(fach: (typeof FAECHER)[number]): Promise<void> {
   if (!wahl?.blaetter.length) return;
   const { titel, blaetter } = wahl;
   const stapel = blaetter.length > 1 ? { stapel: neueId() } : {};
-  const seiten = blaetter.map((b, i): Seite => ({ ...neueSeite(fach, 'mitschrift', titel && blaetter.length > 1 ? `${titel} (${i + 1})` : titel), erstellt: Date.now() + i, dinge: [b], eigen: true, pruefen: true, ...stapel }));
+  const seiten = blaetter.map((b, i): Seite => ({ ...neueSeite(fachVon(h), 'mitschrift', titel && blaetter.length > 1 ? `${titel} (${i + 1})` : titel), heft: h.id, erstellt: Date.now() + i, dinge: [b], eigen: true, pruefen: true, ...stapel }));
   try {
     await sichereAlle(seiten);
-    merkeFach(fach);
     gehe(`#/seite/${seiten[0].id}`);
     if (seiten.length > 1) melde(`${seiten.length} Seiten importiert. Wisch zur Seite, um zu blättern.`);
   } catch {

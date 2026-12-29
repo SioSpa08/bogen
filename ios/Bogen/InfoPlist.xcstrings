@@ -1,0 +1,12 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "NSCameraUsageDescription" : { "localizations" : {
+      "de" : { "stringUnit" : { "state" : "translated", "value" : "Damit du Arbeitsblätter und Tafelbilder fotografieren und ins Heft kleben kannst." } },
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "So you can photograph worksheets and blackboards and stick them into your notebook." } } } },
+    "NSLocalNetworkUsageDescription" : { "localizations" : {
+      "de" : { "stringUnit" : { "state" : "translated", "value" : "Damit deine Geräte im selben WLAN ihre Seiten abgleichen können. Ins Internet geht nichts." } },
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "So your devices can sync their pages on the same Wi-Fi. Nothing goes to the internet." } } } }
+  },
+  "version" : "1.0"
+}

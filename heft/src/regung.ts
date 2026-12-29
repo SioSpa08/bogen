@@ -12,7 +12,8 @@ interface Uebergang {
   finished: Promise<void>;
   skipTransition: () => void;
 }
-export const tiefe = (wo: string): number => (/^#\/(seite|lernen|blatt|kopf|fehler|thema)\//.test(wo) ? 2 : /^#\/\w/.test(wo) ? 1 : 0);
+/** Regal 0, Ordner und Lernecke 1, Heft und Kapitel 2, ein einzelnes Blatt 3. */
+export const tiefe = (wo: string): number => (/^#\/(seite|lernen|blatt|kopf|fehler|thema|klausur)\/./.test(wo) ? 3 : /^#\/(heft|kapitel|schrift)\b/.test(wo) ? 2 : /^#\/\w/.test(wo) ? 1 : 0);
 let laeuft: Uebergang | null = null;
 let rueckwaerts = false;
 /** Der nächste Wechsel blättert eine Seite zurück. */
@@ -55,7 +56,7 @@ export async function wechsle(von: string, nach: string, baue: () => Promise<voi
     ziel = such('haupt', nach) ?? such('wachs', von);
     if (ziel && start) ziel.style.viewTransitionName = 'blatt';
     // Zwei ganze Blätter hintereinander werden umgeblättert, nicht überblendet
-    document.documentElement.classList.toggle('blaettern', Boolean(ziel && start?.dataset.haupt && ziel.dataset.haupt && a === 2 && b === 2));
+    document.documentElement.classList.toggle('blaettern', Boolean(ziel && start?.dataset.haupt && ziel.dataset.haupt && a === 3 && b === 3));
   });
   laeuft = u;
   // Tippt man schnell weiter, wird die Bewegung abgebrochen. Das ist kein Fehler

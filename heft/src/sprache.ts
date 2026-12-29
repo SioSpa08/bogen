@@ -107,7 +107,7 @@ function finde(de: string, b: Buch): string {
   return zahlen(de);
 }
 /** Wörter, die in Formeln unten am Buchstaben stehen. */
-const INDEX: Readonly<Record<string, string>> = { vorher: 'before', nachher: 'after', Lage: 'pot', Bewegung: 'kin', Wärme: 'heat', Haft: 'static', Gleit: 'kinetic', Spann: 'spring', ges: 'tot', eff: 'rms' };
+const INDEX: Readonly<Record<string, string>> = { vorher: 'before', nachher: 'after', Lage: 'pot', Bewegung: 'kin', Wärme: 'heat', Haft: 'static', Gleit: 'kinetic', Spann: 'spring', ges: 'tot', eff: 'rms', warm: 'hot', kalt: 'cold', rein: 'abs', raus: 'rad' };
 /** Im Englischen steht ein Punkt, wo im Deutschen ein Komma steht. */
 export const zahlen = (s: string): string =>
   jetzt === 'de'

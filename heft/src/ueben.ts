@@ -2,13 +2,13 @@ import { inVorlage } from './schrift';
 import { ARTEN, type BlattArt, nameVon, THEMA, UEBUNG } from './blaetter';
 import { Blatt } from './blatt';
 import { Bogen, type UebenErgebnis } from './bogen';
-import { hand, icon, kaestchen, knopf, mach, ueberschrift } from './dom';
+import { hand, icon, kaestchen, knopf, mach, ueberschrift, name } from './dom';
 import { fuehre } from './einfuehrung';
 import { genannt, lies } from './erkennen';
 import type { Fenster } from './fenster';
 import { handAbsatz } from './formelschrift';
 import { felder, verweis } from './heft';
-import { type Ansicht, app, farben, gehe, lage, lege, merkeFach, nacht, speicherFehler } from './lage';
+import { type Ansicht, app, farben, gehe, lage, lege, merkeBereich, nacht, speicherFehler } from './lage';
 import { fehlerzettel, uebeFehler } from './fehler';
 import { adresse, fehlerTeil, kapitelVon, kapitelZuVersuch, TEIL, wegDurch } from './lernen';
 import { naechstes, plane } from './planen';
@@ -25,12 +25,13 @@ export async function thema(id: string): Promise<Ansicht> {
     gehe('#/');
     return {};
   }
-  merkeFach(t.fach);
+  merkeBereich(t.fach);
   const seite = mach('div', 'thema');
   const kopf = mach('header', 'thema-kopf');
   const k0 = kapitelZuVersuch(id);
-  const zurueck = knopf('still nur-icon', '', 'caret-left', () => gehe(k0 ? `#/kapitel/${k0.id}` : '#/'));
+  const zurueck = knopf('still nur-icon', '', 'caret-left', () => gehe(k0 ? `#/kapitel/${k0.id}` : '#/lernen'));
   zurueck.setAttribute('aria-label', `Zurück zu ${k0?.name ?? 'Start'}`);
+  zurueck.dataset.zurueck = '';
   kopf.append(zurueck, ueberschrift('h1', t.name, 36));
   seite.append(kopf);
   const koerper = mach('div', 'thema-koerper');
@@ -82,7 +83,7 @@ export async function thema(id: string): Promise<Ansicht> {
       gruppe.append(ueberschrift('h2', 'Rechnen', 25), zeilen);
       for (const a of aufgaben) {
         const b = mach('button', 'blattzeile');
-        b.append(icon('function'), hand(a.titel, 21, breit));
+        b.append(icon('function'), name(a.titel, 19, breit));
         b.onclick = () => void lege(t.fach, 'aufgabe', a.titel, { aufgabe: { text: a.text, loesung: a.loesung } });
         zeilen.append(b);
       }
@@ -123,10 +124,10 @@ export async function blatt(id: string): Promise<Ansicht> {
   const t = ganz ? fehlerzettel(ganz) : TEIL.get(id);
   const k = kapitelVon(id);
   if (!k || !(u || t)) {
-    gehe(ganz && k ? `#/kapitel/${k.id}` : '#/');
+    gehe(ganz && k ? `#/kapitel/${k.id}` : '#/lernen');
     return {};
   }
-  merkeFach(k.fach);
+  merkeBereich(k.fach);
   const alt: Stand = lage.staende.get(id) ?? { id, stufe: 0, faellig: tagIn(0) };
   const warNeu = !lage.staende.has(id);
   const { baue, baueTeil, BUEHNE } = await import('./blattbau');
@@ -141,6 +142,7 @@ export async function blatt(id: string): Promise<Ansicht> {
   const links = mach('div', 'leiste-links');
   const raus = knopf('still', k.name, 'caret-left', () => gehe(`#/kapitel/${k.id}`));
   raus.setAttribute('aria-label', `Zurück zu ${k.name}`);
+  raus.dataset.zurueck = '';
   links.append(raus);
   const kiste = stiftKiste(['stift', 'bleistift', 'marker', 'radierer']);
   const rechts = mach('div', 'leiste-rechts');

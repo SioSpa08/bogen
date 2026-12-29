@@ -6,6 +6,7 @@ import { grundaufgabe, THEMEN } from '../heft/src/aufgaben';
 import { lies as liesBlaetter } from '../heft/src/blaetter';
 import { liesLernen } from '../heft/src/lernen';
 import { MATHE_AUFGABEN, matheAufgabe } from '../heft/src/matheaufgaben';
+import { PHYSIK_AUFGABEN, physikAufgabe } from '../heft/src/physikaufgaben';
 import { fehlt, nimmSprache, t, zahlen } from '../heft/src/sprache';
 
 const lies = (n: string): string => readFileSync(`heft/src/${n}`, 'utf8');
@@ -79,6 +80,7 @@ describe('Englisch', () => {
     const schwer = new Set(themen.flatMap((x) => x.schwer));
     const alle = Array.from({ length: 60 }, () => [
       ...MATHE_AUFGABEN.flatMap((id) => matheAufgabe(id, zufall)),
+      ...PHYSIK_AUFGABEN.flatMap((id) => physikAufgabe(id, zufall)),
       ...leicht.map((q) => grundaufgabe(q, zufall)),
       ...themen.flatMap((x) => x.bereiche).map((b) => generateAbiTask(b)).filter((a) => schwer.has(a.title)).map((a) => ({ titel: a.title, stufe: '', text: a.prompt, loesung: a.solutionSteps })),
     ]).flat();

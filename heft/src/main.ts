@@ -6,16 +6,18 @@ import './stil.css';
 import { mach } from './dom';
 import { einstellungen, ladeSachen } from './einstellungen';
 import { fuehre, ohneHinweis } from './einfuehrung';
-import { heft } from './heft';
 import { kapitel } from './kapitel';
 import { TEIL, fehlerId } from './lernen';
-import { type Ansicht, app, nacht } from './lage';
+import { type Ansicht, app, fachVon, gehe, heftFuer, lage, lege, letztesHeft, nacht } from './lage';
+import { starteNetz } from './netz';
 import { tiefe, wechsle } from './regung';
 import { seite } from './seite';
 import { uebersetzeDokument } from './sprache';
-import { start } from './start';
+import { lernecke } from './lernecke';
+import { heftAnsicht, ordnerAnsicht, papierkorb, start } from './regal';
 import { bereite, blatt, thema } from './ueben';
 import { leerePapierkorb, legeBeispieleWeg } from './speicher';
+import { starteVerbund } from './verbund';
 
 // Halten, Wegziehen und Aufziehen gehören der App. Nur in Feldern bleibt das Menü zum Einfügen
 for (const w of ['contextmenu', 'dragstart', 'gesturestart'])
@@ -36,6 +38,7 @@ document.addEventListener(
 );
 
 uebersetzeDokument();
+starteNetz();
 
 let ansicht: Ansicht = {};
 let hier = '';
@@ -47,22 +50,36 @@ history.scrollRestoration = 'manual';
 /** Adresse ohne Zusatz: So heißt die große Fassung beim Hineinwachsen. */
 const ort = (): string => (location.hash || '#/').replace(/\/ueben$/, (m) => (location.hash.startsWith('#/seite/') ? '' : m));
 
+/** War beim letzten Mal eine Seite offen, geht es genau dort weiter. */
+const OFFEN = 'bogen-offen';
+const merkeOffen = (wo: string): void => {
+  if (wo.startsWith('#/seite/')) localStorage.setItem(OFFEN, wo);
+  else localStorage.removeItem(OFFEN);
+};
+
 async function baue(): Promise<Ansicht> {
   const [, wo, was, tun] = location.hash.split('/').map(decodeURIComponent);
   switch (wo) {
     case 'seite':
       return seite(was, tun === 'ueben');
-    case 'seiten':
-      return heft(was || 'Alle');
+    case 'heft':
+      return heftAnsicht(was);
+    case 'ordner':
+      return ordnerAnsicht(was);
+    case 'papierkorb':
+      return papierkorb();
     case 'kapitel':
       return kapitel(was);
     case 'thema':
       return thema(was);
     case 'lernen':
+      return was ? blatt(was) : lernecke();
     case 'blatt':
       return blatt(was);
     case 'fehler':
       return blatt(TEIL.has(was) ? fehlerId(TEIL.get(was)!) : was);
+    case 'klausur':
+      return (await import('./klausur')).klausur(was);
     case 'kopf':
       return (await import('./kopf')).ausDemKopf(was);
     case 'schrift':
@@ -94,9 +111,65 @@ function zeige(): Promise<void> {
       }).catch(nein);
     });
     ansicht.danach?.();
+    merkeOffen(nach);
     if (ansicht.hinweise) fuehre(...ansicht.hinweise);
   });
   return gang;
+}
+
+/** Vom anderen Gerät kam etwas Neues. Wer gerade übt oder etwas eintippt, wird nicht gestört: Dann steht es beim nächsten Öffnen da. */
+async function neues(): Promise<void> {
+  await ladeSachen();
+  const ruhig = /^#\/(?:$|(?:heft|ordner|kapitel)\/|papierkorb|lernen$)/.test(ort()) || lage.offen?.ersetzt;
+  if (ruhig && !document.querySelector('dialog[open]') && !document.activeElement?.matches('input, textarea')) await zeige();
+}
+
+/** Die Menüleiste und die Tastenkürzel der App. */
+function menue(was: string): void {
+  const flaeche = document.querySelector('.flaeche');
+  const { x, y, width, height } = flaeche?.getBoundingClientRect() ?? new DOMRect();
+  const zoome = (deltaY: number): void => void flaeche?.dispatchEvent(new WheelEvent('wheel', { ctrlKey: true, deltaY, clientX: x + width / 2, clientY: y + height / 3, cancelable: true }));
+  const feld = document.activeElement?.matches('input, textarea');
+  const taste = (vor: boolean): void => {
+    if (feld) document.execCommand(vor ? 'redo' : 'undo');
+    else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', metaKey: true, shiftKey: vor, cancelable: true }));
+  };
+  if (document.querySelector('dialog[open]') && !feld) return;
+  const tun: Record<string, () => unknown> = {
+    neu: () => {
+      const h = letztesHeft() ?? heftFuer('Frei');
+      return lege(fachVon(h), 'mitschrift', '', { heft: h.id });
+    },
+    einstellungen: () => gehe('#/einstellungen'),
+    start: () => gehe('#/'),
+    lernen: () => gehe('#/lernen'),
+    suchen: async () => {
+      if (ort() !== '#/') {
+        location.hash = '#/';
+        // Die Suche steht auf der Startseite. Erst wenn die da ist, kommt der Cursor hinein
+        await new Promise((ok) => setTimeout(ok, 0));
+        await gang;
+      }
+      document.querySelector<HTMLInputElement>('.suche input')?.focus();
+    },
+    zurueck: () => taste(false),
+    vor: () => taste(true),
+    groesser: () => zoome(-18),
+    kleiner: () => zoome(18),
+  };
+  void tun[was]?.();
+}
+
+/** Die Zurück-Taste von Android. Falsch heißt: Es geht nicht weiter zurück, die App darf in den Hintergrund. */
+function zurueck(): boolean {
+  const d = document.querySelector<HTMLDialogElement>('dialog[open]');
+  if (d) {
+    if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.remove();
+    return true;
+  }
+  const k = document.querySelector<HTMLElement>('[data-zurueck]');
+  k?.click();
+  return Boolean(k);
 }
 
 async function los(): Promise<void> {
@@ -109,9 +182,13 @@ async function los(): Promise<void> {
       localStorage.removeItem('bogen-start');
     }
     void navigator.storage?.persist?.();
+    const offen = localStorage.getItem(OFFEN);
+    if (offen && !location.hash) history.replaceState(null, '', offen);
     await zeige();
     window.addEventListener('hashchange', () => void zeige());
     nacht.addEventListener('change', () => void zeige());
+    void starteVerbund(neues);
+    Object.assign(window, { bogenMenue: menue, bogenZurueck: zurueck });
   } catch {
     app.replaceChildren(mach('p', 'startfehler', 'Dein Heft lässt sich hier nicht öffnen. Im privaten Modus darf der Browser nichts speichern. Öffne Bogen in einem normalen Tab.'));
   }

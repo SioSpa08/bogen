@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tisch">#ECEEF1</color>
+    <bool name="hell">true</bool>
+    <style name="Bogen" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/tisch</item>
+        <item name="android:statusBarColor">@color/tisch</item>
+        <item name="android:navigationBarColor">@color/tisch</item>
+        <item name="android:windowLightStatusBar">@bool/hell</item>
+        <item name="android:windowLightNavigationBar">@bool/hell</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>

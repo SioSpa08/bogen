@@ -6,7 +6,7 @@ import { katexToHtml } from '../../src/ui/katexHelper';
 import { reich } from './sprache';
 import { ALLE_PHYSIK, type Eintrag, EINTRAG, VERSUCHE } from './abitur';
 import { type Vorschlag, vorschlaege } from './aufgaben';
-import { hand, icon, knopf, mach, ueberschrift } from './dom';
+import { icon, knopf, mach, ueberschrift, name } from './dom';
 import { formelSvg } from './formelschrift';
 import { KAPITEL_NACH, kernfragen, TEIL } from './lernen';
 import { formelSatz } from './malen';
@@ -42,7 +42,8 @@ function passend(seite: Seite, suche: string): Eintrag[] {
     const rest = searchExperiments(suche, specs).flatMap((e: ExperimentSpec) => EINTRAG.get(e.id) ?? []);
     return [...new Set([...eigene, ...rest])];
   }
-  const fach = VERSUCHE[seite.fach]?.length ? VERSUCHE[seite.fach] : ALLE_PHYSIK;
+  const eigene = seite.fach !== 'Physik' && seite.fach !== 'Frei' ? VERSUCHE[seite.fach] : undefined;
+  const fach = eigene?.length ? [...eigene, ...ALLE_PHYSIK.filter((e) => !eigene.includes(e))] : ALLE_PHYSIK;
   // Nur der Wortanfang zählt, damit „Wellen“ auch „Welle“ findet
   const worte = `${seite.titel} ${seite.text ?? ''}`.toLowerCase().split(/[^a-zäöüß]+/).filter((q) => q.length > 3).map((q) => q.slice(0, Math.max(4, q.length - 2)));
   const punkte = (e: Eintrag): number => {
@@ -157,7 +158,7 @@ export class Labor {
       for (const e of passend(this.h.seite, this.suche)) {
         const b = mach('button', 'mini');
         b.dataset.id = e.id;
-        b.append(mach('span', 'mini-bild'), hand(e.name, 18, 150));
+        b.append(mach('span', 'mini-bild'), name(e.name, 17, 150));
         b.onclick = () => void this.h.insHeft({ t: 'v', x: 0, y: 0, w: VERSUCH_B, h: VERSUCH_H, id: e.id, params: {}, bild: '' });
         gitter.append(b);
         this.blick.observe(b);
@@ -239,7 +240,7 @@ export class Labor {
         const t = mach('span', 'aufgabentext neben');
         setSafeHtml(t, reich(komma(a.text)));
         const kopf = mach('span', 'aufgabe-kopf');
-        kopf.append(hand(a.titel, 20, 330));
+        kopf.append(name(a.titel, 19, 330));
         b.append(kopf, t);
         b.onclick = () => this.h.neueAufgabe(a);
         neu.append(b);

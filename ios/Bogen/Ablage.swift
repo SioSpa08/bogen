@@ -19,7 +19,7 @@ final class Ablage {
     private let reihe = DispatchQueue(label: "bogen.ablage", qos: .userInitiated)
 
     private func ordner(_ ort: String) throws -> URL {
-        guard let name = ["seiten": "Seiten", "sachen": "Sachen"][ort] else { throw AblageFehler.ort }
+        guard let name = ["seiten": "Seiten", "sachen": "Sachen", "sicherungen": "Sicherungen"][ort] else { throw AblageFehler.ort }
         let o = dokumente.appendingPathComponent(name, isDirectory: true)
         try FileManager.default.createDirectory(at: o, withIntermediateDirectories: true)
         return o

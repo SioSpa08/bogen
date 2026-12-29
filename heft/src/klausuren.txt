@@ -1,0 +1,330 @@
+// Klausuraufgaben. Jede Zeile hat in klausuren.en.txt ihre Schwester. Zahlen mit Punkt, sie bekommen beim Zeigen das Komma.
+// # Kennung | Kapitel | Titel | Minuten     . Text     T Tabelle     B Versuch     D x | y Diagramm
+// a 6 | Teilaufgabe     k Kontrolllösung     + Punkte Art | Erwartung     Art: R Rechnen, E Erklären, A Auswerten, Z Zeichnen
+
+# scooter | bewegung | Anfahren und bremsen | 40
+. Ein E-Scooter fährt aus dem Stand los. Lichtschranken messen, nach welcher Zeit $t$ er welchen Weg $s$ zurückgelegt hat.
+T Messwerte beim Anfahren
+a 6 | Zeige mit allen Messwerten, dass der Weg proportional zum Quadrat der Zeit ist.
++ 3 A | Du berechnest $\frac{s}{t^2}$ für jeden Messwert: {q} (in $\frac{m}{s^2}$).
++ 2 A | Die Quotienten sind im Rahmen der Messgenauigkeit gleich, also gilt $s \sim t^2$.
++ 1 A | Der Mittelwert ist {k} $\frac{m}{s^2}$.
+a 4 | Bestimme daraus die Beschleunigung.
+k $a = {a}\,\frac{m}{s^2}$
++ 2 R | Aus $s = \frac{1}{2} \cdot a \cdot t^2$ folgt, dass $a$ doppelt so groß ist wie der Quotient $\frac{s}{t^2}$.
++ 2 R | $a = 2 \cdot {k}\,\frac{m}{s^2} = {a}\,\frac{m}{s^2}$
+a 4 | Berechne, nach welcher Zeit und welchem Weg der Scooter {vk} km/h schnell ist.
++ 1 R | ${vk}\,\frac{km}{h} = {v}\,\frac{m}{s}$
++ 1 R | $t = \frac{v}{a} = {t}\,s$
++ 2 R | $s = \frac{v^2}{2 \cdot a} = {s}\,m$
+a 6 | Bei {vk} km/h läuft {d} m vor dem Scooter ein Kind auf den Weg. Der Fahrer reagiert nach 1.0 s und bremst dann mit ${b}\,\frac{m}{s^2}$. Prüfe, ob er rechtzeitig steht.
++ 2 R | Reaktionsweg: $s_1 = v \cdot t = {s1}\,m$
++ 2 R | Bremsweg: $s_2 = \frac{v^2}{2 \cdot a} = {s2}\,m$
++ 2 R | Anhalteweg {sa} m, verglichen mit {d} m: {urteil}
+a 4 | Erkläre, warum sich bei doppeltem Tempo der Bremsweg vervierfacht, der Reaktionsweg aber nur verdoppelt.
++ 2 E | Beim Reagieren bleibt das Tempo gleich. Aus $s = v \cdot t$ folgt: doppeltes Tempo, doppelter Weg.
++ 2 E | Beim Bremsen fährt man schneller und braucht auch länger bis zum Stehen. Zusammen ergibt das $s = \frac{v^2}{2 \cdot a}$, also den vierfachen Weg.
+a 4 | Skizziere das t-v-Diagramm vom Losfahren bis zum Stehen und erkläre, was die Fläche darunter bedeutet.
++ 2 Z | Erst eine steigende Gerade, dann ein waagerechtes Stück beim Reagieren, dann eine steilere fallende Gerade bis null.
++ 2 E | Die Fläche unter der Linie ist der zurückgelegte Weg.
+
+# rutsche | kraefte | Die Paketrutsche | 45
+. In einem Lager gleiten Pakete über eine Rutsche. Vorher misst man auf einer waagerechten Fläche aus demselben Material, mit welcher Kraft $F$ man Pakete der Masse $m$ gleichmäßig ziehen muss.
+T Zugkraft bei gleichmäßiger Bewegung
+a 6 | Zeige mit allen Messwerten, dass die Zugkraft proportional zur Masse ist.
++ 3 A | Du berechnest $\frac{F}{m}$ für jeden Messwert: {q} (in $\frac{N}{kg}$).
++ 2 A | Die Quotienten sind im Rahmen der Messgenauigkeit gleich, also gilt $F \sim m$.
++ 1 A | Der Mittelwert ist {k} $\frac{N}{kg}$.
+a 4 | Erkläre, warum die Zugkraft hier gleich der Reibungskraft ist, und bestimme die Gleitreibungszahl.
+k $\mu = {mu}$
++ 2 E | Die Bewegung ist gleichmäßig. Dann heben sich alle Kräfte auf, die Zugkraft ist also genauso groß wie die Reibungskraft.
++ 2 R | Aus $F = \mu \cdot m \cdot g$ folgt $\mu = \frac{{k}}{9.81} = {mu}$.
+a 4 | Zeichne ein Paket auf der Rutsche mit allen Kräften, die beim Hinuntergleiten wirken.
++ 2 Z | Gewichtskraft senkrecht nach unten, Normalkraft senkrecht zur Rutsche.
++ 1 Z | Reibungskraft parallel zur Rutsche nach oben.
++ 1 Z | Die Hangabtriebskraft ist als Teil der Gewichtskraft eingezeichnet, nicht als zusätzliche Kraft.
+a 7 | Leite eine Formel für die Beschleunigung auf der Rutsche her und berechne sie für den Winkel ${al}^\circ$.
++ 2 R | $F_H = m \cdot g \cdot \sin\alpha$ und $F_N = m \cdot g \cdot \cos\alpha$
++ 2 R | $m \cdot a = F_H - \mu \cdot F_N$
++ 1 R | Die Masse kürzt sich: $a = g \cdot (\sin\alpha - \mu \cdot \cos\alpha)$
++ 2 R | $a = {a}\,\frac{m}{s^2}$
+a 4 | Bestimme den kleinsten Winkel, bei dem ein Paket noch von allein weitergleitet.
++ 2 R | Grenzfall $a = 0$, also $\tan\alpha = \mu$
++ 2 R | $\alpha = {am}^\circ$
+a 4 | Eine Mitarbeiterin sagt: „Schwere Pakete kommen unten schneller an als leichte.“ Beurteile die Aussage.
++ 2 E | In der Formel für $a$ kommt die Masse nicht vor. Schwere und leichte Pakete werden gleich beschleunigt.
++ 2 E | Das gilt, solange die Reibungszahl gleich ist und die Luft kaum bremst. Bei großen, leichten Paketen kann die Aussage also stimmen.
+
+# standlicht | kondensator | Das Standlicht am Fahrrad | 50
+. Ein Standlicht leuchtet weiter, wenn das Fahrrad steht. Die Energie dafür kommt aus einem Kondensator. Zum Testen entlädt man ihn über einen Widerstand von {R} $\Omega$ und misst alle 30 s die Spannung $U$.
+T Spannung am Kondensator
+a 3 | Skizziere einen Schaltplan, mit dem sich diese Messung machen lässt.
++ 1 Z | Kondensator und Widerstand bilden einen geschlossenen Stromkreis.
++ 1 Z | Der Spannungsmesser liegt parallel zum Kondensator.
++ 1 Z | Ein Umschalter verbindet den Kondensator zuerst mit einer Quelle zum Laden.
+a 6 | Zeige mit allen Messwerten, dass die Spannung exponentiell abnimmt.
++ 3 A | Du teilst jeden Wert durch den vorigen: {q}.
++ 2 A | Die Zeitabstände sind gleich, und der Faktor ist im Rahmen der Messgenauigkeit immer derselbe.
++ 1 A | Der Mittelwert ist {qm}. Alle 30 s bleibt also derselbe Anteil übrig, das ist exponentielle Abnahme.
+a 5 | Bestimme die Gleichung $U(t) = U_0 \cdot e^{-k \cdot t}$.
+k $U(t) = {U0}\,V \cdot e^{-{ks} \cdot t}$ mit $t$ in Sekunden
++ 1 R | $U_0 = {U0}\,V$ steht in der Tabelle bei $t = 0$.
++ 2 R | Ansatz: $e^{-k \cdot 30\,s} = {qm}$
++ 2 R | $k = -\frac{\ln {qm}}{30\,s} = {ks}\,\frac{1}{s}$
+a 4 | Bestimme die Kapazität des Kondensators.
++ 2 R | Beim Entladen gilt $k = \frac{1}{R \cdot C}$.
++ 2 R | $C = \frac{1}{R \cdot k} = {C}\,F$
+a 4 | Das Licht ist hell genug, solange die Spannung über 2.0 V liegt. Berechne, wie lange es leuchtet.
++ 2 R | Ansatz: $2.0\,V = {U0}\,V \cdot e^{-k \cdot t}$
++ 2 R | $t = \frac{1}{k} \cdot \ln\frac{{U0}}{2.0} = {t}\,s$
+a 4 | Erkläre, warum die Stromstärke beim Entladen immer kleiner wird.
++ 2 E | Ladung fließt ab. Weil $U = \frac{Q}{C}$ gilt, sinkt damit auch die Spannung am Kondensator.
++ 2 E | Eine kleinere Spannung treibt weniger Strom durch denselben Widerstand, $I = \frac{U}{R}$. Deshalb fließt die Ladung immer langsamer ab.
+a 5 | Das Licht soll mindestens 4 Minuten leuchten. Beurteile, ob ein doppelt so großer Kondensator reicht, und nenne einen anderen Weg.
++ 2 R | Doppeltes $C$ halbiert $k$, die Leuchtdauer verdoppelt sich auf {t2} s.
++ 1 R | Verglichen mit 240 s: {urteil}
++ 2 E | Ein größerer Widerstand, also ein sparsameres Licht, hilft genauso. Es zählt nur das Produkt $R \cdot C$.
+
+# elektronen | magnetfeld | Elektronen auf der Waage | 50
+. Elektronen werden mit der Spannung $U$ beschleunigt und fliegen dann senkrecht in ein Magnetfeld mit $B = {B}\,mT$. Dort laufen sie auf einem Kreis mit dem Radius $r$.
+T Radius der Kreisbahn
+a 4 | Erkläre, warum die Elektronen auf einer Kreisbahn laufen und dabei nicht schneller werden.
++ 2 E | Die Lorentzkraft steht immer senkrecht zur Geschwindigkeit. Sie ändert die Richtung, aber nicht das Tempo.
++ 2 E | Ihr Betrag bleibt dadurch gleich, sie wirkt als Zentripetalkraft und zeigt immer zum Mittelpunkt.
+a 3 | Die Elektronen fliegen in der Zeichnung nach rechts und werden nach oben abgelenkt. Gib die Richtung des Magnetfelds an und begründe sie.
++ 1 E | Elektronen sind negativ geladen, deshalb nimmt man die linke Hand (oder die rechte und dreht das Ergebnis um).
++ 2 E | Das Magnetfeld zeigt aus der Zeichnung heraus, auf dich zu.
+a 6 | Leite her: $\frac{e}{m} = \frac{2 \cdot U}{B^2 \cdot r^2}$
++ 2 R | Beschleunigen: $e \cdot U = \frac{1}{2} \cdot m \cdot v^2$
++ 2 R | Kreisbahn: $e \cdot v \cdot B = \frac{m \cdot v^2}{r}$, also $v = \frac{e \cdot B \cdot r}{m}$
++ 2 R | Einsetzen und nach $\frac{e}{m}$ umstellen.
+a 7 | Zeige mit allen Messwerten, dass $U$ proportional zu $r^2$ ist, und bestimme daraus $\frac{e}{m}$.
+k $\frac{e}{m} = {em} \cdot 10^{11}\,\frac{C}{kg}$
++ 3 A | Du berechnest $\frac{U}{r^2}$ für jeden Messwert: {q} (in $10^4\,\frac{V}{m^2}$).
++ 1 A | Die Quotienten sind im Rahmen der Messgenauigkeit gleich, also gilt $U \sim r^2$.
++ 3 R | $\frac{e}{m} = \frac{2}{B^2} \cdot {k} \cdot 10^4\,\frac{V}{m^2} = {em} \cdot 10^{11}\,\frac{C}{kg}$
+a 3 | Der genaue Wert ist $1.76 \cdot 10^{11}\,\frac{C}{kg}$. Berechne die Abweichung in Prozent und nenne eine mögliche Ursache.
++ 1 R | Die Abweichung beträgt {p} %.
++ 2 E | Zum Beispiel lässt sich der Radius nur ungenau ablesen. Er geht quadratisch ein, ein kleiner Fehler zählt also doppelt.
+a 4 | Beschreibe und erkläre die Bahn, wenn die Elektronen schräg zum Magnetfeld hineinfliegen.
++ 2 E | Der Teil der Geschwindigkeit parallel zum Feld bleibt unverändert, denn in dieser Richtung wirkt keine Kraft.
++ 2 E | Der senkrechte Teil ergibt einen Kreis. Zusammen entsteht eine Schraubenbahn.
+
+# windrad | induktion | Strom aus dem kleinen Windrad | 45
+. In einem kleinen Windrad dreht sich eine Spule mit $N = {N}$ Windungen und der Fläche $A = {A}\,cm^2$ zwischen zwei Magneten. Gemessen wird der größte Wert der Spannung $\hat{U}$ bei verschiedenen Drehfrequenzen $f$.
+T Scheitelspannung
+a 4 | Erkläre, warum in der drehenden Spule eine Spannung entsteht.
++ 2 E | Beim Drehen ändert sich ständig die Fläche, die senkrecht zum Feld steht. Damit ändert sich der magnetische Fluss durch die Spule.
++ 2 E | Nach dem Induktionsgesetz entsteht eine Spannung, solange sich der Fluss ändert.
+a 6 | Zeige mit allen Messwerten, dass die Scheitelspannung proportional zur Frequenz ist.
++ 3 A | Du berechnest $\frac{\hat{U}}{f}$ für jeden Messwert: {q} (in V s).
++ 2 A | Die Quotienten sind im Rahmen der Messgenauigkeit gleich, also gilt $\hat{U} \sim f$.
++ 1 A | Der Mittelwert ist {k} V s.
+a 6 | Leite aus $\Phi(t) = B \cdot A \cdot \cos(2\pi \cdot f \cdot t)$ die Formel $\hat{U} = 2\pi \cdot f \cdot N \cdot B \cdot A$ her.
++ 2 R | Induktionsgesetz: $U(t) = -N \cdot \Phi'(t)$
++ 3 R | Ableiten mit der Kettenregel: $U(t) = N \cdot B \cdot A \cdot 2\pi \cdot f \cdot \sin(2\pi \cdot f \cdot t)$
++ 1 R | Der Sinus wird höchstens 1, dann steht dort $\hat{U}$.
+a 4 | Bestimme die Stärke des Magnetfelds.
+k $B = {B}\,mT$
++ 2 R | $B = \frac{\hat{U}}{f} \cdot \frac{1}{2\pi \cdot N \cdot A}$, mit $A$ in $\mathrm{m^2}$
++ 2 R | $B = {B}\,mT$
+a 4 | Schließt man eine Lampe an, dreht sich das Windrad schwerer. Erkläre das.
++ 2 E | Jetzt fließt ein Strom, und auf die stromdurchflossene Spule wirkt im Magnetfeld eine Kraft.
++ 2 E | Nach der Lenzschen Regel wirkt sie gegen die Drehung. Sonst käme die Energie für die Lampe aus dem Nichts.
+a 4 | Bei 15 Hz sollen {Uz} V erreicht werden. Nenne zwei Möglichkeiten und rechne eine davon durch.
++ 2 E | Zwei von diesen: mehr Windungen, stärkere Magnete, größere Fläche.
++ 2 R | Zum Beispiel $N = \frac{\hat{U}}{2\pi \cdot f \cdot B \cdot A}$, das sind mindestens {N2} Windungen.
+
+# waage | schwingungen | Wiegen ohne Gewicht | 45
+. Auf einer Raumstation setzt man sich zum Wiegen auf einen Sitz, der an einer Feder schwingt. Zum Eichen misst man die Schwingungsdauer $T$ für bekannte Massen $m$ (der Sitz ist schon eingerechnet).
+T Schwingungsdauer
+a 4 | Erkläre, warum eine normale Waage auf der Raumstation nichts anzeigt, dieser Sitz aber funktioniert.
++ 2 E | Station, Waage und Mensch fallen gemeinsam um die Erde. Niemand drückt auf die Waage, deshalb zeigt sie null.
++ 2 E | Die Schwingungsdauer hängt davon ab, wie träge die Masse ist. Das ist überall gleich, auch ohne Gewicht.
+a 6 | Zeige mit allen Messwerten, dass $T^2$ proportional zur Masse ist.
++ 3 A | Du berechnest $\frac{T^2}{m}$ für jeden Messwert: {q} (in $\frac{s^2}{kg}$).
++ 2 A | Die Quotienten sind im Rahmen der Messgenauigkeit gleich, also gilt $T^2 \sim m$.
++ 1 A | Der Mittelwert ist {k} $\frac{s^2}{kg}$.
+a 4 | Bestimme die Federkonstante.
+k $D = {D}\,\frac{N}{m}$
++ 2 R | Aus $T = 2\pi \cdot \sqrt{\frac{m}{D}}$ folgt $\frac{T^2}{m} = \frac{4\pi^2}{D}$.
++ 2 R | $D = \frac{4\pi^2}{{k}\,\frac{s^2}{kg}} = {D}\,\frac{N}{m}$
+a 4 | Bei einer Astronautin misst man $T = {Ta}\,s$. Bestimme ihre Masse mit Sitz.
++ 2 R | $m = \frac{T^2 \cdot D}{4\pi^2}$, oder $T^2$ geteilt durch den Mittelwert von oben
++ 2 R | $m = {ma}\,kg$
+a 5 | Sie wird {s} cm weit ausgelenkt und losgelassen. Berechne ihre größte Geschwindigkeit und gib an, wo sie auftritt.
++ 2 R | $v_{max} = \hat{s} \cdot \frac{2\pi}{T}$
++ 2 R | $v_{max} = {v}\,\frac{m}{s}$
++ 1 E | Sie tritt beim Durchgang durch die Ruhelage auf.
+a 4 | Jemand möchte an Bord ein Fadenpendel als Uhr benutzen. Beurteile die Idee.
++ 2 E | Ein Fadenpendel braucht das Gewicht, das es zurückzieht. Ohne spürbares Gewicht gibt es keine rücktreibende Kraft.
++ 2 E | Es schwingt nicht. In $T = 2\pi \cdot \sqrt{\frac{l}{g}}$ würde $T$ für immer kleineres $g$ unendlich groß.
+
+# lichtsensor | quanten | Der Lichtsensor | 45
+. Eine Photozelle dient als Lichtsensor. Man beleuchtet sie mit Licht der Frequenz $f$ und erhöht eine Gegenspannung, bis kein Strom mehr fließt. Für das Metall kommen infrage: Cäsium (Austrittsarbeit 2.1 eV), Natrium (2.4 eV) und Zink (4.3 eV).
+T Gegenspannung, bei der der Strom gerade null wird
+a 4 | Erkläre, was die gemessene Gegenspannung über die Elektronen verrät.
++ 2 E | Bei dieser Spannung schaffen es auch die schnellsten Elektronen gerade nicht mehr bis zur anderen Seite.
++ 2 E | Ihre ganze Bewegungsenergie steckt dann im elektrischen Feld: $E_{kin} = e \cdot U$.
+a 7 | Trage $E_{kin}$ in eV gegen $f$ auf und bestimme aus dem Diagramm die Plancksche Konstante.
+k $h = {h} \cdot 10^{-15}\,eV\,s$
++ 3 Z | Achsen beschriftet, alle Punkte richtig, eine Ausgleichsgerade statt einer Zickzacklinie.
++ 2 A | Ein großes Steigungsdreieck auf der Geraden, nicht zwischen zwei Messpunkten.
++ 2 R | Die Steigung ist $h = {h} \cdot 10^{-15}\,eV\,s = {hj} \cdot 10^{-34}\,J\,s$.
+a 4 | Bestimme die Austrittsarbeit und damit das Metall.
++ 2 R | $W = h \cdot f - E_{kin} = {W}\,eV$, oder am Achsenabschnitt abgelesen
++ 2 A | Am besten passt {mat}.
+a 4 | Prüfe durch eine Rechnung, ob der Sensor auf rotes Licht mit 650 nm reagiert.
++ 2 R | $E = \frac{h \cdot c}{\lambda} = 1.9\,eV$
++ 2 R | Das ist weniger als die Austrittsarbeit. Es werden keine Elektronen frei, der Sensor reagiert nicht.
+a 4 | Das Licht wird doppelt so hell, die Farbe bleibt gleich. Erkläre, was sich ändert und was nicht.
++ 2 E | Es kommen doppelt so viele Photonen an und lösen doppelt so viele Elektronen aus. Der Strom wird größer.
++ 2 E | Jedes Photon hat aber dieselbe Energie wie vorher. Die Gegenspannung bleibt gleich.
+a 4 | Begründe, warum man dieses Ergebnis mit einer reinen Lichtwelle nicht erklären kann.
++ 2 E | Eine hellere Welle hat mehr Energie. Dann müssten auch die Elektronen schneller werden, und jede Farbe müsste irgendwann reichen.
++ 2 E | Beobachtet wird das Gegenteil: Unter einer bestimmten Frequenz passiert gar nichts, darüber sofort etwas.
+
+# technetium | radioaktiv | Technetium im Krankenhaus | 45
+. Für eine Untersuchung der Schilddrüse bekommt man eine kleine Menge Technetium gespritzt. Es sendet Gammastrahlung aus. Vorher misst man im Labor alle 2 h die Aktivität $A$ einer Probe.
+T Aktivität der Probe
+a 6 | Zeige mit allen Messwerten, dass die Aktivität exponentiell abnimmt.
++ 3 A | Du teilst jeden Wert durch den vorigen: {q}.
++ 2 A | Die Zeitabstände sind gleich, und der Faktor ist im Rahmen der Messgenauigkeit immer derselbe.
++ 1 A | Der Mittelwert ist {qm}.
+a 5 | Bestimme die Zerfallskonstante und die Halbwertszeit.
+k $T_{1/2} = {T}\,h$
++ 3 R | $\lambda = -\frac{\ln {qm}}{2\,h} = {l}\,\frac{1}{h}$
++ 2 R | $T_{1/2} = \frac{\ln 2}{\lambda} = {T}\,h$
+a 4 | Die Probe wird um 7 Uhr hergestellt und um {uhr} Uhr gespritzt. Berechne die Aktivität zu diesem Zeitpunkt.
++ 2 R | $A(t) = A_0 \cdot e^{-\lambda \cdot t}$ mit $t = {dt}\,h$
++ 2 R | $A = {A1}\,MBq$
+a 4 | Berechne, wie viele Technetium-Kerne am Anfang in der Probe waren.
++ 2 R | $A_0 = \lambda \cdot N_0$, mit $\lambda = {ls} \cdot 10^{-5}\,\frac{1}{s}$
++ 2 R | $N_0 = \frac{A_0}{\lambda} = {N} \cdot 10^{13}$
+a 4 | Erkläre, warum man für solche Bilder Gammastrahlung nimmt und keine Alphastrahlung.
++ 2 E | Gammastrahlung kommt durch den Körper nach außen, dort kann man sie messen.
++ 2 E | Alphastrahlung bleibt schon nach Bruchteilen eines Millimeters im Gewebe stecken. Man sieht außen nichts, und innen richtet sie großen Schaden an.
+a 4 | Eine Patientin fragt, ob sie am nächsten Tag noch strahlt. Beurteile das mit einer Rechnung.
++ 2 R | Nach 24 h sind etwa vier Halbwertszeiten vorbei, es bleiben rund 6 %.
++ 2 E | Der Körper scheidet zusätzlich etwas aus, in Wirklichkeit ist es noch weniger. Genau null wird es nie, aber schnell sehr klein.
+
+# wasserkocher | waerme | Der Wasserkocher | 45
+. Ein Wasserkocher nimmt {P} W auf und erwärmt {m} kg Wasser. Alle 30 s wird die Temperatur $T$ abgelesen.
+T Temperatur des Wassers
+a 5 | Zeige mit allen Messwerten, dass die Temperatur gleichmäßig steigt.
++ 3 A | Du berechnest, um wie viel die Temperatur je 30 s steigt: {q} (in K).
++ 2 A | Die Schritte sind im Rahmen der Messgenauigkeit gleich, im Mittel {k} K je 30 s.
+a 4 | Berechne, wie viel Wärme das Wasser in 30 s aufnimmt. Wasser braucht 4190 J je Kilogramm und Kelvin.
+k $Q = {Q}\,kJ$
++ 2 R | $Q = c \cdot m \cdot \Delta T$
++ 2 R | $Q = 4190 \cdot {m} \cdot {k}\,J = {Q}\,kJ$
+a 4 | Bestimme den Wirkungsgrad des Wasserkochers.
++ 2 R | Aus dem Netz kommen in 30 s $E = P \cdot t = {E}\,kJ$.
++ 2 R | $\eta = \frac{Q}{E} = {eta}$, also rund {pz} %.
+a 3 | Nenne zwei Gründe, warum nicht alle Energie im Wasser landet.
++ 2 E | Der Kocher selbst wird auch warm.
++ 1 E | Heißes Wasser gibt Wärme an die Luft ab, und ein Teil verdunstet.
+a 4 | Berechne, wie lange es vom Start bis zum Sieden bei 100 °C dauert.
++ 2 R | Es fehlen {dT} K.
++ 2 R | $t = \frac{{dT}}{{k}} \cdot 30\,s = {t}\,s$
+a 4 | Der Kocher schaltet nicht ab. Berechne, wie viel Wasser in 5 Minuten verdampft, wenn weiter {pz} % der Energie im Wasser landen. Für 1 kg braucht man 2257 kJ.
++ 2 R | $Q = {eta} \cdot {P}\,W \cdot 300\,s = {Q5}\,kJ$
++ 2 R | $m = \frac{Q}{q} = {mv}\,kg$
+a 4 | Erkläre mit Teilchen, warum die Temperatur beim Sieden nicht weiter steigt.
++ 2 E | Die Energie trennt die Teilchen voneinander, sie lösen sich ganz aus der Flüssigkeit.
++ 2 E | Schneller werden sie dabei im Mittel nicht, also bleibt die Temperatur gleich.
+
+# taucher | gase | Luft unter Wasser | 45
+. Ein Ballon mit Luft wird in einem See nach unten gezogen. Das Wasser hat überall dieselbe Temperatur. Zu jedem Druck $p$ wird das Volumen $V$ des Ballons bestimmt.
+T Druck und Volumen
+a 4 | Erkläre, warum der Druck mit der Tiefe zunimmt, und berechne ihn für {d} m. An der Oberfläche sind es 1.0 bar.
++ 2 E | Auf jeder Fläche lastet das Wasser darüber. Je tiefer, desto mehr Wasser.
++ 2 R | $p = p_0 + \rho \cdot g \cdot h = {p}\,bar$
+a 6 | Zeige mit allen Messwerten, dass Druck und Volumen antiproportional sind.
++ 3 A | Du berechnest $p \cdot V$ für jeden Messwert: {q} (in bar mal Liter).
++ 2 A | Die Produkte sind im Rahmen der Messgenauigkeit gleich, also gilt $V \sim \frac{1}{p}$.
++ 1 A | Der Mittelwert ist {k}.
+a 4 | Erkläre mit Teilchen, warum der Ballon kleiner wird und nicht einfach platt gedrückt.
++ 2 E | Auf weniger Raum treffen die Teilchen im Ballon öfter auf seine Haut, der Druck innen steigt.
++ 2 E | Er schrumpft nur so weit, bis die Luft innen so stark drückt wie das Wasser außen.
+a 5 | Eine Taucherin hat eine Flasche mit 12 L und 200 bar. Bei 50 bar muss sie oben sein. Sie atmet in jeder Minute {a} L. Berechne, wie lange die Luft in {d} m Tiefe reicht.
+k Etwa {t} Minuten
++ 2 R | Nutzbar sind $12\,L \cdot 150\,bar$, also 1800 bar mal Liter.
++ 3 R | Unten braucht sie je Minute ${a} \cdot {p}$, also {b} bar mal Liter. Das reicht {t} Minuten.
+a 4 | Die volle Flasche liegt in der Sonne und wird von 10 °C auf {T} °C warm. Berechne den Druck.
++ 2 R | Bei gleichem Volumen gilt $\frac{p_2}{p_1} = \frac{T_2}{T_1}$ mit der Temperatur in Kelvin.
++ 2 R | $p_2 = 200\,bar \cdot \frac{{TK}}{283} = {p2}\,bar$
+a 4 | Jemand hält beim Auftauchen aus 10 m Tiefe die Luft an. Beurteile das.
++ 2 R | In 10 m Tiefe sind es rund 2 bar, oben 1 bar. Die Luft in der Lunge will sich auf das Doppelte ausdehnen.
++ 2 E | Die Lunge kann dabei reißen, das ist lebensgefährlich. Beim Auftauchen muss man ausatmen.
+
+# achterbahn | untersuchung | Ein Stück Achterbahn | 45
+. Ein Stück Achterbahn verläuft für $0 \le x \le 8$ wie der Graph von $f(x) = {fx}$. Eine Einheit entspricht 5 m.
+a 5 | Bestimme rechnerisch den Hochpunkt und den Tiefpunkt der Bahn.
+k Die Extremstellen sind $x = 2$ und $x = 6$.
++ 1 R | $f'(x) = {f1}$
++ 2 R | $f'(x) = 0$ ergibt $x = 2$ und $x = 6$.
++ 2 R | Hochpunkt $(2 \mid {h})$, Tiefpunkt $(6 \mid {ti})$, jeweils mit Vorzeichenwechsel oder $f''$ begründet.
+a 4 | Bestimme die steilste Stelle zwischen den beiden Punkten und den Winkel, den die Bahn dort mit der Waagerechten bildet.
++ 2 R | $f''(x) = 0$ ergibt die Wendestelle $x = 4$.
++ 2 R | $f'(4) = {m}$, also ist der Winkel $\arctan({mb}) = {w}^\circ$.
+a 4 | Bei $x = 8$ soll ein gerades Stück ohne Knick anschließen. Bestimme die Gleichung der Geraden.
++ 2 R | Ohne Knick heißt gleiche Steigung: $f'(8) = {m8}$, dazu $f(8) = {f8}$.
++ 2 R | $y = {m8} \cdot (x - 8) + {f8}$
+a 4 | Bestimme den Bereich zwischen Hoch- und Tiefpunkt, in dem die Bahn steiler als 45° abfällt.
++ 2 R | Ansatz: $f'(x) = -1$
++ 2 R | Steiler als 45° ist sie für ${x1} < x < {x2}$.
+a 4 | Begründe ohne Rechnung, dass jede ganzrationale Funktion dritten Grades genau eine Wendestelle hat.
++ 2 E | Die zweite Ableitung ist eine lineare Funktion, deren Steigung nicht null ist.
++ 2 E | Eine solche Gerade schneidet die x-Achse genau einmal und wechselt dort das Vorzeichen.
+a 4 | Skizziere die Bahn mit den berechneten Punkten.
++ 2 Z | Hochpunkt und Tiefpunkt liegen richtig.
++ 2 Z | Dazwischen liegt der Wendepunkt $(4 \mid {fw})$, der Verlauf hat dort die größte Steilheit.
+
+# becken | integral | Das Regenbecken | 45
+. Bei einem Gewitter läuft Wasser in ein Regenbecken, in dem schon etwas Wasser steht. Die Zuflussrate ist $f(t) = -{a} t^2 + {b} t$ für $0 \le t \le 8$ ($t$ in Stunden, $f(t)$ in Kubikmetern pro Stunde).
+a 4 | Bestimme den Zeitpunkt, zu dem am meisten Wasser zufließt, und die Rate dazu.
++ 2 R | $f'(t) = -{a2} t + {b} = 0$ ergibt $t = 4$.
++ 2 R | $f(4) = {max}$, also {max} Kubikmeter pro Stunde.
+a 5 | Berechne, wie viel Wasser in den 8 Stunden insgesamt zufließt.
+k {V} Kubikmeter
++ 2 R | Ansatz: $\int_0^8 f(t)\,dt$
++ 2 R | Stammfunktion: $F(t) = -{a3} t^3 + {b2} t^2$
++ 1 R | $F(8) - F(0) = {V}$
+a 3 | Berechne die durchschnittliche Zuflussrate.
++ 1 R | Gesamtmenge geteilt durch die Zeit
++ 2 R | $\frac{{V}}{8} = {mi}$, also {mi} Kubikmeter pro Stunde.
+a 5 | Von Anfang an pumpt eine Pumpe {c} Kubikmeter pro Stunde ab. Bestimme, in welchem Zeitraum das Becken voller wird.
++ 2 E | Es wird voller, solange mehr zufließt als abgepumpt wird, also für $f(t) > {c}$.
++ 3 R | $f(t) = {c}$ ergibt $t = 1$ und $t = 7$. Das Becken wird zwischen der 1. und der 7. Stunde voller.
+a 6 | Berechne, um wie viel die Wassermenge in diesem Zeitraum zunimmt.
++ 2 R | Ansatz: $\int_1^7 (f(t) - {c})\,dt$
++ 2 R | Stammfunktion: $-{a3} t^3 + {b2} t^2 - {c} t$
++ 2 R | Sie nimmt um {Z} Kubikmeter zu.
+a 4 | Erkläre im Zusammenhang, was $\int_0^t f(x)\,dx$ bedeutet und warum die Ableitung davon wieder $f(t)$ ist.
++ 2 E | Es ist die Wassermenge, die bis zum Zeitpunkt $t$ zugeflossen ist.
++ 2 E | Wie schnell sich diese Menge gerade ändert, ist genau die Zuflussrate zum Zeitpunkt $t$. Das sagt der Hauptsatz.
+
+# samen | binomial | Keimen die Samen? | 45
+. Auf einer Packung steht: „Mindestens {pp} % der Samen keimen.“ $X$ ist die Anzahl der Samen, die in einer Stichprobe keimen. Rechne zuerst mit genau {pp} %.
+a 3 | Nenne die Annahmen, unter denen $X$ binomialverteilt ist.
++ 1 E | Jeder Samen keimt oder keimt nicht, mehr Möglichkeiten gibt es nicht.
++ 1 E | Die Wahrscheinlichkeit ist für alle Samen gleich.
++ 1 E | Die Samen beeinflussen sich nicht gegenseitig.
+a 5 | Berechne für 20 Samen die Wahrscheinlichkeit, dass genau {k} keimen, und die, dass mindestens {k} keimen.
++ 2 R | $P(X = {k}) = {p1}$
++ 3 R | $P(X \ge {k}) = 1 - P(X \le {km}) = {p2}$
+a 4 | Bestimme für 100 Samen den Erwartungswert und die Standardabweichung.
++ 2 R | $\mu = n \cdot p = {pp}$
++ 2 R | $\sigma = \sqrt{n \cdot p \cdot (1 - p)} = {sg}$
+a 6 | Eine Gärtnerei testet 100 Samen und will die Angabe auf der Packung nur anzweifeln, wenn sie sich dabei mit höchstens 5 % Wahrscheinlichkeit irrt. Bestimme die Entscheidungsregel.
+k Sie zweifelt, wenn höchstens {g} Samen keimen.
++ 2 R | Nullhypothese: $p \ge {p}$. Nur wenige gekeimte Samen sprechen dagegen, der Test ist linksseitig.
++ 3 R | $P(X \le {g}) = {pg}$ liegt noch unter 0.05, $P(X \le {g1}) = {pg1}$ schon darüber.
++ 1 R | Sie zweifelt die Angabe an, wenn höchstens {g} Samen keimen.
+a 4 | Beschreibe, was hier der Fehler 2. Art bedeutet.
++ 2 E | In Wirklichkeit keimen weniger als {pp} % der Samen.
++ 2 E | In der Stichprobe keimen aber zufällig genug. Die Gärtnerei glaubt der Packung, obwohl die Angabe falsch ist.
+a 4 | Bestimme, wie viele Samen man mindestens säen muss, damit mit mindestens 99 % Wahrscheinlichkeit wenigstens einer nicht keimt.
++ 2 R | Ansatz: $1 - {p}^n \ge 0.99$
++ 2 R | $n \ge \frac{\ln 0.01}{\ln {p}}$, also mindestens {n} Samen.

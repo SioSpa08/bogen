@@ -1,15 +1,15 @@
 import { melde } from './dom';
 import type { Hinweis } from './einfuehrung';
 import { kopfHoehe } from './malen';
-import { type Klausur, neueSeite, sichere } from './speicher';
+import { erstesHeft, type Klausur, neueSeite, sichere, sichereRegal } from './speicher';
 import { DUNKEL, type Farben, HELL } from './tinte';
-import { type Aufgabe, type Ding, FAECHER, type Fach, type Halb, type Seite, type Stand, type Werkzeug } from './typen';
+import { type Aufgabe, type Ding, gebietVon, type Halb, type Heft, type Ordner, type Seite, type SeitenFach, type Stand, type Werkzeug } from './typen';
 
 /** Was alle Ansichten gemeinsam brauchen. */
 export const app = document.getElementById('app')!;
 export const nacht = matchMedia('(prefers-color-scheme: dark)');
 export const farben = (): Farben => (nacht.matches ? DUNKEL : HELL);
-export const lage: { werkzeug: Werkzeug; staende: Map<string, Stand>; halbe: Map<string, Halb>; klausur?: Klausur; /** Eben geübt: Sein Kästchen malt sich aus, sobald man es wieder sieht. */ frisch: Set<string> } = { werkzeug: 'stift', staende: new Map(), halbe: new Map(), frisch: new Set() };
+export const lage: { werkzeug: Werkzeug; staende: Map<string, Stand>; halbe: Map<string, Halb>; hefte: Map<string, Heft>; ordner: Map<string, Ordner>; klausur?: Klausur; /** Eben geübt: Sein Kästchen malt sich aus, sobald man es wieder sieht. */ frisch: Set<string>; /** Die aufgeschlagene Seite. `ruht`: Gerade schreibt niemand darauf. `ersetzt`: Vom anderen Gerät kam eine neuere Fassung. */ offen?: { id: string; ruht: () => boolean; ersetzt?: boolean } } = { werkzeug: 'stift', staende: new Map(), halbe: new Map(), hefte: new Map(), ordner: new Map(), frisch: new Set() };
 
 export const gehe = (ziel: string): void => {
   if (location.hash === ziel || (ziel === '#/' && !location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -19,7 +19,7 @@ export const speicherFehler = (): void => melde('Der Speicher auf diesem Gerät 
 
 export type Bereich = 'Physik' | 'Mathe';
 export const bereichVon = (f: string): Bereich => (f === 'Mathe' ? 'Mathe' : 'Physik');
-/** In welchem Teil des Hefts man gerade ist. */
+/** Womit man zuletzt gelernt hat. Das steht in der Lernecke oben. */
 export const bereich = (): Bereich => {
   try {
     return bereichVon(localStorage.getItem('bogen-bereich') ?? '');
@@ -27,55 +27,60 @@ export const bereich = (): Bereich => {
     return 'Physik';
   }
 };
-export const wechsleBereich = (b: Bereich): void => {
+export const merkeBereich = (f: string): void => {
+  zeigeBereich(bereichVon(f));
   try {
-    localStorage.setItem('bogen-bereich', b);
+    localStorage.setItem('bogen-bereich', bereichVon(f));
   } catch {
     /* dann eben Physik */
   }
 };
-export const STUFEN = ['EF', 'Q1', 'Q2'] as const;
-/** So heißen die Stufen auf dem Bildschirm. Jahrgänge zählt jedes Land anders, der Stoff baut überall gleich aufeinander auf. */
-export const STUFENNAME: Readonly<Record<(typeof STUFEN)[number], string>> = { EF: 'Grundlagen', Q1: 'Aufbauend', Q2: 'Vertiefung' };
-export type Stufe = (typeof STUFEN)[number];
-/** In welcher Stufe man gerade ist. Beim allerersten Mal ist das noch offen. */
-export const stufe = (): Stufe | null => {
-  try {
-    return STUFEN.find((s) => s === localStorage.getItem('bogen-stufe')) ?? null;
-  } catch {
-    return null;
-  }
-};
-export const merkeStufe = (s: Stufe): void => {
-  try {
-    localStorage.setItem('bogen-stufe', s);
-  } catch {
-    /* dann fragt die Startseite eben noch einmal */
-  }
-};
-/** Färbt Tisch und Ränder passend zum Teil. */
+/** Färbt Tisch und Ränder passend zum Fach. */
 export const zeigeBereich = (b: Bereich): void => void (document.documentElement.dataset.bereich = b);
-export const merkeFach = (f: Fach): void => {
-  wechsleBereich(bereichVon(f));
-  zeigeBereich(bereichVon(f));
+
+/* ---------- Hefte ---------- */
+
+export const hefte = (): Heft[] => [...lage.hefte.values()].filter((h) => !h.geloescht).sort((a, b) => a.erstellt - b.erstellt);
+export const ordner = (): Ordner[] => [...lage.ordner.values()].filter((o) => !o.geloescht).sort((a, b) => a.erstellt - b.erstellt);
+/** Neue Seiten bekommen das Fach ihres Hefts. */
+export const fachVon = (h: Heft): SeitenFach => h.fach || 'Frei';
+export function legeInsRegal(h: Heft | Ordner): void {
+  (h.art === 'heft' ? lage.hefte : lage.ordner).set(h.id, h as never);
+  sichereRegal([h]).catch(speicherFehler);
+}
+const ZULETZT = 'bogen-heft';
+/** Das Heft, in dem man zuletzt war. Darin steckt das Lesezeichen. */
+export const letztesHeft = (): Heft | undefined => {
   try {
-    if (f !== 'Mathe') localStorage.setItem('bogen-fach', f);
+    const h = lage.hefte.get(localStorage.getItem(ZULETZT) ?? '');
+    return h && !h.geloescht ? h : undefined;
   } catch {
-    /* dann eben Mechanik */
+    return undefined;
   }
 };
-export const letztesFach = (): Fach => {
-  if (bereich() === 'Mathe') return 'Mathe';
+export const merkeHeft = (id: string): void => {
   try {
-    return FAECHER.find((f) => f !== 'Mathe' && f === localStorage.getItem('bogen-fach')) ?? 'Mechanik';
+    localStorage.setItem(ZULETZT, id);
   } catch {
-    return 'Mechanik';
+    /* dann eben ohne Lesezeichen */
   }
 };
+/** Wohin eine Seite kommt, die beim Lernen entsteht: ins zuletzt benutzte Heft dieses Fachs. */
+export function heftFuer(fach: string): Heft {
+  const g = gebietVon(fach);
+  const z = letztesHeft();
+  if (z?.fach === g) return z;
+  const da = hefte().find((h) => h.fach === g);
+  if (da) return da;
+  const neu = { ...erstesHeft(g), erstellt: Date.now(), geaendert: Date.now() };
+  legeInsRegal(neu);
+  return neu;
+}
 
 /** Legt eine neue Seite an und schlägt sie auf. */
-export async function lege(fach: Fach, art: Seite['art'], titel = '', mehr: { aufgabe?: Aufgabe; dinge?: Ding[]; kopf?: number; rand?: Seite['rand']; eigen?: boolean; stapel?: string } = {}, vorher?: (id: string) => void): Promise<void> {
+export async function lege(fach: SeitenFach, art: Seite['art'], titel = '', mehr: { aufgabe?: Aufgabe; dinge?: Ding[]; kopf?: number; rand?: Seite['rand']; eigen?: boolean; stapel?: string; heft?: string; klausur?: Seite['klausur'] } = {}, vorher?: (id: string) => void): Promise<void> {
   const s = neueSeite(fach, art, titel);
+  s.heft = mehr.heft ?? heftFuer(fach).id;
   if (mehr.aufgabe) {
     s.aufgabe = mehr.aufgabe;
     s.kopf = mehr.kopf ?? (await kopfHoehe(s));
@@ -84,9 +89,9 @@ export async function lege(fach: Fach, art: Seite['art'], titel = '', mehr: { au
   if (mehr.rand) s.rand = mehr.rand;
   if (mehr.eigen) Object.assign(s, { eigen: true, pruefen: true });
   if (mehr.stapel) s.stapel = mehr.stapel;
+  if (mehr.klausur) s.klausur = mehr.klausur;
   try {
     await sichere(s);
-    merkeFach(fach);
     vorher?.(s.id);
     gehe(`#/seite/${s.id}`);
   } catch {

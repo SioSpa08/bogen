@@ -33,7 +33,7 @@ const gespeichert = (page: Page, id: string): Promise<{ dinge: Array<{ t: string
   ) as never;
 /** Namen stehen in Handschrift, vorgelesen werden sie als Text. */
 const karte = (page: Page, name: string) => page.locator('.karte', { has: page.getByLabel(name, { exact: true }) });
-const mini = (page: Page, name: string) => page.locator('.mini', { has: page.getByLabel(name, { exact: true }) });
+const mini = (page: Page, name: string) => page.locator('.mini', { has: page.getByText(name, { exact: true }) });
 const idVon = (page: Page): string => page.url().split('/seite/')[1].split('/')[0];
 /** Farbige Bildpunkte in einem Ausschnitt des Papiers: Steht dort Tinte? */
 const tinte = (page: Page, x: number, y: number, w: number, h: number): Promise<number> =>
@@ -52,12 +52,14 @@ const tinte = (page: Page, x: number, y: number, w: number, h: number): Promise<
   );
 async function neueSeite(page: Page, art: 'Mitschrift' | 'Aufgabe'): Promise<string> {
   await page.getByRole('button', { name: 'Neue Seite' }).click();
-  await page.locator('.menue button', { has: page.getByLabel(art, { exact: true }) }).click();
+  await page.locator('.menue').getByRole('button', { name: art, exact: true }).click();
   await expect(page.locator('.papier')).toBeVisible();
   await page.locator('.titel').click();
   return idVon(page);
 }
 
+const HEFT = '/#/heft/heft-physik';
+const kapitelKarte = (page: Page, name: string) => page.locator('.thema-karte', { has: page.getByText(name, { exact: true }) });
 test.beforeEach(async ({ page }) => {
   const fehler: string[] = [];
   page.on('pageerror', (e) => fehler.push(e.message));
@@ -67,13 +69,15 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.getItem('mit-einfuehrung') || localStorage.setItem('bogen-einfuehrung', '["alle"]'));
   await page.goto('/');
   // Ein neues Heft ist leer
-  await expect(page.getByLabel('Noch ist alles weiß.')).toBeVisible();
+  await expect(page.locator('.umschlag')).toHaveCount(4);
   await page.evaluate(async () => {
     const [b, s] = await Promise.all([import('/tests/beispiel.ts' as string), import('/src/speicher.ts' as string)]);
     await s.sichereAlle(await b.beispiele());
   });
+  // Alte Seiten kennen noch kein Heft. Beim nächsten Start liegen sie im richtigen
+  await page.goto(HEFT);
   await page.reload();
-  await expect(page.locator('.weiter-karte').getByRole('heading', { name: 'Stehende Wellen' })).toBeVisible();
+  await expect(karte(page, 'Stehende Wellen')).toBeVisible();
 });
 test.afterEach(async ({ page }) => {
   expect((page as unknown as { fehler: string[] }).fehler).toEqual([]);
@@ -110,6 +114,7 @@ test('Finger und Handballen schreiben nicht', async ({ page }) => {
 });
 
 test('Zudecken, auf dem Bogen antworten, aufdecken und einplanen', async ({ page }) => {
+  await page.goto('/#/lernen');
   await page.getByRole('button', { name: 'Üben' }).click();
   const bogen = page.getByRole('region', { name: 'Abdeckbogen' });
   await expect(bogen).toBeVisible();
@@ -139,8 +144,7 @@ test('Zudecken, auf dem Bogen antworten, aufdecken und einplanen', async ({ page
   // Die Schrift auf dem Bogen gehört nicht zur Seite
   expect(nachher?.dinge).toHaveLength(vorher!.dinge.length);
   expect(nachher?.stufe).toBe(0);
-  await page.getByRole('button', { name: 'Zurück zu Start' }).click();
-  await page.locator('.weiter-karte').getByRole('button', { name: 'Grundlagen' }).click();
+  await page.goto('/#/lernen');
   await expect(page.locator('.weiter-karte').getByRole('button', { name: 'Lernen' })).toBeVisible();
   await expect(page.locator('.kaestchen.dran')).toHaveCount(0);
 });
@@ -158,7 +162,7 @@ test('Versuch auf der Seite ausprobieren, festhalten und wieder öffnen', async 
   const id = idVon(page);
   await page.getByRole('button', { name: 'Physik Lab', exact: true }).click();
   // Passend zum Titel steht die schiefe Ebene ganz oben, und ihr Bild ist gezeichnet
-  await expect(page.locator('.mini').first().getByLabel('Schiefe Ebene')).toBeVisible();
+  await expect(page.locator('.mini').first().getByText('Schiefe Ebene')).toBeVisible();
   await expect(page.locator('.mini').first().locator('canvas')).toBeVisible();
   await page.locator('.mini').first().click();
   const fenster = page.getByRole('group', { name: 'Versuch Schiefe Ebene' });
@@ -191,7 +195,6 @@ test('Versuch auf der Seite ausprobieren, festhalten und wieder öffnen', async 
 
 test('Am Versuch ziehen ändert Werte, daneben ziehen verschiebt ihn, Entfernen räumt auf', async ({ page }) => {
   const id = await neueSeite(page, 'Mitschrift');
-  await page.locator('.fachwahl').selectOption('Mechanik');
   await versuch(page, 'Schiefe Ebene');
   const fenster = page.locator('.fenster');
   const winkel = fenster.getByRole('slider').first();
@@ -231,15 +234,12 @@ test('Am Versuch ziehen ändert Werte, daneben ziehen verschiebt ihn, Entfernen 
   await expect.poll(async () => (await gespeichert(page, id))?.dinge.length).toBe(1);
 });
 
-test('Die Auswahl zeigt EF, Q1 und Q2 und lässt sich durchsuchen', async ({ page }) => {
+test('Die Auswahl zeigt alle Versuche und lässt sich durchsuchen', async ({ page }) => {
   await neueSeite(page, 'Mitschrift');
   await page.getByRole('button', { name: 'Physik Lab', exact: true }).click();
-  for (const [fach, n] of [['Mechanik', 13], ['Elektrizität', 15], ['Wellen', 9], ['Quanten', 4], ['Atome', 11]] as const) {
-    await page.locator('.fachwahl').selectOption(fach);
-    await expect(page.locator('.mini')).toHaveCount(n);
-  }
+  await expect(page.locator('.mini')).toHaveCount(62);
   await page.getByPlaceholder('Versuch suchen').fill('millikan');
-  await expect(page.locator('.mini').first().getByLabel('Millikan-Versuch')).toBeVisible();
+  await expect(page.locator('.mini').first().getByText('Millikan-Versuch')).toBeVisible();
   await page.getByPlaceholder('Versuch suchen').fill('Chladni');
   await expect(page.getByText('gibt es nichts')).toBeVisible();
 });
@@ -280,11 +280,12 @@ test('PDF, Papierkorb und Sicherung', async ({ page }) => {
   expect(bytes.subarray(0, 8).toString()).toBe('%PDF-1.4');
   expect(bytes.length).toBeGreaterThan(50_000);
 
+  await page.getByRole('button', { name: 'Zurück zu Physik' }).click();
   await page.getByRole('button', { name: 'Zurück zu Start' }).click();
   await page.getByRole('button', { name: 'Einstellungen' }).click();
   const [sicherung] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Alles sichern' }).click()]);
   const datei = await sicherung.path();
-  await page.getByRole('button', { name: 'Zurück zu Start' }).click();
+  await page.goto(HEFT);
   await karte(page, 'Schiefe Ebene').click();
   await page.getByRole('button', { name: 'Mehr' }).click();
   await page.getByRole('button', { name: 'Seite löschen' }).click();
@@ -302,11 +303,14 @@ test('PDF, Papierkorb und Sicherung', async ({ page }) => {
     };
   }));
   await page.reload();
-  await expect(page.getByLabel('Noch ist alles weiß.')).toBeVisible();
-  await page.getByRole('button', { name: 'Einstellungen' }).click();
+  await expect(page.locator('.schreibblatt')).toBeVisible();
+  await expect(page.locator('.karte')).toHaveCount(0);
+  await page.goto('/#/einstellungen');
   await page.locator('input[type=file]').setInputFiles({ name: 'falsch.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"anders"}') });
   await expect(page.getByRole('status')).toContainText('keine Sicherung');
   await page.locator('input[type=file]').setInputFiles({ name: 'bogen.json', mimeType: 'application/json', buffer: await readFile(datei) });
+  await expect(page.locator('.umschlag').first()).toBeVisible();
+  await page.goto(HEFT);
   await expect(page.locator('.karte')).toHaveCount(2);
   expect((await gespeichert(page, id))?.titel).toBe('Schiefe Ebene');
 });
@@ -336,14 +340,16 @@ const sache = <T>(page: Page, id: string): Promise<T | undefined> =>
   ) as never;
 
 test('Vom Kapitel über den Versuch zum Blatt: aufdecken, einplanen und die eigene Lösung behalten', async ({ page }) => {
-  await expect(page.locator('.thema-karte')).toHaveCount(18);
-  await page.locator('.thema-karte', { has: page.getByLabel('Kräfte', { exact: true }) }).click();
+  await page.goto('/#/lernen');
+  await expect(page.locator('.thema-karte')).toHaveCount(32);
+  await kapitelKarte(page, 'Kräfte').click();
+  await expect(page.getByRole('navigation', { name: 'Dafür brauchst du' }).getByRole('link', { name: 'Bewegung' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Reibung am Hang' })).toBeVisible();
   await page.locator('.teil-versuch', { hasText: 'Schiefe Ebene' }).click();
   // Der Versuch läuft und lässt sich verstellen
   await expect(page.locator('.thema-bild canvas')).toBeVisible();
   await page.getByRole('slider').first().fill('40');
-  await page.locator('.blattzeile', { has: page.getByLabel('Beschleunigung am Hang') }).click();
+  await page.locator('.blattzeile', { has: page.getByText('Beschleunigung am Hang') }).click();
   const bogen = page.getByRole('region', { name: 'Abdeckbogen' });
   await expect(bogen).toBeVisible();
   await stift(page, welle(40, 60), 'pen', '.bogen canvas');
@@ -369,12 +375,11 @@ test('Vom Kapitel über den Versuch zum Blatt: aufdecken, einplanen und die eige
 });
 
 test('Meine Schrift: vorschreiben, sehen, radieren und in Zeichnungen wiederfinden', async ({ page }) => {
-  // „Magnetfeld“ hat ein a, daran sieht man später die eigene Schrift
+  // „Mathe“ hat ein a, daran sieht man auf dem Umschlag die eigene Schrift
   const wort = async (): Promise<string | null> => {
-    await page.goto('/#/kapitel/magnetfeld');
+    await page.goto('/#/');
     await page.reload();
-    await expect(page.locator('h1').getByLabel('Magnetfeld')).toBeVisible();
-    return page.locator('h1 path').getAttribute('d');
+    return page.locator('a[href="#/heft/heft-mathe"] .schild path').first().getAttribute('d');
   };
   const vorher = await wort();
   expect(await wort()).toBe(vorher);
@@ -390,9 +395,9 @@ test('Meine Schrift: vorschreiben, sehen, radieren und in Zeichnungen wiederfind
   await expect.poll(async () => (await sache<Schrift>(page, 'schrift'))?.proben.a?.length).toBe(1);
   // Ein Strich neben den Feldern zählt nicht
   await stift(page, [[4, 60], [20, 64]]);
-  // Überschriften bleiben in der Schrift des Hefts
+  // Auf dem Schild steht der Name jetzt in der eigenen Schrift
   const roh = await sache<Schrift>(page, 'schrift');
-  expect(await wort()).toBe(vorher);
+  expect(await wort()).not.toBe(vorher);
   await page.goto('/#/schrift');
   await expect(page.getByRole('heading', { name: 'Meine Schrift' })).toBeVisible();
   // Verfeinert wird nur beim Zeigen, gespeichert bleibt genau, was man geschrieben hat
@@ -466,6 +471,7 @@ test('Foto einfügen, eigene Formel tippen, Seite duplizieren und suchen', async
   await page.getByRole('button', { name: 'Mehr' }).click();
   await page.getByRole('button', { name: 'Duplizieren' }).click();
   await expect(page.locator('.titel')).toHaveValue('Arbeitsblatt (Kopie)');
+  await page.getByRole('button', { name: 'Zurück zu Physik' }).click();
   await page.getByRole('button', { name: 'Zurück zu Start' }).click();
   await page.getByRole('searchbox').fill('arbeitsbl');
   await expect(page.locator('.karte:visible')).toHaveCount(2);
@@ -477,7 +483,8 @@ test('Endgültig löschen geht nur durch Halten', async ({ page }) => {
   await karte(page, 'Schiefe Ebene').click();
   await page.getByRole('button', { name: 'Mehr' }).click();
   await page.getByRole('button', { name: 'Seite löschen' }).click();
-  await page.getByRole('link', { name: 'Alle Seiten' }).click();
+  await expect(page.locator('.meldung')).toContainText('Papierkorb');
+  await page.goto('/#/');
   await page.getByRole('link', { name: 'Papierkorb' }).click();
   await karte(page, 'Schiefe Ebene').click();
   await page.getByRole('button', { name: 'Mehr' }).click();
@@ -486,7 +493,7 @@ test('Endgültig löschen geht nur durch Halten', async ({ page }) => {
   await weg.click();
   await expect(weg).toHaveText('Gedrückt halten');
   await weg.click({ delay: 1200 });
-  await expect(page.getByLabel('Der Papierkorb ist leer.')).toBeVisible();
+  await expect(page.getByText('Der Papierkorb ist leer.')).toBeVisible();
   await expect(page.locator('.karte')).toHaveCount(0);
 });
 
@@ -498,16 +505,16 @@ test('Alte Beispielseiten verschwinden, eigene Änderungen bleiben', async ({ pa
   await expect.poll(async () => (await gespeichert(page, id))?.dinge.length).toBeGreaterThan(5);
   await page.waitForTimeout(400);
   await page.evaluate(() => localStorage.setItem('bogen-start', '1'));
-  await page.goto('/#/');
+  await page.goto(HEFT);
   await page.reload();
   await expect(karte(page, 'Stehende Wellen')).toBeVisible();
   await expect(karte(page, 'Schiefe Ebene')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Alle Seiten' }).click();
+  await page.goto('/#/');
   await page.getByRole('link', { name: 'Papierkorb' }).click();
   await expect(karte(page, 'Schiefe Ebene')).toBeVisible();
 });
 
-test('Auf der Startseite losschreiben: Der erste Strich ist schon auf der neuen Seite', async ({ page }) => {
+test('Im Heft losschreiben: Der erste Strich ist schon auf der neuen Seite', async ({ page }) => {
   const blatt = page.locator('.schreibblatt');
   const k = Math.min(1, (page.viewportSize()!.width - 24) / 1092);
   await blatt.evaluate(
@@ -555,9 +562,9 @@ test('Lernzettel: ausprobieren, Tipp, selbst erklären, unterbrechen, weitermach
   await frage(page, 'Wusste ich');
   await expect(bogen.getByText('Frage 2 von 6')).toBeVisible();
   await stift(page, welle(40, 120), 'pen', '.bogen canvas');
-  // Mittendrin weg: Auf der Startseite geht es genau dort weiter
+  // Mittendrin weg: In der Lernecke geht es genau dort weiter
   await expect.poll(async () => (await sache<{ jeFrage: unknown[][] }>(page, `halb.${id}`))?.jeFrage.map((f) => f.length)).toEqual([1, 1]);
-  await page.goto('/#/');
+  await page.goto('/#/lernen');
   await page.reload();
   await page.locator('.weiter-karte').getByRole('button', { name: 'Weiter' }).click();
   await expect(bogen.getByText('Frage 2 von 6')).toBeVisible();
@@ -587,20 +594,21 @@ test('Lernzettel ganz lesen und wieder zudecken', async ({ page }) => {
 });
 
 test('Klausur planen: Danach kommt zuerst, was drankommt', async ({ page }) => {
+  await page.goto('/#/lernen');
   await page.getByRole('button', { name: 'Klausur' }).click();
   // Ohne Kapitel geht es nicht weiter
   await page.getByRole('button', { name: 'Fertig' }).click();
-  await expect(page.getByLabel('Tag der Klausur')).toBeVisible();
-  // Die Auswahl bleibt, wenn man die Stufe wechselt
-  await page.getByRole('radio', { name: 'Aufbauend' }).click();
-  await page.locator('.thema-karte', { has: page.getByLabel('Induktion', { exact: true }) }).click();
-  await page.locator('.thema-karte', { has: page.getByLabel('Quanten', { exact: true }) }).click();
-  await page.getByRole('radio', { name: 'Vertiefung' }).click();
+  await expect(page.locator('.tagwahl')).toContainText('in 7 Tagen');
+  await page.getByRole('button', { name: 'Einen Tag später' }).click();
+  await expect(page.locator('.tagwahl')).toContainText('in 8 Tagen');
+  await page.getByRole('button', { name: 'Einen Tag früher' }).click();
+  await kapitelKarte(page, 'Induktion').click();
+  await kapitelKarte(page, 'Quanten').click();
   await page.getByRole('button', { name: 'Fertig' }).click();
   await expect(page.locator('.klausur-knopf')).toHaveText('Klausur in 7 Tagen');
   // Erst die eigene Seite, die heute dran ist, dann die Kapitel der Klausur im Wechsel
   const naechstes = page.locator('.weiter-karte').getByRole('heading');
-  await expect(naechstes.getByLabel('Stehende Wellen')).toBeVisible();
+  await expect(naechstes.getByText('Stehende Wellen')).toBeVisible();
   const lege = (ort: string, was: Record<string, unknown>): Promise<unknown> =>
     page.evaluate(
       ([o, w]) =>
@@ -618,10 +626,10 @@ test('Klausur planen: Danach kommt zuerst, was drankommt', async ({ page }) => {
     );
   await lege('seiten', { faellig: '2999-01-01' });
   await page.reload();
-  await expect(naechstes.getByLabel('Fluss und Spannung')).toBeVisible();
+  await expect(naechstes.getByText('Fluss und Spannung')).toBeVisible();
   await lege('sachen', { id: 'induktion.l.fluss-und-spannung', stufe: 1, faellig: '2999-01-01' });
   await page.reload();
-  await expect(naechstes.getByLabel('Photoeffekt')).toBeVisible();
+  await expect(naechstes.getByText('Photoeffekt')).toBeVisible();
   await page.reload();
   await page.locator('.klausur-knopf').click();
   await expect(page.locator('.thema-karte[aria-pressed=true]')).toHaveCount(2);
@@ -651,11 +659,12 @@ test('Die Einführung kommt einmal und lässt sich wieder holen', async ({ page 
   await page.evaluate(() => {
     localStorage.setItem('mit-einfuehrung', '1');
     localStorage.removeItem('bogen-einfuehrung');
+    location.hash = '#/';
   });
   await page.reload();
   const zettel = page.locator('.hinweis');
-  for (const wort of ['Unterricht', 'Lernen', 'Reihenfolge', 'Klausur']) {
-    await expect(zettel.locator('[aria-label]').first()).toHaveAttribute('aria-label', new RegExp(wort));
+  for (const wort of ['Schlag ein Heft auf', 'Hier lernst du']) {
+    await expect(zettel).toContainText(wort);
     const k = (await zettel.boundingBox())!;
     const v = page.viewportSize()!;
     expect(k.x >= 0 && k.y >= 0 && k.x + k.width <= v.width && k.y + k.height <= v.height).toBe(true);
@@ -663,11 +672,11 @@ test('Die Einführung kommt einmal und lässt sich wieder holen', async ({ page 
   }
   await expect(zettel).toHaveCount(0);
   await page.reload();
-  await expect(page.locator('.weiter-karte')).toBeVisible();
+  await expect(page.locator('.umschlag').first()).toBeVisible();
   await page.waitForTimeout(1000);
   await expect(zettel).toHaveCount(0);
   await page.getByRole('button', { name: 'Einstellungen' }).click();
-  await page.getByRole('button', { name: 'Noch einmal zeigen' }).click();
+  await page.getByRole('button', { name: 'Einführung noch einmal zeigen' }).click();
   await expect(zettel).toBeVisible();
 });
 
@@ -677,7 +686,7 @@ async function beschrieben(page: Page, fach: string, zeilen: Array<[string, numb
     async ([f, z]) => {
       const [sp, fs] = await Promise.all([import('/src/speicher.ts' as string), import('/src/formelschrift.ts' as string)]);
       const dinge = (z as Array<[string, number, number]>).flatMap(([tex, x, y]) => fs.setzeFormel(tex).zuege.map((q: number[]) => ({ t: 's', mit: 'stift', p: Array.from({ length: q.length / 2 }, (_, i) => [x + q[2 * i] * 34, y + q[2 * i + 1] * 34, 0.5]).flat() })));
-      const neu = { ...sp.neueSeite(f, 'mitschrift', 'Beschleunigung'), dinge };
+      const neu = { ...sp.neueSeite(f, 'mitschrift', 'Beschleunigung'), dinge, heft: f === 'Mathe' ? 'heft-mathe' : 'heft-physik' };
       await sp.sichere(neu);
       location.hash = `#/seite/${neu.id}`;
       return neu.id;
@@ -705,15 +714,62 @@ test('Formel antippen, sauber einsetzen und als Diagramm zeichnen', async ({ pag
   expect(s!.dinge.some((q) => q.t === 'f')).toBe(true);
 });
 
-test('Physik und Mathe sind getrennt', async ({ page }) => {
+test('Jedes Heft hat sein Fach: Mathe Lab nur in Mathe, ohne Fach kein Lab', async ({ page }) => {
   await beschrieben(page, 'Mathe', [['f(x) = x^2', 300, 170]]);
   await expect(page.getByRole('button', { name: 'Physik Lab' })).toBeHidden();
-  await page.getByRole('button', { name: 'Zurück zu Start' }).click();
-  await expect(page.locator('.karte', { has: page.getByLabel('Beschleunigung', { exact: true }) })).toHaveCount(0);
-  await page.getByRole('radio', { name: 'Mathe' }).click();
-  await expect(page.locator('.karte', { has: page.getByLabel('Beschleunigung', { exact: true }) })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole('radio', { name: 'Mathe' })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('button', { name: 'Mathe Lab' })).toBeVisible();
+  await page.getByRole('button', { name: 'Zurück zu Mathe' }).click();
+  await expect(karte(page, 'Beschleunigung')).toBeVisible();
+  await page.goto(HEFT);
+  await expect(karte(page, 'Beschleunigung')).toHaveCount(0);
+  await page.goto('/#/heft/heft-notizen');
+  await neueSeite(page, 'Mitschrift');
+  await expect(page.getByRole('button', { name: /Lab$/ })).toHaveCount(0);
+});
+
+test('Ordner und Hefte: anlegen, Fach vorschlagen, Seite verschieben, löschen und zurückholen', async ({ page }) => {
+  await page.goto('/#/');
+  await page.getByRole('button', { name: 'Neues Heft' }).click();
+  const fenster = page.locator('.dialog');
+  await fenster.getByRole('radio', { name: 'Ordner', exact: true }).click();
+  // Ohne Namen geht es nicht weiter
+  await fenster.getByRole('button', { name: 'Anlegen' }).click();
+  await fenster.getByRole('textbox', { name: 'Name' }).fill('Klasse 12');
+  await fenster.getByRole('button', { name: 'Anlegen' }).click();
+  await expect(page.getByRole('heading', { name: 'Klasse 12' })).toBeVisible();
+  // Im Ordner ein Heft: Aus dem Namen wird das Fach vorgeschlagen
+  await page.getByRole('button', { name: 'Neues Heft' }).click();
+  await fenster.getByRole('textbox', { name: 'Name' }).fill('Mathe LK');
+  await expect(fenster.getByRole('radio', { name: 'Mathe', exact: true })).toHaveAttribute('aria-checked', 'true');
+  await fenster.getByRole('radio', { name: 'Tinte' }).click();
+  await fenster.getByRole('button', { name: 'Anlegen' }).click();
+  await expect(page.getByRole('heading', { name: 'Mathe LK' })).toBeVisible();
+  await page.getByRole('button', { name: 'Zurück zu Klasse 12' }).click();
+  await expect(page.locator('.umschlag [data-farbe="3"]')).toHaveCount(1);
+
+  // Eine Seite wandert in das neue Heft und bekommt dessen Fach
+  await page.goto(HEFT);
+  await karte(page, 'Schiefe Ebene').click();
+  const id = idVon(page);
+  await page.getByRole('button', { name: 'Mehr' }).click();
+  await page.getByRole('button', { name: 'In anderes Heft' }).click();
+  await fenster.getByRole('button', { name: 'Mathe LK' }).click();
+  await expect(page.getByRole('button', { name: 'Zurück zu Mathe LK' })).toBeVisible();
+  await expect.poll(async () => ((await gespeichert(page, id)) as unknown as { fach: string })?.fach).toBe('Mathe');
+
+  // Das ganze Heft in den Papierkorb und wieder zurück
+  await page.getByRole('button', { name: 'Zurück zu Mathe LK' }).click();
+  await page.getByRole('button', { name: 'Heft ändern' }).click();
+  await fenster.locator('.halten').click({ delay: 1200 });
+  await expect.poll(async () => Boolean((await gespeichert(page, id))?.geloescht)).toBe(true);
+  await page.getByRole('button', { name: 'Zurückholen' }).click();
+  await expect.poll(async () => Boolean((await gespeichert(page, id))?.geloescht)).toBe(false);
+  // Beim nächsten Öffnen ist alles noch da, und Bogen macht auf der offenen Seite weiter
+  await page.goto(`/#/seite/${id}`);
+  await expect(page.locator('.papier')).toBeVisible();
+  await page.waitForTimeout(500);
+  await page.goto('/');
+  await expect(page).toHaveURL(new RegExp(`#/seite/${id}`));
 });
 
 test('Stift einstellen und Geschriebenes verfeinern', async ({ page }) => {
@@ -785,9 +841,11 @@ test('Vergrößert bleibt die Schrift gestochen scharf', async ({ page }) => {
 test('Aus dem Kopf: ohne Hilfe aufschreiben, vergleichen, Lücken landen im Rand', async ({ page }) => {
   await page.goto('/#/kapitel/bewegung');
   const teil = page.locator('.teil').first();
-  await expect(teil.getByRole('group', { name: 'Verstehen' }).locator('.blattzeile')).toHaveCount(1);
-  await expect(teil.getByRole('group', { name: 'Üben' }).getByText('Herleiten')).toBeVisible();
-  await teil.getByRole('group', { name: 'Können' }).locator('.blattzeile').click();
+  await expect(teil.getByRole('link', { name: 'Lernzettel' })).toBeVisible();
+  await expect(teil.getByText('Herleiten')).toBeHidden();
+  await teil.getByText('Arbeitsblätter').click();
+  await expect(teil.getByText('Herleiten')).toBeVisible();
+  await teil.getByRole('link', { name: 'Aus dem Kopf' }).click();
   await expect(page.locator('.titel')).toHaveValue('Gleichförmig');
   const id = idVon(page);
   // Kein Spicken: Es gibt nur Tipps, und die sind Fragen
@@ -811,8 +869,8 @@ test('Aus dem Kopf: ohne Hilfe aufschreiben, vergleichen, Lücken landen im Rand
   await page.goto('/#/kopf/bewegung.l.wurf');
   await expect(page.locator('.titel')).toHaveValue('Wurf');
   await page.getByRole('button', { name: 'Zurück zu Bewegung' }).click();
-  await expect(page.locator('h1').getByLabel('Bewegung')).toBeVisible();
-  await page.goto('/#/seiten');
+  await expect(page.getByRole('heading', { name: 'Bewegung', exact: true })).toBeVisible();
+  await page.goto(HEFT);
   // Zwei Beispielseiten liegen schon da, dazu kommt genau eine
   await expect(page.locator('.karte')).toHaveCount(3);
 });
@@ -879,7 +937,7 @@ test('Eigener Lernzettel: importieren, prüfen, Fehler üben, bis sie sitzen', a
   await expect.poll(async () => (await sache<{ fehler: Array<{ gut: number }> }>(page, 'bewegung.l.gleichformig.fehler'))?.fehler.map((f) => f.gut)).toEqual([1, 0]);
   // Im Kapitel sind sie zu finden
   await page.goto('/#/kapitel/bewegung');
-  await expect(page.locator('.teil').first().getByRole('group', { name: 'Können' })).toContainText('2 offen');
+  await expect(page.locator('.teil').first()).toContainText('2 offen');
 });
 
 test('Eigener Lernzettel ohne Vorlage: selbst anstreichen', async ({ page }) => {
@@ -934,7 +992,8 @@ test('Messen: Kreuz für Kreuz ein Diagramm, Größe ändern, Mathe in derselben
   await page.getByRole('button', { name: 'Rückgängig' }).click();
   await expect.poll(async () => (await gespeichert(page, id))?.dinge.length).toBe(1);
 
-  await page.locator('.fachwahl').selectOption('Mathe');
+  await page.goto('/#/heft/heft-mathe');
+  await neueSeite(page, 'Mitschrift');
   await page.getByRole('button', { name: 'Mathe Lab', exact: true }).click();
   const labor = page.getByRole('complementary', { name: 'Mathe Lab' });
   await expect(labor.locator('.mini')).toHaveCount(33);
@@ -955,30 +1014,21 @@ test('Regler: genauen Wert eintippen und Möglichkeiten direkt wählen', async (
   await expect(page.getByRole('radio', { name: 'Wien-Filter' })).toHaveAttribute('aria-checked', 'true');
 });
 
-test('Beim ersten Mal eine Frage, danach das passende erste Blatt', async ({ page }) => {
-  await page.evaluate(
-    () =>
-      new Promise((ok) => {
-        const q = indexedDB.open('bogen');
-        q.onsuccess = () => {
-          const t = q.result.transaction('seiten', 'readwrite');
-          t.objectStore('seiten').clear();
-          t.oncomplete = ok;
-        };
-      })
-  );
-  await page.reload();
-  const karte = page.locator('.weiter-karte');
-  await expect(karte.getByRole('heading', { name: 'Wo bist du gerade?' })).toBeVisible();
-  await karte.getByRole('button', { name: 'Aufbauend' }).click();
-  await expect(karte.getByRole('heading', { name: 'Ladung, Kraft und Feld' })).toBeVisible();
-  // Lernweg und Arbeitsblätter zeigen nur diese Stufe
-  await expect(page.locator('.thema-karte').getByLabel('Induktion', { exact: true })).toBeVisible();
-  await expect(page.locator('.thema-karte').getByLabel('Kräfte', { exact: true })).toBeHidden();
-  await expect(page.locator('.kapitelwahl button').first()).toHaveText('Elektrisches Feld');
-  await page.getByRole('radio', { name: 'Grundlagen' }).click();
-  await expect(page.locator('.thema-karte').getByLabel('Kräfte', { exact: true })).toBeVisible();
-  await expect(page.locator('.kapitelwahl button').first()).toHaveText('Bewegung');
+test('Beim ersten Mal: drei Hefte im Regal, in der Lernecke das erste Blatt', async ({ browser }) => {
+  const c = await browser.newContext({ locale: 'de-DE', baseURL: 'http://localhost:5176' });
+  await c.addInitScript(() => localStorage.setItem('bogen-einfuehrung', '["alle"]'));
+  const p = await c.newPage();
+  await p.goto('/');
+  for (const name of ['Physik', 'Mathe', 'Notizen']) await expect(p.getByRole('link', { name, exact: true })).toBeVisible();
+  await p.getByRole('button', { name: 'Lernen' }).click();
+  await expect(p.locator('.weiter-karte').getByRole('heading', { name: 'Gleichförmig' })).toBeVisible();
+  // Alle Themen auf einer Karte, was zuletzt dran war, steht oben
+  await expect(p.locator('.themenreihe')).toHaveCount(9);
+  await expect(p.locator('.fachteil > h2').first()).toHaveText('Physik');
+  await p.locator('a[href="#/kapitel/integral"]').click();
+  await p.getByRole('button', { name: 'Zurück zu Lernecke' }).click();
+  await expect(p.locator('.fachteil > h2').first()).toHaveText('Mathe');
+  await c.close();
 });
 
 test('Die ganze Seite verfeinern und wieder zurück', async ({ page }) => {
@@ -994,10 +1044,10 @@ test('Die ganze Seite verfeinern und wieder zurück', async ({ page }) => {
 
 test('Mathe: Kurve ziehen, Aufgabe mit neuen Zahlen, aus dem Kopf', async ({ page }) => {
   await page.goto('/#/kapitel/ableitung');
-  await expect(page.getByText('Verstehen').first()).toBeVisible();
-  // Rechenaufgabe mit eigenen Zahlen landet als Seite im Heft
-  await page.getByRole('button', { name: /Tangente aufstellen/ }).click();
+  // Das Rechenblatt des Kapitels hat jedes Mal neue Zahlen und liegt neben einer eigenen Seite
+  await page.getByRole('link', { name: /Rechnen/ }).click();
   await expect(page).toHaveURL(/#\/seite\//);
+  await expect(page.locator('.klausurblatt li')).toHaveCount(4);
   await expect(page.getByRole('button', { name: 'Physik Lab' })).toBeHidden();
   await page.goto('/#/thema/m-sekante');
   const regler = page.getByRole('slider', { name: /Abstand h/ });
@@ -1014,6 +1064,65 @@ test('Mathe: Kurve ziehen, Aufgabe mit neuen Zahlen, aus dem Kopf', async ({ pag
   await page.goto('/#/kopf/ableitung.l.von-der-sekante-zur-tangente');
   await page.getByRole('button', { name: 'Tipp' }).click();
   await expect(page.getByRole('button', { name: 'Physik Lab' })).toBeHidden();
+});
+
+test('Umzug: Seiten aus der ersten Fassung bekommen ihr Heft, sonst ändert sich nichts', async ({ page }) => {
+  const vorher = await page.evaluate(async () => {
+    const sp = await import('/src/speicher.ts' as string);
+    const neu = ['Mechanik', 'Mathe', 'Physik'].map((f, i) => ({ ...sp.neueSeite(f, 'mitschrift', `Alt ${f}`), id: `alt-${i}`, heft: undefined, geaendert: 1000 + i, dinge: [{ t: 's', mit: 'stift', p: [300, 300, 0.5, 340, 310, 0.5] }] }));
+    // Dieses Heft liegt im Papierkorb, aber darin liegt noch eine Seite
+    const [h] = (await sp.alleSachen()).hefte.filter((q: { id: string }) => q.id === 'heft-mathe');
+    await sp.sichereRegal([{ ...h, geloescht: Date.now() }]);
+    await sp.sichereAlle(neu);
+    return JSON.stringify(neu);
+  });
+  await page.reload();
+  await expect(page.locator('.karte', { hasText: 'Alt Mechanik' }).or(karte(page, 'Alt Mechanik')).first()).toBeVisible();
+  const nachher = await page.evaluate(async () => {
+    const sp = await import('/src/speicher.ts' as string);
+    const alle = (await sp.alleSeiten()).filter((q: { id: string }) => q.id.startsWith('alt-')).sort((a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id));
+    const { hefte } = await sp.alleSachen();
+    return { wo: alle.map((q: { heft: string }) => q.heft), rest: JSON.stringify(alle.map((q: object) => ({ ...q, heft: undefined }))), mathe: hefte.find((q: { id: string }) => q.id === 'heft-mathe').geloescht ?? null };
+  });
+  expect(nachher.wo).toEqual(['heft-physik', 'heft-mathe', 'heft-physik']);
+  expect(nachher.rest).toBe(vorher);
+  expect(nachher.mathe).toBeNull();
+});
+
+test('Klausuraufgabe: Aufgabenblatt daneben, Punkte vergeben, danach neue Zahlen', async ({ page }) => {
+  await page.goto('/#/kapitel/kondensator');
+  await page.getByRole('link', { name: /Das Standlicht am Fahrrad/ }).click();
+  await expect(page).toHaveURL(/#\/seite\//);
+  const blatt = page.locator('.klausurblatt');
+  await expect(blatt.locator('li')).toHaveCount(7);
+  await expect(page.getByRole('button', { name: 'Physik Lab' })).toBeHidden();
+  // Zum Kontrollergebnis muss man erst tippen
+  await expect(blatt.getByText('in Sekunden')).toBeHidden();
+  await blatt.getByText('Kontrollergebnis').click();
+  await expect(blatt.getByText('in Sekunden')).toBeVisible();
+  const zahlen = await blatt.locator('table').textContent();
+  await stift(page, welle(320, 240));
+  await expect.poll(async () => (await gespeichert(page, idVon(page)))!.dinge.length).toBe(1);
+  await page.reload();
+  // Dieselben Zahlen, auch nach dem Neuladen, und kein zweites Blatt
+  await expect(blatt.locator('table')).toHaveText(zahlen!);
+  await page.getByRole('button', { name: 'Auswerten' }).click();
+  const zeilen = blatt.locator('.erwartet');
+  await expect(zeilen).toHaveCount(18);
+  await zeilen.first().getByRole('radio', { name: '1' }).click();
+  await blatt.getByRole('button', { name: 'Noch 17' }).click();
+  await expect(blatt).toBeVisible();
+  for (let i = 1; i < 18; i++) await zeilen.nth(i).getByRole('radio').last().click();
+  await zeilen.nth(17).getByRole('radio', { name: '0' }).click();
+  await blatt.getByRole('button', { name: 'Fertig' }).click();
+  await expect(page.locator('.stempel')).toHaveAttribute('aria-label', /^29 \/ 31/);
+  await expect(blatt.locator('.bilanz')).toContainText('Erklären4 / 6');
+  await expect(page.getByRole('button', { name: 'Physik Lab' })).toBeVisible();
+  // Noch einmal: dieselbe Aufgabe mit anderen Zahlen auf einer neuen Seite
+  await page.locator('.ergebnis').getByRole('button', { name: 'Blatt noch einmal' }).click();
+  await expect(page.locator('.stempel')).toHaveCount(0);
+  await expect(blatt.locator('.bilanz')).toHaveCount(0);
+  await expect(blatt.locator('table')).not.toHaveText(zahlen!);
 });
 
 test('Vergrößern: Die Stifte bleiben immer an ihrem Platz', async ({ page }) => {
@@ -1084,7 +1193,7 @@ test('Mitschrift über mehrere Seiten: weiterschreiben, blättern, zusammen ausg
   expect(pdf.suggestedFilename()).toBe('Feder.pdf');
   expect(readFileSync(await pdf.path(), 'latin1')).toContain('/Count 2');
 
-  await page.goto('/#/seiten');
+  await page.goto(HEFT);
   await expect(karte(page, 'Feder')).toHaveCount(1);
   await expect(karte(page, 'Feder').locator('.seitenzahl')).toHaveText('2 Seiten');
   await expect(karte(page, 'Feder (2)')).toHaveCount(0);
@@ -1094,10 +1203,13 @@ test('Nichts erinnert an eine Website: kein Menü, kein Wegziehen, kein Markiere
   const verhindert = (wo: string): Promise<boolean[]> =>
     page.evaluate((q) => ['contextmenu', 'dragstart', 'gesturestart'].map((w) => !document.querySelector(q)!.dispatchEvent(new Event(w, { bubbles: true, cancelable: true }))), wo);
   expect(await verhindert('.karte')).toEqual([true, true, true]);
+  await page.goto('/#/');
+  await expect(page.locator('.suche input')).toBeVisible();
+  expect(await verhindert('.umschlag')).toEqual([true, true, true]);
   // Im Suchfeld kann man weiterhin einfügen
   expect(await verhindert('.suche input')).toEqual([false, false, true]);
   const wahl = (wo: string): Promise<string> => page.locator(wo).first().evaluate((e) => getComputedStyle(e).userSelect);
-  expect(await wahl('.karte')).not.toBe('text');
+  expect(await wahl('.umschlag')).not.toBe('text');
   expect(await wahl('.suche input')).toBe('text');
   await page.keyboard.press('ControlOrMeta+a');
   expect(await page.evaluate(() => getSelection()!.toString())).toBe('');
@@ -1150,7 +1262,7 @@ test('Sprache umschalten: alles auf Englisch, nichts Geschriebenes geht verloren
   await page.goto('/#/kapitel/bewegung');
   await expect(page.getByRole('heading', { name: 'Motion', exact: true })).toBeVisible();
   await expect(page.locator('body')).not.toContainText(/Lernzettel|Arbeitsblatt|Gleichförmig/);
-  await page.goto('/#/seiten/Alle');
+  await page.goto(HEFT);
   await expect(page.locator(`a[href*="${id}"]`)).toHaveCount(1);
   await page.goto('/#/einstellungen');
   await wahl.getByRole('radio', { name: 'Deutsch' }).click();
@@ -1159,15 +1271,16 @@ test('Sprache umschalten: alles auf Englisch, nichts Geschriebenes geht verloren
 
 test('Hinein geht es immer oben los, zurück an dieselbe Stelle', async ({ page }) => {
   const rolle = (): Promise<number> => page.evaluate(() => Math.round(window.scrollY));
-  const karte = page.locator('a[href="#/kapitel/kraefte"]').first();
+  await page.goto('/#/lernen');
+  const karte = page.locator('a[href="#/kapitel/integral"]').first();
   await karte.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 40));
   const vorher = await rolle();
   expect(vorher).toBeGreaterThan(100);
-  await page.evaluate(() => (location.hash = '#/kapitel/kraefte'));
-  await expect(page.getByRole('heading', { name: 'Kräfte', exact: true })).toBeVisible();
+  await page.evaluate(() => (location.hash = '#/kapitel/integral'));
+  await expect(page.getByRole('heading', { name: 'Integral', exact: true })).toBeVisible();
   await expect.poll(rolle).toBe(0);
-  await page.evaluate(() => (location.hash = '#/'));
+  await page.evaluate(() => (location.hash = '#/lernen'));
   await expect(karte).toBeVisible();
   await expect.poll(rolle).toBe(vorher);
 });
@@ -1182,7 +1295,7 @@ test('Der allererste Start nimmt die Sprache des Geräts, danach zählt nur noch
   }
   // Wer Bogen schon benutzt, wird nicht umgestellt
   const c = await browser.newContext({ locale: 'en-US', baseURL: 'http://localhost:5176' });
-  await c.addInitScript(() => localStorage.setItem('bogen-stufe', 'Q1'));
+  await c.addInitScript(() => localStorage.setItem('bogen-bereich', 'Mathe'));
   const p = await c.newPage();
   await p.goto('/');
   await expect(p.locator('html')).toHaveAttribute('lang', 'de');

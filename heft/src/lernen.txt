@@ -777,6 +777,169 @@ In der Sonne ist der Druck riesig, und sie hat Zeit: Pro Kubikmeter fusioniert d
 Mit Magnetfeldern. Bei dieser Temperatur ist das Gas ein Plasma aus Ladungen. Sie laufen auf Schraubenlinien um die Feldlinien und berühren die Wand kaum. Das kennst du vom Fadenstrahlrohr.
 ? Warum ist bei Eisen Schluss? | Maximum, Bindungsenergie
 Kerne um Eisen und Nickel sind am festesten gebunden. Für schwerere müsste man Energie hineinstecken. Darum endet dort die Fusion in Sternen.
+# waerme | Temperatur und Wärme | Wärme | EF | Temperatur und Wärme
+## Temperatur und Teilchen | found-heat-conduction
+? Mach den Heizblock heißer. Was ändert sich an den Teilchen? | schneller, zittern, Bewegungsenergie
+Sie zittern stärker. Die Temperatur sagt, wie viel Bewegungsenergie die Teilchen im Mittel haben.
+? Warum gibt es eine tiefste Temperatur? | absoluter Nullpunkt, Kelvin
+Bei −273,15 °C haben die Teilchen so wenig Energie wie überhaupt möglich. Kälter geht nicht. Dort beginnt die Kelvinskala. Ein Schritt ist auf beiden Skalen gleich groß.
+= T = \vartheta + 273{,}15 | T in Kelvin, $\vartheta$ in Grad Celsius.
+? Wie kommt die Wärme durch den Stab? | stoßen, Nachbarn, Elektronen
+Die Teilchen stoßen ihre Nachbarn an und geben Energie weiter. Sie selbst bleiben an ihrem Platz. In Metallen tragen vor allem freie Elektronen die Energie, deshalb leiten Metalle so gut.
+? Stell Kupfer, Eisen und Glas ein. Wovon hängt der Wärmestrom ab? | Material, Querschnitt, Temperaturunterschied, Länge
+Vom Material, vom Querschnitt, vom Temperaturunterschied und von der Länge.
+= P = \lambda \cdot A \cdot \frac{\Delta T}{l} | P ist der Wärmestrom in Watt, $\lambda$ die Wärmeleitfähigkeit.
+? Denkfalle: Im Winter ist ein Geländer aus Metall kälter als eins aus Holz. Stimmt das? | gleich, leitet besser, Wärmestrom
+Nein, beide sind gleich kalt. Metall leitet die Wärme nur schneller aus deiner Hand weg. Die Haut spürt den Wärmestrom, nicht die Temperatur.
+?? Eine Glasscheibe hat 1 m² und ist 4 mm dick. Beide Seiten unterscheiden sich um 2 K. Wie viel Wärme geht durch? | lambda gleich 1, 500 W
+Glas hat $\lambda = 1\,\frac{W}{m \cdot K}$.
+= P = 1 \cdot 1 \cdot \frac{2}{0{,}004} = 500\,W
+## Wärme speichern | th-car-brake | driveMode=emergency, v0Kmh=110
+? Das Auto bremst. Wo bleibt seine Bewegungsenergie? | Scheibe, Wärme, heiß
+Sie wird in den Bremsscheiben zu Wärme. Weg ist sie nicht, sie steckt jetzt im Zittern der Teilchen.
+? Was ist der Unterschied zwischen Wärme und Temperatur? | Energie, Joule, fließt
+Wärme ist Energie, die von heiß nach kalt fließt, gemessen in Joule. Die Temperatur sagt nur, wie heftig sich die Teilchen bewegen. Eine warme Badewanne kann viel mehr Wärme abgeben als ein glühender Nagel.
+? Wie viel Wärme braucht man zum Erwärmen? | Masse, Temperaturunterschied, Stoff
+Doppelte Masse braucht doppelt so viel, doppelter Temperaturunterschied auch. Den Rest bestimmt der Stoff.
+= Q = c \cdot m \cdot \Delta T | c ist die spezifische Wärmekapazität.
+? Warum ist Wasser so ein guter Speicher? | 4190, Eisen 450
+Ein Kilogramm Wasser braucht 4190 J für jedes Kelvin, Eisen nur 450 J. Wasser wärmt sich langsam auf und kühlt langsam ab. Am Meer sind die Winter deshalb milder.
+? Denkfalle: 1 kg Wasser mit 20 °C und 1 kg Eisen mit 80 °C. Werden es zusammen 50 °C? | nein, knapp 26, abgeben gleich aufnehmen
+Nein, nur knapp 26 °C. Das Eisen gibt so viel Wärme ab, wie das Wasser aufnimmt. Dabei ändert sich seine Temperatur viel stärker.
+= c_W \cdot m \cdot (T - 20) = c_E \cdot m \cdot (80 - T)
+?? Ein Auto mit 1200 kg bremst aus 108 km/h. Die Scheiben wiegen 20 kg. Wie viel heißer werden sie? | 30 m/s, 540 kJ, 60 K
+= E = \frac{1}{2} \cdot 1200 \cdot 30^2 = 540\,000\,J
+= \Delta T = \frac{540\,000}{450 \cdot 20} = 60\,K | Ohne Verluste an die Luft.
+## Schmelzen und Verdampfen | th-phase-diagram
+? Was macht die Temperatur, während Eis schmilzt? | bleibt gleich, 0 Grad, Gitter
+Sie bleibt bei 0 °C, bis alles geschmolzen ist. Die Wärme löst die Teilchen aus ihren festen Plätzen, schneller werden sie dabei nicht.
+= Q = m \cdot q | q ist die spezifische Schmelzwärme oder Verdampfungswärme.
+? Warum braucht Verdampfen so viel mehr Energie als Schmelzen? | ganz trennen, 334, 2257
+Beim Schmelzen verlassen die Teilchen nur ihre Plätze. Beim Verdampfen müssen sie ganz voneinander weg. Für 1 kg Wasser sind das 334 kJ beim Schmelzen und 2257 kJ beim Verdampfen.
+? Senk den Druck. Was passiert mit dem Siedepunkt? | sinkt, Everest, Schnellkochtopf
+Er sinkt. Drückt weniger Luft auf das Wasser, entweichen die Teilchen leichter. Auf dem Mount Everest kocht Wasser schon bei etwa 70 °C, im Schnellkochtopf erst bei etwa 120 °C.
+? Was zeigen die drei Linien im Diagramm? | Gleichgewicht, zwei Zustände, Tripelpunkt
+Auf jeder Linie gibt es zwei Zustände nebeneinander. Wo sich alle drei treffen, liegt der Tripelpunkt: Dort gibt es Eis, Wasser und Dampf zugleich.
+? Stell auf CO₂. Warum wird Trockeneis nie nass? | Tripelpunkt, 5 bar, Sublimation
+Der Tripelpunkt von CO₂ liegt bei gut 5 bar. Bei normalem Druck gibt es kein flüssiges CO₂. Es wird direkt vom Eis zum Gas, das heißt Sublimation.
+? Denkfalle: Schwitzen kühlt, weil der Schweiß kalt ist. Stimmt das? | nein, verdunsten, nimmt Wärme mit
+Nein, er ist so warm wie die Haut. Beim Verdunsten entweichen die schnellsten Teilchen, die langsamen bleiben zurück. Die Wärme dafür kommt aus der Haut.
+?? Wie viel Energie braucht man, um 0,5 kg Eis von 0 °C ganz zu verdampfen? | schmelzen, erwärmen, verdampfen, 1500 kJ
+Drei Schritte: schmelzen, auf 100 °C erwärmen, verdampfen. Drei Viertel gehen ins Verdampfen.
+= Q = 167\,kJ + 210\,kJ + 1129\,kJ = 1506\,kJ
+## Dämmen und heizen | th-heat-transfer
+? Auf welche drei Arten verlässt Wärme ein Haus? | Leitung, Strömung, Strahlung
+Durch Leitung in der Wand, durch Strömung mit der warmen Luft und durch Strahlung. Nur Strahlung braucht keinen Stoff dazwischen. So kommt die Wärme der Sonne zu uns.
+? Mach die Dämmung dicker. Was passiert mit dem Wärmestrom? | sinkt, immer weniger, U-Wert
+Er wird kleiner, aber jeder weitere Zentimeter bringt weniger. Wie gut eine Wand dämmt, sagt der U-Wert: je kleiner, desto besser.
+= P = U \cdot A \cdot \Delta T | U in Watt je Quadratmeter und Kelvin.
+? Wie setzt sich der U-Wert zusammen? | Schichten, Widerstand, addieren
+Jede Schicht ist ein Wärmewiderstand $\frac{d}{\lambda}$. Wie bei Widerständen in Reihe zählt man alle zusammen, dazu die Luft innen und außen.
+= \frac{1}{U} = R_i + \frac{d_1}{\lambda_1} + \frac{d_2}{\lambda_2} + R_a
+? Schalte die Wärmebrücke ein. Was ist daran schlecht? | mehr Wärme, kalte Stelle, Schimmel
+Dort geht viel mehr Wärme verloren, und die Wand ist innen kälter. An kalten Stellen schlägt sich Wasser aus der Luft nieder, und es kann schimmeln.
+? Denkfalle: Eine dicke Jacke wärmt. Schmilzt ein Schneemann darin schneller? | nein, hält Luft fest, dämmt
+Nein, langsamer. Die Jacke macht keine Wärme. Sie hält Luft fest, und ruhende Luft leitet sehr schlecht. Dich hält sie warm, den Schneemann kalt.
+?? Eine Wand mit 20 m² hat U = 0,25. Innen sind 20 °C, außen −5 °C. Was kostet das am Tag? | 125 W, 3 kWh
+= P = 0{,}25 \cdot 20 \cdot 25 = 125\,W | Mal 24 h sind das 3 kWh am Tag.
+# gase | Gase und Hauptsätze | Wärme | Q1 | Gase und Hauptsätze
+## Ideales Gas | th-ideal-gas
+? Drück den Kolben hinein. Warum steigt der Druck? | weniger Platz, öfter, Wand
+Die Teilchen haben weniger Platz und treffen öfter auf die Wände. Halbes Volumen heißt doppelter Druck, wenn die Temperatur gleich bleibt.
+? Mach das Gas heißer. Warum steigt der Druck jetzt? | öfter, härter, Kelvin
+Die Teilchen stoßen öfter an und jedes Mal härter. Bei festem Volumen wächst der Druck genau mit der Temperatur in Kelvin.
+= p \cdot V = n \cdot R \cdot T | n ist die Stoffmenge in Mol, $R = 8{,}31\,\frac{J}{mol \cdot K}$.
+? Wann verhält sich ein Gas ideal? | winzig, keine Kräfte, weit weg vom Flüssigwerden
+Wenn die Teilchen winzig sind gegen ihren Abstand und sich nur beim Stoß spüren. Die Luft im Zimmer passt sehr gut. Kurz vor dem Flüssigwerden passt es nicht mehr.
+? Wie schnell sind die Teilchen? | nur Temperatur, leichte schneller, 500 m/s
+Ihre mittlere Bewegungsenergie hängt nur von der Temperatur ab. Leichte Teilchen sind deshalb schneller. Stickstoff schafft bei 20 °C etwa 500 m/s.
+= \frac{1}{2} \cdot m \cdot \overline{v^2} = \frac{3}{2} \cdot k_B \cdot T
+? Denkfalle: Aus 20 °C werden 40 °C. Verdoppelt sich der Druck in der Flasche? | nein, Kelvin, 7 Prozent
+Nein. Es zählt die Temperatur in Kelvin: aus 293 K werden 313 K, das sind nur 7 % mehr.
+?? Ein Reifen hat bei 10 °C einen Druck von 3,0 bar. Nach der Fahrt hat er 50 °C. Und jetzt? | gleiches Volumen, 283 K, 3,4 bar
+Das Volumen bleibt gleich, also wächst der Druck mit T. Gemeint ist der ganze Druck, nicht nur der Überdruck.
+= p_2 = p_1 \cdot \frac{T_2}{T_1} = 3{,}0 \cdot \frac{323}{283} = 3{,}4\,bar
+## Erster Hauptsatz | th-pv-process
+? Auf welche zwei Arten bekommt ein Gas Energie? | Wärme, Arbeit, innere Energie
+Man kann es erwärmen oder zusammendrücken. Beides steckt danach als innere Energie in der Bewegung der Teilchen.
+= \Delta U = Q + W | Was hineingeht, ist positiv. Was das Gas abgibt, ist negativ.
+? Was bedeutet die Fläche unter der Kurve? | Arbeit, Kolben
+Schiebt das Gas den Kolben hinaus, gibt es Arbeit ab. Die Fläche unter der Kurve im p-V-Diagramm ist genau diese Arbeit.
+= W = -p \cdot \Delta V | Bei gleichem Druck.
+? Schalte die vier Vorgänge durch. Was bleibt jeweils gleich? | Temperatur, Druck, Volumen, keine Wärme
+Isotherm: die Temperatur. Isobar: der Druck. Isochor: das Volumen. Adiabatisch heißt, dass keine Wärme hinein- oder hinausgeht.
+? Warum fällt die Adiabate steiler ab als die Isotherme? | kühlt ab, eigene Energie
+Ohne Wärme von außen zahlt das Gas die Arbeit aus der eigenen Energie. Es kühlt ab, und der Druck sinkt zusätzlich.
+= p_1 \cdot V_1^{\kappa} = p_2 \cdot V_2^{\kappa} | Für Luft ist $\kappa = 1{,}4$.
+? Denkfalle: Wer einem Gas Wärme zuführt, macht es immer heißer. Stimmt das? | nein, isotherm, alles in Arbeit
+Nein. Dehnt es sich dabei genug aus, geht alles als Arbeit wieder hinaus. Genau das passiert bei der Isotherme: $\Delta U = 0$.
+?? Ein Gas nimmt 500 J Wärme auf und dehnt sich bei 1,0 bar um 2,0 L aus. Wie ändert sich seine innere Energie? | minus 200 J, plus 300 J
+= W = -10^5 \cdot 0{,}002 = -200\,J
+= \Delta U = 500\,J - 200\,J = 300\,J
+## Wärmepumpe und Wirkungsgrad | th-heat-pump
+? Wie holt eine Wärmepumpe Wärme aus kalter Luft? | verdampfen, verdichten, verflüssigen, entspannen
+Das Kältemittel ist noch kälter als die Luft und verdampft, dabei nimmt es Wärme auf. Der Verdichter drückt es zusammen, es wird heiß. Im Haus wird es flüssig und gibt die Wärme ab. Im Ventil wird es wieder kalt.
+? Was sagt die Leistungszahl? | Wärme je Strom, 4, drei von draußen
+Wie viel Wärme man für 1 kWh Strom bekommt. Bei 4 sind es 4 kWh, 3 davon kommen von draußen.
+= \varepsilon = \frac{Q_{warm}}{W}
+? Stell die Heizung wärmer. Warum wird die Pumpe schlechter? | Temperaturunterschied, Carnot
+Je größer der Temperaturunterschied, desto mehr muss der Verdichter arbeiten. Mehr als den Wert von Carnot schafft keine Maschine.
+= \varepsilon_{max} = \frac{T_{warm}}{T_{warm} - T_{kalt}} | T in Kelvin.
+? Ein Motor läuft andersherum. Wie gut kann er höchstens sein? | Abwärme, nie 100 Prozent
+Wärme fließt von heiß nach kalt, ein Teil davon wird zu Arbeit. Den Rest muss auch die beste Maschine abgeben.
+= \eta_{max} = 1 - \frac{T_{kalt}}{T_{warm}}
+? Denkfalle: Leistungszahl 4 heißt 400 %. Entsteht da Energie? | nein, verschoben, war schon da
+Nein. Drei Viertel der Wärme waren schon draußen da. Die Pumpe verschiebt sie nur ins Haus.
+?? Eine Turbine bekommt Dampf mit 550 °C, das Kühlwasser hat 30 °C. Wie gut kann sie sein? | 823 K, 303 K, 63 Prozent
+= \eta_{max} = 1 - \frac{303}{823} = 0{,}63 | Echte Kraftwerke mit solchem Dampf schaffen etwa 45 %.
+## Zweiter Hauptsatz | th-entropy
+? Öffne das Tor. Warum sortieren sich die Teilchen nie wieder von selbst? | wahrscheinlich, viele Möglichkeiten
+Verboten ist es nicht, nur unfassbar unwahrscheinlich. „Gemischt“ geht auf sehr viel mehr Arten als „sortiert“.
+? Was ist Entropie? | Zahl der Möglichkeiten, Boltzmann
+Sie sagt, auf wie viele Arten die Teilchen liegen können, ohne dass man von außen einen Unterschied sieht.
+= S = k_B \cdot \ln(\Omega) | $\Omega$ ist die Zahl der Möglichkeiten.
+? Was sagt der zweite Hauptsatz? | nimmt nie ab, abgeschlossen, heiß nach kalt
+Ohne Austausch mit außen nimmt die Entropie nie ab. Deshalb fließt Wärme von selbst nur von heiß nach kalt.
+? Wie rechnet man das aus? | Wärme durch Temperatur
+Bei niedriger Temperatur zählt dieselbe Wärme mehr. Der kalte Körper gewinnt also mehr, als der heiße verliert.
+= \Delta S = \frac{Q}{T} | Wenn T gleich bleibt.
+? Schalte den Dämon ein. Warum hebelt er das Gesetz nicht aus? | messen, merken, löschen
+Er muss messen und sich alles merken. Beim Löschen dieser Notizen entsteht mindestens so viel Entropie, wie er gespart hat.
+? Denkfalle: Der Kühlschrank macht Kaltes noch kälter. Verstößt er gegen den zweiten Hauptsatz? | nein, hinten warm, Strom
+Nein. In der Küche steigt die Entropie durch seine Abwärme stärker, als sie innen sinkt.
+?? 1000 J fließen von 400 K nach 300 K. Wie ändert sich die Entropie? | 3,33 minus 2,50, 0,83
+= \Delta S = \frac{1000\,J}{300\,K} - \frac{1000\,J}{400\,K} = 0{,}83\,\frac{J}{K}
+# strahlung | Strahlung und Klima | Wärme | Q1
+## Glühende Körper | th-blackbody
+? Mach den Körper heißer. Was passiert mit seiner Farbe? | kürzere Wellenlänge, rot, weiß, bläulich
+Das Maximum rutscht zu kürzeren Wellenlängen. Er glüht erst rot, dann weiß, dann bläulich. Und er strahlt viel stärker.
+= \lambda_{max} = \frac{b}{T} | $b = 2{,}9 \cdot 10^{-3}\,m \cdot K$
+? Wie viel stärker strahlt er bei doppelter Temperatur? | hoch vier, 16-mal
+16-mal so stark, denn die Leistung wächst mit der vierten Potenz.
+= P = \sigma \cdot A \cdot T^4 | $\sigma = 5{,}67 \cdot 10^{-8}\,\frac{W}{m^2 \cdot K^4}$
+? Schalte die klassische Kurve ein. Was hat Planck daran geändert? | Pakete, Quanten, 1900
+Die alte Rechnung sagte unendlich viel UV-Strahlung voraus. Es passt erst, wenn Energie nur in Paketen abgegeben wird. So begann 1900 die Quantenphysik.
+= E = h \cdot f
+? Warum sieht eine Wärmebildkamera Menschen im Dunkeln? | Infrarot, 10 Mikrometer
+Auch wir strahlen. Haut mit 33 °C strahlt am stärksten bei knapp 10 µm, das ist Infrarot. Das Auge sieht davon nichts, die Kamera schon.
+? Denkfalle: Schwarze Flächen sehen dunkel aus, also strahlen sie wenig. Stimmt das? | nein, gut aufnehmen, gut abgeben
+Nein. Was Strahlung gut aufnimmt, gibt sie bei gleicher Temperatur auch gut ab. Schwarz strahlt am stärksten.
+?? Die Sonne strahlt bei 500 nm am stärksten. Wie heiß ist ihre Oberfläche? | b durch lambda, 5800 K
+= T = \frac{b}{\lambda_{max}} = \frac{2{,}9 \cdot 10^{-3}}{500 \cdot 10^{-9}} = 5800\,K
+## Treibhauseffekt | th-greenhouse
+? Wann bleibt die Erde gleich warm? | aufnehmen gleich abgeben, ein Viertel, Albedo
+Wenn sie so viel abstrahlt, wie sie von der Sonne aufnimmt. Das Licht trifft nur eine Scheibe, verteilt sich aber auf die ganze Kugel. Darum zählt ein Viertel. Der Anteil $\alpha$ wird zurückgeworfen.
+= \frac{(1 - \alpha) \cdot S_0}{4} = \sigma \cdot T^4 | $S_0 = 1361\,\frac{W}{m^2}$
+? Daraus folgen −19 °C. Warum sind es im Mittel 15 °C? | Treibhausgase, Infrarot, zurück
+Sonnenlicht kommt durch die Luft, der Boden strahlt Infrarot ab. Wasserdampf und CO₂ verschlucken einen Teil davon und strahlen ihn auch wieder nach unten.
+? Dreh das CO₂ hoch. Warum wird es wärmer, aber nicht unendlich warm? | Gleichgewicht, strahlt mehr
+Es geht zuerst weniger hinaus, als hereinkommt. Die Erde wird wärmer und strahlt dadurch mehr ab, bis beides wieder gleich ist.
+? Was ist eine Rückkopplung? | verstärkt, Eis schmilzt, dunkler
+Eine Folge, die auf ihre Ursache zurückwirkt. Schmilzt Eis, wird die Erde dunkler und nimmt mehr Licht auf. Das verstärkt die Erwärmung.
+? Denkfalle: Der Klimawandel kommt vom Ozonloch. Stimmt das? | nein, UV, Infrarot
+Nein, das sind zwei verschiedene Dinge. Ozon hält UV-Strahlung ab. CO₂ hält Infrarot fest.
+?? Das CO₂ in der Luft verdoppelt sich. Wie viel Leistung bleibt je Quadratmeter zusätzlich hier? | Logarithmus, 3,7
+= \Delta F = 5{,}35 \cdot \ln(2) = 3{,}7\,\frac{W}{m^2} | Jede Verdopplung bringt gleich viel dazu.
 # funktionen | Funktionen | Mathe | EF | Funktionen
 ## Potenzfunktionen | m-potenz
 ? Was macht der Exponent mit der Kurve? Probier ihn aus. | gerade, ungerade, negativ

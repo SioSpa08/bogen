@@ -35,6 +35,12 @@ potentialtopf quantenmodell: E_n = \frac{h^2}{8 \cdot m \cdot L^2} \cdot n^2 ; \
 röntgenstrahlung: \lambda_{min} = \frac{h \cdot c}{e \cdot U}
 zerfallsgesetz radioaktivität halbwertszeit absorption: N(t) = N_0 \cdot e^{-\lambda \cdot t} ; A = \lambda \cdot N ; A(t) = A_0 \cdot e^{-\lambda \cdot t} ; \lambda = \frac{\ln(2)}{T} ; T = \frac{\ln(2)}{\lambda} ; I = I_0 \cdot e^{-\mu \cdot d}
 kernspaltung fusion massendefekt bindungsenergie: E = \Delta m \cdot c^2 ; E = m \cdot c^2`,
+  Wärme: String.raw`
+wärme temperatur erwärmen wärmekapazität: Q = c \cdot m \cdot \Delta T ; Q = m \cdot q ; T = \frac{m_1 \cdot T_1 + m_2 \cdot T_2}{m_1 + m_2}
+wärmestrom leitung dämmung: P = \lambda \cdot A \cdot \frac{\Delta T}{l} ; P = U \cdot A \cdot \Delta T ; R = \frac{d}{\lambda}
+gas druck volumen: p \cdot V = n \cdot R \cdot T ; p = \frac{F}{A} ; p_1 \cdot V_1 = p_2 \cdot V_2 ; \frac{p_1}{T_1} = \frac{p_2}{T_2} ; \frac{V_1}{T_1} = \frac{V_2}{T_2}
+hauptsatz arbeit wirkungsgrad entropie: \Delta U = Q + W ; W = -p \cdot \Delta V ; \eta = 1 - \frac{T_{kalt}}{T_{warm}} ; \Delta S = \frac{Q}{T}
+strahlung klima: P = \sigma \cdot A \cdot T^4 ; \lambda_{max} = \frac{b}{T}`,
 };
 export const SAMMLUNG = Object.entries(TEXT).flatMap(([fach, t]) =>
   t

@@ -6,14 +6,16 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: './',
-  define: { __VERSION__: JSON.stringify('1.0') },
+  define: { __VERSION__: JSON.stringify('0.9 Beta') },
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
         name: 'Bogen',
         short_name: 'Bogen',
-        description: 'Digitales Physik-Heft zum Schreiben, Zudecken und Behalten.',
+        id: 'bogen',
+        description: 'Ein Heft zum Schreiben, Zudecken und Behalten.',
+        categories: ['education', 'productivity'],
         lang: 'de',
         display: 'standalone',
         start_url: './',

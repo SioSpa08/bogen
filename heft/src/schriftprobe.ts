@@ -22,6 +22,7 @@ export async function schriftprobe(): Promise<Ansicht> {
   const kopf = mach('header', 'thema-kopf');
   const zurueck = knopf('still nur-icon', '', 'caret-left', () => gehe('#/einstellungen'));
   zurueck.setAttribute('aria-label', 'Zurück zu den Einstellungen');
+  zurueck.dataset.zurueck = '';
   const wahl = mach('div', 'reiter');
   wahl.setAttribute('role', 'tablist');
   const werk = mach('div', 'werkzeuge');
