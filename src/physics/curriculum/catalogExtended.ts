@@ -450,7 +450,7 @@ export const EXPERIMENTS_EXTENDED: ExperimentSpec[] = [
     abiFocus: {
       operators: ['Definieren (magnetische Flussdichte B über Leiterschaukel)', 'Bestimmen (Kraftrichtung mit UVW-Regel)', 'Berechnen (Auslenkungswinkel φ oder Flussdichte B)'],
       pitfalls: ['Linke Hand für Elektronen (negative Ladung), Rechte Hand für technische Stromrichtung (+ nach −) — niemals verwechseln!'],
-      examTip: 'Die Leiterschaukel ist das zentrale Experiment zur Definition der magnetischen Flussdichte B im NRW-Kernlehrplan.',
+      examTip: 'Die Leiterschaukel ist das zentrale Experiment zur Definition der magnetischen Flussdichte B.',
     },
     formulas: [
       {

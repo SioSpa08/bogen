@@ -1,10 +1,10 @@
-[![Bogen](seite/bilder/banner-de.svg)](https://siospa08.github.io/bogen/)
+![Bogen](seite/bilder/banner-de.svg)
 
 [English](README.md)
 
 **Das Heft, das dich abfragt.** Du schreibst mit dem Stift mit, deckst zu, was du können willst, und holst es aus dem Kopf zurück. Für iPad, Mac, Android und den Browser. Kostenlos, ohne Konto, läuft ohne Internet.
 
-**[Im Browser öffnen](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [Laden](https://github.com/SioSpa08/bogen/releases/latest) &nbsp;&nbsp; [So sieht es aus](https://siospa08.github.io/bogen/)
+Website, Browserfassung und Downloads kommen mit der ersten Veröffentlichung. Bis dahin kannst du Bogen selbst bauen, siehe unten.
 
 <table>
 <tr>
@@ -19,12 +19,12 @@
 
 ## Bogen bekommen
 
-- **Browser:** [Öffnen](https://siospa08.github.io/bogen/app/) und auf den Home-Bildschirm legen. Nach dem ersten Laden geht es ohne Internet.
+- **Browser:** Öffnen und auf den Home-Bildschirm legen. Nach dem ersten Laden geht es ohne Internet.
 - **iPad:** Die `.ipa` mit AltStore, Sideloadly oder etwas Ähnlichem installieren. Ab iPadOS 18.
 - **Mac:** Die `.zip` entpacken, Bogen in „Programme“ legen und öffnen. Beim ersten Mal in den Systemeinstellungen unter „Datenschutz & Sicherheit“ erlauben.
 - **Android:** Die `.apk` installieren. Ab Android 10, gedacht für Tablets. Noch auf keinem echten Gerät ausprobiert, Rückmeldungen sind willkommen.
 
-iPad und Mac gleichen sich im selben WLAN direkt ab, verschlüsselt und ohne Server. Einmal in den Einstellungen koppeln.
+iPad und Mac gleichen sich im selben WLAN direkt ab, verschlüsselt und ohne Server. Einmal in den Einstellungen koppeln. Das ist neu und zwischen echten Geräten noch nicht ausprobiert.
 
 ## Deine Seiten gehören dir
 
@@ -32,7 +32,7 @@ Kein Konto, keine Werbung, keine Auswertung. Alles bleibt auf deinem Gerät. Auf
 
 ## Kommt als Nächstes
 
-Das ist Version 0.9, eine Beta. Politik und Wirtschaft kommt mit 1.0, danach Stoff für die Uni. Dann auch der Abgleich mit Android und eine Fassung fürs Handy.
+Das ist Version 0.9, eine Beta. Als Nächstes kommt Physik und Mathe für die Uni, dann der Abgleich mit Android und eine Fassung fürs Handy.
 
 ## Selbst bauen
 

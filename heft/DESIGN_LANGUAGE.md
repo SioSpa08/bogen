@@ -1,6 +1,6 @@
 # Bogen: Designregeln
 
-Bogen ist ein Heft zum Schreiben und Lernen, zuerst fürs iPad mit Apple Pencil, dazu für Mac, Android und den Browser. Der Name kommt vom Abdeckbogen. Diese Datei gilt für jeden Bildschirm. Was hier nicht steht, kommt nicht einfach dazu.
+Bogen ist ein Heft zum Schreiben und Lernen, zuerst fürs iPad mit Apple Pencil, dazu für Mac, Android und den Browser. Der Name kommt vom Abdeckbogen. Diese Datei gilt für jeden Bildschirm. Was hier nicht steht, kommt nicht einfach dazu. Was eine zweite App davon übernimmt und wie man Bogen nach außen zeigt, steht in [DESIGN_FAMILIE.md](DESIGN_FAMILIE.md).
 
 ## 1. Haltung
 
@@ -16,6 +16,16 @@ Bogen ist ein Heft zum Schreiben und Lernen, zuerst fürs iPad mit Apple Pencil,
 **Zwei Regeln, die alles zusammenhalten:**
 - Handschrift steht nur auf Papier und auf dem Etikett eines Hefts. Bedienung und Überschriften stehen in IBM Plex Sans, gedruckte Aufgabenblätter in einer Buchschrift.
 - Keine Untertitel und Erklärsätze. Ein Zustand wird gezeigt, nicht beschrieben.
+
+### Hierarchie
+
+- **Eins zuerst.** Jeder Bildschirm hat genau eine Sache, die man als Erstes sieht. Sie ist die größte oder liegt auf Papier. Farbe allein reicht dafür nicht.
+- **Höchstens drei Stufen:** was jetzt dran ist, der Inhalt, das Beiwerk. Was in keine passt, liegt hinter einem Tipp oder entfällt.
+- **Vier Schriftgrößen, nichts dazwischen:** 32, 20, 16, 13. Beiwerk ist kleiner und in `--neben`, nie zusätzlich fett oder umrandet.
+- **Nähe statt Linien.** Zusammengehöriges liegt 8 bis 12 px auseinander, Abschnitte 32 bis 48 px. Eine Haarlinie kommt nur, wo Abstand nicht reicht.
+- **Eine Bernsteinfläche** je Bildschirm. Zwei heißt, dass eine davon nicht wichtig ist.
+- **Gleiches sieht gleich aus**, Verschiedenes deutlich verschieden: Hefte liegen im Regal, Lernzettel nur in der Lernecke.
+- **Probe:** Bild auf ein Viertel verkleinern. Sieht man noch, was zuerst kommt?
 
 ## 2. Umfang
 

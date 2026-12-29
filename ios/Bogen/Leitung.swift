@@ -5,6 +5,8 @@ import UIKit
 /// Eine Verbindung, die ganze Nachrichten überträgt: vier Byte Länge, dann der Inhalt.
 final class Draht {
     private let v: NWConnection
+    /// Eine Seite mit vielen Fotos hat ein paar MB. Alles darüber ist kein Bogen
+    private let hoechstens: Int
     var nachricht: (Data) -> Void = { _ in }
     var bereit: () -> Void = {}
     var zu: () -> Void = {}
@@ -13,7 +15,10 @@ final class Draht {
     /// Eine laufende Verbindung hält sich selbst am Leben, bis sie zu ist.
     private var ich: Draht?
 
-    init(_ v: NWConnection) { self.v = v }
+    init(_ v: NWConnection, hoechstens: Int) {
+        self.v = v
+        self.hoechstens = hoechstens
+    }
 
     func start() {
         ich = self
@@ -49,9 +54,8 @@ final class Draht {
     private func lies() {
         hole(4) { [weak self] kopf in
             let laenge = kopf.reduce(0) { $0 << 8 | Int($1) }
-            // Eine Seite mit vielen Fotos hat ein paar MB. Alles darüber ist kein Bogen
-            guard laenge > 0, laenge < 200_000_000 else { self?.schliesse(); return }
-            self?.hole(laenge) { d in
+            guard let self, laenge > 0, laenge <= hoechstens else { self?.schliesse(); return }
+            hole(laenge) { [weak self] d in
                 self?.nachricht(d)
                 self?.lies()
             }
@@ -72,6 +76,7 @@ final class Nachbar {
     private var sucher: NWBrowser?
     private let ich: String
     private let art: String
+    private let hoechstens: Int
     private let regeln: () -> NWParameters
     private let sucht: (String) -> Bool
     private var gefunden: [NWEndpoint] = []
@@ -79,9 +84,10 @@ final class Nachbar {
     var verboten: () -> Void = {}
     var draht: (Draht, _ gerufen: Bool) -> Void = { _, _ in }
 
-    init(ich: String, art: String, regeln: @escaping () -> NWParameters, sucht: @escaping (String) -> Bool) {
+    init(ich: String, art: String, hoechstens: Int, regeln: @escaping () -> NWParameters, sucht: @escaping (String) -> Bool) {
         self.ich = ich
         self.art = art
+        self.hoechstens = hoechstens
         self.regeln = regeln
         self.sucht = sucht
     }
@@ -89,7 +95,10 @@ final class Nachbar {
     func start() {
         horcher = try? NWListener(using: regeln())
         horcher?.service = NWListener.Service(name: ich, type: art)
-        horcher?.newConnectionHandler = { [weak self] v in self?.draht(Draht(v), false) }
+        horcher?.newConnectionHandler = { [weak self] v in
+            guard let self else { return v.cancel() }
+            draht(Draht(v, hoechstens: hoechstens), false)
+        }
         horcher?.stateUpdateHandler = { [weak self] in if case .waiting(let f) = $0 { self?.pruefe(f) } }
         horcher?.start(queue: .main)
         sucher = NWBrowser(for: .bonjour(type: art, domain: nil), using: NWParameters())
@@ -109,7 +118,7 @@ final class Nachbar {
     func rufeAn() {
         guard !gefunden.isEmpty else { return }
         nr += 1
-        draht(Draht(NWConnection(to: gefunden[nr % gefunden.count], using: regeln())), true)
+        draht(Draht(NWConnection(to: gefunden[nr % gefunden.count], using: regeln()), hoechstens: hoechstens), true)
     }
 
     func aus() {
@@ -183,7 +192,7 @@ struct Partner: Codable {
     private func starte() {
         wach = true
         guard let p = partner, nachbar == nil, kopplung == nil else { return }
-        let n = Nachbar(ich: p.ich, art: "_bogen._tcp", regeln: { Self.verschluesselt(p.schluessel) }, sucht: { $0.hasPrefix(p.id) })
+        let n = Nachbar(ich: p.ich, art: "_bogen._tcp", hoechstens: 200_000_000, regeln: { Self.verschluesselt(p.schluessel) }, sucht: { $0.hasPrefix(p.id) })
         n.draht = { [weak self] d, gerufen in MainActor.assumeIsolated { self?.nimm(d, gerufen) } }
         nachbar = n
         n.start()
@@ -245,13 +254,16 @@ struct Partner: Codable {
         return t
     }
 
-    /// TLS mit dem gemeinsamen Schlüssel aus der Kopplung. Ohne ihn kommt keine Verbindung zustande.
+    /// TLS mit dem gemeinsamen Schlüssel aus der Kopplung. Ohne ihn kommt keine Verbindung zustande, auch nicht mit einem gültigen Zertifikat.
     private static func verschluesselt(_ schluessel: Data) -> NWParameters {
         let tls = NWProtocolTLS.Options()
         let k = schluessel.withUnsafeBytes { DispatchData(bytes: $0) }
         let name = Data("bogen".utf8).withUnsafeBytes { DispatchData(bytes: $0) }
         sec_protocol_options_add_pre_shared_key(tls.securityProtocolOptions, k as __DispatchData, name as __DispatchData)
         sec_protocol_options_append_tls_ciphersuite(tls.securityProtocolOptions, tls_ciphersuite_t(rawValue: UInt16(TLS_PSK_WITH_AES_128_GCM_SHA256))!)
+        sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv12)
+        sec_protocol_options_set_max_tls_protocol_version(tls.securityProtocolOptions, .TLSv12)
+        sec_protocol_options_set_verify_block(tls.securityProtocolOptions, { _, _, fertig in fertig(false) }, .main)
         return NWParameters(tls: tls, tcp: tcp())
     }
 
@@ -260,7 +272,8 @@ struct Partner: Codable {
     func koppeln() {
         schlafe()
         let ich = (0 ..< 8).map { _ in String(format: "%02x", UInt8.random(in: 0 ... 255)) }.joined()
-        let n = Nachbar(ich: ich, art: "_bogen-neu._tcp", regeln: { NWParameters(tls: nil, tcp: Self.tcp()) }, sucht: { _ in true })
+        // Vor der Kopplung kann jeder im WLAN anrufen. Eine Karte ist keine 300 Byte lang, mehr nimmt sie nicht an
+        let n = Nachbar(ich: ich, art: "_bogen-neu._tcp", hoechstens: 4096, regeln: { NWParameters(tls: nil, tcp: Self.tcp()) }, sucht: { _ in true })
         let k = Kopplung(ich: ich, nachbar: n)
         kopplung = k
         n.verboten = { [weak self] in self?.melde("koppeln-aus", "verboten") }

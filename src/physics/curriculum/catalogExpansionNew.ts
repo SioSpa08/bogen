@@ -521,7 +521,7 @@ export const EXPERIMENTS_EXPANSION_NEW: ExperimentSpec[] = [
     experimentsList: ['3D-Erde mit Dipolfeld, Sonnenwind & Spiralbahnen', '2D-Emissionsspektrum von atomarem O (557,7 nm / 630 nm) & N₂⁺ (427,8 nm) nach Höhe'],
     presets: [
       { id: 'green-110', label: 'Klassische grüne Aurora (110 km)', description: 'Angeregter Sauerstoff emittiert intensiv bei 557,7 nm', params: { solarWindKms: 580, bzNt: -12, altitudeKm: 110 } },
-      { id: 'nrw-storm', label: 'G4-Sonnensturm (Rot 220 km bis NRW!)', description: 'Extremes B_z = −22 nT drückt das Oval weit nach Süden', params: { solarWindKms: 860, bzNt: -22, altitudeKm: 220 } },
+      { id: 'storm-220', label: 'G4-Sonnensturm (rot, 220 km, weit im Süden)', description: 'Extremes B_z = −22 nT drückt das Oval weit nach Süden', params: { solarWindKms: 860, bzNt: -22, altitudeKm: 220 } },
     ],
     params: [
       { key: 'solarWindKms', label: 'Sonnenwind $v_{\\text{SW}}$', unit: 'km/s', kind: 'range', min: 300, max: 950, step: 20, defaultValue: 580 },
@@ -551,7 +551,7 @@ export const EXPERIMENTS_EXPANSION_NEW: ExperimentSpec[] = [
     constantsUsed: ['e', 'm_e', 'h', 'c'],
     teachLesson: {
       phenomenonPrompt: 'Beobachte in 3D, wie ein starkes negatives $B_z$ das leuchtende Polarlicht-Oval Richtung Äquator ausdehnt.',
-      missionTitle: 'Polarlicht bis nach NRW bringen',
+      missionTitle: 'Polarlicht weit nach Süden bringen',
       missionInstruction: 'Erzeuge einen schweren Sonnensturm mit $\\text{Kp} \\ge 7$ und stelle die Höhe auf rotes Sauerstoff-Leuchten ($> 190\\,\\text{km}$).',
       checkMission: (m) => (m.kpIndex ?? 0) >= 7 && (m.primaryNm ?? 0) >= 620,
       missionProgressText: (m) => `Kp = ${(m.kpIndex ?? 0)} · Hauptlinie = ${(m.primaryNm ?? 558).toFixed(0)} nm`,

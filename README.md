@@ -1,10 +1,10 @@
-[![Bogen](seite/bilder/banner-en.svg)](https://siospa08.github.io/bogen/en/)
+![Bogen](seite/bilder/banner-en.svg)
 
 [Deutsch](README.de.md)
 
 **The notebook that quizzes you.** You take notes with the pencil, cover what you want to know by heart, and bring it back from memory. For iPad, Mac, Android and the browser. Free, no account, works offline.
 
-**[Open in browser](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [Download](https://github.com/SioSpa08/bogen/releases/latest) &nbsp;&nbsp; [What it looks like](https://siospa08.github.io/bogen/en/)
+The website, the browser version and the downloads go online with the first release. Until then you can build it yourself, see below.
 
 <table>
 <tr>
@@ -19,12 +19,12 @@
 
 ## Get Bogen
 
-- **Browser:** [Open](https://siospa08.github.io/bogen/app/) and add it to your Home Screen. After the first load it works offline.
+- **Browser:** Open and add it to your Home Screen. After the first load it works offline.
 - **iPad:** Sideload the `.ipa` with AltStore, Sideloadly or a similar tool. Needs iPadOS 18.
 - **Mac:** Unpack the `.zip`, move Bogen to Applications and open it. The first time, allow it in System Settings under “Privacy & Security”.
 - **Android:** Install the `.apk`. Android 10 or later, made for tablets. Not tried on a real device yet, feedback is welcome.
 
-iPad and Mac sync directly on the same Wi-Fi, encrypted and without a server. Pair them once in the settings.
+iPad and Mac sync directly on the same Wi-Fi, encrypted and without a server. Pair them once in the settings. This is new and has not been tried between real devices yet.
 
 ## Your notes are yours
 
@@ -32,7 +32,7 @@ No account, no ads, no tracking. Everything stays on your device. On iPad every 
 
 ## Coming next
 
-This is version 0.9, a beta. Politics and economics arrive with 1.0, university topics after that. Then sync with Android and a version for phones.
+This is version 0.9, a beta. Physics and maths at university level come next, then sync with Android and a version for phones.
 
 ## Build it yourself
 

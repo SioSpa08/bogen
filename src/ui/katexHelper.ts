@@ -15,6 +15,7 @@ export function katexToHtml(tex: string, displayMode = false): string {
       displayMode,
       throwOnError: false,
       strict: false,
+      trust: false,
     });
   } catch {
     return `<code>${escapeHtml(tex)}</code>`;

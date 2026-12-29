@@ -1064,7 +1064,7 @@ export function createCapAuroraRuntime(): ExperimentRuntime {
         : altitudeKm < 105
           ? [427.8, 470.9, 557.7, 670.5]
           : [427.8, 557.7, 630.0];
-    const stormLevel = kpIndex >= 7 ? 'G3–G5 Geomagnetischer Sturm (Aurora bis NRW sichtbar!)' : kpIndex >= 5 ? 'G1–G2 Sturm (Skandinavien / Norddeutschland)' : 'Ruhig (Polarkreis-Oval)';
+    const stormLevel = kpIndex >= 7 ? 'G3–G5 Geomagnetischer Sturm (Aurora weit im Süden sichtbar)' : kpIndex >= 5 ? 'G1–G2 Sturm (Skandinavien / Norddeutschland)' : 'Ruhig (Polarkreis-Oval)';
     return { solarWindKms, bzNt, altitudeKm, kpIndex, linesNm, stormLevel };
   };
 

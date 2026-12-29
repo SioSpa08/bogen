@@ -1047,7 +1047,9 @@ test('Mathe: Kurve ziehen, Aufgabe mit neuen Zahlen, aus dem Kopf', async ({ pag
   // Das Rechenblatt des Kapitels hat jedes Mal neue Zahlen und liegt neben einer eigenen Seite
   await page.getByRole('link', { name: /Rechnen/ }).click();
   await expect(page).toHaveURL(/#\/seite\//);
-  await expect(page.locator('.klausurblatt li')).toHaveCount(4);
+  // Doppelte Aufgaben fallen weg und werden nachgezogen, darum sind es vier bis sechs
+  await expect.poll(() => page.locator('.klausurblatt li').count()).toBeGreaterThanOrEqual(4);
+  expect(await page.locator('.klausurblatt li').count()).toBeLessThanOrEqual(6);
   await expect(page.getByRole('button', { name: 'Physik Lab' })).toBeHidden();
   await page.goto('/#/thema/m-sekante');
   const regler = page.getByRole('slider', { name: /Abstand h/ });
