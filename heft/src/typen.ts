@@ -28,6 +28,8 @@ export interface Heft extends Behaelter {
   art: 'heft';
   /** Das zuletzt gewählte Papier. Neue Seiten in diesem Heft sehen genauso aus. */
   papier?: Papier;
+  /** Ein Heft zum Blättern: Alle Seiten gehören zusammen. Ohne das sind es lose Blätter. */
+  durch?: true;
   /** Welcher der vier Umschläge. */
   farbe: number;
   ordner?: string;

@@ -17,6 +17,7 @@ export const SPEICHER = [
   { name: 'bogen-stifte', wo: 'localStorage', de: ['Farbe, Dicke und Schreibhilfe deiner Stifte', 'bis du sie löschst'], en: ['Colour, width and writing aid of your pens', 'until you delete it'] },
   { name: 'bogen-schrift', wo: 'localStorage', de: ['Die gewählte Handschrift', 'bis du sie löschst'], en: ['The handwriting you chose', 'until you delete it'] },
   { name: 'bogen-heft', wo: 'localStorage', de: ['Welches Heft zuletzt offen war', 'bis du sie löschst'], en: ['Which notebook was open last', 'until you delete it'] },
+  { name: 'bogen-stellen', wo: 'localStorage', de: ['Welche Seite in jedem Heft zuletzt offen war', 'bis du sie löschst'], en: ['Which page was open last in each notebook', 'until you delete it'] },
   { name: 'bogen-bereich', wo: 'localStorage', de: ['Ob du zuletzt Physik oder Mathe gelernt hast', 'bis du sie löschst'], en: ['Whether you last studied physics or maths', 'until you delete it'] },
   { name: 'bogen-offen', wo: 'localStorage', de: ['Welche Seite beim nächsten Start aufgeht', 'bis du die Seite schließt'], en: ['Which page opens at the next start', 'until you close that page'] },
   { name: 'bogen-einfuehrung', wo: 'localStorage', de: ['Welche Hinweise du schon gesehen hast', 'bis du sie löschst'], en: ['Which hints you have already seen', 'until you delete it'] },

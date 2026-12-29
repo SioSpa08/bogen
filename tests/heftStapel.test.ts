@@ -22,4 +22,10 @@ describe('Zusammengehörige Seiten', () => {
     expect(ohneNummer('Feder (3)')).toBe('Feder');
     expect(ohneNummer('v (t)')).toBe('v (t)');
   });
+  it('hält in einem Heft zum Blättern alle Seiten zusammen', () => {
+    const alle = [seite('c', { heft: 'h', erstellt: 9 }), seite('fremd', { heft: 'x' }), seite('a', { heft: 'h', erstellt: 2, stapel: 'y' }), seite('weg', { heft: 'h', erstellt: 3, geloescht: 1 })];
+    expect(geordnet(alle[0], alle, true).map((s) => s.id)).toEqual(['a', 'c']);
+    expect(geordnet(alle[0], alle).map((s) => s.id)).toEqual(['c']);
+    expect(buendle(alle, (s) => s.heft === 'h').map((s) => s.id)).toEqual(['c', 'fremd']);
+  });
 });

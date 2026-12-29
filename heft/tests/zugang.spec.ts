@@ -8,7 +8,13 @@ const BEDIENBAR = 'a[href], button, input:not([type=hidden]), select, textarea, 
  * Prüft die sichtbare Ansicht nach WCAG 2.2 AA: Jedes Bedienelement hat einen Namen und ist groß genug, jeder Text hebt sich
  * genug vom Hintergrund ab, und eine Kennung gibt es nur einmal.
  */
-const pruefe = (page: Page): Promise<string[]> =>
+/** Was noch einblendet, ist noch blass. Gemessen wird erst, wenn alles steht. */
+const steht = (page: Page): Promise<unknown> => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Number.POSITIVE_INFINITY).map((a) => a.finished.catch(() => undefined))));
+const pruefe = async (page: Page): Promise<string[]> => {
+  await steht(page);
+  return miss(page);
+};
+const miss = (page: Page): Promise<string[]> =>
   page.evaluate((bedienbar) => {
     const aus: string[] = [];
     const wer = (e: Element): string => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''}${typeof e.className === 'string' && e.className ? `.${e.className.trim().split(/\s+/).join('.')}` : ''} „${(e.textContent ?? '').trim().slice(0, 30)}“`;
@@ -117,6 +123,11 @@ for (const licht of ['light', 'dark'] as const)
         alles.push(...(await pruefe(page)).map((q) => `${wo}  ${q}`));
       };
       await page.goto('/#/heft/heft-physik');
+      await page.getByRole('button', { name: 'Auswählen' }).click();
+      await page.locator('.karte').first().click();
+      await expect(page.getByRole('toolbar', { name: 'Auswahl' })).toContainText('1 ausgewählt');
+      await schau('Auswählen');
+      await page.getByRole('button', { name: 'Auswahl beenden' }).click();
       await page.getByRole('button', { name: 'Neue Seite' }).click();
       await schau('Neue Seite');
       await page.getByRole('button', { name: 'Mitschrift' }).click();
@@ -201,6 +212,15 @@ test('auf Englisch bleibt in keiner Ansicht und in keiner Tafel etwas auf Deutsc
     await page.goto(`/${wo}`);
     await schau(wo);
   }
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New notebook' }).click();
+  await expect(page.locator('.dialog')).toBeVisible();
+  await schau('New notebook');
+  await page.keyboard.press('Escape');
+  await page.goto('/#/heft/heft-physik');
+  await page.getByRole('button', { name: 'Select' }).click();
+  await schau('Select');
+  await page.keyboard.press('Escape');
   await page.goto('/#/heft/heft-mathe');
   await page.getByRole('button', { name: 'New page' }).click();
   await schau('New page');

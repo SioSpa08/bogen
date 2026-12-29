@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 /** Schreibt wie mit dem Apple Pencil: Zeigerart „pen“ mit Druck, in Papierpunkten gemessen. */
 async function stift(page: Page, punkte: Array<[number, number]>, art: 'pen' | 'touch' = 'pen', wo = '.frisch'): Promise<void> {
@@ -853,6 +853,7 @@ test('Ordner und Hefte: anlegen, Fach vorschlagen, Seite verschieben, löschen u
   await fenster.getByRole('textbox', { name: 'Name' }).fill('Mathe LK');
   await expect(fenster.getByRole('radio', { name: 'Mathe', exact: true })).toHaveAttribute('aria-checked', 'true');
   await fenster.getByRole('radio', { name: 'Tinte' }).click();
+  await fenster.getByRole('radio', { name: 'Lose Blätter' }).click();
   await fenster.getByRole('button', { name: 'Anlegen' }).click();
   await expect(page.getByRole('heading', { name: 'Mathe LK' })).toBeVisible();
   await page.getByRole('button', { name: 'Zurück zu Klasse 12' }).click();
@@ -1601,4 +1602,118 @@ test('Geht eine Ansicht nicht auf, steht da, wie es weitergeht', async ({ page }
   await page.waitForTimeout(400);
   const fehler = (page as unknown as { fehler: string[] }).fehler;
   expect(fehler.splice(0).every((f) => f.includes('kaputt'))).toBe(true);
+});
+
+test('Ein ganzes Heft: anlegen, losschreiben, blättern und dort weitermachen, wo man war', async ({ page }) => {
+  await page.goto('/#/');
+  await page.getByRole('button', { name: 'Neues Heft' }).click();
+  const fenster = page.locator('.dialog');
+  await fenster.getByRole('textbox', { name: 'Name' }).fill('Physik Klausur');
+  await fenster.getByRole('button', { name: 'Anlegen' }).click();
+  // Es geht sofort auf der ersten Seite los
+  await expect(page.getByRole('button', { name: 'Zurück zu Physik Klausur' })).toBeVisible();
+  const erste = idVon(page);
+  await page.waitForTimeout(400);
+  await page.locator('.titel').fill('Kräfte');
+  await stift(page, welle(300, 500));
+  await expect.poll(async () => (await gespeichert(page, erste))?.dinge.length).toBe(1);
+  await page.getByRole('button', { name: 'Weiter auf neuer Seite' }).click();
+  await expect(page.locator('.folge')).toContainText('2 von 2');
+  await expect(page.locator('.titel')).toHaveValue('');
+  const zweite = idVon(page);
+  await page.getByRole('button', { name: 'Weiter auf neuer Seite' }).click();
+  await expect(page.locator('.folge')).toContainText('3 von 3');
+  await page.getByRole('button', { name: 'Vorige Seite' }).click();
+  await expect(page).toHaveURL(new RegExp(zweite));
+
+  // Die Übersicht zeigt jede Seite einzeln und der Reihe nach
+  await page.getByRole('button', { name: 'Zurück zu Physik Klausur' }).click();
+  await expect(page.locator('.karte')).toHaveCount(3);
+  await expect(page.locator('.karte').first()).toHaveAttribute('href', `#/seite/${erste}`);
+  // Auf der Startseite liegt es nur einmal, und es geht dort auf, wo man zuletzt war
+  await page.getByRole('button', { name: 'Zurück zu Start' }).click();
+  await expect(page.locator('.zuletzt .seitenzahl')).toHaveText('3 Seiten');
+  await page.locator('.umschlag', { has: page.locator('.durch') }).click();
+  await expect(page).toHaveURL(new RegExp(zweite));
+  // Lose Notizen von der Startseite landen nicht mitten im Heft
+  const wohin = await page.evaluate(async () => {
+    return (await import('/src/lage.ts' as string)).heftFuer('Physik').id;
+  });
+  expect(wohin).toBe('heft-physik');
+});
+
+test('Halten wählt aus: mehrere löschen, zurückholen und endgültig löschen', async ({ page }) => {
+  const halte = async (wo: Locator): Promise<void> => {
+    // Erst wenn die Ansicht fertig eingeblendet ist
+    await page.waitForTimeout(500);
+    const r = (await wo.boundingBox())!;
+    await page.mouse.move(r.x + r.width / 2, r.y + 40);
+    await page.mouse.down();
+    await page.waitForTimeout(600);
+    await page.mouse.up();
+  };
+  const leiste = page.getByRole('toolbar', { name: 'Auswahl' });
+  const weg = (): Promise<number> => page.evaluate(async () => (await (await import('/src/speicher.ts' as string)).alleSeiten()).filter((s: { geloescht?: number }) => s.geloescht).length);
+  await expect(karte(page, 'Schiefe Ebene')).toBeVisible();
+  await halte(karte(page, 'Schiefe Ebene'));
+  // Das Loslassen öffnet die Seite nicht, und Antippen wählt jetzt aus
+  await expect(leiste).toContainText('1 ausgewählt');
+  await expect(page).toHaveURL(/heft-physik$/);
+  await page.locator('.karte').nth(1).click();
+  await expect(leiste).toContainText('2 ausgewählt');
+  await expect(page).toHaveURL(/heft-physik$/);
+  // Abwählen, wieder dazu, mit Escape hinaus: nichts ist passiert
+  await page.locator('.karte').nth(1).click();
+  await expect(leiste).toContainText('1 ausgewählt');
+  await page.keyboard.press('Escape');
+  await expect(leiste).toHaveCount(0);
+  await expect(page.getByRole('checkbox')).toHaveCount(0);
+  expect(await weg()).toBe(0);
+
+  // Nur mit der Tastatur: Auswählen, Leertaste, Löschen
+  await page.getByRole('button', { name: 'Auswählen' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(leiste.getByRole('button', { name: 'Löschen' })).toBeDisabled();
+  await page.keyboard.press(' ');
+  await expect(leiste).toContainText('1 ausgewählt');
+  await leiste.getByRole('button', { name: 'Alle' }).click();
+  await expect(leiste).toContainText('2 ausgewählt');
+  await leiste.getByRole('button', { name: 'Löschen' }).click();
+  await expect(page.locator('.karte')).toHaveCount(0);
+  expect(await weg()).toBe(2);
+  await page.getByRole('button', { name: 'Zurückholen' }).click();
+  await expect(page.locator('.karte')).toHaveCount(2);
+  expect(await weg()).toBe(0);
+
+  // Auch Hefte im Regal: Ihre Seiten gehen mit
+  await page.goto('/#/');
+  await halte(page.locator('.umschlag').first());
+  await page.locator('.umschlag').nth(1).click();
+  await expect(leiste).toContainText('2 ausgewählt');
+  await leiste.getByRole('button', { name: 'Löschen' }).click();
+  await expect(page.locator('.umschlag:not(.neu-heft)')).toHaveCount(1);
+  expect(await weg()).toBe(2);
+
+  // Im Papierkorb: eine zurückholen, dann kommt ihr Heft mit. Die andere geht nur durch Halten ganz weg
+  await page.getByRole('link', { name: 'Papierkorb' }).click();
+  await halte(page.locator('.karte').first());
+  await leiste.getByRole('button', { name: 'Zurückholen' }).click();
+  await expect(page.locator('.karte')).toHaveCount(1);
+  await halte(page.locator('.karte').first());
+  await leiste.locator('.halten').click();
+  expect(await weg()).toBe(1);
+  await leiste.locator('.halten').click({ delay: 1200 });
+  await expect(page.getByText('Der Papierkorb ist leer.')).toBeVisible();
+  await page.goto('/#/');
+  await expect(page.locator('.umschlag:not(.neu-heft)')).toHaveCount(2);
+});
+
+test('Rollen mit dem Finger wählt nichts aus', async ({ page }) => {
+  const r = (await page.locator('.karte').first().boundingBox())!;
+  await page.mouse.move(r.x + 40, r.y + 40);
+  await page.mouse.down();
+  await page.mouse.move(r.x + 40, r.y + 70, { steps: 4 });
+  await page.waitForTimeout(600);
+  await expect(page.getByRole('toolbar', { name: 'Auswahl' })).toHaveCount(0);
+  await page.mouse.up();
 });

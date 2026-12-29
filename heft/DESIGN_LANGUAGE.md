@@ -62,6 +62,8 @@ Beim ersten Mal stehen beim Herleiten alle Merkworte im Rand, beim zweiten nur d
 
 ### Bildschirm „Start“: das Regal
 - Nur Ordner und Hefte, dazu die Suche, ein Knopf *Lernen* und die Einstellungen. Keine Reiter.
+- Ein Heft gibt es in zwei Arten: zum Blättern (Gummiband, schlägt dort auf, wo man zuletzt war) oder als Sammlung loser Blätter. Schnelle Notizen und alles aus der Lernecke kommen nur zu den losen Blättern.
+- Halten wählt aus, Antippen nimmt dazu, unten liegt eine Leiste mit höchstens zwei Handlungen. Gelöscht wird in den Papierkorb, mit „Zurückholen“. Endgültig geht es nur durch Halten.
 - Ein Heft hat einen von vier Umschlägen, ein Etikett und ein Fach. Neue Seiten bekommen dieses Fach. Im zuletzt benutzten Heft steckt das Lesezeichen in Bernstein.
 - Aufgeschlagen liegt oben ein Stück Papier zum Losschreiben, darunter die Seiten.
 - Bogen öffnet dort, wo man zuletzt geschrieben hat.

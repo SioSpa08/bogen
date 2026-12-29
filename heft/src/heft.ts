@@ -1,7 +1,8 @@
+import { merkeSache } from './auswahl';
 import { geordnet, ohneNummer } from './stapel';
 import { hand, icon, kaestchen, knopf, mach, melde, name as schrift, ueberschrift } from './dom';
 import { holeLernzettel } from './foto';
-import { fachVon, farben, gehe, lage, lege, speicherFehler } from './lage';
+import { fachVon, farben, gehe, imHeft, lage, lege, speicherFehler } from './lage';
 import { ausVorrat, bereite, vorschau, vorschauSanft } from './malen';
 import { spaeter } from './schlange';
 import { neueId, neueSeite, sichereAlle } from './speicher';
@@ -49,7 +50,7 @@ function bildVon(s: Seite, bilder: Array<() => void>, anteil: number): HTMLCanva
 /** Mit `alle` steht jede Mitschrift nur einmal da, egal wie viele Seiten sie hat. */
 export function gitter(seiten: Seite[], bilder: Array<() => void>, alle?: Seite[], anteil = HOEHE / BREITE): HTMLElement {
   const g = mach('div', 'gitter');
-  for (const s of seiten) g.append(karte(s, bilder, alle ? geordnet(s, alle) : [s], anteil));
+  for (const s of seiten) g.append(karte(s, bilder, alle ? geordnet(s, alle, imHeft(s)) : [s], anteil));
   return g;
 }
 export function leer(text: string): HTMLElement {
@@ -155,7 +156,8 @@ function karte(s: Seite, bilder: Array<() => void>, folge: Seite[], anteil: numb
   bild.dataset.wachs = a.href.slice(a.href.indexOf('#'));
   bild.append(bildVon(s, bilder, anteil));
   const zeile = mach('span', 'karte-name');
-  zeile.append(hand(folge.length > 1 ? ohneNummer(titelVon(s)) : titelVon(s), 20, 200, true));
+  // Ein Heft zum Blättern steht hier als Ganzes, mit seinem eigenen Namen
+  zeile.append(hand(folge.length > 1 ? (imHeft(s) ? lage.hefte.get(s.heft!)!.name : ohneNummer(titelVon(s))) : titelVon(s), 20, 200, true));
   if (istBeschrieben(s)) zeile.append(kaestchen(s.stufe, faellig && !s.geloescht));
   if (folge.length > 1) {
     bild.classList.add('mehrere');
@@ -163,5 +165,6 @@ function karte(s: Seite, bilder: Array<() => void>, folge: Seite[], anteil: numb
   }
   if (!s.geloescht && voll.some((q) => q.pruefen)) bild.append(mach('span', 'ungeprueft', 'Noch prüfen'));
   a.append(bild, zeile);
+  merkeSache(a, { seiten: folge.map((q) => q.id) });
   return a;
 }

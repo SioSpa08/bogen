@@ -1,15 +1,16 @@
+import { auswahl, korbKnoepfe, loesche, merkeSache } from './auswahl';
 import { nameVon, THEMEN_ALLE, UEBUNG } from './blaetter';
-import { hand, icon, knopf, mach, melde, ueberschrift } from './dom';
+import { hand, icon, knopf, mach, ueberschrift } from './dom';
 import { gitter, leer, neueSeiteMenue, unterseite, verweis } from './heft';
-import { type Ansicht, app, bereichVon, gehe, hefte, lage, legeInsRegal, letztesHeft, merkeHeft, ordner, speicherFehler, zeigeBereich } from './lage';
+import { type Ansicht, app, bereichVon, gehe, hefte, lage, legeInsRegal, letztesHeft, merkeHeft, ordner, schlageHeftAuf, zeigeBereich } from './lage';
 import { bereiteLerneckeVor } from './lernecke';
 import { adresse, KAPITEL, TEIL } from './lernen';
 import { appHinweis } from './netz';
 import { haltKnopf, schuettle, waehle } from './regung';
 import { schreibblatt, schreibtisch, zuletzt } from './schreibtisch';
-import { alleSeiten, neueId, sichereAlle } from './speicher';
+import { alleSeiten, neueId } from './speicher';
 import { t } from './sprache';
-import { buendle } from './stapel';
+import { buendle, geordnet } from './stapel';
 import { type Gebiet, type Heft, type Ordner, papierVon, type Seite } from './typen';
 import { getippt, titelVon } from './wiederholen';
 
@@ -64,10 +65,12 @@ export async function start(): Promise<Ansicht> {
   app.replaceChildren(seite);
   document.title = 'Bogen';
   breiter();
+  const waehler = auswahl(seite);
   const uhr = window.setTimeout(() => bereiteLerneckeVor(seite), 1200);
   return {
     raeumeAuf: () => {
       window.clearTimeout(uhr);
+      waehler.aus();
       tisch.aus();
       window.removeEventListener('resize', breiter);
     },
@@ -89,7 +92,7 @@ export async function ordnerAnsicht(id: string): Promise<Ansicht> {
   haupt.append(regal(hefte().filter((h) => h.ordner === id), o));
   app.replaceChildren(seite);
   document.title = o.name;
-  return {};
+  return { raeumeAuf: auswahl(seite).aus };
 }
 
 /** Ein aufgeschlagenes Heft: oben ein Stück Papier zum Losschreiben, darunter die Seiten. */
@@ -104,12 +107,15 @@ export async function heftAnsicht(id: string): Promise<Ansicht> {
   const o = h.ordner ? lage.ordner.get(h.ordner) : undefined;
   const drin = (await alleSeiten()).filter((s) => !s.geloescht && s.heft === id);
   const { box, zu } = neueSeiteMenue(h);
-  const { seite, haupt } = unterseite(h.name, o && !o.geloescht ? `#/ordner/${o.id}` : '#/', o && !o.geloescht ? o.name : 'Start', [aendern(h), box]);
+  const waehlen = knopf('still', 'Auswählen', null, () => waehler.an());
+  const { seite, haupt } = unterseite(h.name, o && !o.geloescht ? `#/ordner/${o.id}` : '#/', o && !o.geloescht ? o.name : 'Start', [aendern(h), ...(drin.length ? [waehlen] : []), box]);
+  const waehler = auswahl(seite);
   const bilder: Array<() => void> = [];
   const papier = schreibblatt(() => h, papierVon(h));
   papier.el.dataset.haupt = `#/heft/${id}`;
-  haupt.append(papier.el);
-  if (drin.length) haupt.append(gitter(buendle(drin), bilder, drin));
+  // Ein Heft zum Blättern zeigt hier alle Seiten der Reihe nach, neue kommen hinten dran
+  if (!h.durch || !drin.length) haupt.append(papier.el);
+  if (drin.length) haupt.append(h.durch ? gitter(geordnet(drin[0], drin, true), bilder) : gitter(buendle(drin), bilder, drin));
   const breiter = (): void => {
     papier.stelle();
     for (const b of bilder) b();
@@ -122,6 +128,7 @@ export async function heftAnsicht(id: string): Promise<Ansicht> {
   return {
     hinweise: ['heft', [{ an: '.schreibblatt', text: 'Schreib hier einfach los. Daraus wird sofort eine Seite.' }]],
     raeumeAuf: () => {
+      waehler.aus();
       papier.aus();
       document.removeEventListener('pointerdown', zu);
       window.removeEventListener('resize', breiter);
@@ -132,13 +139,15 @@ export async function heftAnsicht(id: string): Promise<Ansicht> {
 export async function papierkorb(): Promise<Ansicht> {
   const korb = (await alleSeiten()).filter((s) => s.geloescht);
   zeigeBereich('Physik');
-  const { seite, haupt } = unterseite('Papierkorb', '#/', 'Start');
+  const waehlen = knopf('still', 'Auswählen', null, () => waehler.an());
+  const { seite, haupt } = unterseite('Papierkorb', '#/', 'Start', korb.length ? [waehlen] : []);
+  const waehler = auswahl(seite, korbKnoepfe);
   const bilder: Array<() => void> = [];
   haupt.append(korb.length ? gitter(korb, bilder) : leer('Der Papierkorb ist leer.'));
   app.replaceChildren(seite);
   document.title = 'Papierkorb';
   for (const b of bilder) b();
-  return {};
+  return { raeumeAuf: waehler.aus };
 }
 
 /* ---------- Umschläge ---------- */
@@ -166,6 +175,15 @@ function umschlag(h: Heft): HTMLElement {
   d.append(schild(h.name), ...zeichen(h.fach));
   if (letztesHeft()?.id === h.id) d.append(mach('i', 'lesezeichen'));
   a.append(d);
+  if (h.durch) {
+    d.classList.add('durch');
+    a.onclick = (e) => {
+      if (e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      void schlageHeftAuf(h, (id) => (d.dataset.wachs = `#/seite/${id}`));
+    };
+  }
+  merkeSache(a, { regal: h });
   return a;
 }
 function mappe(o: Ordner): HTMLElement {
@@ -183,6 +201,7 @@ function mappe(o: Ordner): HTMLElement {
   vorn.append(schild(o.name));
   d.append(vorn);
   a.append(d);
+  merkeSache(a, { regal: o });
   return a;
 }
 function schild(name: string): HTMLElement {
@@ -240,7 +259,7 @@ function zeile(name: string, was: Node): HTMLElement {
 function dialog(alt?: Heft | Ordner, drin?: Ordner): void {
   const d = mach('dialog', 'dialog');
   const jetzt = Date.now();
-  const neuesHeft = (): Heft => ({ id: `heft-${neueId()}`, art: 'heft', name: '', fach: drin?.fach ?? '', farbe: hefte().length % 4, ...(drin ? { ordner: drin.id } : {}), erstellt: jetzt, geaendert: jetzt });
+  const neuesHeft = (): Heft => ({ id: `heft-${neueId()}`, art: 'heft', durch: true, name: '', fach: drin?.fach ?? '', farbe: hefte().length % 4, ...(drin ? { ordner: drin.id } : {}), erstellt: jetzt, geaendert: jetzt });
   let h: Heft | Ordner = alt ? { ...alt } : neuesHeft();
   let selbst = Boolean(alt || drin?.fach);
   const zu = (): void => {
@@ -288,15 +307,19 @@ function dialog(alt?: Heft | Ordner, drin?: Ordner): void {
     h.fach = rateFach(ein.value);
     waehle(faecher, h.fach);
   };
-  if (!alt && !drin)
+  const arten = [['heft', 'Heft'], ['lose', 'Lose Blätter'], ['ordner', 'Ordner']] as const;
+  if (alt || drin) form.append(ueberschrift('h2', alt ? (alt.art === 'heft' ? 'Heft ändern' : 'Ordner ändern') : 'Neues Heft', 24));
+  if (h.art === 'heft')
     form.append(
-      wahl('Art', [['heft', 'Heft'], ['ordner', 'Ordner']] as const, 'heft', (w) => {
-        const { fach } = h;
-        h = w === 'heft' ? { ...neuesHeft(), fach } : { id: `ordner-${neueId()}`, art: 'ordner', name: '', fach, erstellt: jetzt, geaendert: jetzt };
+      wahl('Art', arten.slice(0, alt || drin ? 2 : 3), h.durch ? 'heft' : 'lose', (w) => {
+        if (w === 'ordner') h = { id: `ordner-${neueId()}`, art: 'ordner', name: '', fach: h.fach, erstellt: jetzt, geaendert: jetzt };
+        else {
+          if (h.art !== 'heft') h = { ...neuesHeft(), fach: h.fach };
+          h.durch = w === 'heft' || undefined;
+        }
         zeige();
       })
     );
-  else form.append(ueberschrift('h2', alt ? (alt.art === 'heft' ? 'Heft ändern' : 'Ordner ändern') : 'Neues Heft', 24));
   form.append(ein, rest);
   zeige();
   const unten = mach('div', 'dialog-knoepfe');
@@ -304,7 +327,7 @@ function dialog(alt?: Heft | Ordner, drin?: Ordner): void {
     unten.append(
       haltKnopf('Löschen', 'trash', () => {
         zu();
-        void loesche(alt);
+        void loesche([{ regal: alt }], '#/');
       })
     );
   const fertig = mach('button', 'knopf dunkel', alt ? 'Fertig' : 'Anlegen');
@@ -320,7 +343,10 @@ function dialog(alt?: Heft | Ordner, drin?: Ordner): void {
     h.geaendert = Date.now();
     legeInsRegal(h);
     zu();
-    gehe(alt ? location.hash || '#/' : h.art === 'heft' ? `#/heft/${h.id}` : `#/ordner/${h.id}`);
+    if (alt) gehe(location.hash || '#/');
+    else if (h.art === 'ordner') gehe(`#/ordner/${h.id}`);
+    else if (h.durch) void schlageHeftAuf(h);
+    else gehe(`#/heft/${h.id}`);
   };
   d.append(form);
   d.addEventListener('cancel', () => d.remove());
@@ -328,32 +354,6 @@ function dialog(alt?: Heft | Ordner, drin?: Ordner): void {
   document.body.append(d);
   d.showModal();
   if (!alt) ein.focus();
-}
-
-/** Seiten eines gelöschten Hefts liegen 30 Tage im Papierkorb. Hefte eines gelöschten Ordners stehen wieder im Regal. */
-async function loesche(h: Heft | Ordner): Promise<void> {
-  const zeit = Date.now();
-  let zurueck: () => Promise<unknown> = async () => undefined;
-  if (h.art === 'heft') {
-    const drin = (await alleSeiten()).filter((s) => s.heft === h.id && !s.geloescht);
-    await sichereAlle(drin.map((s) => ({ ...s, geloescht: zeit }))).catch(speicherFehler);
-    zurueck = () => sichereAlle(drin);
-  } else {
-    const drin = hefte().filter((q) => q.ordner === h.id);
-    for (const q of drin) legeInsRegal({ ...q, ordner: undefined, geaendert: zeit });
-    zurueck = async () => {
-      for (const q of drin) legeInsRegal({ ...q, geaendert: Date.now() });
-    };
-  }
-  legeInsRegal({ ...h, geloescht: zeit, geaendert: zeit });
-  gehe('#/');
-  melde(h.art === 'heft' ? 'Das Heft liegt 30 Tage im Papierkorb.' : 'Der Ordner ist weg, seine Hefte stehen im Regal.', {
-    text: 'Zurückholen',
-    tu: () => {
-      legeInsRegal({ ...h, geloescht: undefined, geaendert: Date.now() });
-      void zurueck().then(() => gehe('#/'));
-    },
-  });
 }
 
 /** Eine Seite in ein anderes Heft legen. */

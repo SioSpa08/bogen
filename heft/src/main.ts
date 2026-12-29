@@ -162,6 +162,9 @@ async function schlageAuf(): Promise<void> {
 /** Vom anderen Gerät kam etwas Neues. Wer gerade übt oder etwas eintippt, wird nicht gestört: Dann steht es beim nächsten Öffnen da. */
 async function neues(): Promise<void> {
   await ladeSachen();
+  // Wer gerade auswählt, bekommt das Neue danach
+  const waehlt = document.querySelector<HTMLElement>('.auswahl');
+  if (waehlt) return void (waehlt.dataset.neues = '');
   const ruhig = /^#\/(?:$|(?:heft|ordner|kapitel)\/|papierkorb|lernen$)/.test(ort()) || lage.offen?.ersetzt;
   if (ruhig && !document.querySelector('dialog[open]') && !document.activeElement?.matches('input, textarea')) await zeige();
 }
@@ -209,7 +212,7 @@ function zurueck(): boolean {
     if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.remove();
     return true;
   }
-  const k = document.querySelector<HTMLElement>('[data-zurueck]');
+  const k = document.querySelector<HTMLElement>('.auswahl .ende') ?? document.querySelector<HTMLElement>('[data-zurueck]');
   k?.click();
   return Boolean(k);
 }

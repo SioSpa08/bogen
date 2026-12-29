@@ -1,6 +1,6 @@
 import { icon, knopf, mach, ueberschrift } from './dom';
 import { gitter, importiere } from './heft';
-import { fachVon, farben, gehe, hefte, heftFuer, lage, lege } from './lage';
+import { fachVon, farben, gehe, hefte, heftFuer, imHeft, lage, lege } from './lage';
 import { themenreihe } from './lernecke';
 import { aufLinie, handWort, malePapier } from './malen';
 import { machSchreibbar, passeAn } from './schreiben';
@@ -11,11 +11,12 @@ import { tagName } from './wiederholen';
 
 /** Wo etwas hinkommt, das noch zu keinem Fach gehört. */
 const zettelheft = (): Heft => heftFuer('Frei');
+const lose = (): Heft | undefined => hefte().find((h) => !h.fach && !h.durch);
 
 /** Ein Blatt zum Losschreiben, daneben das, was man beim Schreiben oft braucht. */
 export function schreibtisch(): { el: HTMLElement; stelle: () => void; aus: () => void } {
   const el = mach('section', 'tisch');
-  const papier = schreibblatt(zettelheft, papierVon({ fach: '', papier: hefte().find((h) => !h.fach)?.papier }), hefte().find((h) => !h.fach)?.name ?? 'Notizen');
+  const papier = schreibblatt(zettelheft, papierVon({ fach: '', papier: lose()?.papier }), lose()?.name ?? 'Notizen');
   const griffe = mach('div', 'griffe');
   griffe.append(
     knopf('', 'Formeln', 'function', () => gehe('#/formeln')),
@@ -29,7 +30,7 @@ export function schreibtisch(): { el: HTMLElement; stelle: () => void; aus: () =
 /** Die letzten Seiten, gleich wieder zur Hand. Ist noch nichts geschrieben, liegt hier der Anfang vom Lernen. */
 export function zuletzt(alle: Seite[], bilder: Array<() => void>): HTMLElement {
   const el = mach('section', 'zuletzt');
-  const seiten = buendle(alle).slice(0, 4);
+  const seiten = buendle(alle, imHeft).slice(0, 4);
   const kopf = mach('div', 'reihen-kopf');
   kopf.append(ueberschrift('h2', seiten.length ? 'Zuletzt' : 'Lernen', 26));
   if (!seiten.length) {

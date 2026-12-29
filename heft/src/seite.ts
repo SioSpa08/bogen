@@ -8,7 +8,7 @@ import { Aufgabenblatt, blattZu, standId } from './klausur';
 import { gibTipp, kopfTeilVon, schliesseAb, Vergleich } from './kopf';
 import { fehlerVon } from './fehler';
 import type { Labor } from './labor';
-import { type Ansicht, app, bereichVon, farben, gehe, fachVon, lage, lege, legeInsRegal, merkeHeft, nacht, speicherFehler, zeigeBereich } from './lage';
+import { type Ansicht, app, bereichVon, farben, gehe, fachVon, imHeft, lage, lege, legeInsRegal, merkeHeft, nacht, speicherFehler, zeigeBereich } from './lage';
 import { Luecken, luecken } from './luecken';
 import { spuere } from './huelle';
 import { malePapier } from './malen';
@@ -196,9 +196,11 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
     return {};
   }
   // Die eigene Seite ist die offene, nicht die Kopie aus dem Speicher
-  const folge = s.stapel ? geordnet(s, await alleSeiten()).map((q) => (q.id === s.id ? s : q)) : [s];
+  /** In einem Heft zum Blättern gehören alle Seiten zusammen. */
+  const durch = imHeft(s) && !s.geloescht;
+  const folge = durch || s.stapel ? geordnet(s, await alleSeiten(), durch).map((q) => (q.id === s.id ? s : q)) : [s];
   const nr = folge.indexOf(s);
-  const ganzerName = folge.length > 1 ? ohneNummer(s.titel) : s.titel;
+  const ganzerName = durch ? lage.hefte.get(s.heft!)!.name : folge.length > 1 ? ohneNummer(s.titel) : s.titel;
   const rahmen = mach('div', 'schreibtisch');
   const leiste = mach('header', 'leiste');
   const mitte = mach('div', 'mitte');
@@ -238,7 +240,7 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   const heim = ausKopf && kapitelVon(ausKopf.id);
   const heft = lage.hefte.get(s.heft ?? '');
   const [heimName, heimZiel] = heim ? [heim.name, `#/kapitel/${heim.id}`] : s.geloescht || !heft ? ['Papierkorb', '#/papierkorb'] : [heft.name, `#/heft/${heft.id}`];
-  if (heft && !heim && !s.geloescht) merkeHeft(heft.id);
+  if (heft && !heim && !s.geloescht) merkeHeft(heft.id, heft.durch && s.id);
   const zurueck = knopf('still', heimName, 'caret-left', () => gehe(heimZiel));
   zurueck.setAttribute('aria-label', `Zurück zu ${heimName}`);
   zurueck.dataset.zurueck = '';
@@ -419,6 +421,7 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   rechts.append(labKnopf, tipp, decken, mehrBox);
   leiste.append(links, kiste.el, rechts);
 
+  const naechste = (): Promise<void> => lege(fachVon(heft!), 'mitschrift', '', { heft: s.heft, papier: s.papier });
   const blaettere = (r: -1 | 1): void => {
     const ziel = folge[nr + r];
     if (ziel) {
@@ -426,6 +429,8 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
       gehe(`#/seite/${ziel.id}`);
       return;
     }
+    // Hinter der letzten beschriebenen Seite liegt im Heft immer noch eine
+    if (durch && r > 0 && istBeschrieben(s)) return void naechste();
     // Am Anfang und am Ende gibt das Papier nur kurz nach
     if (folge.length > 1 && !ruhig()) blatt.el.animate([{ translate: '0' }, { translate: `${-18 * r}px 0` }, { translate: '0' }], { duration: 260, easing: KURVE });
   };
@@ -441,6 +446,7 @@ export async function seite(id: string, gleichUeben: boolean): Promise<Ansicht> 
   if (nr < folge.length - 1) unten.append(umblaettern('Nächste Seite', 'caret-right', 1));
   else {
     const weiter = knopf('still', 'Neue Seite', 'plus', () => {
+      if (durch) return void naechste();
       const m = /^(.*?)(?: \((\d+)\))?$/.exec(s.titel)!;
       const titel = m[1] ? `${m[1]} (${Number(m[2] ?? 1) + 1})` : '';
       if (ausKopf || s.geloescht) return void lege(s.fach, s.art, titel, { heft: s.heft });

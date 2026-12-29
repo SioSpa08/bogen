@@ -150,6 +150,26 @@ button, select, input { font: inherit; color: inherit; }
 /* Hier war man zuletzt */
 .lesezeichen { position: absolute; left: 20%; bottom: 0; width: 13px; height: 25%; background: var(--bernstein); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%); }
 .neu-heft .deckel { display: grid; place-content: center; justify-items: center; gap: 10px; border: 1.5px dashed var(--skala); background: none; color: var(--neben); font-weight: 500; }
+/* Ein Heft zum Blättern hält ein Gummiband zusammen */
+.durch::after { content: ''; position: absolute; inset: 0 5.5% 0 auto; width: 4px; background: currentColor; opacity: 0.32; }
+
+/* Auswählen: Alles andere tritt zurück, unten liegt die Leiste */
+.karte-bild, .deckel, .start-kopf, .thema-kopf, .tisch, .schreibblatt, .korb-zeile, .app-hinweis { transition: opacity var(--kurz), transform var(--feder), box-shadow var(--kurz); }
+.waehlt :is(.start-kopf, .thema-kopf, .tisch, .schreibblatt, .neu-heft, .korb-zeile, .app-hinweis) { opacity: 0.35; }
+.waehlt { padding-bottom: 112px; }
+.karte, .umschlag { position: relative; }
+.gewaehlt { position: absolute; right: -7px; top: -7px; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid #5b626e; border-radius: 7px; background: #fff; color: #1b1d21; animation: gewaehlt 160ms var(--kurve); }
+@keyframes gewaehlt { from { opacity: 0; transform: scale(0.6); } }
+.gewaehlt .icon { width: 18px; height: 18px; opacity: 0; transform: scale(0.4); transition: opacity var(--kurz), transform var(--feder); }
+[aria-checked='true'] > .gewaehlt { border-color: #1b1d21; background: #f0b23e; }
+[aria-checked='true'] > .gewaehlt .icon { opacity: 1; transform: none; }
+.waehlt [aria-checked='true'] :is(.karte-bild, .deckel) { transform: scale(0.95); outline: 3px solid var(--bernstein); outline-offset: 2px; }
+.auswahl {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 41; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px); padding: 8px; border-radius: 16px; background: var(--papier); box-shadow: 0 0 0 1px var(--linie), 0 12px 32px rgb(20 24 32 / 0.18); white-space: nowrap; animation: auf 200ms var(--kurve);
+}
+.auswahl-zahl { min-width: 112px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.auswahl .knopf:disabled { opacity: 0.4; }
 .mappe .deckel { background: none; }
 .mappe .ruecken { position: absolute; inset: 7% 0 0; border-radius: 10px; background: var(--skala); }
 .mappe .ruecken::before { content: ''; position: absolute; left: 0; top: -6%; width: 42%; height: 14%; border-radius: 8px 8px 0 0; background: inherit; }

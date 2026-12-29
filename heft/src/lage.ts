@@ -1,7 +1,7 @@
 import { melde } from './dom';
 import type { Hinweis } from './einfuehrung';
 import { kopfHoehe } from './malen';
-import { erstesHeft, type Klausur, neueSeite, sichere, sichereRegal } from './speicher';
+import { alleSeiten, erstesHeft, type Klausur, neueSeite, sichere, sichereRegal } from './speicher';
 import { DUNKEL, type Farben, HELL } from './tinte';
 import { type Aufgabe, type Ding, gebietVon, type Halb, type Heft, type Ordner, type Papier, type Seite, type SeitenFach, type Stand, type Strich, type Werkzeug } from './typen';
 
@@ -58,19 +58,38 @@ export const letztesHeft = (): Heft | undefined => {
     return undefined;
   }
 };
-export const merkeHeft = (id: string): void => {
+export const merkeHeft = (id: string, seite?: string): void => {
   try {
     localStorage.setItem(ZULETZT, id);
+    if (seite) localStorage.setItem(STELLEN, JSON.stringify({ ...stellen(), [id]: seite }));
   } catch {
     /* dann eben ohne Lesezeichen */
   }
 };
-/** Wohin eine Seite kommt, die beim Lernen entsteht: ins zuletzt benutzte Heft dieses Fachs. */
+/** Gehört diese Seite in ein Heft zum Blättern? */
+export const imHeft = (s: Seite): boolean => Boolean(lage.hefte.get(s.heft ?? '')?.durch);
+const STELLEN = 'bogen-stellen';
+const stellen = (): Record<string, string> => {
+  try {
+    return JSON.parse(localStorage.getItem(STELLEN) ?? '{}');
+  } catch {
+    return {};
+  }
+};
+/** Schlägt ein Heft zum Blättern dort auf, wo man zuletzt war. Ein neues beginnt mit der ersten Seite. */
+export async function schlageHeftAuf(h: Heft, vorher?: (id: string) => void): Promise<void> {
+  const drin = (await alleSeiten()).filter((s) => s.heft === h.id && !s.geloescht);
+  const s = drin.find((q) => q.id === stellen()[h.id]) ?? drin[0];
+  if (!s) return lege(fachVon(h), 'mitschrift', '', { heft: h.id }, vorher);
+  vorher?.(s.id);
+  gehe(`#/seite/${s.id}`);
+}
+/** Wohin eine Seite kommt, die beim Lernen entsteht: ins zuletzt benutzte Heft dieses Fachs, aber nie mitten in ein Heft zum Blättern. */
 export function heftFuer(fach: string): Heft {
   const g = gebietVon(fach);
   const z = letztesHeft();
-  if (z?.fach === g) return z;
-  const da = hefte().find((h) => h.fach === g);
+  if (z?.fach === g && !z.durch) return z;
+  const da = hefte().find((h) => h.fach === g && !h.durch);
   if (da) return da;
   const neu = { ...erstesHeft(g), erstellt: Date.now(), geaendert: Date.now() };
   legeInsRegal(neu);
