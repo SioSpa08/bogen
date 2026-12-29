@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-**Das Heft, das dich abfragt.** Du schreibst mit dem Stift mit, deckst zu, was du können willst, und holst es aus dem Kopf zurück. Für iPad, Mac, Android und den Browser. Kostenlos, ohne Konto, läuft ohne Internet.
+**Das Heft, das dich abfragt.** Du schreibst mit dem Stift mit, deckst zu, was du können willst, und holst es aus dem Kopf zurück. Für iPad, Mac und den Browser. Kostenlos, ohne Konto, läuft ohne Internet.
 
-**[Im Browser öffnen](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [So sieht es aus](https://siospa08.github.io/bogen/)
+**[Im Browser öffnen](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [Für iPad und Mac laden](https://github.com/SioSpa08/bogen/releases/latest) &nbsp;&nbsp; [So sieht es aus](https://siospa08.github.io/bogen/)
 
 <table>
 <tr>
@@ -23,12 +23,10 @@
 
 ## Bogen bekommen
 
-Die Browserfassung ist online. Die Dateien für iPad, Mac und Android kommen mit der ersten Veröffentlichung. Bis dahin kannst du sie selbst bauen, siehe unten.
-
 - **Browser:** [Öffnen](https://siospa08.github.io/bogen/app/) und auf den Home-Bildschirm legen. Nach dem ersten Laden geht es ohne Internet.
-- **iPad:** Die `.ipa` mit AltStore, Sideloadly oder etwas Ähnlichem installieren. Ab iPadOS 18.
-- **Mac:** Die `.zip` entpacken, Bogen in „Programme“ legen und öffnen. Beim ersten Mal in den Systemeinstellungen unter „Datenschutz & Sicherheit“ erlauben.
-- **Android:** Die `.apk` installieren. Ab Android 10, gedacht für Tablets. Noch auf keinem echten Gerät ausprobiert, Rückmeldungen sind willkommen.
+- **iPad:** [Bogen-iPad.ipa](https://github.com/SioSpa08/bogen/releases/latest/download/Bogen-iPad.ipa) mit AltStore, Sideloadly oder etwas Ähnlichem installieren. Ab iPadOS 18.
+- **Mac:** [Bogen-Mac.zip](https://github.com/SioSpa08/bogen/releases/latest/download/Bogen-Mac.zip) entpacken, Bogen in „Programme“ legen und öffnen. Beim ersten Mal in den Systemeinstellungen unter „Datenschutz & Sicherheit“ erlauben.
+- **Android:** Kommt bald für Tablets ab Android 10. Bis dahin geht es im Browser, oder du baust die `.apk` selbst, siehe unten.
 
 iPad und Mac gleichen sich im selben WLAN direkt ab, verschlüsselt und ohne Server. Einmal in den Einstellungen koppeln. Das ist neu und zwischen echten Geräten noch nicht ausprobiert.
 

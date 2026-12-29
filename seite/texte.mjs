@@ -1,15 +1,15 @@
 /** Alle Worte der Vorstellungsseite, Deutsch und Englisch nebeneinander. */
 const REPO = 'https://github.com/SioSpa08/bogen';
-/** Erst wenn es eine Veröffentlichung mit Dateien gibt, wird aus „Kommt bald“ ein Knopf. */
-const DATEIEN = process.env.BOGEN_DATEIEN ? `${REPO}/releases/latest` : '';
+/** Führt immer zur neuesten Fassung. Android fehlt, bis die App unterschrieben ist: Sonst lässt sie sich nicht installieren. */
+const DATEI = (name) => `${REPO}/releases/latest/download/${name}`;
 export const TEXTE = {
   de: {
     lang: 'de', andere: 'en/', andereSprache: 'English', wurzel: './',
     titel: 'Bogen: das Heft, das dich abfragt',
-    beschreibung: 'Notizen mit dem Stift, Lernzettel, Versuche und Klausuraufgaben für Physik und Mathe. Für iPad, Mac, Android und den Browser. Kostenlos, ohne Konto, ohne Internet.',
+    beschreibung: 'Notizen mit dem Stift, Lernzettel, Versuche und Klausuraufgaben für Physik und Mathe. Für iPad, Mac und den Browser. Kostenlos, ohne Konto, ohne Internet.',
     nav: ['Schreiben', 'Lernen', 'Laden'],
     h1: 'Das Heft, das dich abfragt.',
-    intro: 'Bogen ist ein Heft für iPad, Mac, Android und den Browser. Du schreibst mit dem Stift mit, deckst zu, was du können willst, und holst es aus dem Kopf zurück.',
+    intro: 'Bogen ist ein Heft für iPad, Mac und den Browser. Du schreibst mit dem Stift mit, deckst zu, was du können willst, und holst es aus dem Kopf zurück.',
     los: 'Im Browser öffnen', laden: 'Als App laden',
     zieh: 'Zieh den Bogen nach unten',
     antwort: 'Mehr Masse, mehr Kraft. Aber auch mehr Trägheit. Das hebt sich auf: a gleich F G durch m, gleich m mal g durch m, gleich g.',
@@ -57,27 +57,27 @@ export const TEXTE = {
       ],
     },
     abgleich: { h: 'Auf dem iPad geschrieben, auf dem Mac da.', p: 'Beide Geräte zeigen dieselbe Zahl, du bestätigst sie, fertig. Ab dann gleichen sie sich im selben WLAN von selbst ab, verschlüsselt und ohne Umweg über einen Server.', frage: 'Dieselbe Zahl?', ja: 'Ja, koppeln', q: 'Hast du auf beiden Geräten an derselben Seite geschrieben, bleiben beide Fassungen.' },
-    ruhe: { h: 'Kein Konto. Keine Werbung. Kein Internet.', p: 'Was du schreibst, bleibt auf deinem Gerät. Die Android-App hat nicht einmal die Erlaubnis, ins Internet zu gehen.' },
+    ruhe: { h: 'Kein Konto. Keine Werbung. Kein Internet.', p: 'Was du schreibst, bleibt auf deinem Gerät. Bogen hat keinen Server, an den es etwas schicken könnte.' },
     installieren: {
       h: 'Hol dir Bogen.', p: 'Version 0.9 Beta, kostenlos.', spaeter: 'Kommt bald',
       zeilen: [
         ['Browser', 'Öffnen und losschreiben. Nach dem ersten Laden geht es ohne Internet weiter. Bogen zeigt dir, wie du es auf den Home-Bildschirm legst.', 'Öffnen', 'app/'],
-        ['iPad', 'Eine .ipa zum Sideloaden, zum Beispiel mit AltStore oder Sideloadly. Ab iPadOS 18, mit Apple Pencil am schönsten.', 'Laden', DATEIEN],
-        ['Mac', 'Laden, in „Programme“ legen, öffnen. Beim ersten Mal erlaubst du Bogen in den Systemeinstellungen unter „Datenschutz & Sicherheit“.', 'Laden', DATEIEN],
-        ['Android', 'Eine .apk für Tablets ab Android 10. Sie ist neu und noch auf keinem echten Gerät ausprobiert. Schreib, wenn etwas klemmt.', 'Laden', DATEIEN],
+        ['iPad', 'Als .ipa zum Sideloaden, zum Beispiel mit AltStore oder Sideloadly. Ab iPadOS 18, mit Apple Pencil am schönsten.', 'Laden', DATEI('Bogen-iPad.ipa')],
+        ['Mac', 'Laden, in „Programme“ legen, öffnen. Beim ersten Mal erlaubst du Bogen in den Systemeinstellungen unter „Datenschutz & Sicherheit“.', 'Laden', DATEI('Bogen-Mac.zip')],
+        ['Android', 'Für Tablets ab Android 10. Bis dahin läuft Bogen dort im Browser.', 'Laden', ''],
       ],
     },
-    bald: { h: 'Als Nächstes', p: 'Physik und Mathe für die Uni. Dann der Abgleich mit Android und eine Fassung fürs Handy.' },
+    bald: { h: 'Als Nächstes', p: 'Physik und Mathe für die Uni. Dann Android und eine Fassung fürs Handy.' },
     offen: { h: 'Der Quelltext liegt offen.', p: 'Lesen, lernen, verändern und weitergeben ist erlaubt, solange niemand damit Geld verdient.', los: 'Auf GitHub ansehen' },
     fuss: ['Lizenz', 'Fehler melden', 'Datenschutz', 'Cookies', 'Impressum'], sprung: 'Zum Inhalt', menue: 'Hauptmenü', unten: 'Rechtliches und Kontakt',
   },
   en: {
     lang: 'en', andere: '../', andereSprache: 'Deutsch', wurzel: '../',
     titel: 'Bogen: the notebook that quizzes you',
-    beschreibung: 'Pencil notes, study sheets, experiments and exam questions for physics and maths. For iPad, Mac, Android and the browser. Free, no account, works offline.',
+    beschreibung: 'Pencil notes, study sheets, experiments and exam questions for physics and maths. For iPad, Mac and the browser. Free, no account, works offline.',
     nav: ['Writing', 'Learning', 'Get it'],
     h1: 'The notebook that quizzes you.',
-    intro: 'Bogen is a notebook for iPad, Mac, Android and the browser. You take notes with the pencil, cover what you want to know by heart, and bring it back from memory.',
+    intro: 'Bogen is a notebook for iPad, Mac and the browser. You take notes with the pencil, cover what you want to know by heart, and bring it back from memory.',
     los: 'Open in browser', laden: 'Get the app',
     zieh: 'Pull the sheet down',
     antwort: 'More mass, more force. But more inertia too. They cancel out: a equals F G over m, equals m times g over m, equals g.',
@@ -125,17 +125,17 @@ export const TEXTE = {
       ],
     },
     abgleich: { h: 'Written on iPad, waiting on your Mac.', p: 'Both devices show the same number, you confirm it, done. From then on they sync by themselves on the same Wi-Fi, encrypted and without a server in between.', frage: 'Same number?', ja: 'Yes, pair', q: 'If you wrote on the same page on both devices, both versions are kept.' },
-    ruhe: { h: 'No account. No ads. No internet.', p: 'What you write stays on your device. The Android app does not even have permission to go online.' },
+    ruhe: { h: 'No account. No ads. No internet.', p: 'What you write stays on your device. Bogen has no server it could send anything to.' },
     installieren: {
       h: 'Get Bogen.', p: 'Version 0.9 beta, free.', spaeter: 'Coming soon',
       zeilen: [
         ['Browser', 'Open it and start writing. After the first load it keeps working offline. Bogen shows you how to add it to your Home Screen.', 'Open', '../app/'],
-        ['iPad', 'An .ipa for sideloading, for example with AltStore or Sideloadly. Needs iPadOS 18, best with Apple Pencil.', 'Download', DATEIEN],
-        ['Mac', 'Download, move to Applications, open. The first time, allow Bogen in System Settings under “Privacy & Security”.', 'Download', DATEIEN],
-        ['Android', 'An .apk for tablets with Android 10 or later. It is new and has not been tried on a real device yet, so please say if something gets stuck.', 'Download', DATEIEN],
+        ['iPad', 'An .ipa for sideloading, for example with AltStore or Sideloadly. Needs iPadOS 18, best with Apple Pencil.', 'Download', DATEI('Bogen-iPad.ipa')],
+        ['Mac', 'Download, move to Applications, open. The first time, allow Bogen in System Settings under “Privacy & Security”.', 'Download', DATEI('Bogen-Mac.zip')],
+        ['Android', 'For tablets with Android 10 or later. Until then Bogen runs there in the browser.', 'Download', ''],
       ],
     },
-    bald: { h: 'Coming next', p: 'Physics and maths at university level. Then sync with Android and a version for phones.' },
+    bald: { h: 'Coming next', p: 'Physics and maths at university level. Then Android and a version for phones.' },
     offen: { h: 'The source is open to read.', p: 'You may read, learn from, change and share it, as long as nobody makes money with it.', los: 'View on GitHub' },
     fuss: ['License', 'Report a problem', 'Privacy', 'Cookies', 'Imprint'], sprung: 'Skip to content', menue: 'Main menu', unten: 'Legal and contact',
   },

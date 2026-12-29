@@ -2,9 +2,9 @@
 
 [Deutsch](README.de.md)
 
-**The notebook that quizzes you.** You take notes with the pencil, cover what you want to know by heart, and bring it back from memory. For iPad, Mac, Android and the browser. Free, no account, works offline.
+**The notebook that quizzes you.** You take notes with the pencil, cover what you want to know by heart, and bring it back from memory. For iPad, Mac and the browser. Free, no account, works offline.
 
-**[Open in browser](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [What it looks like](https://siospa08.github.io/bogen/en/)
+**[Open in browser](https://siospa08.github.io/bogen/app/)** &nbsp;&nbsp; [Download for iPad and Mac](https://github.com/SioSpa08/bogen/releases/latest) &nbsp;&nbsp; [What it looks like](https://siospa08.github.io/bogen/en/)
 
 <table>
 <tr>
@@ -23,12 +23,10 @@
 
 ## Get Bogen
 
-The browser version is online. The files for iPad, Mac and Android come with the first release. Until then you can build them yourself, see below.
-
 - **Browser:** [Open](https://siospa08.github.io/bogen/app/) and add it to your Home Screen. After the first load it works offline.
-- **iPad:** Sideload the `.ipa` with AltStore, Sideloadly or a similar tool. Needs iPadOS 18.
-- **Mac:** Unpack the `.zip`, move Bogen to Applications and open it. The first time, allow it in System Settings under “Privacy & Security”.
-- **Android:** Install the `.apk`. Android 10 or later, made for tablets. Not tried on a real device yet, feedback is welcome.
+- **iPad:** Sideload [Bogen-iPad.ipa](https://github.com/SioSpa08/bogen/releases/latest/download/Bogen-iPad.ipa) with AltStore, Sideloadly or a similar tool. Needs iPadOS 18.
+- **Mac:** Unpack [Bogen-Mac.zip](https://github.com/SioSpa08/bogen/releases/latest/download/Bogen-Mac.zip), move Bogen to Applications and open it. The first time, allow it in System Settings under “Privacy & Security”.
+- **Android:** Coming soon for tablets with Android 10 or later. Until then use the browser, or build the `.apk` yourself, see below.
 
 iPad and Mac sync directly on the same Wi-Fi, encrypted and without a server. Pair them once in the settings. This is new and has not been tried between real devices yet.
 
